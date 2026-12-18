@@ -79,9 +79,9 @@ function update(){
 for(const el of document.querySelectorAll('input'))el.oninput=update;
 $('preset').onchange=e=>{if(e.target.value!=='custom')$('height').value=e.target.value;else $('height').focus();update()};
 $('modes').onclick=e=>{if(e.target.dataset.mode){mode=e.target.dataset.mode;if(mode==='slice'){yaw=.52;pitch=.33}update()}};
-$('front').onclick=()=>{yaw=0;pitch=0;draw()};$('left').onclick=()=>{yaw-=Math.PI/8;draw()};$('right').onclick=()=>{yaw+=Math.PI/8;draw()};
+$('front').onclick=()=>{yaw=0;pitch=0;draw()};$('left').onclick=()=>{yaw+=Math.PI/8;draw()};$('right').onclick=()=>{yaw-=Math.PI/8;draw()};
 $('equal').onclick=()=>{$('density').value=2.3;update()};$('reset').onclick=()=>{document.querySelectorAll('input').forEach(el=>{if(el.type==='checkbox')el.checked=el.defaultChecked;else el.value=el.defaultValue});mode='slice';yaw=.52;pitch=.33;update()};
-const view=$('view');let px,py;view.onpointerdown=e=>{view.setPointerCapture(e.pointerId);px=e.clientX;py=e.clientY};view.onpointermove=e=>{if(view.hasPointerCapture(e.pointerId)){yaw+=(e.clientX-px)*.01;pitch=Math.max(0,Math.min(.94,pitch+(e.clientY-py)*.008));px=e.clientX;py=e.clientY;draw()}};
+const view=$('view');let px,py;view.onpointerdown=e=>{view.setPointerCapture(e.pointerId);px=e.clientX;py=e.clientY};view.onpointermove=e=>{if(view.hasPointerCapture(e.pointerId)){yaw-=(e.clientX-px)*.01;pitch=Math.max(0,Math.min(.94,pitch+(e.clientY-py)*.008));px=e.clientX;py=e.clientY;draw()}};
 $('plot').onclick=e=>{$('angle').value=Math.round(140*(e.offsetX-48)/($('plot').clientWidth-70))-70;update()};
 $('csv').onclick=()=>{const rows=['height_m,foot_pct,top_pct,rock_t_m3,void_on,station_m,bedrock_m3,built_m3,mass_t,work_TJ,angle_deg,total_m,rock_m,air_m,baseline_t_m2,delta_t_m2,opacity_t_m2'];rays.forEach((r,i)=>rows.push([num('height'),num('width'),num('top'),m.rockDensity,m.voidOn,num('station'),m.hill,m.built,m.mass,m.work,i-70,r.total,r.rock,r.air,r.baseline,r.delta,r.opacity].join(',')));const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.join('\r\n')],{type:'text/csv'}));a.download='GIZA-EXP-003B.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 window.addEventListener('resize',()=>{draw();scan()});update();
