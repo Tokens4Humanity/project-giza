@@ -4,6 +4,10 @@ Explore how the height of Khufu’s Great Pyramid changes the amount of stone pl
 
 **EXP-001 is an idealized model, not a reconstruction of the actual construction method.** It assumes uniform density and material starting at base elevation. See [the experiment registry](experiments/registry.md) for limitations and [the research charter](docs/CHARTER.md) for the evidence protocol.
 
+## [Read the research notebook](docs/README.md)
+
+Follow the investigation from the original construction challenge to quarry evidence, draft animals and alternative construction sequences. The notebook covers more hypotheses than this public prototype implements.
+
 ## Run locally
 
 Python 3.12, standard library only. From the repository root:

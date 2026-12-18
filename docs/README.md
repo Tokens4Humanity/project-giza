@@ -1,0 +1,31 @@
+# The GIZA research notebook
+
+**Could we build Khufu’s pyramid with the resources of his time? And would our method leave the traces we find at Giza?**
+
+This is a living, edited history of the investigation, beginning with the founding proposal. It records arguments, evidence, calculations, decisions and corrections rather than a conversation transcript. Start at Chapter 1 for the story, or jump to a question.
+
+| Chapter | Question | What changed |
+|---|---|---|
+| [01 · Rebuilding the problem](01-problem.md) | One block every 94 seconds? | Separate site throughput from crew speed. |
+| [02 · A changing construction site](02-height.md) | Could the method change with height? | Compare volume, work and available space separately. |
+| [03 · How to test a theory](03-method.md) | What would disprove a plausible reconstruction? | Require executable plans and predicted traces. |
+| [04 · The first lift calculation](04-lift.md) | How much energy is actually needed? | Establish a reference, not a historical minimum. |
+| [05 · The cost of a haul](05-haul.md) | Does a gentler ramp save work? | Distinguish peak pull from total work. |
+| [06 · From quarry to course](06-materials.md) | Where was the stone before it moved? | Replace a single starting point with a material atlas. |
+| [07 · People and draft animals](07-labor.md) | Who moved what, and on what terms? | Separate traction, provisioning and labor obligations. |
+| [08 · The next tests](08-tests.md) | Which observations could change our conclusions? | Prioritize evidence before more simulation. |
+| [09 · Top-down construction](09-top-down.md) | What must already be underneath the apex? | Separate placement, carving and finishing. |
+| [10 · Ramps and rollers](10-ramps.md) | Can masonry double as a haul route? | Test route and equipment independently. |
+
+## How to read a claim
+
+- **Evidence**: an observation or document with a source. Its interpretation may still be disputed.
+- **Calculation**: a consequence of specified inputs. Passing a numerical check does not establish those inputs historically.
+- **Hypothesis**: a possible explanation, with a proposed test or limitation.
+- **Decision**: a project choice, not an assertion about the builders.
+
+[Source guide](sources.md) · [Scientific charter](CHARTER.md) · [Experiment registry](../experiments/registry.md) · [Project home](../README.md)
+
+## Editorial practice
+
+Add a chapter when a question materially changes the investigation. Record the previous assumption, new evidence or calculation, decision, strongest alternative and next test. Link the source or mark it pending. Correct errors in place with a note explaining what changed. Keep rejected proposals findable. Use Git history for earlier editions. Do not publish conversation transcripts, private administration or credentials.
