@@ -14,6 +14,44 @@ Work backward from geometry and masonry to placement, elevation, delivery, shapi
 
 **Decision.** A feasible build is only the first hurdle. Prefer explanations that predict observations not used to design them. Several histories may remain compatible with the surviving monument.
 
+## The commission: start with an empty plateau
+
+Imagine taking over the works at the beginning of the reign. You do not know how long the king will live. You cannot stop farming for the duration. You inherit craft knowledge from earlier monuments, not a modern crane, a stockpile of already cut blocks or an unlimited timber supply. Your first decision may concern drainage, survey lines or storage rather than how to raise a stone.
+
+The original challenge had two parts. First, devise a complete way of building the monument using period-plausible resources. Second, work out what that method would leave behind **after the construction site was cleared**. The second question is much harder. Two methods might both meet the deadline but predict different quarry scars, traffic corridors or interruptions in the masonry.
+
+```mermaid
+flowchart LR
+ A[Surviving monument] --> B[Required operations]
+ B --> C[Candidate sequence]
+ C --> D[Simulated construction]
+ D --> E[Predicted traces]
+ E --> F{Match withheld evidence?}
+ F -->|No| C
+ F -->|Possibly| G[Independent replication]
+```
+
+### Twelve jobs that must agree
+
+| Job | Question we cannot outsource to a convenient assumption |
+|---|---|
+| Geography | Where were dry land, channels and usable gradients? |
+| Architecture | Which stones had to be installed before access closed? |
+| Surveying | Which corners and reference lines had to stay visible? |
+| Extraction | How fast could a useful block be detached, not merely exposed? |
+| Materials | What wore out, and what could be reused? |
+| Transport | Where did a load change vehicle or crew? |
+| Elevation | Where did the vertical work happen? |
+| Placement | Which faces needed accurate dressing and inspection? |
+| Workforce | How many crews could work concurrently without interference? |
+| Supply | Who provisioned those crews, and from where? |
+| Scheduling | What happened when a critical delivery missed its window? |
+| Archaeology | What observation would distinguish one working method from another? |
+
+### What would success look like?
+
+A useful negative result might be that a particular corner cannot pass a particular load. A stronger result would be a complete construction sequence that also accounts for its disassembly. The strongest would be a specific prediction, registered before testing, that an independent investigation subsequently confirms. We can learn a great deal without ever identifying one unique historical solution.
+
 ---
 
 [Notebook](README.md) · [Next: A changing construction site](02-height.md)

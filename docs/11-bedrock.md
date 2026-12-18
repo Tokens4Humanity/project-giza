@@ -54,4 +54,4 @@ Three isolated model reviews received the same numerical brief, not the original
 
 **Decision:** retain the reported 23% as a conditional literature scenario. Do not deduct it from our material inventory as a measured minimum. If rock replaces low courses, it reduces ideal lift work less than it reduces volume: under uniform density, the entire bottom 12.5 m accounts for just 3.88% of the reference lifting work. This says nothing about quarrying and horizontal transport savings.
 
-[Notebook](README.md) · [Ideal lifting model](04-lift.md) · [Material origins](06-materials.md)
+[Notebook](README.md) · [Ideal lifting model](04-lift.md) · [Material origins](06-materials.md) · [Next: Behind the casing](12-inside.md)

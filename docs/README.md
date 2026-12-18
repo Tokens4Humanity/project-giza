@@ -17,6 +17,7 @@ This is a living, edited history of the investigation, beginning with the foundi
 | [09 · Top-down construction](09-top-down.md) | What must already be underneath the apex? | Separate placement, carving and finishing. |
 | [10 · Ramps and rollers](10-ramps.md) | Can masonry double as a haul route? | Test route and equipment independently. |
 | [11 · The missing mountain](11-bedrock.md) | Can 600,000 m³ fit the contour map? | Distinguish a model estimate from a measured minimum. |
+| [12 · Behind the casing](12-inside.md) | Is the interior cut stone or natural hill? | Compare exposed joints, geometric bounds and scans. |
 
 ## How to read a claim
 
