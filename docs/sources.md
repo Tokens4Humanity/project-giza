@@ -1,8 +1,10 @@
 # Source guide
 
-[Notebook](README.md) · This is a reading guide, not a completed evidence audit. Only the AERA quarry account below was directly checked for the initial notebook edition. Other entries are bibliographic leads for checking individual passages, measurements and chronology before calibration.
+[Notebook](README.md) · This is a reading guide, not a completed evidence audit. The AERA quarry account and the Raynaud preprint have been checked directly. Other entries are bibliographic leads for checking individual passages, measurements and chronology before calibration.
 
 ## Stone and site
+
+- [Raynaud et al., 2008, HAL-00319586](https://hal.science/hal-00319586/document), pp. 6, 18–21. [Contour audit](11-bedrock.md).
 
 - [AERA, The Great Pyramid Quarry](https://aeraweb.org/great-pyramid-quarry/). Field observations and interpretation of the southern quarry; note the uncertain floor, limits and waste. Not a stone-by-stone map.
 - W. M. F. Petrie, *The Pyramids and Temples of Gizeh* (1883). Survey lead for course dimensions, masonry, casing and rock exposures. Check historical units and compare with later surveys.
