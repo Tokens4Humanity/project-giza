@@ -6,6 +6,7 @@ function canvas(id){
  const c=el.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);return {w,h,c};
 }
 function draw(){
+ if($('synthetic').hidden)return;
  const {w,h,c}=canvas('view'),a=Math.cos(yaw),b=Math.sin(yaw),e=Math.sin(pitch),f=Math.cos(pitch);
  const scale=Math.min((w-28)/338,(h-43)/(H*f+164*e));
  const point=([x,y,z])=>[w/2+(x*a+y*b)*scale,h/2+((x*b-y*a)*e-z*f+(H*f-164*e)/2)*scale];
@@ -58,6 +59,7 @@ function draw(){
  put('hint',mode==='slice'&&a<=0?'Looking at the back. Choose Front to see the section.':mode==='rock'&&!m.hill?'No hill in this scenario. Increase height to add rock.':'Drag to orbit. Section and casing controls change the view only.');
 }
 function scan(){
+ if($('synthetic').hidden)return;
  const {w,h,c}=canvas('plot'),span=Math.max(1,...rays.map(r=>Math.abs(r.delta))),x=i=>48+(w-70)*i/140,y=v=>h/2-((h-54)/2)*v/span;
  c.font='12px system-ui';c.lineWidth=1;c.fillStyle='#b4c9c9';c.textAlign='right';
  for(let j=-2;j<=2;j++){const v=span*j/2;c.fillText(v.toFixed(1),41,y(v)+4);c.fillStyle=j?'#90b5ad30':'#90b5ad99';c.fillRect(48,y(v),w-70,1);c.fillStyle='#b4c9c9'}
@@ -85,3 +87,54 @@ const view=$('view');let px,py;view.onpointerdown=e=>{view.setPointerCapture(e.p
 $('plot').onclick=e=>{$('angle').value=Math.round(140*(e.offsetX-48)/($('plot').clientWidth-70))-70;update()};
 $('csv').onclick=()=>{const rows=['height_m,foot_pct,top_pct,rock_t_m3,void_on,station_m,bedrock_m3,built_m3,mass_t,work_TJ,angle_deg,total_m,rock_m,air_m,baseline_t_m2,delta_t_m2,opacity_t_m2'];rays.forEach((r,i)=>rows.push([num('height'),num('width'),num('top'),m.rockDensity,m.voidOn,num('station'),m.hill,m.built,m.mass,m.work,i-70,r.total,r.rock,r.air,r.baseline,r.delta,r.opacity].join(',')));const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.join('\r\n')],{type:'text/csv'}));a.download='GIZA-EXP-003B.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 window.addEventListener('resize',()=>{draw();scan()});update();
+
+// Petrie VII §64. Coordinates [south, east, elevation] in m relative to base centre.
+const features=[
+ ['Original entrance','+17.0 m · North face','The original doorway enters the north face about 7.3 m east of the central axis. This is not the later forced entrance.',-101.85,7.29,16.97],
+ ['Descending passage','+17 m to −30 m · Built and rock-cut','The upper passage passes through masonry. Farther down it enters native limestone and continues beneath the pavement. The change of color marks an approximate contact, not a measured hill outline.',-45,7.28,-11.5],
+ ['Subterranean Chamber','About 30 m below pavement · Cut in rock','A low horizontal passage reaches this irregular, unfinished chamber in the plateau. A blind passage extends south. This excavation is not evidence of a 30 m hill above ground.',5.16,.66,-28.6],
+ ['Ascending passage','+4.6 m to +21.7 m · Masonry','A branch rises southward from the descending route. Granite plugs obstruct its lower part. Here we follow the original layout rather than modern visitor access.',-59,7.28,13],
+ ['Horizontal passage','Around +21 m · Masonry','At the foot of the Grand Gallery, a passage continues toward the center. Its floor steps down near the chamber.',-22,7.28,21.6],
+ ['Queen’s Chamber','Floor near +21.2 m · Masonry','The gabled chamber lies close to the north–south midpoint of the pyramid. Petrie describes rough core masonry at the floor and a finer stone footing around it.',0,4.8,24],
+ ['Grand Gallery','Floor rises from +21.7 m to +43 m','The tall corbelled gallery follows the rising route. The broad drawn section represents its height, not an ordinary narrow tunnel.',-20,7.25,36],
+ ['Antechamber','Floor near +43 m · Masonry','The short way from the gallery toward the King’s Chamber includes a space with grooves for a blocking arrangement.',4.36,7.23,44.8],
+ ['King’s Chamber','Floor near +43 m · Granite masonry','A room about 10.5 m east–west by 5.2 m north–south, roofed with granite beams. Its long dimension points into the screen in the profile view.',11.0,2.5,45.8],
+ ['Five upper spaces','Above the King’s Chamber · Schematic','Stacked spaces above the granite ceiling end beneath a pitched roof. The uppermost end walls expose rough core masonry. These are not the ScanPyramids Big Void.',11,2.5,55]
+];
+let focus=0,az=0,tilt=0,closeUp=false,drag=null;
+function surveyDraw(){
+ if($('architecture').hidden)return;
+ const {w,h,c}=canvas('survey'),cos=Math.cos(az),sin=Math.sin(az),s=Math.min((w-34)/Math.max(245,230.3*(Math.abs(cos)+Math.abs(sin))),(h-54)/(185+163*Math.sin(tilt)))*(closeUp?2.9:1);
+ const target=features[focus].slice(3);
+ const project=([x,y,z])=>[s*(x*cos-y*sin),s*((x*sin+y*cos)*Math.sin(tilt)-z*Math.cos(tilt))];
+ const center=project(closeUp?target:[0,0,55-65*Math.sin(tilt)]);
+ const pos=p=>{const [x,y]=project(p);return [x+w/2-center[0],y+h/2-center[1]]};
+ function shape(ps,fill,stroke,width=1){c.beginPath();ps.forEach((p,i)=>c[i?'lineTo':'moveTo'](...pos(p)));if(fill){c.closePath();c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke()}}
+ const pyramid=[[-R,-R,0],[R,-R,0],[R,R,0],[-R,R,0]];
+ for(let i=0;i<4;i++)shape([pyramid[i],pyramid[(i+1)%4],[0,0,H]],['#cda86f31','#d2a66d22','#ffd18b14','#b0916633'][i],'#ddbd8580');
+ if(!tilt)shape([[-R,0,0],[R,0,0],[R,0,-39],[-R,0,-39]],'#48797142');
+ c.setLineDash([4,4]);shape([[-R,0,0],[R,0,0]],null,'#98cabc');c.setLineDash([]);
+ c.font='12px system-ui';c.fillStyle='#bdd7d1';c.textAlign='center';
+ if(!closeUp&&!tilt){for(const [x,str] of [[-101,'NORTH'],[101,'SOUTH']])c.fillText(str,...pos([x,0,-12]));c.fillText('0 m',...pos([103,0,3]))}
+ const color=(id,native)=>focus===id?'#ff906b':native?'#86e4ce':'#ffeac4';
+ function tunnel(id,points,native=false){for(const [k,col] of [[2,'#0b1a1c'],[0,color(id,native)]])shape(points,null,col,Math.max(2.4,s*1.15)+k)}
+ function room(id,x1,x2,y1,y2,z1,z2,peak=0,native=false){const side=y=>[[x1,y,z1],[x2,y,z1],[x2,y,z2],[(x1+x2)/2,y,z2+peak],[x1,y,z2]];
+ const a=side(y1),b=side(y2),fill=color(id,native);shape(b,fill,'#182729');for(let i=0;i<5;i++){const j=(i+1)%5;shape([a[i],a[j],b[j],b[i]],fill,'#253433',.6)}shape(a,fill,'#182729')}
+ const door=features[0].slice(3),joint=[-76.6,7.28,4.57],fork=[-41.32,7.29,21.66],rockStart=[-81,7.28,6.65];
+ tunnel(1,[door,rockStart]);tunnel(1,[rockStart,[-7.77,7.27,-30],[1.02,7.27,-29.92]],true);
+ tunnel(2,[[9.3,7.24,-30.96],[25.7,7.04,-30.81]],true);room(2,1,9.3,-6.3,7.65,-31.2,-26.8,0,true);
+ tunnel(3,[joint,fork]);tunnel(4,[fork,[-8.12,7.28,21.7],[-8.12,7.28,21.2],[-2.59,7.28,21.2]]);room(5,-2.59,2.59,1.83,7.82,21.2,25.9,1.5);
+ shape([fork,[1.57,7.22,42.9],[1.57,7.22,51.45],[-41.32,7.29,30.2]],color(6,false),'#172527');
+ tunnel(7,[[1.57,7.22,43],[8.5,7.22,43]]);room(7,2.89,5.84,6.4,8.1,43,46.77);room(8,8.4,13.63,-2.72,7.75,43,48.83);
+ for(let k=0;k<5;k++)room(9,8.4,13.63,-2.72,7.75,50+2.25*k,51.35+2.25*k,k===4?2.6:0);
+ c.beginPath();c.arc(...pos(door),4,0,Math.PI*2);c.fillStyle=color(0,false);c.fill();
+ const [x,y]=pos(target);c.beginPath();c.arc(x,y,9,0,Math.PI*2);c.strokeStyle='#ff906b';c.lineWidth=2;c.stroke();
+ c.font='bold 13px system-ui';const label=features[focus][0],tw=c.measureText(label).width+20,lx=Math.max(tw/2+3,Math.min(w-tw/2-3,x)),ly=y>85?y-60:y+56;
+ c.beginPath();c.moveTo(x,y);c.lineTo(lx,ly);c.lineWidth=1;c.stroke();c.fillStyle='#ffb69b';c.fillRect(lx-tw/2,ly-14,tw,28);c.fillStyle='#18292d';c.fillText(label,lx,ly+5);
+}
+function choose(i){focus=(i+features.length)%features.length;const v=features[focus];put('feature',v[0]);put('where',v[1]);put('description',v[2]);[...$('places').children].forEach((el,n)=>el.setAttribute('aria-pressed',n===focus));surveyDraw()}
+features.forEach(([title],i)=>{const el=document.createElement('button');el.className='place';el.textContent=`${String(i+1).padStart(2,'0')}   ${title}`;el.onclick=()=>choose(i);$('places').append(el)});
+$('prev').onclick=()=>choose(focus-1);$('next').onclick=()=>choose(focus+1);$('flat').onclick=()=>{az=tilt=0;surveyDraw()};$('orbit').onclick=()=>{az=.55;tilt=.34;surveyDraw()};$('zoom').onclick=()=>{closeUp=!closeUp;put('zoom',closeUp?'Fit pyramid':'Zoom to feature');$('zoom').setAttribute('aria-pressed',closeUp);surveyDraw()};
+const sc=$('survey');sc.onpointerdown=e=>{sc.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]};sc.onpointermove=e=>{if(!drag||!sc.hasPointerCapture(e.pointerId))return;az+=(e.clientX-drag[0])*.01;tilt=Math.max(0,Math.min(.8,tilt+(e.clientY-drag[1])*.008));drag=[e.clientX,e.clientY];surveyDraw()};
+function switchInterior(known){$('architecture').hidden=!known;$('synthetic').hidden=known;$('known').setAttribute('aria-pressed',known);$('experiment').setAttribute('aria-pressed',!known);if(known)surveyDraw();else update()}
+$('known').onclick=()=>switchInterior(true);$('experiment').onclick=()=>switchInterior(false);window.addEventListener('resize',surveyDraw);choose(6);switchInterior(location.hash!=='#experiment');
