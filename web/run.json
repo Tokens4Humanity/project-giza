@@ -1,0 +1,112 @@
+{
+  "timestamp": "2026-12-18T03:00:54.193788+00:00",
+  "runs": [
+    {
+      "inputs": {
+        "height_m": 146.6,
+        "side_m": 230.3,
+        "mass_kg": 5900000000.0,
+        "g": 9.81,
+        "years": 20,
+        "days": 300,
+        "hours": 10
+      },
+      "volume_m3": 2591794.6646666666,
+      "energy_TJ": 2.12126535,
+      "power_kW": 9.820672916666666,
+      "relative_error": 7.499999954418968e-09
+    },
+    {
+      "inputs": {
+        "height_m": 146.6,
+        "side_m": 230.3,
+        "mass_kg": 5700000000.0,
+        "g": 9.81,
+        "years": 20,
+        "days": 300,
+        "hours": 10
+      },
+      "volume_m3": 2591794.6646666666,
+      "energy_TJ": 2.04935805,
+      "power_kW": 9.487768749999999,
+      "relative_error": 7.500000176463573e-09
+    },
+    {
+      "inputs": {
+        "height_m": 146.6,
+        "side_m": 230.3,
+        "mass_kg": 6000000000.0,
+        "g": 9.81,
+        "years": 20,
+        "days": 300,
+        "hours": 10
+      },
+      "volume_m3": 2591794.6646666666,
+      "energy_TJ": 2.157219,
+      "power_kW": 9.987125,
+      "relative_error": 7.499999954418968e-09
+    },
+    {
+      "inputs": {
+        "height_m": 146.6,
+        "side_m": 230.3,
+        "mass_kg": 5900000000.0,
+        "g": 9.81,
+        "years": 25,
+        "days": 300,
+        "hours": 10
+      },
+      "volume_m3": 2591794.6646666666,
+      "energy_TJ": 2.12126535,
+      "power_kW": 7.856538333333333,
+      "relative_error": 7.499999954418968e-09
+    },
+    {
+      "inputs": {
+        "height_m": 146.6,
+        "side_m": 230.3,
+        "mass_kg": 5900000000.0,
+        "g": 9.81,
+        "years": 30,
+        "days": 300,
+        "hours": 10
+      },
+      "volume_m3": 2591794.6646666666,
+      "energy_TJ": 2.12126535,
+      "power_kW": 6.547115277777778,
+      "relative_error": 7.499999954418968e-09
+    },
+    {
+      "inputs": {
+        "height_m": 145,
+        "side_m": 230.3,
+        "mass_kg": 5900000000.0,
+        "g": 9.81,
+        "years": 20,
+        "days": 300,
+        "hours": 10
+      },
+      "volume_m3": 2563507.6833333336,
+      "energy_TJ": 2.09811375,
+      "power_kW": 9.713489583333335,
+      "relative_error": 7.499999954418968e-09
+    },
+    {
+      "inputs": {
+        "height_m": 148,
+        "side_m": 230.3,
+        "mass_kg": 5900000000.0,
+        "g": 9.81,
+        "years": 20,
+        "days": 300,
+        "hours": 10
+      },
+      "volume_m3": 2616545.7733333334,
+      "energy_TJ": 2.141523,
+      "power_kW": 9.914458333333334,
+      "relative_error": 7.500000176463573e-09
+    }
+  ],
+  "evidence": 0,
+  "hypotheses": 0
+}
