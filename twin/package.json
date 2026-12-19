@@ -1,1 +1,14 @@
-{"private":true,"type":"module","scripts":{"build":"esbuild app.js --bundle --minify --legal-comments=inline --outfile=../web/twin.js","test":"node verify.js"},"dependencies":{"three":"0.180.0"},"devDependencies":{"esbuild":"0.25.12"}}
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild app.js --bundle --minify --legal-comments=inline --outfile=../web/twin.js && esbuild module-lab.js --bundle --minify --legal-comments=inline --outfile=../web/modules.js",
+    "test": "node verify.js && node module-test.js"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

@@ -12,3 +12,6 @@ Local deterministic sweeps, no paid jobs. Reproduce in twin/ using node sweep.js
 ## EXP-005 · Shaft course compatibility
 
 Run `node twin/shaft-test.js`. Compare 18 upper north grooved blocks against the NE level series, varying registration ±1 m in 1 cm steps. Test of span, not archaeological sequence. See research notebook chapter 21.
+
+## EXP-005B–E · Shaft assembly and clearance
+62 selected spans across four CAD profiles; 201 offsets, 121 friction coefficients, one standardized four-piece assembly per span. Secondary intervention changes uphill joint orientation. Run `node twin/module-test.js`. See Chapter 22 for assumptions and exclusions.

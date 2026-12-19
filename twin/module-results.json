@@ -1,0 +1,3488 @@
+{
+  "schema": "giza.shaft.events/1",
+  "section": {
+    "classification": "Assumed outside sizes; inner dimensions use typical reported upper section as a common test case.",
+    "cover_depth": 0.52,
+    "floor_depth": 0.32,
+    "net_area": 0.39792500000000003,
+    "opening": [
+      0.205,
+      0.215
+    ],
+    "outer_width": 0.85
+  },
+  "samples": [
+    {
+      "angle": 32.67025036492769,
+      "id": "kn6",
+      "key": "kn",
+      "length": 2.147148368815832,
+      "m3": [
+        0.8903339912826321,
+        0.5840243563179064,
+        0.8544040146610401,
+        0.8903339912826321
+      ],
+      "n": 6,
+      "rise": 1.1590377982684592,
+      "run": 1.8074505525445204,
+      "z": 48.56611529527698,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "kn6-0",
+          "start": 0,
+          "volume": 0.8903339912826321
+        },
+        {
+          "after": "kn6-0",
+          "component": "floor",
+          "end": 4,
+          "id": "kn6-1",
+          "start": 2,
+          "volume": 0.5840243563179064
+        },
+        {
+          "after": "kn6-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "kn6-2",
+          "start": 4,
+          "volume": 0.8544040146610401
+        },
+        {
+          "after": "kn6-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "kn6-3",
+          "start": 6,
+          "volume": 0.8903339912826321
+        }
+      ],
+      "bands": [
+        2,
+        2,
+        3
+      ],
+      "deviation": 0.4
+    },
+    {
+      "angle": 32.5825542099237,
+      "id": "kn7",
+      "key": "kn",
+      "length": 2.5586641699215598,
+      "m3": [
+        1.262532631496774,
+        0.6959566542186643,
+        1.0181564398160368,
+        1.262532631496774
+      ],
+      "n": 7,
+      "rise": 1.37787710283663,
+      "run": 2.1559724079679032,
+      "z": 49.72515309354544,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "kn7-0",
+          "start": 0,
+          "volume": 1.262532631496774
+        },
+        {
+          "after": "kn7-0",
+          "component": "floor",
+          "end": 4,
+          "id": "kn7-1",
+          "start": 2,
+          "volume": 0.6959566542186643
+        },
+        {
+          "after": "kn7-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "kn7-2",
+          "start": 4,
+          "volume": 1.0181564398160368
+        },
+        {
+          "after": "kn7-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "kn7-3",
+          "start": 6,
+          "volume": 1.262532631496774
+        }
+      ],
+      "bands": [
+        3,
+        4,
+        4
+      ],
+      "deviation": 0.5
+    },
+    {
+      "angle": 32.48781421655365,
+      "id": "kn8",
+      "key": "kn",
+      "length": 2.1427840392911084,
+      "m3": [
+        0.8841078794554809,
+        0.5828372586871815,
+        0.8526673388349144,
+        0.8841078794554809
+      ],
+      "n": 8,
+      "rise": 1.1509326388400085,
+      "run": 1.8074505525445204,
+      "z": 51.103030196382065,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "kn8-0",
+          "start": 0,
+          "volume": 0.8841078794554809
+        },
+        {
+          "after": "kn8-0",
+          "component": "floor",
+          "end": 4,
+          "id": "kn8-1",
+          "start": 2,
+          "volume": 0.5828372586871815
+        },
+        {
+          "after": "kn8-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "kn8-2",
+          "start": 4,
+          "volume": 0.8526673388349144
+        },
+        {
+          "after": "kn8-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "kn8-3",
+          "start": 6,
+          "volume": 0.8841078794554809
+        }
+      ],
+      "bands": [
+        2,
+        2,
+        3
+      ],
+      "deviation": 0.6
+    },
+    {
+      "angle": 32.689599541148674,
+      "id": "kn9",
+      "key": "kn",
+      "length": 2.4461607487265926,
+      "m3": [
+        1.1559348962677896,
+        0.6653557236536333,
+        0.9733885159370295,
+        1.1559348962677896
+      ],
+      "n": 9,
+      "rise": 1.3211409868374746,
+      "run": 2.058710494826494,
+      "z": 52.253962835222076,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "kn9-0",
+          "start": 0,
+          "volume": 1.1559348962677896
+        },
+        {
+          "after": "kn9-0",
+          "component": "floor",
+          "end": 4,
+          "id": "kn9-1",
+          "start": 2,
+          "volume": 0.6653557236536333
+        },
+        {
+          "after": "kn9-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "kn9-2",
+          "start": 4,
+          "volume": 0.9733885159370295
+        },
+        {
+          "after": "kn9-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "kn9-3",
+          "start": 6,
+          "volume": 1.1559348962677896
+        }
+      ],
+      "bands": [
+        2,
+        3,
+        4
+      ],
+      "deviation": 0.4
+    },
+    {
+      "angle": 32.64171494068238,
+      "id": "kn10",
+      "key": "kn",
+      "length": 2.0887107501130293,
+      "m3": [
+        0.842144444136161,
+        0.568129324030744,
+        0.8311502252387273,
+        0.842144444136161
+      ],
+      "n": 10,
+      "rise": 1.1266171605546562,
+      "run": 1.758819595973816,
+      "z": 53.575103822059546,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "kn10-0",
+          "start": 0,
+          "volume": 0.842144444136161
+        },
+        {
+          "after": "kn10-0",
+          "component": "floor",
+          "end": 4,
+          "id": "kn10-1",
+          "start": 2,
+          "volume": 0.568129324030744
+        },
+        {
+          "after": "kn10-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "kn10-2",
+          "start": 4,
+          "volume": 0.8311502252387273
+        },
+        {
+          "after": "kn10-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "kn10-3",
+          "start": 6,
+          "volume": 0.842144444136161
+        }
+      ],
+      "bands": [
+        2,
+        3,
+        3
+      ],
+      "deviation": 0.5
+    },
+    {
+      "angle": 32.47119229084849,
+      "id": "kn11",
+      "key": "kn",
+      "length": 2.1135669936202857,
+      "m3": [
+        0.8599293465303104,
+        0.5748902222647178,
+        0.8410411459363523,
+        0.8599293465303104
+      ],
+      "n": 11,
+      "rise": 1.134722319983107,
+      "run": 1.783135074259168,
+      "z": 54.70172098261421,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "kn11-0",
+          "start": 0,
+          "volume": 0.8599293465303104
+        },
+        {
+          "after": "kn11-0",
+          "component": "floor",
+          "end": 4,
+          "id": "kn11-1",
+          "start": 2,
+          "volume": 0.5748902222647178
+        },
+        {
+          "after": "kn11-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "kn11-2",
+          "start": 4,
+          "volume": 0.8410411459363523
+        },
+        {
+          "after": "kn11-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "kn11-3",
+          "start": 6,
+          "volume": 0.8599293465303104
+        }
+      ],
+      "bands": [
+        2,
+        2,
+        3
+      ],
+      "deviation": 0.6
+    },
+    {
+      "angle": 32.67025036492769,
+      "id": "kn12",
+      "key": "kn",
+      "length": 2.147148368815832,
+      "m3": [
+        0.8903339912826321,
+        0.5840243563179064,
+        0.8544040146610401,
+        0.8903339912826321
+      ],
+      "n": 12,
+      "rise": 1.1590377982684592,
+      "run": 1.8074505525445204,
+      "z": 55.83644330259732,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "kn12-0",
+          "start": 0,
+          "volume": 0.8903339912826321
+        },
+        {
+          "after": "kn12-0",
+          "component": "floor",
+          "end": 4,
+          "id": "kn12-1",
+          "start": 2,
+          "volume": 0.5840243563179064
+        },
+        {
+          "after": "kn12-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "kn12-2",
+          "start": 4,
+          "volume": 0.8544040146610401
+        },
+        {
+          "after": "kn12-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "kn12-3",
+          "start": 6,
+          "volume": 0.8903339912826321
+        }
+      ],
+      "bands": [
+        2,
+        3,
+        3
+      ],
+      "deviation": 0.4
+    },
+    {
+      "angle": 32.68394342206261,
+      "id": "kn13",
+      "key": "kn",
+      "length": 2.176367369841069,
+      "m3": [
+        0.9149313209674765,
+        0.5919719245967707,
+        0.8660309856440074,
+        0.9149313209674765
+      ],
+      "n": 13,
+      "rise": 1.1752481171253608,
+      "run": 1.8317660308298727,
+      "z": 56.995481100865774,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "kn13-0",
+          "start": 0,
+          "volume": 0.9149313209674765
+        },
+        {
+          "after": "kn13-0",
+          "component": "floor",
+          "end": 4,
+          "id": "kn13-1",
+          "start": 2,
+          "volume": 0.5919719245967707
+        },
+        {
+          "after": "kn13-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "kn13-2",
+          "start": 4,
+          "volume": 0.8660309856440074
+        },
+        {
+          "after": "kn13-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "kn13-3",
+          "start": 6,
+          "volume": 0.9149313209674765
+        }
+      ],
+      "bands": [
+        2,
+        2,
+        3
+      ],
+      "deviation": 0.4
+    },
+    {
+      "angle": 32.6805547433634,
+      "id": "kn14",
+      "key": "kn",
+      "length": 2.0414706899284,
+      "m3": [
+        0.8049832116611011,
+        0.5552800276605249,
+        0.8123522242897586,
+        0.8049832116611011
+      ],
+      "n": 14,
+      "rise": 1.102301682269304,
+      "run": 1.718293798831562,
+      "z": 58.17072921799114,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "kn14-0",
+          "start": 0,
+          "volume": 0.8049832116611011
+        },
+        {
+          "after": "kn14-0",
+          "component": "floor",
+          "end": 4,
+          "id": "kn14-1",
+          "start": 2,
+          "volume": 0.5552800276605249
+        },
+        {
+          "after": "kn14-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "kn14-2",
+          "start": 4,
+          "volume": 0.8123522242897586
+        },
+        {
+          "after": "kn14-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "kn14-3",
+          "start": 6,
+          "volume": 0.8049832116611011
+        }
+      ],
+      "bands": [
+        2,
+        3,
+        3
+      ],
+      "deviation": 0.2
+    },
+    {
+      "angle": 32.55387012597839,
+      "id": "kn15",
+      "key": "kn",
+      "length": 2.153975663997316,
+      "m3": [
+        0.8943265203915228,
+        0.58588138060727,
+        0.8571207660961321,
+        0.8943265203915228
+      ],
+      "n": 15,
+      "rise": 1.1590377982684592,
+      "run": 1.8155557119729713,
+      "z": 59.27303090026044,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "kn15-0",
+          "start": 0,
+          "volume": 0.8943265203915228
+        },
+        {
+          "after": "kn15-0",
+          "component": "floor",
+          "end": 4,
+          "id": "kn15-1",
+          "start": 2,
+          "volume": 0.58588138060727
+        },
+        {
+          "after": "kn15-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "kn15-2",
+          "start": 4,
+          "volume": 0.8571207660961321
+        },
+        {
+          "after": "kn15-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "kn15-3",
+          "start": 6,
+          "volume": 0.8943265203915228
+        }
+      ],
+      "bands": [
+        2,
+        3,
+        3
+      ],
+      "deviation": 1.7
+    },
+    {
+      "angle": 32.64171494068238,
+      "id": "kn16",
+      "key": "kn",
+      "length": 2.0887107501130293,
+      "m3": [
+        0.842144444136161,
+        0.568129324030744,
+        0.8311502252387273,
+        0.842144444136161
+      ],
+      "n": 16,
+      "rise": 1.1266171605546562,
+      "run": 1.758819595973816,
+      "z": 60.432068698528894,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "kn16-0",
+          "start": 0,
+          "volume": 0.842144444136161
+        },
+        {
+          "after": "kn16-0",
+          "component": "floor",
+          "end": 4,
+          "id": "kn16-1",
+          "start": 2,
+          "volume": 0.568129324030744
+        },
+        {
+          "after": "kn16-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "kn16-2",
+          "start": 4,
+          "volume": 0.8311502252387273
+        },
+        {
+          "after": "kn16-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "kn16-3",
+          "start": 6,
+          "volume": 0.842144444136161
+        }
+      ],
+      "bands": [
+        2,
+        2,
+        3
+      ],
+      "deviation": 1.3
+    },
+    {
+      "angle": 32.55387012597839,
+      "id": "kn17",
+      "key": "kn",
+      "length": 2.153975663997316,
+      "m3": [
+        0.8943265203915228,
+        0.58588138060727,
+        0.8571207660961321,
+        0.8943265203915228
+      ],
+      "n": 17,
+      "rise": 1.1590377982684592,
+      "run": 1.8155557119729713,
+      "z": 61.55868585908355,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "kn17-0",
+          "start": 0,
+          "volume": 0.8943265203915228
+        },
+        {
+          "after": "kn17-0",
+          "component": "floor",
+          "end": 4,
+          "id": "kn17-1",
+          "start": 2,
+          "volume": 0.58588138060727
+        },
+        {
+          "after": "kn17-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "kn17-2",
+          "start": 4,
+          "volume": 0.8571207660961321
+        },
+        {
+          "after": "kn17-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "kn17-3",
+          "start": 6,
+          "volume": 0.8943265203915228
+        }
+      ],
+      "bands": [
+        2,
+        3,
+        3
+      ],
+      "deviation": 1.7
+    },
+    {
+      "angle": 32.524890287791045,
+      "id": "kn18",
+      "key": "kn",
+      "length": 1.9898620346626308,
+      "m3": [
+        0.7628801774218898,
+        0.5412424734282356,
+        0.7918158501431274,
+        0.7628801774218898
+      ],
+      "n": 18,
+      "rise": 1.069881044555501,
+      "run": 1.6777680016893084,
+      "z": 62.71772365735202,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "kn18-0",
+          "start": 0,
+          "volume": 0.7628801774218898
+        },
+        {
+          "after": "kn18-0",
+          "component": "floor",
+          "end": 4,
+          "id": "kn18-1",
+          "start": 2,
+          "volume": 0.5412424734282356
+        },
+        {
+          "after": "kn18-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "kn18-2",
+          "start": 4,
+          "volume": 0.7918158501431274
+        },
+        {
+          "after": "kn18-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "kn18-3",
+          "start": 6,
+          "volume": 0.7628801774218898
+        }
+      ],
+      "bands": [
+        2,
+        3,
+        3
+      ],
+      "deviation": 1.2
+    },
+    {
+      "angle": 32.61924307119283,
+      "id": "kn19",
+      "key": "kn",
+      "length": 1.9245956640781234,
+      "m3": [
+        0.7147464698433748,
+        0.5234900206292497,
+        0.7658447296282873,
+        0.7147464698433748
+      ],
+      "n": 19,
+      "rise": 1.0374604068416977,
+      "run": 1.6210318856901527,
+      "z": 63.78760470190751,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "kn19-0",
+          "start": 0,
+          "volume": 0.7147464698433748
+        },
+        {
+          "after": "kn19-0",
+          "component": "floor",
+          "end": 4,
+          "id": "kn19-1",
+          "start": 2,
+          "volume": 0.5234900206292497
+        },
+        {
+          "after": "kn19-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "kn19-2",
+          "start": 4,
+          "volume": 0.7658447296282873
+        },
+        {
+          "after": "kn19-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "kn19-3",
+          "start": 6,
+          "volume": 0.7147464698433748
+        }
+      ],
+      "bands": [
+        2,
+        3,
+        3
+      ],
+      "deviation": 0.5
+    },
+    {
+      "angle": 32.708651237133395,
+      "id": "kn20",
+      "key": "kn",
+      "length": 2.0999090062955594,
+      "m3": [
+        0.8521118070163984,
+        0.5711752497123922,
+        0.8356062913301605,
+        0.8521118070163984
+      ],
+      "n": 20,
+      "rise": 1.134722319983107,
+      "run": 1.7669247554022665,
+      "z": 64.82506510874921,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "kn20-0",
+          "start": 0,
+          "volume": 0.8521118070163984
+        },
+        {
+          "after": "kn20-0",
+          "component": "floor",
+          "end": 4,
+          "id": "kn20-1",
+          "start": 2,
+          "volume": 0.5711752497123922
+        },
+        {
+          "after": "kn20-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "kn20-2",
+          "start": 4,
+          "volume": 0.8356062913301605
+        },
+        {
+          "after": "kn20-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "kn20-3",
+          "start": 6,
+          "volume": 0.8521118070163984
+        }
+      ],
+      "bands": [
+        2,
+        3,
+        3
+      ],
+      "deviation": 1.4
+    },
+    {
+      "angle": 32.560437981153456,
+      "id": "kn21",
+      "key": "kn",
+      "length": 2.394549981147244,
+      "m3": [
+        1.1053721674831665,
+        0.6513175948720504,
+        0.9528513012480171,
+        1.1053721674831665
+      ],
+      "n": 21,
+      "rise": 1.2887203491236716,
+      "run": 2.0181846976842404,
+      "z": 65.95978742873233,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "kn21-0",
+          "start": 0,
+          "volume": 1.1053721674831665
+        },
+        {
+          "after": "kn21-0",
+          "component": "floor",
+          "end": 4,
+          "id": "kn21-1",
+          "start": 2,
+          "volume": 0.6513175948720504
+        },
+        {
+          "after": "kn21-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "kn21-2",
+          "start": 4,
+          "volume": 0.9528513012480171
+        },
+        {
+          "after": "kn21-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "kn21-3",
+          "start": 6,
+          "volume": 1.1053721674831665
+        }
+      ],
+      "bands": [
+        3,
+        3,
+        4
+      ],
+      "deviation": 1.2
+    },
+    {
+      "angle": 32.47119229084849,
+      "id": "kn22",
+      "key": "kn",
+      "length": 2.1135669936202857,
+      "m3": [
+        0.8599293465303104,
+        0.5748902222647178,
+        0.8410411459363523,
+        0.8599293465303104
+      ],
+      "n": 22,
+      "rise": 1.134722319983107,
+      "run": 1.783135074259168,
+      "z": 67.24850777785599,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "kn22-0",
+          "start": 0,
+          "volume": 0.8599293465303104
+        },
+        {
+          "after": "kn22-0",
+          "component": "floor",
+          "end": 4,
+          "id": "kn22-1",
+          "start": 2,
+          "volume": 0.5748902222647178
+        },
+        {
+          "after": "kn22-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "kn22-2",
+          "start": 4,
+          "volume": 0.8410411459363523
+        },
+        {
+          "after": "kn22-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "kn22-3",
+          "start": 6,
+          "volume": 0.8599293465303104
+        }
+      ],
+      "bands": [
+        2,
+        3,
+        3
+      ],
+      "deviation": 0.6
+    },
+    {
+      "angle": 32.601372764395,
+      "id": "kn23",
+      "key": "kn",
+      "length": 4.377581525470935,
+      "m3": [
+        3.696718997641096,
+        1.1907021749280946,
+        1.7419491285230222,
+        3.696718997641096
+      ],
+      "n": 23,
+      "rise": 2.3586013936791725,
+      "run": 3.6878475399450976,
+      "z": 68.3832300978391,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "kn23-0",
+          "start": 0,
+          "volume": 3.696718997641096
+        },
+        {
+          "after": "kn23-0",
+          "component": "floor",
+          "end": 4,
+          "id": "kn23-1",
+          "start": 2,
+          "volume": 1.1907021749280946
+        },
+        {
+          "after": "kn23-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "kn23-2",
+          "start": 4,
+          "volume": 1.7419491285230222
+        },
+        {
+          "after": "kn23-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "kn23-3",
+          "start": 6,
+          "volume": 3.696718997641096
+        }
+      ],
+      "bands": [
+        3,
+        4,
+        5
+      ],
+      "deviation": 0.5
+    },
+    {
+      "angle": 45.0,
+      "id": "ks6",
+      "key": "ks",
+      "length": 2.2351731458376904,
+      "m3": [
+        1.0616497857732161,
+        0.6079670956678519,
+        0.889431274057463,
+        1.0616497857732161
+      ],
+      "n": 6,
+      "rise": 1.580506088547899,
+      "run": 1.580506088547899,
+      "z": 50.15472654325333,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "ks6-0",
+          "start": 0,
+          "volume": 1.0616497857732161
+        },
+        {
+          "after": "ks6-0",
+          "component": "floor",
+          "end": 4,
+          "id": "ks6-1",
+          "start": 2,
+          "volume": 0.6079670956678519
+        },
+        {
+          "after": "ks6-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "ks6-2",
+          "start": 4,
+          "volume": 0.889431274057463
+        },
+        {
+          "after": "ks6-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "ks6-3",
+          "start": 6,
+          "volume": 1.0616497857732161
+        }
+      ],
+      "bands": [
+        3,
+        4,
+        4
+      ],
+      "deviation": 0.0
+    },
+    {
+      "angle": 45.0,
+      "id": "ks7",
+      "key": "ks",
+      "length": 1.570352415280839,
+      "m3": [
+        0.5240264254879025,
+        0.4271358569563882,
+        0.6248824848506279,
+        0.5240264254879025
+      ],
+      "n": 7,
+      "rise": 1.1104068416977546,
+      "run": 1.1104068416977546,
+      "z": 51.73523263180123,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "ks7-0",
+          "start": 0,
+          "volume": 0.5240264254879025
+        },
+        {
+          "after": "ks7-0",
+          "component": "floor",
+          "end": 4,
+          "id": "ks7-1",
+          "start": 2,
+          "volume": 0.4271358569563882
+        },
+        {
+          "after": "ks7-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "ks7-2",
+          "start": 4,
+          "volume": 0.6248824848506279
+        },
+        {
+          "after": "ks7-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "ks7-3",
+          "start": 6,
+          "volume": 0.5240264254879025
+        }
+      ],
+      "bands": [
+        2,
+        2,
+        3
+      ],
+      "deviation": 1.5
+    },
+    {
+      "angle": 45.0,
+      "id": "ks8",
+      "key": "ks",
+      "length": 1.7308263847255965,
+      "m3": [
+        0.6365989944882342,
+        0.4707847766453623,
+        0.688739089141933,
+        0.6365989944882342
+      ],
+      "n": 8,
+      "rise": 1.2238790736960654,
+      "run": 1.2238790736960654,
+      "z": 52.84563947349898,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "ks8-0",
+          "start": 0,
+          "volume": 0.6365989944882342
+        },
+        {
+          "after": "ks8-0",
+          "component": "floor",
+          "end": 4,
+          "id": "ks8-1",
+          "start": 2,
+          "volume": 0.4707847766453623
+        },
+        {
+          "after": "ks8-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "ks8-2",
+          "start": 4,
+          "volume": 0.688739089141933
+        },
+        {
+          "after": "ks8-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "ks8-3",
+          "start": 6,
+          "volume": 0.6365989944882342
+        }
+      ],
+      "bands": [
+        2,
+        3,
+        3
+      ],
+      "deviation": 0.0
+    },
+    {
+      "angle": 45.0,
+      "id": "ks9",
+      "key": "ks",
+      "length": 1.9829997652816436,
+      "m3": [
+        0.8356112146852488,
+        0.5393759361566071,
+        0.7890851815996981,
+        0.8356112146852488
+      ],
+      "n": 9,
+      "rise": 1.4021925811219822,
+      "run": 1.4021925811219822,
+      "z": 54.069518547195045,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "ks9-0",
+          "start": 0,
+          "volume": 0.8356112146852488
+        },
+        {
+          "after": "ks9-0",
+          "component": "floor",
+          "end": 4,
+          "id": "ks9-1",
+          "start": 2,
+          "volume": 0.5393759361566071
+        },
+        {
+          "after": "ks9-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "ks9-2",
+          "start": 4,
+          "volume": 0.7890851815996981
+        },
+        {
+          "after": "ks9-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "ks9-3",
+          "start": 6,
+          "volume": 0.8356112146852488
+        }
+      ],
+      "bands": [
+        2,
+        3,
+        3
+      ],
+      "deviation": 0.0
+    },
+    {
+      "angle": 45.0,
+      "id": "ks10",
+      "key": "ks",
+      "length": 2.2237107194487793,
+      "m3": [
+        1.0507889898056741,
+        0.6048493156900681,
+        0.8848700880366556,
+        1.0507889898056741
+      ],
+      "n": 10,
+      "rise": 1.5724009291194483,
+      "run": 1.5724009291194483,
+      "z": 55.47171112831703,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "ks10-0",
+          "start": 0,
+          "volume": 1.0507889898056741
+        },
+        {
+          "after": "ks10-0",
+          "component": "floor",
+          "end": 4,
+          "id": "ks10-1",
+          "start": 2,
+          "volume": 0.6048493156900681
+        },
+        {
+          "after": "ks10-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "ks10-2",
+          "start": 4,
+          "volume": 0.8848700880366556
+        },
+        {
+          "after": "ks10-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "ks10-3",
+          "start": 6,
+          "volume": 1.0507889898056741
+        }
+      ],
+      "bands": [
+        2,
+        3,
+        4
+      ],
+      "deviation": 0.0
+    },
+    {
+      "angle": 45.0,
+      "id": "ks11",
+      "key": "ks",
+      "length": 1.616202120836484,
+      "m3": [
+        0.5550732252717242,
+        0.4396069768675237,
+        0.643127228933858,
+        0.5550732252717242
+      ],
+      "n": 11,
+      "rise": 1.1428274794115578,
+      "run": 1.1428274794115578,
+      "z": 57.04411205743648,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "ks11-0",
+          "start": 0,
+          "volume": 0.5550732252717242
+        },
+        {
+          "after": "ks11-0",
+          "component": "floor",
+          "end": 4,
+          "id": "ks11-1",
+          "start": 2,
+          "volume": 0.4396069768675237
+        },
+        {
+          "after": "ks11-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "ks11-2",
+          "start": 4,
+          "volume": 0.643127228933858
+        },
+        {
+          "after": "ks11-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "ks11-3",
+          "start": 6,
+          "volume": 0.5550732252717242
+        }
+      ],
+      "bands": [
+        2,
+        2,
+        3
+      ],
+      "deviation": 1.5
+    },
+    {
+      "angle": 45.0,
+      "id": "ks12",
+      "key": "ks",
+      "length": 2.086161602781844,
+      "m3": [
+        0.9248149244957791,
+        0.5674359559566616,
+        0.8301358557869654,
+        0.9248149244957791
+      ],
+      "n": 12,
+      "rise": 1.4751390159780389,
+      "run": 1.4751390159780389,
+      "z": 58.18693953684804,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "ks12-0",
+          "start": 0,
+          "volume": 0.9248149244957791
+        },
+        {
+          "after": "ks12-0",
+          "component": "floor",
+          "end": 4,
+          "id": "ks12-1",
+          "start": 2,
+          "volume": 0.5674359559566616
+        },
+        {
+          "after": "ks12-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "ks12-2",
+          "start": 4,
+          "volume": 0.8301358557869654
+        },
+        {
+          "after": "ks12-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "ks12-3",
+          "start": 6,
+          "volume": 0.9248149244957791
+        }
+      ],
+      "bands": [
+        2,
+        4,
+        4
+      ],
+      "deviation": 0.0
+    },
+    {
+      "angle": 45.0,
+      "id": "ks13",
+      "key": "ks",
+      "length": 2.1090864555596673,
+      "m3": [
+        0.9452522063678634,
+        0.5736715159122295,
+        0.8392582278285807,
+        0.9452522063678634
+      ],
+      "n": 13,
+      "rise": 1.4913493348349407,
+      "run": 1.4913493348349407,
+      "z": 59.662078552826074,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "ks13-0",
+          "start": 0,
+          "volume": 0.9452522063678634
+        },
+        {
+          "after": "ks13-0",
+          "component": "floor",
+          "end": 4,
+          "id": "ks13-1",
+          "start": 2,
+          "volume": 0.5736715159122295
+        },
+        {
+          "after": "ks13-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "ks13-2",
+          "start": 4,
+          "volume": 0.8392582278285807
+        },
+        {
+          "after": "ks13-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "ks13-3",
+          "start": 6,
+          "volume": 0.9452522063678634
+        }
+      ],
+      "bands": [
+        2,
+        3,
+        4
+      ],
+      "deviation": 1.5
+    },
+    {
+      "angle": 45.0,
+      "id": "ks14",
+      "key": "ks",
+      "length": 1.994462191670555,
+      "m3": [
+        0.845299379725704,
+        0.542493716134391,
+        0.7936463676205057,
+        0.845299379725704
+      ],
+      "n": 14,
+      "rise": 1.410297740550433,
+      "run": 1.410297740550433,
+      "z": 61.15342788766101,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "ks14-0",
+          "start": 0,
+          "volume": 0.845299379725704
+        },
+        {
+          "after": "ks14-0",
+          "component": "floor",
+          "end": 4,
+          "id": "ks14-1",
+          "start": 2,
+          "volume": 0.542493716134391
+        },
+        {
+          "after": "ks14-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "ks14-2",
+          "start": 4,
+          "volume": 0.7936463676205057
+        },
+        {
+          "after": "ks14-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "ks14-3",
+          "start": 6,
+          "volume": 0.845299379725704
+        }
+      ],
+      "bands": [
+        3,
+        3,
+        4
+      ],
+      "deviation": 0.0
+    },
+    {
+      "angle": 45.0,
+      "id": "ks15",
+      "key": "ks",
+      "length": 1.2837917555580582,
+      "m3": [
+        0.35022577022325374,
+        0.34919135751179187,
+        0.5108528343304404,
+        0.35022577022325374
+      ],
+      "n": 15,
+      "rise": 0.9077778559864856,
+      "run": 0.9077778559864856,
+      "z": 62.56372562821145,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "ks15-0",
+          "start": 0,
+          "volume": 0.35022577022325374
+        },
+        {
+          "after": "ks15-0",
+          "component": "floor",
+          "end": 4,
+          "id": "ks15-1",
+          "start": 2,
+          "volume": 0.34919135751179187
+        },
+        {
+          "after": "ks15-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "ks15-2",
+          "start": 4,
+          "volume": 0.5108528343304404
+        },
+        {
+          "after": "ks15-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "ks15-3",
+          "start": 6,
+          "volume": 0.35022577022325374
+        }
+      ],
+      "bands": [
+        2,
+        3,
+        3
+      ],
+      "deviation": 45.0
+    },
+    {
+      "angle": 45.0,
+      "id": "ks16",
+      "key": "ks",
+      "length": 2.441496820838093,
+      "m3": [
+        1.2666926793095343,
+        0.6640871352679614,
+        0.9715326224319982,
+        1.2666926793095343
+      ],
+      "n": 16,
+      "rise": 1.7263989582600128,
+      "run": 1.7263989582600128,
+      "z": 63.47150348419793,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "ks16-0",
+          "start": 0,
+          "volume": 1.2666926793095343
+        },
+        {
+          "after": "ks16-0",
+          "component": "floor",
+          "end": 4,
+          "id": "ks16-1",
+          "start": 2,
+          "volume": 0.6640871352679614
+        },
+        {
+          "after": "ks16-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "ks16-2",
+          "start": 4,
+          "volume": 0.9715326224319982
+        },
+        {
+          "after": "ks16-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "ks16-3",
+          "start": 6,
+          "volume": 1.2666926793095343
+        }
+      ],
+      "bands": [
+        3,
+        4,
+        4
+      ],
+      "deviation": 1.5
+    },
+    {
+      "angle": 45.0,
+      "id": "ks17",
+      "key": "ks",
+      "length": 1.9371500597259987,
+      "m3": [
+        0.7974169502029934,
+        0.5269048162454717,
+        0.7708404375164681,
+        0.7974169502029934
+      ],
+      "n": 17,
+      "rise": 1.3697719434081792,
+      "run": 1.3697719434081792,
+      "z": 65.19790244245794,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "ks17-0",
+          "start": 0,
+          "volume": 0.7974169502029934
+        },
+        {
+          "after": "ks17-0",
+          "component": "floor",
+          "end": 4,
+          "id": "ks17-1",
+          "start": 2,
+          "volume": 0.5269048162454717
+        },
+        {
+          "after": "ks17-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "ks17-2",
+          "start": 4,
+          "volume": 0.7708404375164681
+        },
+        {
+          "after": "ks17-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "ks17-3",
+          "start": 6,
+          "volume": 0.7974169502029934
+        }
+      ],
+      "bands": [
+        3,
+        3,
+        4
+      ],
+      "deviation": 0.0
+    },
+    {
+      "angle": 45.0,
+      "id": "ks18",
+      "key": "ks",
+      "length": 2.0746991763929334,
+      "m3": [
+        0.9146800429116723,
+        0.5643181759788779,
+        0.8255746697661581,
+        0.9146800429116723
+      ],
+      "n": 18,
+      "rise": 1.4670338565495884,
+      "run": 1.4670338565495884,
+      "z": 66.56767438586613,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "ks18-0",
+          "start": 0,
+          "volume": 0.9146800429116723
+        },
+        {
+          "after": "ks18-0",
+          "component": "floor",
+          "end": 4,
+          "id": "ks18-1",
+          "start": 2,
+          "volume": 0.5643181759788779
+        },
+        {
+          "after": "ks18-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "ks18-2",
+          "start": 4,
+          "volume": 0.8255746697661581
+        },
+        {
+          "after": "ks18-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "ks18-3",
+          "start": 6,
+          "volume": 0.9146800429116723
+        }
+      ],
+      "bands": [
+        3,
+        3,
+        4
+      ],
+      "deviation": 0.0
+    },
+    {
+      "angle": 45.0,
+      "id": "ks19",
+      "key": "ks",
+      "length": 1.994462191670555,
+      "m3": [
+        0.845299379725704,
+        0.542493716134391,
+        0.7936463676205057,
+        0.845299379725704
+      ],
+      "n": 19,
+      "rise": 1.410297740550433,
+      "run": 1.410297740550433,
+      "z": 68.03470824241572,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "ks19-0",
+          "start": 0,
+          "volume": 0.845299379725704
+        },
+        {
+          "after": "ks19-0",
+          "component": "floor",
+          "end": 4,
+          "id": "ks19-1",
+          "start": 2,
+          "volume": 0.542493716134391
+        },
+        {
+          "after": "ks19-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "ks19-2",
+          "start": 4,
+          "volume": 0.7936463676205057
+        },
+        {
+          "after": "ks19-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "ks19-3",
+          "start": 6,
+          "volume": 0.845299379725704
+        }
+      ],
+      "bands": [
+        2,
+        3,
+        4
+      ],
+      "deviation": 1.5
+    },
+    {
+      "angle": 45.0,
+      "id": "ks20",
+      "key": "ks",
+      "length": 2.3727222625046256,
+      "m3": [
+        1.1963348236843274,
+        0.6453804554012582,
+        0.9441655063071532,
+        1.1963348236843274
+      ],
+      "n": 20,
+      "rise": 1.6777680016893084,
+      "run": 1.6777680016893084,
+      "z": 69.44500598296615,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "ks20-0",
+          "start": 0,
+          "volume": 1.1963348236843274
+        },
+        {
+          "after": "ks20-0",
+          "component": "floor",
+          "end": 4,
+          "id": "ks20-1",
+          "start": 2,
+          "volume": 0.6453804554012582
+        },
+        {
+          "after": "ks20-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "ks20-2",
+          "start": 4,
+          "volume": 0.9441655063071532
+        },
+        {
+          "after": "ks20-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "ks20-3",
+          "start": 6,
+          "volume": 1.1963348236843274
+        }
+      ],
+      "bands": [
+        2,
+        3,
+        3
+      ],
+      "deviation": 0.0
+    },
+    {
+      "angle": 45.0,
+      "id": "ks21",
+      "key": "ks",
+      "length": 2.0059246180594656,
+      "m3": [
+        0.8550433843341153,
+        0.5456114961121747,
+        0.7982075536413129,
+        0.8550433843341153
+      ],
+      "n": 21,
+      "rise": 1.4184028999788836,
+      "run": 1.4184028999788836,
+      "z": 71.12277398465545,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "ks21-0",
+          "start": 0,
+          "volume": 0.8550433843341153
+        },
+        {
+          "after": "ks21-0",
+          "component": "floor",
+          "end": 4,
+          "id": "ks21-1",
+          "start": 2,
+          "volume": 0.5456114961121747
+        },
+        {
+          "after": "ks21-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "ks21-2",
+          "start": 4,
+          "volume": 0.7982075536413129
+        },
+        {
+          "after": "ks21-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "ks21-3",
+          "start": 6,
+          "volume": 0.8550433843341153
+        }
+      ],
+      "bands": [
+        2,
+        3,
+        4
+      ],
+      "deviation": 1.5
+    },
+    {
+      "angle": 45.0,
+      "id": "ks22",
+      "key": "ks",
+      "length": 1.6849766791699512,
+      "m3": [
+        0.6033186119861518,
+        0.45831365673422675,
+        0.6704943450587029,
+        0.6033186119861518
+      ],
+      "n": 22,
+      "rise": 1.1914584359822622,
+      "run": 1.1914584359822622,
+      "z": 72.54117688463434,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "ks22-0",
+          "start": 0,
+          "volume": 0.6033186119861518
+        },
+        {
+          "after": "ks22-0",
+          "component": "floor",
+          "end": 4,
+          "id": "ks22-1",
+          "start": 2,
+          "volume": 0.45831365673422675
+        },
+        {
+          "after": "ks22-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "ks22-2",
+          "start": 4,
+          "volume": 0.6704943450587029
+        },
+        {
+          "after": "ks22-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "ks22-3",
+          "start": 6,
+          "volume": 0.6033186119861518
+        }
+      ],
+      "bands": [
+        2,
+        3,
+        3
+      ],
+      "deviation": 1.5
+    },
+    {
+      "angle": 39.4470289669632,
+      "id": "qs5",
+      "key": "qs",
+      "length": 1.6583718709241118,
+      "m3": [
+        0.5734723629133953,
+        0.4510771488913584,
+        0.6599076267374773,
+        0.5734723629133953
+      ],
+      "n": 5,
+      "rise": 1.0536707256985993,
+      "run": 1.2806151896952207,
+      "z": 26.00135144647005,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "qs5-0",
+          "start": 0,
+          "volume": 0.5734723629133953
+        },
+        {
+          "after": "qs5-0",
+          "component": "floor",
+          "end": 4,
+          "id": "qs5-1",
+          "start": 2,
+          "volume": 0.4510771488913584
+        },
+        {
+          "after": "qs5-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "qs5-2",
+          "start": 4,
+          "volume": 0.6599076267374773
+        },
+        {
+          "after": "qs5-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "qs5-3",
+          "start": 6,
+          "volume": 0.5734723629133953
+        }
+      ],
+      "bands": [
+        2,
+        3,
+        3
+      ],
+      "deviation": 0.2
+    },
+    {
+      "angle": 39.7421908310453,
+      "id": "qs6",
+      "key": "qs",
+      "length": 1.8762700067996783,
+      "m3": [
+        0.7355187891231981,
+        0.5103454418495125,
+        0.746614742455762,
+        0.7355187891231981
+      ],
+      "n": 6,
+      "rise": 1.1995635954107131,
+      "run": 1.442718378264236,
+      "z": 27.05502217216865,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "qs6-0",
+          "start": 0,
+          "volume": 0.7355187891231981
+        },
+        {
+          "after": "qs6-0",
+          "component": "floor",
+          "end": 4,
+          "id": "qs6-1",
+          "start": 2,
+          "volume": 0.5103454418495125
+        },
+        {
+          "after": "qs6-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "qs6-2",
+          "start": 4,
+          "volume": 0.746614742455762
+        },
+        {
+          "after": "qs6-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "qs6-3",
+          "start": 6,
+          "volume": 0.7355187891231981
+        }
+      ],
+      "bands": [
+        2,
+        3,
+        3
+      ],
+      "deviation": 0.5
+    },
+    {
+      "angle": 39.52263127117113,
+      "id": "qs7",
+      "key": "qs",
+      "length": 1.6811906046402472,
+      "m3": [
+        0.5896658376207843,
+        0.45728384446214726,
+        0.6689877713514704,
+        0.5896658376207843
+      ],
+      "n": 7,
+      "rise": 1.069881044555501,
+      "run": 1.296825508552122,
+      "z": 28.254585767579364,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "qs7-0",
+          "start": 0,
+          "volume": 0.5896658376207843
+        },
+        {
+          "after": "qs7-0",
+          "component": "floor",
+          "end": 4,
+          "id": "qs7-1",
+          "start": 2,
+          "volume": 0.45728384446214726
+        },
+        {
+          "after": "qs7-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "qs7-2",
+          "start": 4,
+          "volume": 0.6689877713514704
+        },
+        {
+          "after": "qs7-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "qs7-3",
+          "start": 6,
+          "volume": 0.5896658376207843
+        }
+      ],
+      "bands": [
+        1,
+        2,
+        3
+      ],
+      "deviation": 0.2
+    },
+    {
+      "angle": 39.77509461667506,
+      "id": "qs8",
+      "key": "qs",
+      "length": 1.9509878062055577,
+      "m3": [
+        0.7954346455405372,
+        0.5306686832879117,
+        0.7763468227843466,
+        0.7954346455405372
+      ],
+      "n": 8,
+      "rise": 1.2481945519814177,
+      "run": 1.4994544942633914,
+      "z": 29.324466812134865,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "qs8-0",
+          "start": 0,
+          "volume": 0.7954346455405372
+        },
+        {
+          "after": "qs8-0",
+          "component": "floor",
+          "end": 4,
+          "id": "qs8-1",
+          "start": 2,
+          "volume": 0.5306686832879117
+        },
+        {
+          "after": "qs8-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "qs8-2",
+          "start": 4,
+          "volume": 0.7763468227843466
+        },
+        {
+          "after": "qs8-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "qs8-3",
+          "start": 6,
+          "volume": 0.7954346455405372
+        }
+      ],
+      "bands": [
+        1,
+        2,
+        3
+      ],
+      "deviation": 0.5
+    },
+    {
+      "angle": 39.45468269113796,
+      "id": "qs9",
+      "key": "qs",
+      "length": 2.372362303937089,
+      "m3": [
+        1.1736360393100043,
+        0.6452825466708882,
+        0.9440222697941663,
+        1.1736360393100043
+      ],
+      "n": 9,
+      "rise": 1.507559653691842,
+      "run": 1.8317660308298727,
+      "z": 30.572661364116286,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "qs9-0",
+          "start": 0,
+          "volume": 1.1736360393100043
+        },
+        {
+          "after": "qs9-0",
+          "component": "floor",
+          "end": 4,
+          "id": "qs9-1",
+          "start": 2,
+          "volume": 0.6452825466708882
+        },
+        {
+          "after": "qs9-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "qs9-2",
+          "start": 4,
+          "volume": 0.9440222697941663
+        },
+        {
+          "after": "qs9-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "qs9-3",
+          "start": 6,
+          "volume": 1.1736360393100043
+        }
+      ],
+      "bands": [
+        2,
+        2,
+        3
+      ],
+      "deviation": 1.4
+    },
+    {
+      "angle": 39.51781569045351,
+      "id": "qs10",
+      "key": "qs",
+      "length": 1.8596881633190587,
+      "m3": [
+        0.721503057566113,
+        0.505835180422784,
+        0.7400164123887365,
+        0.721503057566113
+      ],
+      "n": 10,
+      "rise": 1.1833532765538115,
+      "run": 1.4346132188357852,
+      "z": 32.08022101780812,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "qs10-0",
+          "start": 0,
+          "volume": 0.721503057566113
+        },
+        {
+          "after": "qs10-0",
+          "component": "floor",
+          "end": 4,
+          "id": "qs10-1",
+          "start": 2,
+          "volume": 0.505835180422784
+        },
+        {
+          "after": "qs10-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "qs10-2",
+          "start": 4,
+          "volume": 0.7400164123887365
+        },
+        {
+          "after": "qs10-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "qs10-3",
+          "start": 6,
+          "volume": 0.721503057566113
+        }
+      ],
+      "bands": [
+        2,
+        3,
+        3
+      ],
+      "deviation": 1.3
+    },
+    {
+      "angle": 39.87180895814716,
+      "id": "qs11",
+      "key": "qs",
+      "length": 1.795324831240489,
+      "m3": [
+        0.6739835852351199,
+        0.48832835409741304,
+        0.7144046334713716,
+        0.6739835852351199
+      ],
+      "n": 11,
+      "rise": 1.1509326388400085,
+      "run": 1.37787710283663,
+      "z": 33.26357429436194,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "qs11-0",
+          "start": 0,
+          "volume": 0.6739835852351199
+        },
+        {
+          "after": "qs11-0",
+          "component": "floor",
+          "end": 4,
+          "id": "qs11-1",
+          "start": 2,
+          "volume": 0.48832835409741304
+        },
+        {
+          "after": "qs11-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "qs11-2",
+          "start": 4,
+          "volume": 0.7144046334713716
+        },
+        {
+          "after": "qs11-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "qs11-3",
+          "start": 6,
+          "volume": 0.6739835852351199
+        }
+      ],
+      "bands": [
+        2,
+        2,
+        3
+      ],
+      "deviation": 0.6
+    },
+    {
+      "angle": 39.504492520842994,
+      "id": "qs12",
+      "key": "qs",
+      "length": 1.9748832608865057,
+      "m3": [
+        0.8135825051264042,
+        0.5371682469611296,
+        0.7858554215882628,
+        0.8135825051264042
+      ],
+      "n": 12,
+      "rise": 1.2562997114098684,
+      "run": 1.5237699725487437,
+      "z": 34.41450693320194,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "qs12-0",
+          "start": 0,
+          "volume": 0.8135825051264042
+        },
+        {
+          "after": "qs12-0",
+          "component": "floor",
+          "end": 4,
+          "id": "qs12-1",
+          "start": 2,
+          "volume": 0.5371682469611296
+        },
+        {
+          "after": "qs12-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "qs12-2",
+          "start": 4,
+          "volume": 0.7858554215882628
+        },
+        {
+          "after": "qs12-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "qs12-3",
+          "start": 6,
+          "volume": 0.8135825051264042
+        }
+      ],
+      "bands": [
+        2,
+        3,
+        3
+      ],
+      "deviation": 1.3
+    },
+    {
+      "angle": 39.66260001155731,
+      "id": "qs13",
+      "key": "qs",
+      "length": 1.663533376375556,
+      "m3": [
+        0.5778836887819601,
+        0.45248107837415125,
+        0.6619615187942431,
+        0.5778836887819601
+      ],
+      "n": 13,
+      "rise": 1.0617758851270502,
+      "run": 1.2806151896952207,
+      "z": 35.670806644611815,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "qs13-0",
+          "start": 0,
+          "volume": 0.5778836887819601
+        },
+        {
+          "after": "qs13-0",
+          "component": "floor",
+          "end": 4,
+          "id": "qs13-1",
+          "start": 2,
+          "volume": 0.45248107837415125
+        },
+        {
+          "after": "qs13-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "qs13-2",
+          "start": 4,
+          "volume": 0.6619615187942431
+        },
+        {
+          "after": "qs13-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "qs13-3",
+          "start": 6,
+          "volume": 0.5778836887819601
+        }
+      ],
+      "bands": [
+        2,
+        2,
+        3
+      ],
+      "deviation": 0.4
+    },
+    {
+      "angle": 39.58447491484509,
+      "id": "qs14",
+      "key": "qs",
+      "length": 1.8825094307752617,
+      "m3": [
+        0.7396509171519802,
+        0.5120425651708712,
+        0.749097565241246,
+        0.7396509171519802
+      ],
+      "n": 14,
+      "rise": 1.1995635954107131,
+      "run": 1.4508235376926868,
+      "z": 36.73258252973886,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "qs14-0",
+          "start": 0,
+          "volume": 0.7396509171519802
+        },
+        {
+          "after": "qs14-0",
+          "component": "floor",
+          "end": 4,
+          "id": "qs14-1",
+          "start": 2,
+          "volume": 0.5120425651708712
+        },
+        {
+          "after": "qs14-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "qs14-2",
+          "start": 4,
+          "volume": 0.749097565241246
+        },
+        {
+          "after": "qs14-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "qs14-3",
+          "start": 6,
+          "volume": 0.7396509171519802
+        }
+      ],
+      "bands": [
+        2,
+        2,
+        3
+      ],
+      "deviation": 0.3
+    },
+    {
+      "angle": 39.5596679689945,
+      "id": "qs15",
+      "key": "qs",
+      "length": 2.659801645244148,
+      "m3": [
+        1.4763144174182865,
+        0.7234660475064084,
+        1.0584015696837779,
+        1.4763144174182865
+      ],
+      "n": 15,
+      "rise": 1.6939783205462098,
+      "run": 2.050605335398043,
+      "z": 37.93214612514957,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "qs15-0",
+          "start": 0,
+          "volume": 1.4763144174182865
+        },
+        {
+          "after": "qs15-0",
+          "component": "floor",
+          "end": 4,
+          "id": "qs15-1",
+          "start": 2,
+          "volume": 0.7234660475064084
+        },
+        {
+          "after": "qs15-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "qs15-2",
+          "start": 4,
+          "volume": 1.0584015696837779
+        },
+        {
+          "after": "qs15-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "qs15-3",
+          "start": 6,
+          "volume": 1.4763144174182865
+        }
+      ],
+      "bands": [
+        2,
+        3,
+        4
+      ],
+      "deviation": 1.3
+    },
+    {
+      "angle": 39.61720208487269,
+      "id": "qs16",
+      "key": "qs",
+      "length": 1.893921002760769,
+      "m3": [
+        0.7488086062968483,
+        0.5151465127509292,
+        0.753638515023579,
+        0.7488086062968483
+      ],
+      "n": 16,
+      "rise": 1.207668754839164,
+      "run": 1.4589286971211375,
+      "z": 39.62612444569578,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "qs16-0",
+          "start": 0,
+          "volume": 0.7488086062968483
+        },
+        {
+          "after": "qs16-0",
+          "component": "floor",
+          "end": 4,
+          "id": "qs16-1",
+          "start": 2,
+          "volume": 0.5151465127509292
+        },
+        {
+          "after": "qs16-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "qs16-2",
+          "start": 4,
+          "volume": 0.753638515023579
+        },
+        {
+          "after": "qs16-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "qs16-3",
+          "start": 6,
+          "volume": 0.7488086062968483
+        }
+      ],
+      "bands": [
+        2,
+        3,
+        3
+      ],
+      "deviation": 0.3
+    },
+    {
+      "angle": 39.569188703289235,
+      "id": "qs17",
+      "key": "qs",
+      "length": 3.2700074610963146,
+      "m3": [
+        2.231544574030134,
+        0.8894420294181976,
+        1.301217718956751,
+        2.231544574030134
+      ],
+      "n": 17,
+      "rise": 2.0830259731118463,
+      "run": 2.5207045822481877,
+      "z": 40.833793200534956,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "qs17-0",
+          "start": 0,
+          "volume": 2.231544574030134
+        },
+        {
+          "after": "qs17-0",
+          "component": "floor",
+          "end": 4,
+          "id": "qs17-1",
+          "start": 2,
+          "volume": 0.8894420294181976
+        },
+        {
+          "after": "qs17-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "qs17-2",
+          "start": 4,
+          "volume": 1.301217718956751
+        },
+        {
+          "after": "qs17-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "qs17-3",
+          "start": 6,
+          "volume": 2.231544574030134
+        }
+      ],
+      "bands": [
+        3,
+        3,
+        4
+      ],
+      "deviation": 0.3
+    },
+    {
+      "angle": 39.70741995998803,
+      "id": "qs18",
+      "key": "qs",
+      "length": 2.4231715783782573,
+      "m3": [
+        1.2265161101648228,
+        0.6591026693188861,
+        0.9642405503261681,
+        1.2265161101648228
+      ],
+      "n": 18,
+      "rise": 1.548085450834096,
+      "run": 1.8641866685436757,
+      "z": 42.91681917364679,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "qs18-0",
+          "start": 0,
+          "volume": 1.2265161101648228
+        },
+        {
+          "after": "qs18-0",
+          "component": "floor",
+          "end": 4,
+          "id": "qs18-1",
+          "start": 2,
+          "volume": 0.6591026693188861
+        },
+        {
+          "after": "qs18-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "qs18-2",
+          "start": 4,
+          "volume": 0.9642405503261681
+        },
+        {
+          "after": "qs18-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "qs18-3",
+          "start": 6,
+          "volume": 1.2265161101648228
+        }
+      ],
+      "bands": [
+        3,
+        4,
+        4
+      ],
+      "deviation": 0.4
+    },
+    {
+      "angle": 39.5829778861434,
+      "id": "qs19",
+      "key": "qs",
+      "length": 2.6712126598815376,
+      "m3": [
+        1.4892412774002195,
+        0.7265698434877783,
+        1.062942297683361,
+        1.4892412774002195
+      ],
+      "n": 19,
+      "rise": 1.7020834799746605,
+      "run": 2.058710494826494,
+      "z": 44.464904624480894,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "qs19-0",
+          "start": 0,
+          "volume": 1.4892412774002195
+        },
+        {
+          "after": "qs19-0",
+          "component": "floor",
+          "end": 4,
+          "id": "qs19-1",
+          "start": 2,
+          "volume": 0.7265698434877783
+        },
+        {
+          "after": "qs19-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "qs19-2",
+          "start": 4,
+          "volume": 1.062942297683361
+        },
+        {
+          "after": "qs19-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "qs19-3",
+          "start": 6,
+          "volume": 1.4892412774002195
+        }
+      ],
+      "bands": [
+        3,
+        3,
+        4
+      ],
+      "deviation": 0.3
+    },
+    {
+      "angle": 39.600026576674935,
+      "id": "qs20",
+      "key": "qs",
+      "length": 2.314218185373606,
+      "m3": [
+        1.1179081504894035,
+        0.6294673464216209,
+        0.9208852714147923,
+        1.1179081504894035
+      ],
+      "n": 20,
+      "rise": 1.4751390159780389,
+      "run": 1.783135074259168,
+      "z": 46.166988104455555,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "qs20-0",
+          "start": 0,
+          "volume": 1.1179081504894035
+        },
+        {
+          "after": "qs20-0",
+          "component": "floor",
+          "end": 4,
+          "id": "qs20-1",
+          "start": 2,
+          "volume": 0.6294673464216209
+        },
+        {
+          "after": "qs20-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "qs20-2",
+          "start": 4,
+          "volume": 0.9208852714147923
+        },
+        {
+          "after": "qs20-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "qs20-3",
+          "start": 6,
+          "volume": 1.1179081504894035
+        }
+      ],
+      "bands": [
+        3,
+        4,
+        4
+      ],
+      "deviation": 0.3
+    },
+    {
+      "angle": 39.70991879462873,
+      "id": "qs21",
+      "key": "qs",
+      "length": 3.108093508322564,
+      "m3": [
+        2.0179023870285127,
+        0.8454014342637374,
+        1.2367881092992563,
+        2.0179023870285127
+      ],
+      "n": 21,
+      "rise": 1.9857640599704371,
+      "run": 2.3910220313929753,
+      "z": 47.64212712043359,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "qs21-0",
+          "start": 0,
+          "volume": 2.0179023870285127
+        },
+        {
+          "after": "qs21-0",
+          "component": "floor",
+          "end": 4,
+          "id": "qs21-1",
+          "start": 2,
+          "volume": 0.8454014342637374
+        },
+        {
+          "after": "qs21-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "qs21-2",
+          "start": 4,
+          "volume": 1.2367881092992563
+        },
+        {
+          "after": "qs21-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "qs21-3",
+          "start": 6,
+          "volume": 2.0179023870285127
+        }
+      ],
+      "bands": [
+        3,
+        3,
+        4
+      ],
+      "deviation": 0.4
+    },
+    {
+      "angle": 39.36505479783213,
+      "id": "qs22",
+      "key": "qs",
+      "length": 2.1596409849266207,
+      "m3": [
+        0.9719993594190336,
+        0.5874223479000409,
+        0.8593751389269256,
+        0.9719993594190336
+      ],
+      "n": 22,
+      "rise": 1.3697719434081792,
+      "run": 1.6696628422608575,
+      "z": 49.62789118040403,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "qs22-0",
+          "start": 0,
+          "volume": 0.9719993594190336
+        },
+        {
+          "after": "qs22-0",
+          "component": "floor",
+          "end": 4,
+          "id": "qs22-1",
+          "start": 2,
+          "volume": 0.5874223479000409
+        },
+        {
+          "after": "qs22-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "qs22-2",
+          "start": 4,
+          "volume": 0.8593751389269256
+        },
+        {
+          "after": "qs22-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "qs22-3",
+          "start": 6,
+          "volume": 0.9719993594190336
+        }
+      ],
+      "bands": [
+        2,
+        3,
+        4
+      ],
+      "deviation": 0.1
+    },
+    {
+      "angle": 39.65291839970064,
+      "id": "qs23",
+      "key": "qs",
+      "length": 2.337042293635407,
+      "m3": [
+        1.1404673359438353,
+        0.6356755038688308,
+        0.9299675546948694,
+        1.1404673359438353
+      ],
+      "n": 23,
+      "rise": 1.4913493348349407,
+      "run": 1.7993453931160697,
+      "z": 50.99766312381221,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "qs23-0",
+          "start": 0,
+          "volume": 1.1404673359438353
+        },
+        {
+          "after": "qs23-0",
+          "component": "floor",
+          "end": 4,
+          "id": "qs23-1",
+          "start": 2,
+          "volume": 0.6356755038688308
+        },
+        {
+          "after": "qs23-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "qs23-2",
+          "start": 4,
+          "volume": 0.9299675546948694
+        },
+        {
+          "after": "qs23-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "qs23-3",
+          "start": 6,
+          "volume": 1.1404673359438353
+        }
+      ],
+      "bands": [
+        3,
+        4,
+        4
+      ],
+      "deviation": 0.4
+    },
+    {
+      "angle": 39.78006095169214,
+      "id": "qs24",
+      "key": "qs",
+      "length": 2.330807674025014,
+      "m3": [
+        1.1353300956918362,
+        0.6339796873348039,
+        0.9274866436864038,
+        1.1353300956918362
+      ],
+      "n": 24,
+      "rise": 1.4913493348349407,
+      "run": 1.791240233687619,
+      "z": 52.489012458647146,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "qs24-0",
+          "start": 0,
+          "volume": 1.1353300956918362
+        },
+        {
+          "after": "qs24-0",
+          "component": "floor",
+          "end": 4,
+          "id": "qs24-1",
+          "start": 2,
+          "volume": 0.6339796873348039
+        },
+        {
+          "after": "qs24-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "qs24-2",
+          "start": 4,
+          "volume": 0.9274866436864038
+        },
+        {
+          "after": "qs24-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "qs24-3",
+          "start": 6,
+          "volume": 1.1353300956918362
+        }
+      ],
+      "bands": [
+        3,
+        3,
+        4
+      ],
+      "deviation": 0.5
+    },
+    {
+      "angle": 39.61068824002659,
+      "id": "qs25",
+      "key": "qs",
+      "length": 1.830618037904999,
+      "m3": [
+        0.6995581073592033,
+        0.49792810631015977,
+        0.7284486827333467,
+        0.6995581073592033
+      ],
+      "n": 25,
+      "rise": 1.1671429576969101,
+      "run": 1.410297740550433,
+      "z": 53.98036179348209,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "qs25-0",
+          "start": 0,
+          "volume": 0.6995581073592033
+        },
+        {
+          "after": "qs25-0",
+          "component": "floor",
+          "end": 4,
+          "id": "qs25-1",
+          "start": 2,
+          "volume": 0.49792810631015977
+        },
+        {
+          "after": "qs25-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "qs25-2",
+          "start": 4,
+          "volume": 0.7284486827333467
+        },
+        {
+          "after": "qs25-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "qs25-3",
+          "start": 6,
+          "volume": 0.6995581073592033
+        }
+      ],
+      "bands": [
+        2,
+        2,
+        3
+      ],
+      "deviation": 1.0
+    },
+    {
+      "angle": 39.492637970247095,
+      "id": "qs26",
+      "key": "qs",
+      "length": 2.09007845346822,
+      "m3": [
+        0.91119006991439,
+        0.5685013393433559,
+        0.8316944685963414,
+        0.91119006991439
+      ],
+      "n": 26,
+      "rise": 1.3292461462659253,
+      "run": 1.6129267262617022,
+      "z": 55.147504751179,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "qs26-0",
+          "start": 0,
+          "volume": 0.91119006991439
+        },
+        {
+          "after": "qs26-0",
+          "component": "floor",
+          "end": 4,
+          "id": "qs26-1",
+          "start": 2,
+          "volume": 0.5685013393433559
+        },
+        {
+          "after": "qs26-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "qs26-2",
+          "start": 4,
+          "volume": 0.8316944685963414
+        },
+        {
+          "after": "qs26-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "qs26-3",
+          "start": 6,
+          "volume": 0.91119006991439
+        }
+      ],
+      "bands": [
+        2,
+        3,
+        3
+      ],
+      "deviation": 0.2
+    },
+    {
+      "angle": 39.65291839970064,
+      "id": "qs27",
+      "key": "qs",
+      "length": 2.337042293635407,
+      "m3": [
+        1.1404673359438353,
+        0.6356755038688308,
+        0.9299675546948694,
+        1.1404673359438353
+      ],
+      "n": 27,
+      "rise": 1.4913493348349407,
+      "run": 1.7993453931160697,
+      "z": 56.47675089744493,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "qs27-0",
+          "start": 0,
+          "volume": 1.1404673359438353
+        },
+        {
+          "after": "qs27-0",
+          "component": "floor",
+          "end": 4,
+          "id": "qs27-1",
+          "start": 2,
+          "volume": 0.6356755038688308
+        },
+        {
+          "after": "qs27-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "qs27-2",
+          "start": 4,
+          "volume": 0.9299675546948694
+        },
+        {
+          "after": "qs27-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "qs27-3",
+          "start": 6,
+          "volume": 1.1404673359438353
+        }
+      ],
+      "bands": [
+        3,
+        3,
+        4
+      ],
+      "deviation": 0.4
+    },
+    {
+      "angle": 39.6266022604061,
+      "id": "qs28",
+      "key": "qs",
+      "length": 2.325629991778261,
+      "m3": [
+        1.1291598234326412,
+        0.632571357763687,
+        0.9254263144783645,
+        1.1291598234326412
+      ],
+      "n": 28,
+      "rise": 1.4832441754064898,
+      "run": 1.791240233687619,
+      "z": 57.968100232279866,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "qs28-0",
+          "start": 0,
+          "volume": 1.1291598234326412
+        },
+        {
+          "after": "qs28-0",
+          "component": "floor",
+          "end": 4,
+          "id": "qs28-1",
+          "start": 2,
+          "volume": 0.632571357763687
+        },
+        {
+          "after": "qs28-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "qs28-2",
+          "start": 4,
+          "volume": 0.9254263144783645
+        },
+        {
+          "after": "qs28-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "qs28-3",
+          "start": 6,
+          "volume": 1.1291598234326412
+        }
+      ],
+      "bands": [
+        2,
+        3,
+        4
+      ],
+      "deviation": 0.3
+    },
+    {
+      "angle": 43.648934917280364,
+      "id": "qn7",
+      "key": "qn",
+      "length": 2.4307101511027662,
+      "m3": [
+        1.254128776519319,
+        0.6611531610999525,
+        0.9672403368775683,
+        1.254128776519319
+      ],
+      "n": 7,
+      "rise": 1.6777680016893084,
+      "run": 1.758819595973816,
+      "z": 29.55951643555994,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "qn7-0",
+          "start": 0,
+          "volume": 1.254128776519319
+        },
+        {
+          "after": "qn7-0",
+          "component": "floor",
+          "end": 4,
+          "id": "qn7-1",
+          "start": 2,
+          "volume": 0.6611531610999525
+        },
+        {
+          "after": "qn7-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "qn7-2",
+          "start": 4,
+          "volume": 0.9672403368775683
+        },
+        {
+          "after": "qn7-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "qn7-3",
+          "start": 6,
+          "volume": 1.254128776519319
+        }
+      ],
+      "bands": [
+        2,
+        3,
+        3
+      ],
+      "deviation": 0.0
+    },
+    {
+      "angle": 43.91907581333932,
+      "id": "qn8",
+      "key": "qn",
+      "length": 1.8228501752638275,
+      "m3": [
+        0.7055887806985067,
+        0.4958152476717611,
+        0.7253576559918586,
+        0.7055887806985067
+      ],
+      "n": 8,
+      "rise": 1.2644048708383193,
+      "run": 1.3130358274090237,
+      "z": 31.237284437249247,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "qn8-0",
+          "start": 0,
+          "volume": 0.7055887806985067
+        },
+        {
+          "after": "qn8-0",
+          "component": "floor",
+          "end": 4,
+          "id": "qn8-1",
+          "start": 2,
+          "volume": 0.4958152476717611
+        },
+        {
+          "after": "qn8-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "qn8-2",
+          "start": 4,
+          "volume": 0.7253576559918586
+        },
+        {
+          "after": "qn8-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "qn8-3",
+          "start": 6,
+          "volume": 0.7055887806985067
+        }
+      ],
+      "bands": [
+        2,
+        2,
+        3
+      ],
+      "deviation": 0.4
+    },
+    {
+      "angle": 43.476535208348174,
+      "id": "qn9",
+      "key": "qn",
+      "length": 2.1556981558071686,
+      "m3": [
+        0.986098850328053,
+        0.5863498983795499,
+        0.8578061886495676,
+        0.986098850328053
+      ],
+      "n": 9,
+      "rise": 1.4832441754064898,
+      "run": 1.5642957696909974,
+      "z": 32.50168930808756,
+      "events": [
+        {
+          "after": null,
+          "component": "lower wedge",
+          "end": 2,
+          "id": "qn9-0",
+          "start": 0,
+          "volume": 0.986098850328053
+        },
+        {
+          "after": "qn9-0",
+          "component": "floor",
+          "end": 4,
+          "id": "qn9-1",
+          "start": 2,
+          "volume": 0.5863498983795499
+        },
+        {
+          "after": "qn9-1",
+          "component": "grooved cover",
+          "end": 6,
+          "id": "qn9-2",
+          "start": 4,
+          "volume": 0.8578061886495676
+        },
+        {
+          "after": "qn9-2",
+          "component": "upper wedge",
+          "end": 8,
+          "id": "qn9-3",
+          "start": 6,
+          "volume": 0.986098850328053
+        }
+      ],
+      "bands": [
+        2,
+        3,
+        3
+      ],
+      "deviation": 1.5
+    }
+  ]
+}

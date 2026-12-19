@@ -12,6 +12,12 @@
 
 ![Exploded ceiling beam study](docs/figures/beams.jpg)
 
+## Could a shaft be built from above?
+
+Take apart a four-piece inclined stone conduit. Switch between two joint shapes and watch an already seated neighbor block one approach. Compare 62 selected profiles from four shafts. [Explore the experiment and its limits](docs/22-shaft-installation.md).
+
+![Exploded shaft assembly](docs/figures/shaft-assembly.jpg)
+
 ## The invisible interior
 
 **How much of a pyramid could already have been there?** Rotate Khufu’s Great Pyramid, slice through a hypothetical limestone hill and see how much stone would still need to be lifted.
