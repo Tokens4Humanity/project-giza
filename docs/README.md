@@ -22,6 +22,7 @@ This is a living, edited history of the investigation, beginning with the foundi
 | [14 · Before we lift a beam](14-survey-audit.md) | What do the surveys actually constrain? | Check rock clearance, elevation signs and missing beam dimensions. |
 | [15 · One monument, two clocks](15-twin.md) | How do we separate an illustrated sequence from elapsed history? | Map common coordinates and test proxy sensitivity. |
 | [16 · The last beam](16-beams.md) | Where does a delivery become an installation? | Replay both orders and calculate the missing handoff. |
+| [17 · Which passages are real?](17-routes.md) | Can we recover the floor profile? | Separate survey stations from inferred access. |
 
 ## How to read a claim
 

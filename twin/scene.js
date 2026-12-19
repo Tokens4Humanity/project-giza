@@ -1,3 +1,4 @@
+import { horizontal } from "./routes.js";
 import { walls as wallParts, stones, passage, edge, west } from "./chamber.js";
 import * as T from "three";
 import { ramp } from "./analysis.js";
@@ -104,9 +105,12 @@ export function build(onSelect) {
       const p = V(...points[i - 1]),
         q = V(...points[i]),
         d = q.clone().sub(p);
+      const length = d.length();
+      if (!Number.isFinite(length) || length <= 0)
+        throw Error(`Invalid segment ${id}`);
       let o = add(
         id,
-        new T.CylinderGeometry(width / 2, width / 2, d.length + 0.02, 12),
+        new T.CylinderGeometry(width / 2, width / 2, length + 0.02, 12),
         color,
         alpha,
         false,
@@ -256,7 +260,7 @@ export function build(onSelect) {
   const door = [-101.85, 7.29, 16.97],
     fork = [-76.6, 7.28, 4.57],
     low = [-7.77, 7.27, -30],
-    base = [-41.32, 7.29, 21.66];
+    base = [horizontal[0][0], 287 * 0.0254, horizontal[0][1]];
   feature(
     "entrance",
     "passages",
@@ -277,13 +281,36 @@ export function build(onSelect) {
     "survey",
     "survey",
     "Upper masonry transitions to rock. The −30 m endpoint is not the contact. Color changes at pavement for orientation only. §§35–37.",
-    false,
+    true,
     145,
   );
   const mid = [-67.86, 7.28, 0];
   pipe("descent", [door, fork, mid], 1.18, ivory);
-  pipe("descent", [mid, low, [1, 7.27, -29.92]], 1.18, teal);
-  features.descent.path = [door, fork, mid, low, [1, 7.27, -29.92]];
+  feature(
+    "lower",
+    "passages",
+    "Lower horizontal",
+    [-3.38, 7.27, -29.45],
+    "survey",
+    "survey",
+    "§37 and §64: from the foot of the descent to the subterranean chamber, about 8.8 m. Clearance simplified.",
+    true,
+    22,
+  );
+  pipe("descent", [mid, low], 1.18, teal);
+  prism(
+    "lower",
+    [
+      [-7.77, -30],
+      [1.02, -29.92],
+      [1.02, -29.02],
+      [-7.77, -29.1],
+    ],
+    6.87,
+    7.67,
+    teal,
+  );
+  features.descent.path = [door, fork, mid, low];
   feature(
     "sub",
     "chambers",
@@ -296,8 +323,19 @@ export function build(onSelect) {
     45,
   );
   box("sub", [5.16, 0.66, -28.9], [8.3, 13.95, 4.6], teal);
+  feature(
+    "blind",
+    "passages",
+    "Blind south passage",
+    [17.5, 7.14, -30.8],
+    "survey",
+    "survey",
+    "§§37 and 64. Blind extension about 16.4 m long. Approximate section.",
+    true,
+    27,
+  );
   pipe(
-    "sub",
+    "blind",
     [
       [9.3, 7.24, -30.96],
       [25.7, 7.04, -30.81],
@@ -313,6 +351,8 @@ export function build(onSelect) {
     "survey",
     "survey",
     "From the descending route to the gallery junction. Granite plugs are not an open transport route. §§38–39.",
+    true,
+    58,
   );
   pipe("ascent", [fork, base], 1.16, ivory);
   feature(
@@ -322,14 +362,28 @@ export function build(onSelect) {
     [-20, 7.28, 21.6],
     "survey",
     "survey",
-    "Entrance to Queen’s Chamber; floor step simplified. §40.",
+    "§40. Run ≈38.73 m. Floor drops ≈0.50 m at station 33.20 m. Axis held at 287 inches east, assumed 1 m width. First roof interval and doorway heights approximated.",
+    true,
+    60,
   );
-  pipe(
-    "horizontal",
-    [base, [-8, 7.28, 21.7], [-8, 7.28, 21.2], [-2.59, 7.28, 21.2]],
-    1.14,
-    ivory,
-  );
+  features.horizontal.floorRoof = horizontal;
+  for (let i = 1; i < horizontal.length; i++) {
+    const [s, z, t] = horizontal[i - 1],
+      [a, b, c] = horizontal[i];
+    if (s === a) continue;
+    prism(
+      "horizontal",
+      [
+        [s, z],
+        [a, b],
+        [a, c],
+        [s, t],
+      ],
+      base[1] - 0.5,
+      base[1] + 0.5,
+      0x79eee5,
+    );
+  }
   feature(
     "queen",
     "chambers",
@@ -344,11 +398,11 @@ export function build(onSelect) {
   prism(
     "queen",
     [
-      [-2.59, 21.2],
+      [horizontal.at(-1)[0], horizontal.at(-1)[1]],
       [2.59, 21.2],
       [2.59, 25.8],
       [0, 27.4],
-      [-2.59, 25.8],
+      [horizontal.at(-1)[0], 25.8],
     ],
     1.83,
     7.82,
@@ -368,10 +422,10 @@ export function build(onSelect) {
   prism(
     "gallery",
     [
-      [-41.32, 21.66],
+      [base[0], base[2]],
       [1.57, 42.9],
       [1.57, 51.45],
-      [-41.32, 30.2],
+      [base[0], 30.2],
     ],
     6.25,
     8.27,
@@ -547,6 +601,18 @@ export function build(onSelect) {
     ],
     "§44. Interior termination schematic.",
   );
+  feature(
+    "davison",
+    "passages",
+    "Davison access",
+    [4.7, 7.22, 50.65],
+    "reconstruction",
+    "survey",
+    "§62 rough access from high in the Grand Gallery. Over 20 ft long. Approximate link to first upper space; not the later forced ascent.",
+    false,
+    21,
+  );
+  box("davison", [5, 7.22, 50.65], [7.0, 0.72, 0.81], teal);
   feature(
     "well",
     "shafts",
@@ -776,7 +842,21 @@ export function build(onSelect) {
         el = labels[key],
         p = V(...f.point).project(cam),
         x = Math.max(1, Math.min(w - el.offsetWidth - 12, ((p.x + 1) * w) / 2)),
-        y = ((1 - p.y) * h) / 2;
+        y =
+          ((1 - p.y) * h) / 2 +
+          (state.mode === "Passages"
+            ? key === "horizontal"
+              ? 26
+              : key === "lower"
+                ? 24
+                : key === "sub"
+                  ? -18
+                  : key === "blind"
+                    ? 16
+                    : key === "queen"
+                      ? -15
+                      : 0
+            : 0);
       const show =
         state.labels &&
         state.layers[f.group] &&
@@ -932,6 +1012,11 @@ export function build(onSelect) {
         g = f.group,
         mat = o.material;
       let visible = st.layers[g];
+      if (st.mode === "Passages" && !o.isLineSegments) {
+        if (!o.userData.baseTint) o.userData.baseTint = mat.color.clone();
+        mat.color.copy(o.userData.baseTint);
+        if (k === active) mat.color.setHex(0xff804d);
+      } else if (o.userData.baseTint) mat.color.copy(o.userData.baseTint);
       if (o.userData.part && /^(east|west)/.test(o.userData.part))
         mat.opacity = st.mode === "King’s Chamber" ? 0.25 : 1;
 

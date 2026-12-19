@@ -1,0 +1,31 @@
+// §40: distance from gallery doorway, floor level, roof level in inches. Interpolations listed in notes.
+export const horizontal = [
+  [0, 852.6, 903.8],
+  [52, 858.4, 903.8],
+  [312, 857.4, 903.8],
+  [623, 856.1, 902.3],
+  [1000, 856.2, 902.4],
+  [1307, 854.6, 901],
+  [1307, 834.9, 901],
+  [1524.8, 834.4, 901.3],
+].map(([d, z, t]) => [(d - 1626.8) * 0.0254, z * 0.0254, t * 0.0254]);
+export const routes = {
+  entrance: "Original entry",
+  descent: "Descending",
+  lower: "Lower horizontal",
+  sub: "Subterranean",
+  blind: "Blind south",
+  ascent: "Ascending",
+  horizontal: "Horizontal · Queen",
+  queen: "Queen’s Chamber",
+  gallery: "Grand Gallery",
+  ante: "Antechamber",
+  king: "King’s Chamber",
+  well: "Well & Grotto",
+  davison: "Davison access",
+  kn: "K · North shaft",
+  ks: "K · South shaft",
+  qn: "Q · North shaft",
+  qs: "Q · South shaft",
+  nfc: "North Face Corridor",
+};

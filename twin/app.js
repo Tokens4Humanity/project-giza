@@ -1,3 +1,4 @@
+import { routes } from "./routes.js";
 import { support, project } from "./chamber.js";
 import {
   H,
@@ -38,6 +39,7 @@ const full = Object.keys(fields).filter(
 );
 const presets = {
   Cutaway: full,
+  Passages: ["chambers", "passages", "shafts", "scan"],
   Exterior: ["shell", "courses", "frame"],
   Inside: ["passages", "chambers", "granite", "shafts", "scan", "frame"],
   Geology: [...full, "probes"],
@@ -145,7 +147,8 @@ function panel(name) {
   $("right").scrollTop = 0;
 }
 function aimDefault() {
-  if (st.mode === "Ramp") {
+  if (st.mode === "Passages") scene.aim([-39, 7, 18], 194, [0, 0.015, 1]);
+  else if (st.mode === "Ramp") {
     const d = ramp(st.r.grade, st.z);
     scene.aim(
       [(d.foot - R) / 2, 0, st.z * 0.6],
@@ -177,6 +180,7 @@ function preset(mode) {
   st.selected = {
     Ramp: "ramp",
     Cutaway: "gallery",
+    Passages: "horizontal",
     Exterior: "courses",
     Inside: "king",
     Geology: "hill",
@@ -288,6 +292,9 @@ function film() {
   }
 }
 function sync() {
+  $("routes").hidden = st.mode !== "Passages";
+  for (const b of $("routeKeys").children)
+    b.setAttribute("aria-pressed", b.dataset.key === st.selected);
   const event = events[st.step],
     g = hill(st.p),
     flags = conflicts(st.p);
@@ -614,6 +621,15 @@ $("play").onclick = () => {
 };
 $("studyHill").onclick = () => studyView("hill");
 $("studyBeam").onclick = () => studyView("haul");
+for (const [k, title] of Object.entries(routes)) {
+  const b = button("routeKeys", title, () => {
+    select(k, true);
+    $("right").scrollTop = 0;
+  });
+  b.dataset.key = k;
+}
+$("network").onclick = () => preset("Passages");
+$("toNetwork").onclick = () => preset("Passages");
 $("reset").onclick = reset;
 function data() {
   return {
@@ -679,3 +695,5 @@ if (location.hash === "#ramp") preset("Ramp");
 if (location.hash === "#site") preset("Plateau");
 
 if (location.hash === "#density") $("xray").click();
+
+if (location.hash === "#passages") preset("Passages");

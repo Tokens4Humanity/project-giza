@@ -80,19 +80,51 @@ for (const grade of [2, 5, 10, 25]) {
     ),
   );
 }
-import {support,stones,walls,passage,roof,floor,chord,edge,west} from './chamber.js';
-for(const side of ['north','south','east','west']){
- const rows=walls.filter(w=>w.name.startsWith(side));close(rows[0].z0,floor);close(rows.at(-1).z1,roof);
- for(let i=1;i<5;i++)close(rows[i-1].z1,rows[i].z0);
+import {
+  support,
+  stones,
+  walls,
+  passage,
+  roof,
+  floor,
+  chord,
+  edge,
+  west,
+} from "./chamber.js";
+for (const side of ["north", "south", "east", "west"]) {
+  const rows = walls.filter((w) => w.name.startsWith(side));
+  close(rows[0].z0, floor);
+  close(rows.at(-1).z1, roof);
+  for (let i = 1; i < 5; i++) close(rows[i - 1].z1, rows[i].z0);
 }
-const northRow=walls.find(w=>w.name==='north0');
-close(northRow.poly[2][1],passage.poly[0][1]);close(passage.poly[2][1],edge);close(passage.poly[1][0],8.4);close(passage.z1,northRow.z1);
-for(const L of [6,8,9]){
- const p={...rig,length:L},parts=stones(p);
- for(const [i,part] of parts.entries()){
-  close(part.z0,roof);const v=support(p,i);close(v.rN+v.rS,v.weight);close(v.rN*v.N.center+v.rS*v.S.center,v.weight*v.whole.center);
-  if(i){close(parts[i-1].poly[2][1],part.poly[1][1]);close(parts[i-1].poly[3][1],part.poly[0][1])}
- }
- close(parts.reduce((sum,c)=>sum+chord(c.poly,0,0),0),edge-west);
+const northRow = walls.find((w) => w.name === "north0");
+close(northRow.poly[2][1], passage.poly[0][1]);
+close(passage.poly[2][1], edge);
+close(passage.poly[1][0], 8.4);
+close(passage.z1, northRow.z1);
+for (const L of [6, 8, 9]) {
+  const p = { ...rig, length: L },
+    parts = stones(p);
+  for (const [i, part] of parts.entries()) {
+    close(part.z0, roof);
+    const v = support(p, i);
+    close(v.rN + v.rS, v.weight);
+    close(v.rN * v.N.center + v.rS * v.S.center, v.weight * v.whole.center);
+    if (i) {
+      close(parts[i - 1].poly[2][1], part.poly[1][1]);
+      close(parts[i - 1].poly[3][1], part.poly[0][1]);
+    }
+  }
+  close(
+    parts.reduce((sum, c) => sum + chord(c.poly, 0, 0), 0),
+    edge - west,
+  );
 }
-console.log('Idealized doorway, wall courses, support planes, joints, static force and moment balance and central column passed');
+console.log(
+  "Idealized doorway, wall courses, support planes, joints, static force and moment balance and central column passed",
+);
+import { horizontal } from "./routes.js";
+close(horizontal.at(-1)[0] - horizontal[0][0], 38.72992);
+close(horizontal[5][0] - horizontal[0][0], 33.1978);
+close(horizontal[5][1] - horizontal[6][1], 0.50038);
+for (const [s, z, t] of horizontal) assert(t > z);
