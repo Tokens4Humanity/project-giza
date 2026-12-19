@@ -5,3 +5,6 @@ __pycache__/
 *.log
 
 twin/node_modules/
+
+/native/build/
+/.local/

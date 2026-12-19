@@ -1,0 +1,138 @@
+{
+  "version": "yard-1.1",
+  "defaults": {
+    "laneLength": 15,
+    "mass": 2500,
+    "crew": 22,
+    "effort": 200,
+    "g": 9.81,
+    "rope": 35,
+    "timber": 32,
+    "strength": 12,
+    "mu": 0.075,
+    "efficiency": 0.75,
+    "power": 80
+  },
+  "controls": [
+    {
+      "label": "Fixed guide, ideal",
+      "changes": {
+        "efficiency": 1
+      },
+      "gear": 1,
+      "pull_N": 25751.25,
+      "available_N": 4400,
+      "stress_MPa": 8.780071771774292,
+      "result": "Not enough lift"
+    },
+    {
+      "label": "Reference",
+      "changes": {},
+      "gear": 8,
+      "pull_N": 4291.875,
+      "available_N": 4400,
+      "stress_MPa": 8.780071771774292,
+      "result": "First move passes"
+    },
+    {
+      "label": "One fewer puller",
+      "changes": {
+        "crew": 21
+      },
+      "gear": 8,
+      "pull_N": 4291.875,
+      "available_N": 4200,
+      "stress_MPa": 8.780071771774292,
+      "result": "Not enough lift"
+    },
+    {
+      "label": "28 cm square",
+      "changes": {
+        "timber": 28
+      },
+      "gear": 8,
+      "pull_N": 4291.875,
+      "available_N": 4400,
+      "stress_MPa": 12.596450574776785,
+      "result": "Timber limit"
+    },
+    {
+      "label": "25 kN line",
+      "changes": {
+        "rope": 25
+      },
+      "gear": 8,
+      "pull_N": 4291.875,
+      "available_N": 4400,
+      "stress_MPa": 8.780071771774292,
+      "result": "Rope limit"
+    },
+    {
+      "label": "10 m lane",
+      "changes": {
+        "laneLength": 10
+      },
+      "gear": 8,
+      "pull_N": 4291.875,
+      "available_N": 4400,
+      "stress_MPa": 8.780071771774292,
+      "result": "Crew space"
+    },
+    {
+      "label": "Higher track drag",
+      "changes": {
+        "mu": 0.2
+      },
+      "gear": 8,
+      "pull_N": 4291.875,
+      "available_N": 4400,
+      "stress_MPa": 8.780071771774292,
+      "result": "Carriage stalled"
+    }
+  ],
+  "sections": [
+    {
+      "width": 0.32,
+      "depth": 0.32,
+      "peak_MPa": 8.780071771774292
+    },
+    {
+      "width": 0.28,
+      "depth": 0.28,
+      "peak_MPa": 12.596450574776785
+    },
+    {
+      "width": 0.4,
+      "depth": 0.14,
+      "peak_MPa": 33.93814389508929
+    },
+    {
+      "width": 0.14,
+      "depth": 0.4,
+      "peak_MPa": 11.87835036328125
+    }
+  ],
+  "races": [
+    {
+      "id": "craft",
+      "placed": 30,
+      "seconds": 1926.7533811251378,
+      "input_J": 880388.95392,
+      "worker_hours": 11.774603995764732
+    },
+    {
+      "id": "adaptive",
+      "placed": 30,
+      "seconds": 2695.8219909015024,
+      "input_J": 1682846.95392,
+      "worker_hours": 16.47446772217585
+    },
+    {
+      "id": "cautious",
+      "placed": 30,
+      "seconds": 2745.687232265076,
+      "input_J": 1331648.9539199998,
+      "worker_hours": 16.77919975273102
+    }
+  ]
+}

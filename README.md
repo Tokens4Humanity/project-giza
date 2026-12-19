@@ -1,4 +1,20 @@
-# Project GIZA · Eight teams, one stone
+# Project GIZA · From the foot to the top
+
+**Can a 2.5-tonne stone reach a marked seat 73.3 m up an unfinished pyramid?** Watch the carriers, change the supply order and rewind a failed attempt. The new native Mac field lab runs two experiments without a browser. The web yard compares eleven hypotheses, from recessed spirals to a timber crane.
+
+![Native scene: carriers fill jars from the cistern and treat the haul road](docs/figures/native-cistern.jpg)
+
+**[Mac field lab and agent protocol](native/README.md) · [Eleven-method yard](web/yard.html) · [Experiment log](experiments/registry.md) · [Pulley evidence](research/Team-I-pulley-evidence.md)**
+
+### Follow the water, not just the stone
+
+A 4,000 L cistern, 48 carriers and two treatment passes. Each jar has a destination. Try a 2,000 L shortage, send workers to distant strips first, or choose a dry control. The haul is a guided engineering hypothesis; the game does not assume an ancient water source was found.
+
+### Start without a machine
+
+First Principles tries small assemblies in a rigid-body world. Keep the attempts that stall, inspect the contacts and compare the next trial. The search is local and bounded; the other teams’ answers are not its starting equipment.
+
+## The original eight-team tournament
 
 Can a team pull a 2.5-tonne load 500 meters and then raise it ten meters? Follow a proposed route, challenge its physics and inspect what changed after review.
 

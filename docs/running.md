@@ -42,3 +42,8 @@ python3 -m competition.assemble
 ```
 
 The second command rebuilds the results from archived responses, the benchmark, the curated evidence index and editorial audits. It checks hashes and ordering, not historical truth. T-001 is a control and T-002 is an idealized mechanics comparison. AI output is unverified data; do not treat raw proposals as directions for moving physical loads. The public lab has no account access or paid orchestration backend.
+
+
+## Field Lab and construction yard
+
+The [native macOS preview](../native/README.md) runs F and H without a browser. The companion web playground is at `/yard.html` on the local static server. Select a team or append `#H` for open search, `#F` for water, or `#I` for the tower. `npm run yard` in `twin` rebuilds the web bundle. Node 22.12+ recommended. This bundles the local Three.js distribution of Ammo.js (Bullet, zlib license).
