@@ -19,6 +19,7 @@ This is a living, edited history of the investigation, beginning with the foundi
 | [11 · The missing mountain](11-bedrock.md) | Can 600,000 m³ fit the contour map? | Distinguish a model estimate from a measured minimum. |
 | [12 · Behind the casing](12-inside.md) | Is the interior cut stone or natural hill? | Compare exposed joints, geometric bounds and scans. |
 | [13 · The hill that disappears](13-synthetic.md) | Can a large hill leave zero density contrast? | Compare the mass ledger with synthetic rays. |
+| [14 · Before we lift a beam](14-survey-audit.md) | What do the surveys actually constrain? | Check rock clearance, elevation signs and missing beam dimensions. |
 
 ## How to read a claim
 
