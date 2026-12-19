@@ -12,6 +12,8 @@ function test(id,pass,inputs={},crew=48){const w=variant(id,{...defaults,crew},i
  for(let t=0;t<600000&&!w.done;t++)w.step();assert(w.done);assert.equal(progress(w).onMark,pass);
  console.log(id,crew,inputs,w.state,progress(w).rise.toFixed(3));return w}
 assert.equal(test('B',true).stats.turns,3);test('B',false,{},10);
-assert.equal(test('J',false).stats.minRiders,59);test('J',false,{},58);test('J',true,{},59);test('J',true,{},60);test('J',false,{post:.15},60);
+const j=test('J',true);assert.equal(j.stats.minRiders,59);assert(j.work>j.stats.reset_J);assert.equal(j.stats.standby,60);
+const early=variant('J',defaults);for(let t=0;t<1200;t++)early.step();assert(progress(early).rise>1);assert(!early.log.some(x=>x.includes('climbs to reset')));
+test('J',false,{riders:48});test('J',false,{riders:58});test('J',true,{riders:59});test('J',false,{post:.15},60);
 test('K',false);const equal=test('K',false,{head:73.3});assert(Math.abs(equal.level+equal.stats.water_m3/500-73.3)<1e-5);
 assert.equal(test('K',true,{head:80}).stats.water_m3,1172.8);

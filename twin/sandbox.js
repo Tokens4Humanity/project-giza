@@ -29,7 +29,7 @@ function start(A){
   const full=!legacy&&(id.length===1||id==='blank'),isRig=full&&id==='I'&&!edited;
   const spec=full&&!edited&&!previous?variants[id]:null;
   if(full&&!isRig){const start=commands.find(a=>a.id==='load'&&a.op==='part');if(!start||Object.entries(delivery('blank')[0]).some(([k,v])=>JSON.stringify(start[k])!==JSON.stringify(v)))throw Error('Keep the supplied ground stone unchanged. Use the workshop for other starting poses.')}
-  const trial=spec?variant(id,rules,{angle:+$('angle').value,post:+$('post').value,head:+$('head').value,returnMu:+$('returnMu').value,wet:+$('wet').value,water:+$('water').value,transfer:+$('transfer').value}):isRig?crane(rules,+$('variant').value):new World(A,rules);try{if(!isRig&&!spec)for(const a of commands)trial.act(a)}catch(e){trial.remove();throw e}
+  const trial=spec?variant(id,rules,{angle:+$('angle').value,post:+$('post').value,riders:+$('riders').value||rules.crew,head:+$('head').value,returnMu:+$('returnMu').value,wet:+$('wet').value,water:+$('water').value,transfer:+$('transfer').value}):isRig?crane(rules,+$('variant').value):new World(A,rules);try{if(!isRig&&!spec)for(const a of commands)trial.act(a)}catch(e){trial.remove();throw e}
   searching=false;frozen=false;trialState={};playing=false;debt=0;vote='';actions=[];custom=edited;w?.remove();key=id;ops=structuredClone(commands);pending=watch?[...ops]:[];
   if(pending.length){trial.remove();w=new World(A,rules)}else w=trial;
   mission=full;w.delivery=full;judge={};result='';
@@ -43,14 +43,14 @@ function start(A){
   if(spec){$('ref').href=spec.url||'';put('ref',spec.name+' ↗');put('modelNote',spec.assumptions)}
   if(isRig&&!tower)tower=craneView($('tower'));
   put('release',isRig?'Cut line':spec?'End trial':'Stop pulling');put('materials',spec?'MECHANISM CHECK':isRig?'GUIDED CRANE':'RESOURCES USED');
-  put('benchCam',isRig?'Crew':charters[key]&&!previous?'Mechanism':'Work area');put('routeCam',isRig?'Head pulleys':'Route');
+  put('benchCam',isRig?'Crew':id==='J'?'Relief crews':charters[key]&&!previous?'Mechanism':'Work area');put('routeCam',isRig?'Head pulleys':'Route');
   put('mode',mission?'GROUND → 73.3 M TERRACE':'COMPONENT TEST · NOT SCORED');
   const about=previous?'Archived T-005 comparison. This is not the charter design.':spec?spec.detail:full?brief[id]:notes[id];
   delay=0;$('editor').value=format(ops);for(const [k,b] of Object.entries(buttons))b.setAttribute('aria-pressed',k===key);
   put('name',id==='H'&&!legacy?'H · First Principles':edited?'Custom assembly':full&&id==='blank'?'Base camp':roster[key]);put('type',previous?'ARCHIVED CONTROL':id==='H'?'LOCAL EXPLORER':full&&id==='blank'?'GROUND START':spec?'GUIDED HYPOTHESIS':edited?'DESIGN PHASE':source[id]?'V002 · LOCAL ADAPTATION':id==='I'?'HYPOTHESIS 09':'WORKSHOP');
   put('description',id==='H'&&!legacy?brief.H:edited?'Your commands, same contact solver. Inspect initial poses before running.':about);
   const p=source[id];put('note',charters[id]?`${source[id].title} — ${source[id].concept} Local charter interpretation: ${charters[id].detail} ${charters[id].assumptions}`:id==='H'?brief.H:spec?spec.detail+' '+spec.assumptions+(id==='B'?' Replaces the two-leg adaptation in the main field. Original B submission preserved.':''):p?`${p.title} — ${p.concept} Recorded stages: ${p.stages.map(a=>`${a.name}: ${a.run_m} m run / ${a.rise_m} m rise`).join('; ')}. Our variant: ${about} Geometry and effort commands are local extrapolations, not the original plan.`:about);
-  put('verdict','');draw();camera(charters[id]&&id!=='C'&&!previous?'bench':isRig||spec?'site':id==='blank'?'site':id==='corner'?'route':['float','I','logs','D','frame'].includes(id)?'bench':'follow');
+  put('verdict','');draw();camera(id==='J'?'follow':charters[id]&&id!=='C'&&!previous?'bench':isRig||spec?'site':id==='blank'?'site':id==='corner'?'route':['float','I','logs','D','frame'].includes(id)?'bench':'follow');
  }
  function assemble(){while(pending.length)w.act(pending.shift())}
  function draw(){if(w.rig)tower.draw(w.rig);else scene.draw(w);
@@ -60,9 +60,9 @@ function start(A){
   put('height',m?`${Math.max(0,m.rise).toFixed(2)} / 73.30 m rise`:p?`${(p.y+73.3).toFixed(2)} m · center elevation`:'No body');
   put('distance',m?m.miss.toFixed(2)+' m horizontal to mark':key==='frame'?'Beam · '+w.tasks.length+' moves left':'Component test');
   $('climb').hidden=!m;$('climb').value=m?m.rise:0;
-  put('read',`${b?b.v.length().toFixed(2)+' m/s · ':''}${(w.work/1000).toFixed(2)} kJ input · ${rules.crew} workers`);
+  put('read',`${b?b.v.length().toFixed(2)+' m/s · ':''}${(w.work/1000).toFixed(2)} kJ input · ${rules.crew} ${key==='J'?'per haul crew':'workers'}`);
   if(w.model){const s=w.stats;
-   put('stock',charters[key]?report(w):key==='B'?`4 lanes · ${s.lane_m.toFixed(1)} m per ascent · ${s.turns} corners · orange active`:key==='J'?`${s.riders} riders / ${s.minRiders} needed · ${(s.margin_N/1000).toFixed(2)} kN margin · ${(s.reset_J/1e6).toFixed(2)} MJ climb minimum`:`${(s.supply_m-s.water_m3/500).toFixed(2)} m source now · ${s.required_m.toFixed(2)} m needed initially · ${s.water_m3.toFixed(1)} m³ admitted`);
+   put('stock',charters[key]?report(w):key==='B'?`4 lanes · ${s.lane_m.toFixed(1)} m per ascent · ${s.turns} corners · orange active`:key==='J'?`${s.riders} aboard · ${s.minRiders} needed · ${s.standby} ready · ${(s.margin_N/1000).toFixed(2)} kN margin · ${(s.reset_J/1e6).toFixed(2)} MJ per crew climb`:`${(s.supply_m-s.water_m3/500).toFixed(2)} m source now · ${s.required_m.toFixed(2)} m needed initially · ${s.water_m3.toFixed(1)} m³ admitted`);
    put('log',w.log.slice(-4).join('\n'));$('release').disabled=w.done;return}
   if(w.rig){const r=w.rig;put('stock',`${r.a.n}:1 · ${r.a.n/2} moving wheels · ${(r.tension/1000).toFixed(2)} kN line pull · ${r.travel.toFixed(1)} m pulled · ${r.resets} resets`);put('log',r.log.slice(-5).join('\n'));$('release').disabled=r.cut||r.done||r.phase==='change';return}
   $('release').disabled=false;
@@ -120,7 +120,7 @@ function start(A){
  for(const b of document.querySelectorAll('[data-v]'))b.onclick=()=>{vote=b.dataset.v;const record={key,custom,vote,rules,commands:ops,actions:[...actions],state:window.gizaField.observe()};history.push(record);put('history',history.slice(-5).map(h=>`${h.custom?'Custom':names[h.key]} · ${h.state.time.toFixed(1)} s · ${h.vote}`).join('\n'));put('verdict','Recorded for this session')};
  $('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({key,custom,commands:ops,actions,rules,vote,history,previous,search:key==='H'&&experiment?{seed:experiment.seed,trials:experiment.trials}:null,state:window.gizaField.observe()},null,2)],{type:'application/json'}));a.download='GIZA-field.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
  $('variant').onchange=()=>load('I',delivery('I'));
- for(const id of ['angle','post','head','returnMu','wet','transfer','water'])$(id).onchange=()=>guard(()=>openTeam(key));
+ for(const id of ['angle','post','riders','head','returnMu','wet','transfer','water'])$(id).onchange=()=>guard(()=>openTeam(key));
  $('oldControl').onclick=()=>guard(()=>{if(previous)return openTeam(key);previous=true;load(key,archived(key))});
  $('crew60').onclick=$('moreCrew').onclick=()=>{rules={...rules,crew:60};$('fcrew').value=60;openTeam(key)};
  if(/^#[A-K]$/.test(location.hash))openTeam(location.hash.slice(1));else load('blank',legacy?[]:delivery('blank'));requestAnimationFrame(tick);

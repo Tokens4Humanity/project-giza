@@ -1,12 +1,18 @@
 # Project GIZA · From the foot to the top
 
-**Can a 2.5-tonne stone reach a marked seat 73.3 m up an unfinished pyramid?** Watch the carriers, change the supply order and rewind a failed attempt. The new native Mac field lab runs two experiments without a browser. The web yard compares eleven hypotheses, from recessed spirals to a timber crane.
+**Can a 2.5-tonne stone reach a marked seat 73.3 m up an unfinished pyramid?** Watch the carriers, change the supply order and rewind a failed attempt. The native Mac field lab puts six crews under your command, alongside the water and First Principles experiments. The web yard compares eleven hypotheses, from recessed spirals to a timber crane.
 
-![Native scene: carriers fill jars from the cistern and treat the haul road](docs/figures/native-cistern.jpg)
+![Command Camp: six crews haul a stone beside the pyramid](docs/figures/command-camp.jpg)
 
 **[Mac field lab and agent protocol](native/README.md) · [Eleven-method yard](web/yard.html) · [Experiment log](experiments/registry.md) · [Pulley evidence](research/Team-I-pulley-evidence.md)**
 
+### Command the camp
+
+Start with the stone at the foot of the pyramid. Select a crew, choose a tool and click the ground. Watch crews collect supplies, place timbers, build ramp sections and coordinate a haul. The local foreman uses the same commands. Swap workers instantly without increasing the available force. The camp tests ground handling, not a complete ascent.
+
 ### Follow the water, not just the stone
+
+![Native scene: carriers fill jars from the cistern and treat the haul road](docs/figures/native-cistern.jpg)
 
 A 4,000 L cistern, 48 carriers and two treatment passes. Each jar has a destination. Try a 2,000 L shortage, send workers to distant strips first, or choose a dry control. The haul is a guided engineering hypothesis; the game does not assume an ancient water source was found.
 

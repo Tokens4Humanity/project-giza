@@ -26,10 +26,17 @@ export function overlay(scene,w,nodes){const root=new T.Group();scene.add(root);
   for(const [a,b] of [[left,top],[right,far]])for(const dz of [-1,1])line(a.clone().add(V(0,.32,dz)),b.clone().add(V(0,.32,dz)),.27,.35,wood);
   const riders=new T.Group(),car=new T.Group();root.add(riders,car);
   box(V(0,-.17,0),[5,.26,10],wood,riders);box(V(0,-.1,0),[2,.2,2.6],wood,car);
-  const people=[];for(let i=0;i<w.stats.riders;i++)people.push(box(V((i%6-2.5)*.7,.77,(Math.floor(i/6)-4.5)*.88),[.45,1.54,.46],i%2?0xf7d9ad:0x9c512b,riders));
+  const relief=new T.Group(),haulers=new T.Group();root.add(relief,haulers);
+  relief.position.set(2*Z-7,0,Z-8);haulers.position.set(5,0,Z+6);
+  for(const [group,count,shirt] of [[riders,w.stats.riders,0x994123],[relief,w.stats.standby,0x197578],[haulers,w.stats.haulCrew,0x335392]]){
+   for(let i=0;i<count;i++){
+    const x=(i%6-2.5)*.7,z=(Math.floor(i/6)-4.5)*.88;
+    box(V(x,.42,z),[.37,.84,.34],0xe6ca9f,group);box(V(x,1.12,z),[.46,.65,.38],shirt,group);box(V(x,1.59,z),[.31,.31,.31],0x92593e,group);
+   }
+  }
   for(const z of [Z-.68,Z+.68]){for(const b of [top,far])box(V(b.x,.8,z),[.4,1.6,.4],wood);line(V(0,1.4,z),V(2*Z,1.4,z),.085,.085,wood)}
   const ropes=Array.from({length:4},()=>box(V(0,0,0),[1,1,1],wood));
-  update=()=>{riders.position.copy(far).lerp(right,w.fraction).add(V(0,.72,0));car.position.copy(left).lerp(top,w.fraction);people.forEach((o,i)=>o.visible=i<Math.floor(w.climbed*people.length));ropes.forEach((o,i)=>{const a=(i<2?car:riders).position.clone(),b=(i<2?top:far).clone();a.y+=.5;b.y+=1.4;a.z=b.z=Z+(i%2?.68:-.68);o.position.copy(a).lerp(b,.5);o.scale.set(.07,a.distanceTo(b),.07);o.quaternion.setFromUnitVectors(up,b.sub(a).normalize())})};
+  update=()=>{riders.position.copy(far).lerp(right,w.fraction).add(V(0,.72,0));car.position.copy(left).lerp(top,w.fraction);ropes.forEach((o,i)=>{const a=(i<2?car:riders).position.clone(),b=(i<2?top:far).clone();a.y+=.5;b.y+=1.4;a.z=b.z=Z+(i%2?.68:-.68);o.position.copy(a).lerp(b,.5);o.scale.set(.07,a.distanceTo(b),.07);o.quaternion.setFromUnitVectors(up,b.sub(a).normalize())})};
  }else{
   // Section looking through the near half of the pyramid, exposing the inlet and lift.
   for(const [id,m] of nodes){const a=w.bodies.get(id).a;if(a.kind!=='course')continue;m.visible=false;const d=a.d[0]/2;

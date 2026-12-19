@@ -15,5 +15,5 @@ cat > "$app/Contents/Info.plist" <<'PLIST'
 </dict></plist>
 PLIST
 command -v node > "$app/Contents/Resources/node-path"
-xcrun swiftc -O -swift-version 5 -framework SceneKit -framework AppKit native/main.swift -o "$app/Contents/MacOS/GIZA"
+xcrun swiftc -O -swift-version 5 -framework SceneKit -framework AppKit native/main.swift native/Command.swift -o "$app/Contents/MacOS/GIZA"
 codesign -fs - "$app"

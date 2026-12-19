@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {createInterface} from 'node:readline';
 import {fileURLToPath} from 'node:url';
+import {camp} from '../twin/camp.js';
 import {World,defaults} from '../twin/workshop.js';
 import {variant} from '../twin/variants.js';
 import {delivery,progress,referee} from '../twin/delivery.js';
@@ -17,6 +18,7 @@ async function bullet(){
 }
 const round=x=>Math.round(x*1000)/1000;
 export async function session({team='F',liters=4000,policy='near',seed=73,trials=12}={}){
+ if(team==='RTS')return camp(await bullet());
  if(!['H','F'].includes(team)||!Number.isInteger(liters)||liters<0||liters>4000||!Number.isInteger(trials)||trials<1||trials>100||!Number.isInteger(seed))throw Error('Invalid run');
  const h=team==='H',A=h?await bullet():null,agent=h?search(seed):null;
  let w,clock=0,judge={},state='',finished=false,until=0,auto=true,events=[],eventIndex=0;

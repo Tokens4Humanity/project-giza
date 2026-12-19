@@ -37,9 +37,9 @@ export function view(host){
   const road=w.bodies.get('grade')||w.bodies.get('upper'),span=road?road.a.d[0]:90;
   const bank=w.model&&w.route.find(l=>l.mode==='bank');
   const region=bank?[[bank.a.x/2,-35,60],[0,Math.abs(bank.a.x)*.72+30,-Math.abs(bank.a.x)*.94-45]]:null;
-  const overview=region|| (w.model?[[57,-33,57],w.model==='B'?[5,322,8]:[0,32,-192]]:w.bodies.has('upper')?[[-160,-37,-112],[0,620,-350]]:[[-span/2,-37,57],[0,span*.8,-span*1.15]]);
+  const overview=region|| (w.model?[[57,-33,57],w.model==='B'?[5,322,8]:w.model==='J'?[0,149,-205]:[0,32,-192]]:w.bodies.has('upper')?[[-160,-37,-112],[0,620,-350]]:[[-span/2,-37,57],[0,span*.8,-span*1.15]]);
   const station=w.model==='D'||w.model==='G'?w.route.find(l=>l.mode==='jack'):null;
-  const close=station?[cargo.y<station.a.y-.01?station.a:cargo,[-5,4,-6]]:bank?[bank.a,[-7,4,-8]]:w.model==='C'?[[30,-33,69],[-10,40,-130]]:null;
+  const close=w.model==='J'?[[110,1,52],[-13,11,-16]]:station?[cargo.y<station.a.y-.01?station.a:cargo,[-5,4,-6]]:bank?[bank.a,[-7,4,-8]]:w.model==='C'?[[30,-33,69],[-10,40,-130]]:null;
   const [origin,delta]={follow:[cargo,w.delivery?[-3,2.7,-5]:[3,3,6]],route:w.delivery?overview:ext?[[-49,-71,-44],[-50,45,34]]:[[17,0,7],[2,19,28]],site:w.model==='C'?[[50,-35,67],[12,65,-195]]:w.model?[w.model==='K'?[35,-33,55]:[55,-33,55],w.model==='K'?[-15,42,-237]:w.model==='J'?[-65,73,-218]:[-245,174,-260]]:w.delivery?[[-12,-32,54],[-144,76,-127]]:[[34,-31,35],[-184,126,-213]],target:[w.delivery?[5,1,57.575]:[32,1,6],[-5,4,7]],bench:close||[cargo,w.model==='C'?[2,5,-15]:w.delivery?[-12,9,-15]:[5,6,12]]}[mode];const focus=origin.isVector3?origin.clone():V(origin);
   if(!last){controls.target.copy(focus);cam.position.copy(focus).addScaledVector(V(delta),cam.aspect<1.1?1.5:1)}else{const d=focus.clone().sub(last);cam.position.add(d);controls.target.add(d)}last=focus;controls.update();paint();
  }
