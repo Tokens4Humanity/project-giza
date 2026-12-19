@@ -1,5 +1,5 @@
 import { floor as chamberFloor, roof as ceiling } from "./plate.js";
-import { horizontal } from "./routes.js";
+import { horizontal, roofed, openFloor, splitS, incline } from "./routes.js";
 import { walls as wallParts, stones, passage, edge, west } from "./chamber.js";
 import * as T from "three";
 import { ramp } from "./analysis.js";
@@ -370,15 +370,147 @@ export function build(onSelect) {
     [-20, 7.28, 21.6],
     "survey",
     "survey",
-    "§40. Run ≈38.73 m. Floor drops ≈0.50 m at station 33.20 m. Axis held at 287 inches east, assumed 1 m width. First roof interval and doorway heights approximated.",
+    "§40. Run ≈38.73 m. Floor drops ≈0.50 m at station 33.20 m. Axis held at 287 inches east, assumed 1 m width. First 5.07 m open to gallery (Maragioglio & Rinaldi, pl. 6); roof interpolated after junction.",
     true,
     60,
   );
-  features.horizontal.floorRoof = horizontal;
-  for (let i = 1; i < horizontal.length; i++) {
-    const [s, z, t] = horizontal[i - 1],
-      [a, b, c] = horizontal[i];
+  features.horizontal.floorRoof = roofed;
+  features.horizontal.openFloor = openFloor;
+  feature(
+    "junction",
+    "passages",
+    "Open junction",
+    [base[0] + 2.5, base[1], 22.25],
+    "reconstruction",
+    "plate6",
+    "First 5.07 m open into the gallery. Teal shows the open route; the sloped margins are schematic. Plate 6 and Petrie §40 use slightly different references.",
+    false,
+    13,
+  );
+  feature(
+    "bridge",
+    "bridge",
+    "Timber deck · hypothesis",
+    [base[0] + 2.5, base[1], 22.9],
+    "hypothesis",
+    "part4",
+    "Five pairs of recesses are described. A removable deck is the authors’ interpretation, not surviving wood. Support spacing, sizes and the seating detail are illustrative. Not a tested load path.",
+    false,
+    14,
+  );
+  const both = (id, lo, hi, bottom, top, l, r, col) =>
+    prism(
+      id,
+      [
+        [lo, bottom(lo)],
+        [hi, bottom(hi)],
+        [hi, top(hi)],
+        [lo, top(lo)],
+      ],
+      l,
+      r,
+      col,
+    );
+  const e = base[1],
+    start = base[0];
+  for (let n = 1; n < openFloor.length; n++) {
+    const [a, h] = openFloor[n - 1],
+      [b, j] = openFloor[n];
+    const z = (s) => h + ((j - h) * (s - a)) / (b - a);
+    both("junction", a, b, (s) => z(s) - 0.12, z, e - 0.5, e + 0.5, teal);
+    for (const offset of [-1.01, 0.5]) {
+      const flank = both(
+        "junction",
+        a,
+        b,
+        (s) => z(s) - 0.12,
+        incline,
+        e + offset,
+        e + offset + 0.51,
+        0xc99c66,
+      );
+      flank.material.transparent = true;
+      flank.material.opacity = 0.56;
+      flank.material.depthWrite = false;
+    }
+  }
+  const ledges = [];
+  ledges.push(
+    both(
+      "junction",
+      start - 6,
+      start,
+      (s) => incline(s) - 0.12,
+      incline,
+      e - 0.5,
+      e + 0.5,
+      0xedd3a0,
+    ),
+  );
+  ledges.push(
+    both(
+      "junction",
+      splitS,
+      splitS + 6,
+      (s) => incline(s) - 0.2,
+      incline,
+      e - 1.01,
+      e + 1.01,
+      0xc99c66,
+    ),
+  );
+  for (let n = 0; n < 5; n++) {
+    const x = start + 0.92 + n * 0.89;
+    both(
+      "bridge",
+      x - 0.065,
+      x + 0.065,
+      (s) => incline(s) - 0.22,
+      (s) => incline(s) - 0.09,
+      e - 0.66,
+      e + 0.66,
+      0x965121,
+    );
+  }
+  for (let n = 0; n < 4; n++)
+    both(
+      "bridge",
+      start,
+      splitS,
+      (s) => incline(s) - 0.09,
+      incline,
+      e - 0.5 + n * 0.25,
+      e - 0.26 + n * 0.25,
+      n % 2 ? 0xd59151 : 0xae693a,
+    );
+  for (let i = 1; i < roofed.length; i++) {
+    const [s, z, t] = roofed[i - 1],
+      [a, b, c] = roofed[i];
     if (s === a) continue;
+    ledges.push(
+      both(
+        "junction",
+        s,
+        a,
+        (q) => (q === s ? z : b) - 0.12,
+        (q) => (q === s ? z : b),
+        e - 0.5,
+        e + 0.5,
+        teal,
+      ),
+    );
+    ledges.push(
+      both(
+        "junction",
+        s,
+        a,
+        (q) => (q === s ? t : c),
+        (q) => (q === s ? t : c) + 0.15,
+        e - 0.5,
+        e + 0.5,
+        0x79eee5,
+      ),
+    );
     prism(
       "horizontal",
       [
@@ -427,7 +559,7 @@ export function build(onSelect) {
     true,
     72,
   );
-  prism(
+  const galleryMesh = prism(
     "gallery",
     [
       [base[0], base[2]],
@@ -867,6 +999,7 @@ export function build(onSelect) {
             : 0);
       const show =
         state.labels &&
+        state.mode !== "Junction" &&
         state.layers[f.group] &&
         !(key === "ramp" && 2 * radius(state.z) < 12) &&
         !(key === "hill" && !state.p.height) &&
@@ -1028,6 +1161,14 @@ export function build(onSelect) {
       if (o.userData.part && /^(east|west)/.test(o.userData.part))
         mat.opacity = st.mode === "King’s Chamber" ? 0.25 : 1;
 
+      if (ledges.includes(o)) visible = visible && st.mode === "Junction";
+      if (st.mode === "Junction") {
+        visible =
+          visible &&
+          ["junction", "horizontal", "ascent", "bridge", "gallery"].includes(k);
+        if (o === galleryMesh || k === "horizontal" || k === "ascent")
+          visible = false;
+      }
       if (k === "ramp") visible = visible && side >= 12;
       if (o === deck) visible = visible && st.z > 0 && st.z < H;
       if (g === "hill") visible = visible && h.h > 0;

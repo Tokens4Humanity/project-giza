@@ -136,7 +136,11 @@ import { horizontal } from "./routes.js";
 close(horizontal.at(-1)[0] - horizontal[0][0], 38.72992);
 close(horizontal[5][0] - horizontal[0][0], 33.1978);
 close(horizontal[5][1] - horizontal[6][1], 0.50038);
-for (const [s, z, t] of horizontal) assert(t > z);
+import { roofed, openFloor } from "./routes.js";
+close(roofed[0][0] - horizontal[0][0], 5.07);
+close(roofed[0][1], openFloor.at(-1)[1]);
+assert(horizontal[0][2] === null && horizontal[1][2] === null);
+for (const [s, z, t] of roofed) assert(t > z);
 
 close(roof - floor, 230.09 * 0.0254);
 close(rows13[1] - floor, 41.93 * 0.0254);

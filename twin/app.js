@@ -41,12 +41,14 @@ const fields = {
   probes: "Check points",
   site: "Site context",
   ramp: "Ramp trial",
+  bridge: "Deck (test)",
 };
 const full = Object.keys(fields).filter(
-  (k) => !["site", "probes", "ramp"].includes(k),
+  (k) => !["site", "probes", "ramp", "bridge"].includes(k),
 );
 const presets = {
   Cutaway: full,
+  Junction: ["passages"],
   Passages: ["chambers", "passages", "shafts", "scan"],
   Exterior: ["shell", "courses", "frame"],
   Inside: ["passages", "chambers", "granite", "shafts", "scan", "frame"],
@@ -153,6 +155,10 @@ function panel(name) {
   $("right").scrollTop = 0;
 }
 function aimDefault() {
+  if (st.mode === "Junction") {
+    scene.aim([-38.7, 7.28, 22.6], 12, [0.52, 0.52, 1]);
+    return;
+  }
   if (st.mode === "Passages") scene.aim([-39, 7, 18], 194, [0, 0.015, 1]);
   else if (st.mode === "Ramp") {
     const d = ramp(st.r.grade, st.z);
@@ -186,6 +192,7 @@ function preset(mode) {
   st.selected = {
     Ramp: "ramp",
     Cutaway: "gallery",
+    Junction: "junction",
     Passages: "horizontal",
     Exterior: "courses",
     Inside: "king",
@@ -297,6 +304,8 @@ function film() {
   }
 }
 function sync() {
+  $("junctionInfo").hidden = st.mode !== "Junction";
+  $("tryBridge").checked = st.layers.bridge;
   $("routes").hidden = st.mode !== "Passages";
   for (const b of $("routeKeys").children)
     b.setAttribute("aria-pressed", b.dataset.key === st.selected);
@@ -771,5 +780,12 @@ $("plateOpen").onclick = () => {
 if (location.hash === "#plate") {
   preset("King’s Chamber");
   $("presets").parentElement.before($("platePanel"));
-  $("platePanel").open=true;
+  $("platePanel").open = true;
 }
+
+$("tryBridge").onchange = (e) => {
+  st.layers.bridge = e.target.checked;
+  st.selected = e.target.checked ? "bridge" : "junction";
+  sync();
+};
+if (location.hash === "#junction") preset("Junction");

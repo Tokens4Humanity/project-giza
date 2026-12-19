@@ -1,7 +1,7 @@
 """Offline check of nominal component mesh closure, volume and passage profile; requires Node, trimesh and numpy."""
 from pathlib import Path
 import subprocess,json,numpy as np,trimesh
-script="""import {walls,stones,passage} from './chamber.js';import {rig} from './analysis.js';import {horizontal} from './routes.js';console.log(JSON.stringify({parts:[...walls,...stones(rig),passage],horizontal}));"""
+script="""import {walls,stones,passage} from './chamber.js';import {rig} from './analysis.js';import {roofed as horizontal} from './routes.js';console.log(JSON.stringify({parts:[...walls,...stones(rig),passage],horizontal}));"""
 data=json.loads(subprocess.check_output(['node','--input-type=module','-e',script],cwd=Path(__file__).parent))
 faces=[[0,1,2],[0,2,3],[4,6,5],[4,7,6]]+[[i,j,k] for i in range(4) for j,k in [(i+4,(i+1)%4+4),((i+1)%4+4,(i+1)%4)]]
 def check(points,expected):

@@ -80,6 +80,18 @@ export const beams = widths.map(([n, s], i) => ({
   mean: inch((n + s) / 2),
 }));
 export const sources = {
+  plate6: [
+    "Maragioglio & Rinaldi · Plate 6",
+    "https://d1g9lvwdq3dcse.cloudfront.net/images/MFA-images/Giza/GizaImage/full/library/maragioglio_piramidi_4tav.pdf#page=7",
+  ],
+  part4: [
+    "Part IV · Observation 20",
+    "https://d1g9lvwdq3dcse.cloudfront.net/images/MFA-images/Giza/GizaImage/full/library/maragioglio_piramidi.pdf#page=123",
+  ],
+  harvard: [
+    "Harvard · Khufu tour",
+    "https://giza.fas.harvard.edu/giza3d/?itemID=bwZfJsv1_",
+  ],
   survey: [
     "Petrie · VII §§35–64",
     "https://www.ronaldbirdsall.com/gizeh/petrie/c7.html",
