@@ -8,8 +8,8 @@ function canvas(id){
 function draw(){
  if($('synthetic').hidden)return;
  const {w,h,c}=canvas('view'),a=Math.cos(yaw),b=Math.sin(yaw),e=Math.sin(pitch),f=Math.cos(pitch);
- const scale=Math.min((w-28)/338,(h-43)/(H*f+164*e));
- const point=([x,y,z])=>[w/2+(x*a+y*b)*scale,h/2+((x*b-y*a)*e-z*f+(H*f-164*e)/2)*scale];
+ const scale=Math.min((w-28)/338,(h-43)/(H*f+164*Math.abs(e)));
+ const point=([x,y,z])=>[w/2+(x*a+y*b)*scale,h/2+((x*b-y*a)*e-z*f+(H*f-164*Math.abs(e))/2)*scale];
  function path(ps,fill,stroke,close=true){if(!ps.length)return;c.beginPath();ps.forEach((p,i)=>c[i?'lineTo':'moveTo'](...point(p)));if(close)c.closePath();if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.stroke()}}
  const line=(p,q,color)=>path([p,q],null,color,false);
  c.lineWidth=.7;for(let i=-120;i<=120;i+=20){line([i,-126,0],[i,126,0],'#87bdb728');line([-126,i,0],[126,i,0],'#87bdb728')}
@@ -33,7 +33,8 @@ function draw(){
    path(ps,colors[i], '#17232444');
    if(colors===stone&&ps.length){c.save();c.clip();for(let z=0;z<hi;z+=4.4){const row=ring(l*(1-z/hi),z);line(row[i],row[j],'#342b2855')}c.restore()}
   }
-  if(u&&!outline)path(sliced?clip(summit,p=>p[1]-cut):summit,colors[4],'#b2e2cf');
+  if(e<0&&!outline)path(sliced?clip(base,p=>p[1]-cut):base,colors[1],'#785639');
+  if(e>=0&&u&&!outline)path(sliced?clip(summit,p=>p[1]-cut):summit,colors[4],'#b2e2cf');
  }
  function section([lo,hi,l,u],color,type){
   if(hi===lo||Math.abs(cut)>=l)return;
@@ -78,12 +79,12 @@ function update(){
  put('take',`${Math.round(m.hill).toLocaleString('en-US')} m³ of rock stays in place. The ideal lift falls by ${((1-m.work/m.reference)*100).toFixed(2)}% with the same cavity setting.`);
  rays=Array.from({length:141},(_,i)=>ray(m,num('station'),i-70));draw();scan();
 }
-for(const el of document.querySelectorAll('input'))el.oninput=update;
+for(const el of document.querySelectorAll('#synthetic input'))el.oninput=update;
 $('preset').onchange=e=>{if(e.target.value!=='custom')$('height').value=e.target.value;else $('height').focus();update()};
 $('modes').onclick=e=>{if(e.target.dataset.mode){mode=e.target.dataset.mode;if(mode==='slice'){yaw=.52;pitch=.33}update()}};
 $('front').onclick=()=>{yaw=0;pitch=0;draw()};$('left').onclick=()=>{yaw+=Math.PI/8;draw()};$('right').onclick=()=>{yaw-=Math.PI/8;draw()};
-$('equal').onclick=()=>{$('density').value=2.3;update()};$('reset').onclick=()=>{document.querySelectorAll('input').forEach(el=>{if(el.type==='checkbox')el.checked=el.defaultChecked;else el.value=el.defaultValue});mode='slice';yaw=.52;pitch=.33;update()};
-const view=$('view');let px,py;view.onpointerdown=e=>{view.setPointerCapture(e.pointerId);px=e.clientX;py=e.clientY};view.onpointermove=e=>{if(view.hasPointerCapture(e.pointerId)){yaw-=(e.clientX-px)*.01;pitch=Math.max(0,Math.min(.94,pitch+(e.clientY-py)*.008));px=e.clientX;py=e.clientY;draw()}};
+$('equal').onclick=()=>{$('density').value=2.3;update()};$('reset').onclick=()=>{document.querySelectorAll('#synthetic input').forEach(el=>{if(el.type==='checkbox')el.checked=el.defaultChecked;else el.value=el.defaultValue});mode='slice';yaw=.52;pitch=.33;update()};
+window.gizaDrag.connect($('view'),(dx,dy)=>{yaw-=dx;pitch=Math.max(-.32,Math.min(1.15,pitch+dy));draw()});
 $('plot').onclick=e=>{$('angle').value=Math.round(140*(e.offsetX-48)/($('plot').clientWidth-70))-70;update()};
 $('csv').onclick=()=>{const rows=['height_m,foot_pct,top_pct,rock_t_m3,void_on,station_m,bedrock_m3,built_m3,mass_t,work_TJ,angle_deg,total_m,rock_m,air_m,baseline_t_m2,delta_t_m2,opacity_t_m2'];rays.forEach((r,i)=>rows.push([num('height'),num('width'),num('top'),m.rockDensity,m.voidOn,num('station'),m.hill,m.built,m.mass,m.work,i-70,r.total,r.rock,r.air,r.baseline,r.delta,r.opacity].join(',')));const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.join('\r\n')],{type:'text/csv'}));a.download='GIZA-EXP-003B.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 window.addEventListener('resize',()=>{draw();scan()});update();
@@ -104,10 +105,10 @@ const features=[
 let focus=0,az=0,tilt=0,closeUp=false,drag=null;
 function surveyDraw(){
  if($('architecture').hidden)return;
- const {w,h,c}=canvas('survey'),cos=Math.cos(az),sin=Math.sin(az),s=Math.min((w-34)/Math.max(245,230.3*(Math.abs(cos)+Math.abs(sin))),(h-54)/(185+163*Math.sin(tilt)))*(closeUp?2.9:1);
+ const {w,h,c}=canvas('survey'),cos=Math.cos(az),sin=Math.sin(az),s=Math.min((w-34)/Math.max(245,230.3*(Math.abs(cos)+Math.abs(sin))),(h-54)/(185+163*Math.abs(Math.sin(tilt))))*(closeUp?2.9:1);
  const target=features[focus].slice(3);
- const project=([x,y,z])=>[s*(x*cos-y*sin),s*((x*sin+y*cos)*Math.sin(tilt)-z*Math.cos(tilt))];
- const center=project(closeUp?target:[0,0,55-65*Math.sin(tilt)]);
+ const project=([x,y,z])=>[s*(x*cos+y*sin),s*((x*sin-y*cos)*Math.sin(tilt)-z*Math.cos(tilt))];
+ const center=project(closeUp?target:[0,0,55-65*Math.abs(Math.sin(tilt))]);
  const pos=p=>{const [x,y]=project(p);return [x+w/2-center[0],y+h/2-center[1]]};
  function shape(ps,fill,stroke,width=1){c.beginPath();ps.forEach((p,i)=>c[i?'lineTo':'moveTo'](...pos(p)));if(fill){c.closePath();c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke()}}
  const pyramid=[[-R,-R,0],[R,-R,0],[R,R,0],[-R,R,0]];
@@ -135,6 +136,6 @@ function surveyDraw(){
 function choose(i){focus=(i+features.length)%features.length;const v=features[focus];put('feature',v[0]);put('where',v[1]);put('description',v[2]);[...$('places').children].forEach((el,n)=>el.setAttribute('aria-pressed',n===focus));surveyDraw()}
 features.forEach(([title],i)=>{const el=document.createElement('button');el.className='place';el.textContent=`${String(i+1).padStart(2,'0')}   ${title}`;el.onclick=()=>choose(i);$('places').append(el)});
 $('prev').onclick=()=>choose(focus-1);$('next').onclick=()=>choose(focus+1);$('flat').onclick=()=>{az=tilt=0;surveyDraw()};$('orbit').onclick=()=>{az=.55;tilt=.34;surveyDraw()};$('zoom').onclick=()=>{closeUp=!closeUp;put('zoom',closeUp?'Fit pyramid':'Zoom to feature');$('zoom').setAttribute('aria-pressed',closeUp);surveyDraw()};
-const sc=$('survey');sc.onpointerdown=e=>{sc.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]};sc.onpointermove=e=>{if(!drag||!sc.hasPointerCapture(e.pointerId))return;az+=(e.clientX-drag[0])*.01;tilt=Math.max(0,Math.min(.8,tilt+(e.clientY-drag[1])*.008));drag=[e.clientX,e.clientY];surveyDraw()};
+window.gizaDrag.connect($('survey'),(dx,dy)=>{az-=dx;tilt=Math.max(-.32,Math.min(1.15,tilt+dy));surveyDraw()});
 function switchInterior(known){$('architecture').hidden=!known;$('synthetic').hidden=known;$('known').setAttribute('aria-pressed',known);$('experiment').setAttribute('aria-pressed',!known);if(known)surveyDraw();else update()}
 $('known').onclick=()=>switchInterior(true);$('experiment').onclick=()=>switchInterior(false);window.addEventListener('resize',surveyDraw);choose(6);switchInterior(location.hash!=='#experiment');

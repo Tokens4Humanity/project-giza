@@ -1,3 +1,4 @@
+import "../web/rotation.js";
 import {
   roof as ceiling,
   floor as chamberFloor,
@@ -115,7 +116,6 @@ function stop() {
 function move(i) {
   st.step = Math.max(0, Math.min(events.length - 1, i));
   sync();
-  if (st.mode === "Ramp" && !frame) aimDefault();
 }
 function play(first, last) {
   stop();
@@ -140,7 +140,6 @@ function tick(t) {
     stamp = t;
     scene.travel(null, 0);
     move(st.step + 1);
-    if (st.mode === "Ramp") aimDefault();
   }
   if (st.step >= stopAt) stop();
   else frame = requestAnimationFrame(tick);
@@ -246,7 +245,6 @@ function slider(parent, key, label, min, max, step, unit) {
   input.oninput = () => {
     st[parent === "h" ? "p" : "r"][key] = input.valueAsNumber;
     sync();
-    if (st.mode === "Ramp" && key === "grade") aimDefault();
   };
   sliders.push(() => {
     const v = st[parent === "h" ? "p" : "r"][key];

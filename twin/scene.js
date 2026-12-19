@@ -27,7 +27,13 @@ export function build(onSelect) {
   renderer.setPixelRatio(Math.min(2, devicePixelRatio));
   renderer.localClippingEnabled = true;
   host.prepend(renderer.domElement);
-  const controls = new OrbitControls(cam, renderer.domElement);
+  // Pinned Three r180: adjust just the orbit deltas; never reverse pan or pinch.
+  class GizaOrbit extends OrbitControls {
+    _rotateLeft(angle){super._rotateLeft(angle * this.dragGain() * window.gizaDrag.horizontal)}
+    _rotateUp(angle){super._rotateUp(angle * this.dragGain() * window.gizaDrag.vertical)}
+    dragGain(){return window.gizaDrag.rate(this.domElement)*this.domElement.clientHeight/(2*Math.PI)}
+  }
+  const controls = new GizaOrbit(cam, renderer.domElement);
   controls.enableDamping = false;
   controls.minZoom = 0.1;
   controls.maxZoom = 100;
