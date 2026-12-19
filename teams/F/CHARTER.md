@@ -1,0 +1,1 @@
+Quantify a water-assisted operation using historically plausible resources. Include supply, replenishment and losses. No anachronistic pumps. Under the common dry screen do not lower mu or claim free buoyancy. Explain which wet comparison must follow.

@@ -15,3 +15,6 @@ Run `node twin/shaft-test.js`. Compare 18 upper north grooved blocks against the
 
 ## EXP-005B–E · Shaft assembly and clearance
 62 selected spans across four CAD profiles; 201 offsets, 121 friction coefficients, one standardized four-piece assembly per span. Secondary intervention changes uphill joint orientation. Run `node twin/module-test.js`. See Chapter 22 for assumptions and exclusions.
+
+## KCB-001 · T-001 and T-002
+T-001 fixes one 500 m level drag. T-002 evaluates 16 AI submissions at 3 resistance levels with submitted and direct mechanics. See `competition/experiments.json` for related experiments. Run `python3 -m unittest competition.test_screen` and `python3 -m competition.assemble` from repository root. Not a complete construction simulation.

@@ -262,6 +262,14 @@ function stage() {
   if (mode === "end") {
     parts[0].visible = parts[3].visible = stop.visible = false;
   }
+  const outcome = $("moduleResult");
+  outcome.textContent = ex
+    ? "Look for the gap beneath the gold stone. The green floor closes it."
+    : clipped
+      ? "This placement is obstructed. Compare the two end shapes without changing the load."
+      : t >= 8
+        ? "The opening is now enclosed. A finished fit does not show that a crew could reach it. Try the exceptional joint below."
+        : "Assembly preview: the crew works from the exposed side, not inside the channel.";
   const ev = chosen.events[Math.min(3, Math.floor(t / 2))];
   set(
     "clock",
@@ -303,6 +311,10 @@ function play() {
       pause();
       if (obstruction()) {
         set("clock", "BLOCKED");
+        set(
+          "moduleResult",
+          "Only this approach failed. Switch the uphill joint plane to Vertical (plumb) and replay with the same gap.",
+        );
         set(
           "action",
           "Stopped at the uphill neighbor. Change approach, remove the neighbor, or increase clearance.",
@@ -565,3 +577,5 @@ ex = true;
 shaft("kn", "kn23");
 guide(["#ks15", "#lab"].includes(location.hash) ? 3 : 1);
 if (location.hash === "#ks15") $("rare").click();
+
+if (document.querySelector(".top .brand")) $("nextArena").href = "/arena";

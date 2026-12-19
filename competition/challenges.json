@@ -1,0 +1,10 @@
+{
+ "A":"Resolve inconsistent base width vs side slopes. Quantify the earthworks and choose one credible crest geometry. Keep direct drag.",
+ "B":"Do not claim a multiplier for redirecting a rope. Include a physical turn in the first 10 m. Give turning and re-rig reasoning and check the swept envelope.",
+ "C":"Your first solution was an EXTERNAL ramp, outside your charter. Now submit only an embedded ascending haul path reserved inside the growing pyramid itself, with closure material, headroom, and a method for closing the final opening. Do not label a freestanding road internal.",
+ "D":"Split the horizontal indexing into its own level slide with run_m>0. Pure vertical lift requires run_m=0. Check your crew against the peak, fulcrum, mechanical purchase and reset cycles. No modern machinery.",
+ "E":"Actually propose a descending counterload on a parallel or separate path and quantify its mass, drop, stroke, turn losses and paid reset work. Report a conservative dry slide in stages, M=eta=1, and a separate assisted calculation in energy_reset. Discuss peak-shaving not free energy. Do not replace the counterload study with a generic ramp.",
+ "F":"Exactly ten meters of rise, no lift with nonzero run. Quantify the water-assisted schedule with volume, application and replenishment as well as a dry common control. Keep stages as the dry reference; quantify a conditional wet case separately, distinguishing assumed from measured friction.",
+ "G":"A fixed pulley alone cannot multiply force. Use two distinct methods within 10m; separate slide and pure lift stages. Explicitly count each handoff, balance pull and stroke length and allocate adequate operators.",
+ "H":"The two windlasses in parallel in the first idea cannot simply have their force ratios added. Resolve that error. No free mechanical gains. Account for handle travel and check your temporary fill quantity. Revise freely based only on your own proposal and objections."
+}

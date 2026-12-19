@@ -1,0 +1,281 @@
+[
+  {
+    "mu": 0.1,
+    "assist": false,
+    "status": "fails",
+    "issues": [
+      "Stage 2: lift includes horizontal run; separate the moves.",
+      "Stage 2: 123 simultaneous pullers exceed 60."
+    ],
+    "peak": 123,
+    "run": 52,
+    "rise": 10,
+    "work_J": 343350.0,
+    "direct": 123,
+    "assisted": [
+      2
+    ],
+    "events": [
+      {
+        "id": 1,
+        "name": "Approach drag to lifting bank",
+        "kind": "slide",
+        "x0": 0,
+        "z0": 0,
+        "x1": 40,
+        "z1": 2,
+        "path_m": 40.049968789001575,
+        "pull_N": 3674.160166646871,
+        "crew": 19,
+        "input_J": 147150.0,
+        "ideal_input_travel_m": 40.049968789001575
+      },
+      {
+        "id": 2,
+        "name": "Stepped lever-jack ascent",
+        "kind": "lift",
+        "x0": 40,
+        "z0": 2,
+        "x1": 52,
+        "z1": 10,
+        "path_m": 8,
+        "pull_N": 24525.0,
+        "crew": 123,
+        "input_J": 196200.0,
+        "ideal_input_travel_m": 8
+      }
+    ]
+  },
+  {
+    "mu": 0.1,
+    "assist": true,
+    "status": "fails",
+    "issues": [
+      "Stage 2: lift includes horizontal run; separate the moves."
+    ],
+    "peak": 52,
+    "run": 52,
+    "rise": 10,
+    "work_J": 474150.0,
+    "direct": 123,
+    "assisted": [
+      2
+    ],
+    "events": [
+      {
+        "id": 1,
+        "name": "Approach drag to lifting bank",
+        "kind": "slide",
+        "x0": 0,
+        "z0": 0,
+        "x1": 40,
+        "z1": 2,
+        "path_m": 40.049968789001575,
+        "pull_N": 3674.160166646871,
+        "crew": 19,
+        "input_J": 147150.0,
+        "ideal_input_travel_m": 40.049968789001575
+      },
+      {
+        "id": 2,
+        "name": "Stepped lever-jack ascent",
+        "kind": "lift",
+        "x0": 40,
+        "z0": 2,
+        "x1": 52,
+        "z1": 10,
+        "path_m": 8,
+        "pull_N": 10218.75,
+        "crew": 52,
+        "input_J": 327000.0,
+        "ideal_input_travel_m": 32
+      }
+    ]
+  },
+  {
+    "mu": 0.2,
+    "assist": false,
+    "status": "fails",
+    "issues": [
+      "Stage 2: lift includes horizontal run; separate the moves.",
+      "Stage 2: 123 simultaneous pullers exceed 60."
+    ],
+    "peak": 123,
+    "run": 52,
+    "rise": 10,
+    "work_J": 441450.0,
+    "direct": 123,
+    "assisted": [
+      2
+    ],
+    "events": [
+      {
+        "id": 1,
+        "name": "Approach drag to lifting bank",
+        "kind": "slide",
+        "x0": 0,
+        "z0": 0,
+        "x1": 40,
+        "z1": 2,
+        "path_m": 40.049968789001575,
+        "pull_N": 6123.600277744785,
+        "crew": 31,
+        "input_J": 245250.0,
+        "ideal_input_travel_m": 40.049968789001575
+      },
+      {
+        "id": 2,
+        "name": "Stepped lever-jack ascent",
+        "kind": "lift",
+        "x0": 40,
+        "z0": 2,
+        "x1": 52,
+        "z1": 10,
+        "path_m": 8,
+        "pull_N": 24525.0,
+        "crew": 123,
+        "input_J": 196200.0,
+        "ideal_input_travel_m": 8
+      }
+    ]
+  },
+  {
+    "mu": 0.2,
+    "assist": true,
+    "status": "fails",
+    "issues": [
+      "Stage 2: lift includes horizontal run; separate the moves."
+    ],
+    "peak": 52,
+    "run": 52,
+    "rise": 10,
+    "work_J": 572250.0,
+    "direct": 123,
+    "assisted": [
+      2
+    ],
+    "events": [
+      {
+        "id": 1,
+        "name": "Approach drag to lifting bank",
+        "kind": "slide",
+        "x0": 0,
+        "z0": 0,
+        "x1": 40,
+        "z1": 2,
+        "path_m": 40.049968789001575,
+        "pull_N": 6123.600277744785,
+        "crew": 31,
+        "input_J": 245250.0,
+        "ideal_input_travel_m": 40.049968789001575
+      },
+      {
+        "id": 2,
+        "name": "Stepped lever-jack ascent",
+        "kind": "lift",
+        "x0": 40,
+        "z0": 2,
+        "x1": 52,
+        "z1": 10,
+        "path_m": 8,
+        "pull_N": 10218.75,
+        "crew": 52,
+        "input_J": 327000.0,
+        "ideal_input_travel_m": 32
+      }
+    ]
+  },
+  {
+    "mu": 0.3,
+    "assist": false,
+    "status": "fails",
+    "issues": [
+      "Stage 2: lift includes horizontal run; separate the moves.",
+      "Stage 2: 123 simultaneous pullers exceed 60."
+    ],
+    "peak": 123,
+    "run": 52,
+    "rise": 10,
+    "work_J": 539550.0,
+    "direct": 123,
+    "assisted": [
+      2
+    ],
+    "events": [
+      {
+        "id": 1,
+        "name": "Approach drag to lifting bank",
+        "kind": "slide",
+        "x0": 0,
+        "z0": 0,
+        "x1": 40,
+        "z1": 2,
+        "path_m": 40.049968789001575,
+        "pull_N": 8573.040388842699,
+        "crew": 43,
+        "input_J": 343350.0,
+        "ideal_input_travel_m": 40.049968789001575
+      },
+      {
+        "id": 2,
+        "name": "Stepped lever-jack ascent",
+        "kind": "lift",
+        "x0": 40,
+        "z0": 2,
+        "x1": 52,
+        "z1": 10,
+        "path_m": 8,
+        "pull_N": 24525.0,
+        "crew": 123,
+        "input_J": 196200.0,
+        "ideal_input_travel_m": 8
+      }
+    ]
+  },
+  {
+    "mu": 0.3,
+    "assist": true,
+    "status": "fails",
+    "issues": [
+      "Stage 2: lift includes horizontal run; separate the moves."
+    ],
+    "peak": 52,
+    "run": 52,
+    "rise": 10,
+    "work_J": 670350.0,
+    "direct": 123,
+    "assisted": [
+      2
+    ],
+    "events": [
+      {
+        "id": 1,
+        "name": "Approach drag to lifting bank",
+        "kind": "slide",
+        "x0": 0,
+        "z0": 0,
+        "x1": 40,
+        "z1": 2,
+        "path_m": 40.049968789001575,
+        "pull_N": 8573.040388842699,
+        "crew": 43,
+        "input_J": 343350.0,
+        "ideal_input_travel_m": 40.049968789001575
+      },
+      {
+        "id": 2,
+        "name": "Stepped lever-jack ascent",
+        "kind": "lift",
+        "x0": 40,
+        "z0": 2,
+        "x1": 52,
+        "z1": 10,
+        "path_m": 8,
+        "pull_N": 10218.75,
+        "crew": 52,
+        "input_J": 327000.0,
+        "ideal_input_travel_m": 32
+      }
+    ]
+  }
+]

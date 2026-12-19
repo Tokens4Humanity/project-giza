@@ -1,0 +1,41 @@
+{
+  "title": "KCB-001/v1 Straight Ramp Drag, 10 m Rise Screen",
+  "concept": "Packed-rubble ramp rising from grade to 10 m on the pyramid's south face; sled dragged up slope by rope gang; no mechanical multiplier claimed in baseline; M=1, eta=1 throughout; lubricant effect flagged speculative and uncredited.",
+  "T001_plan": "Sled loaded to 2500 kg placed on prepared limestone-chip bed; 60 pullers on two ropes apply 200 N each giving 12000 N available versus rolling/sliding resistance; launch by unified pull command; stop by wedge blocks dropped behind runners; return crew walks sled back unloaded.",
+  "stages": [
+    {
+      "name": "Level approach from T001 endpoint to ramp foot",
+      "kind": "slide",
+      "run_m": 20,
+      "rise_m": 0.0,
+      "M": 1,
+      "eta": 1,
+      "mechanism": "Flat prepared limestone-chip road; mu=0.2; F=2500*9.81*(0.2*20+0)/20=4905 N; 25 pullers sufficient; 1 pass"
+    },
+    {
+      "name": "Ramp ascent to 10 m working surface",
+      "kind": "slide",
+      "run_m": 56,
+      "rise_m": 10,
+      "M": 1,
+      "eta": 1,
+      "mechanism": "Packed-rubble ramp, grade 10/56=0.179 (<0.2 limit); mu=0.2; hypot=56.88 m; F=2500*9.81*(0.2*56+10)/56.88=10171 N; 51 pullers at 200 N each=10200 N, feasible; 1 pass; carrier is same wooden sled throughout"
+    }
+  ],
+  "geometry": "Ramp 56 m long, 4 m wide, 10 m rise on south face; total horizontal path 76 m well within 250 m limit; no turns; ramp supported on stepped rubble fill with timber crib baulks at 4 m intervals; 2 m clearance each side of sled; ramp face offset 3 m from pyramid casing line to protect finished stone.",
+  "workforce": "51 pullers on ascent; 4 rope handlers and pace callers; 2 wedge operators for stop; 4 sled guides; 2 ramp surface dressers; 1 overseer; total 64 persons per move.",
+  "materials": "Ramp fill approximately 3000 m3 packed rubble and spoil from quarry waste; 20 timber baulks 150x150x4000 mm per crib level; 2 ropes 60 m x 60 mm papyrus; wooden sled 3x1 m hardwood; quantities estimated from geometry, not measured.",
+  "energy_reset": "Sled returns unloaded down ramp under gravity with rope brake; pullers walk down alongside; no stored energy claimed; no water or descending mass used.",
+  "handoff": "At top of ramp sled reaches flat working surface; stone levered off sled onto prepared bed with wooden levers and timber rollers; sled dragged clear for next cycle.",
+  "teardown": "Ramp incrementally reduced from top as pyramid rises by removing outer crib bays and backfilling; a 1.2 m wide temporary gap in each outer casing course reserved during construction is closed with fitted blocks after last use; interior chambers protected by leaving ramp axis outside their horizontal projection; final crew exits via reserved gap before last course closure.",
+  "whole_build": [
+    "Foundation courses to 30 m built on bedrock-levelled platform using short low-angle rubble ramps extended incrementally as each course rises.",
+    "Exceptional 50 m granite delivery requires Nile barge transport to site canal, landing ramp, and dedicated gang of up to 60 pullers per stone with extended ramp geometry; placement uses lever-and-crib stacking.",
+    "From 75 m to 120 m ramp geometry becomes impractical and a supply-road wrap-around or internal shaft system is substituted, though internal shaft remains speculative and uncredited here.",
+    "Summit and pyramidion placed by final short crib-and-lever stack; all ramp material removed course by course; casing gaps closed from top down; workforce exits through last reserved south-face opening before final block is seated."
+  ],
+  "prediction": "A distinct zone of disturbed rubble fill and timber-crib voids should survive on the south face offset from the casing line if ramp was never fully quarried away.",
+  "falsifier": "If ground-penetrating survey shows no anomalous rubble wedge of at least 2000 m3 volume on the south side within 60 m of the base, this ramp geometry is inconsistent.",
+  "uncertainty": "Ramp geometry above 30 m is unresolved; mu=0.2 is assumed and varies ±0.1 changing puller count by roughly ±13; no lubrication credit claimed; internal path for upper courses is out of scope.",
+  "next_test": "Scale sled drag on a 1:10 slope with instrumented load cell to measure actual mu on limestone-chip surface under dry and wetted conditions."
+}

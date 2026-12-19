@@ -1,0 +1,322 @@
+[
+  {
+    "team": "H",
+    "version": "V001",
+    "role": "proposal",
+    "started": "2026-12-19T04:09:33.383043+00:00",
+    "ended": "2026-12-19T04:10:02.770458+00:00",
+    "model": "openai/gpt-5.4",
+    "input_hash": "6f8b26e0f30f254c70600ceb4b7c2f42da86220bebf6643ab9531b86f9a5c673",
+    "sha256": "116a3c21514b9feefa3baf7576f83c317eeedd123a21740671035647b2e3bf59"
+  },
+  {
+    "team": "B",
+    "version": "V001",
+    "role": "proposal",
+    "started": "2026-12-19T04:10:48.888868+00:00",
+    "ended": "2026-12-19T04:11:17.529006+00:00",
+    "model": "openai/gpt-5.4",
+    "input_hash": "192e48407d2844cadcee80f61a2803c2cbdab5bb227699224344df22ddcd73b3",
+    "sha256": "9a76b95d9cb408aa986b7c7dbd404be50e5a8d170842ed974cc298dcda0c4ce2"
+  },
+  {
+    "team": "D",
+    "version": "V001",
+    "role": "proposal",
+    "started": "2026-12-19T04:10:48.894558+00:00",
+    "ended": "2026-12-19T04:11:16.259522+00:00",
+    "model": "openai/gpt-5.4",
+    "input_hash": "d9fb0f8012caba51e8c40743b1f34c78a7f5f4ebf512808b423451641bab65f6",
+    "sha256": "99c51122bbfe6041743fbea875fa21d73cbc3080716ad02064c09955fb909b5a"
+  },
+  {
+    "team": "C",
+    "version": "V001",
+    "role": "proposal",
+    "started": "2026-12-19T04:14:23.849674+00:00",
+    "ended": "2026-12-19T04:14:58.367739+00:00",
+    "model": "anthropic/claude-sonnet-4.6",
+    "input_hash": "7d608d1b55d6f8306a5b39df4c695dbee7ea56374bc5135f141b31d81a723b33",
+    "sha256": "7e0f3b784e097389b8bffc03b5d9fc7e937cd754e552951815838056b2ed5d20"
+  },
+  {
+    "team": "F",
+    "version": "V001",
+    "role": "proposal",
+    "started": "2026-12-19T04:14:23.853661+00:00",
+    "ended": "2026-12-19T04:14:48.043900+00:00",
+    "model": "openai/gpt-5.4",
+    "input_hash": "8ed2bc07a1a0b3a78882f1a9c8064073b206c41ed920d477d1883df8cc3d1f3f",
+    "sha256": "87f802a2bcef76db99f5c488951baad3cfee17f818b1593c961dec4238c9d596"
+  },
+  {
+    "team": "A",
+    "version": "V001",
+    "role": "proposal",
+    "started": "2026-12-19T04:14:23.859817+00:00",
+    "ended": "2026-12-19T04:14:55.648640+00:00",
+    "model": "anthropic/claude-sonnet-4.6",
+    "input_hash": "2162939ab6a61aa92effc2733fe74670a1a2c1cae8df9235a2e453d7f6de6261",
+    "sha256": "65e86ef33fe7ef1d542567bc54937c4074c3edca5a0150020d2f88a88e690b69"
+  },
+  {
+    "team": "E",
+    "version": "V001",
+    "role": "proposal",
+    "started": "2026-12-19T04:14:23.872736+00:00",
+    "ended": "2026-12-19T04:14:54.209834+00:00",
+    "model": "anthropic/claude-sonnet-4.6",
+    "input_hash": "e17949cf96132e2cac9b87a8fd1c1e909a6a9d2b2b409aed90a0c572cab6260b",
+    "sha256": "3285dadad6e2face2a22f645e1efda5f0966edaeba11e6f33298987649c59e42"
+  },
+  {
+    "team": "G",
+    "version": "V001",
+    "role": "proposal",
+    "started": "2026-12-19T04:15:01.305659+00:00",
+    "ended": "2026-12-19T04:15:38.246547+00:00",
+    "model": "anthropic/claude-sonnet-4.6",
+    "input_hash": "71060c2081076b9fd194887e6d1967768c7b285e89e6bf6895218bf95d393183",
+    "sha256": "9daebf6e76dc9f1ff60d96754ff2f813a3744cd6c0d955c6da81aeb3e291fe85"
+  },
+  {
+    "team": "F",
+    "version": "V001",
+    "role": "review",
+    "started": "2026-12-19T04:15:41.227328+00:00",
+    "ended": "2026-12-19T04:16:06.984590+00:00",
+    "model": "anthropic/claude-sonnet-4.6",
+    "input_hash": "5e60567a3b755bd75bdefe708ddaa1b26374e253bde5559c80c4dff86b1d2d1c",
+    "sha256": "13d1fa8e391ddfbc608215b03383eaea8a9b05520de2307135399a6d82c71ebb"
+  },
+  {
+    "team": "C",
+    "version": "V001",
+    "role": "review",
+    "started": "2026-12-19T04:15:41.231364+00:00",
+    "ended": "2026-12-19T04:15:56.387213+00:00",
+    "model": "openai/gpt-5.4",
+    "input_hash": "cdc262c0c6b866be57318d023cc5def16312f23875162c9cf6879dcd88019fe4",
+    "sha256": "5967acd3e2c3a22009a5318ab459be96178f7ed73b11cabf8dd8f5c2a1d5b4b7"
+  },
+  {
+    "team": "A",
+    "version": "V001",
+    "role": "review",
+    "started": "2026-12-19T04:15:41.236563+00:00",
+    "ended": "2026-12-19T04:15:57.049671+00:00",
+    "model": "openai/gpt-5.4",
+    "input_hash": "484be42bf3fa6946c7054302b23c18da059f2093f803552c5051b92332f32f3c",
+    "sha256": "6d6299406d60d596e8637e958fd45a558bf114e89cd490a1e5f84ae867c24a4c"
+  },
+  {
+    "team": "E",
+    "version": "V001",
+    "role": "review",
+    "started": "2026-12-19T04:15:41.249121+00:00",
+    "ended": "2026-12-19T04:15:57.469440+00:00",
+    "model": "openai/gpt-5.4",
+    "input_hash": "37061bd4756e3074f3fe08d92809f8491e6969f8151c0d82c39b1d9e2c45ae85",
+    "sha256": "8f52bbef3c4688cbfacf0b38ad96df7364fe57cb3d17ac711ba58f78c3dc7d4c"
+  },
+  {
+    "team": "B",
+    "version": "V001",
+    "role": "review",
+    "started": "2026-12-19T04:16:09.950863+00:00",
+    "ended": "2026-12-19T04:16:34.850695+00:00",
+    "model": "anthropic/claude-sonnet-4.6",
+    "input_hash": "ac248edeb9b57fca6e5c52643413b05a1e35f79eaec992da9534138ae121db0b",
+    "sha256": "c5c7729f1506b3eeca22e341c2c12b36cb7c2ffb6c70d3bbcdf9b73fe7302920"
+  },
+  {
+    "team": "H",
+    "version": "V001",
+    "role": "review",
+    "started": "2026-12-19T04:16:09.952809+00:00",
+    "ended": "2026-12-19T04:16:36.985106+00:00",
+    "model": "anthropic/claude-sonnet-4.6",
+    "input_hash": "91a65f4aa8b2200b05fad7cd605ef173c3d6c85da1a140bcad41506bf91213b9",
+    "sha256": "277ed35efeaf0439f42db1206627095cfcceaa9307430b381cc79cd77762c31c"
+  },
+  {
+    "team": "D",
+    "version": "V001",
+    "role": "review",
+    "started": "2026-12-19T04:16:09.954898+00:00",
+    "ended": "2026-12-19T04:16:39.372329+00:00",
+    "model": "anthropic/claude-sonnet-4.6",
+    "input_hash": "3cce4a727a4365e16bc8b57a5d69102e1b6d7099b101158a09a0bc64db8eaba2",
+    "sha256": "2887e46742729d79d5d1c85b9f66a7aeebbdce24c6004eb495e951f901421aa0"
+  },
+  {
+    "team": "G",
+    "version": "V001",
+    "role": "review",
+    "started": "2026-12-19T04:16:09.961290+00:00",
+    "ended": "2026-12-19T04:16:22.865118+00:00",
+    "model": "openai/gpt-5.4",
+    "input_hash": "4bda38fea3013528d016040fc87b8b37a1fd39c24d8b48fdbed14240aa2f0f9a",
+    "sha256": "3c6f800fdd0c70a5e1aa792ac52035d37a1706fdabdbd3f6a1a858502bacda85"
+  },
+  {
+    "team": "H",
+    "version": "V002",
+    "role": "proposal",
+    "started": "2026-12-19T04:17:39.669605+00:00",
+    "ended": "2026-12-19T04:17:59.885505+00:00",
+    "model": "openai/gpt-5.4",
+    "input_hash": "bd63aa266b6944cd90927763d70d00c7d69d66e1e509d91e3ef7a242f3179f86",
+    "sha256": "1a99e358c988d3f95efee8e2000477aa10e03956bbfc62685a6b9d86dd028049"
+  },
+  {
+    "team": "A",
+    "version": "V002",
+    "role": "proposal",
+    "started": "2026-12-19T04:18:02.818578+00:00",
+    "ended": "2026-12-19T04:18:27.882216+00:00",
+    "model": "anthropic/claude-sonnet-4.6",
+    "input_hash": "ced265e775025e5ce5350e07e98fc7cb6fb95c9570b66c04e0b4d811e75a8bb3",
+    "sha256": "358a58bf55e953952d14954bd16ac51df18f406d370ce6432f4fd5a0c3fb77bf"
+  },
+  {
+    "team": "D",
+    "version": "V002",
+    "role": "proposal",
+    "started": "2026-12-19T04:18:02.820911+00:00",
+    "ended": "2026-12-19T04:18:19.519522+00:00",
+    "model": "openai/gpt-5.4",
+    "input_hash": "5b3380332df9317185746e15468b82d0a6886376f7d7e22427e6f04373071c56",
+    "sha256": "becfeaf2743cf037c75b8d9e272815c4cef2bb78972b3e69857424cf7ea3dd2f"
+  },
+  {
+    "team": "C",
+    "version": "V002",
+    "role": "proposal",
+    "started": "2026-12-19T04:18:02.823215+00:00",
+    "ended": "2026-12-19T04:18:34.322462+00:00",
+    "model": "anthropic/claude-sonnet-4.6",
+    "input_hash": "a14ea468a94bd372143e314331b0918d9c18cbfe48e122d565661950fdbc788f",
+    "sha256": "1e9fe08d4118f3b84a053c70a0d2b381c5d35f01dccd816364d769c6cd93688e"
+  },
+  {
+    "team": "B",
+    "version": "V002",
+    "role": "proposal",
+    "started": "2026-12-19T04:18:02.828694+00:00",
+    "ended": "2026-12-19T04:18:19.643815+00:00",
+    "model": "openai/gpt-5.4",
+    "input_hash": "a4031cf64d1400fdbac3dffde1757f1c83e7a66cf573eb1445bb46548cf81d76",
+    "sha256": "dedade77b116148a7fe000cb5831b590464e84f64bfce9cf3bac5191be0d725e"
+  },
+  {
+    "team": "F",
+    "version": "V002",
+    "role": "proposal",
+    "started": "2026-12-19T04:18:37.215893+00:00",
+    "ended": "2026-12-19T04:18:56.308778+00:00",
+    "model": "openai/gpt-5.4",
+    "input_hash": "0b56c37dbe4a3e5f930581deb8664e891cf1ca1b5205d177ada88e9cc30e07e8",
+    "sha256": "1680bdb7816de884f65789127a25391befae7fac5f5213b4f4232d3506888429"
+  },
+  {
+    "team": "E",
+    "version": "V002",
+    "role": "proposal",
+    "started": "2026-12-19T04:18:37.217194+00:00",
+    "ended": "2026-12-19T04:19:05.301175+00:00",
+    "model": "anthropic/claude-sonnet-4.6",
+    "input_hash": "7f6285db07660435516e194d01b549a2c6248d07c302b5091cd8d4f8fd774df5",
+    "sha256": "8e46e058d67f4f1cded4fa0b8b7281677e814a2cc370eb703d8e369334a6d486"
+  },
+  {
+    "team": "G",
+    "version": "V002",
+    "role": "proposal",
+    "started": "2026-12-19T04:18:37.220066+00:00",
+    "ended": "2026-12-19T04:19:13.922770+00:00",
+    "model": "anthropic/claude-sonnet-4.6",
+    "input_hash": "ec58d7536f2803a5ccf35c36e4aa681c0c6b74ccf59ed279fbd0cf931bdd703a",
+    "sha256": "ea31dbcaffcfa482170ef3227aa111a0434589e65b87691f09a7d4775634f8ff"
+  },
+  {
+    "team": "F",
+    "version": "V002",
+    "role": "review",
+    "started": "2026-12-19T04:19:16.922553+00:00",
+    "ended": "2026-12-19T04:19:38.840164+00:00",
+    "model": "anthropic/claude-sonnet-4.6",
+    "input_hash": "8d4570a214c0aa6e0fc96169b4b95c2dc109c11f8f086392a8c1f90d45ffd873",
+    "sha256": "1a7febf0c1081a7d23bef6aa9f28997adc7680fbc3a70a525335c1b289e0e38e"
+  },
+  {
+    "team": "C",
+    "version": "V002",
+    "role": "review",
+    "started": "2026-12-19T04:19:16.924212+00:00",
+    "ended": "2026-12-19T04:19:31.061324+00:00",
+    "model": "openai/gpt-5.4",
+    "input_hash": "ec340b9b7e7e1b749d86f53436089cd96a15aeaaa6cfb58cac6f274d3b0b9a66",
+    "sha256": "477bf95898a2c904db0f7c4532bcd0caad290b5d5417565aa7e122dd3e7d5a6d"
+  },
+  {
+    "team": "E",
+    "version": "V002",
+    "role": "review",
+    "started": "2026-12-19T04:19:16.926470+00:00",
+    "ended": "2026-12-19T04:19:32.136921+00:00",
+    "model": "openai/gpt-5.4",
+    "input_hash": "cbae7d509f50cbbd637b60d7bba33e251a49784fa82846774d55582e39064a72",
+    "sha256": "4419fecc15133f211c081e1a77ab52e51f657a4968c80be90bd8d0859838bedb"
+  },
+  {
+    "team": "A",
+    "version": "V002",
+    "role": "review",
+    "started": "2026-12-19T04:19:16.932920+00:00",
+    "ended": "2026-12-19T04:19:29.858040+00:00",
+    "model": "openai/gpt-5.4",
+    "input_hash": "a09bea71c7c471e44dc9ccc208c3e461da236cd32a83c1abba34b2412390181f",
+    "sha256": "d030e5b2089f0378b5017759d4b451df5d118a979a4a592cb8c5824f26034b09"
+  },
+  {
+    "team": "B",
+    "version": "V002",
+    "role": "review",
+    "started": "2026-12-19T04:19:42.014546+00:00",
+    "ended": "2026-12-19T04:20:02.842918+00:00",
+    "model": "anthropic/claude-sonnet-4.6",
+    "input_hash": "ed18677950a279fcaed362fbe5e65c537e5823d53c4422961ea450d6bb234424",
+    "sha256": "ada644b0b77d37fef33c9c8af9772cba51d733216302fdd6fccbb1bef3468e7e"
+  },
+  {
+    "team": "D",
+    "version": "V002",
+    "role": "review",
+    "started": "2026-12-19T04:19:42.015982+00:00",
+    "ended": "2026-12-19T04:20:07.980799+00:00",
+    "model": "anthropic/claude-sonnet-4.6",
+    "input_hash": "7389b18915fda425f5c54fe2320f60e3f2445052f0411a6bcb6b5c451b6193a4",
+    "sha256": "7d2ea4fc5ae60cc26453348be3097fa097939f38020e754ededfa118b6d73ca6"
+  },
+  {
+    "team": "G",
+    "version": "V002",
+    "role": "review",
+    "started": "2026-12-19T04:19:42.018554+00:00",
+    "ended": "2026-12-19T04:19:56.023939+00:00",
+    "model": "openai/gpt-5.4",
+    "input_hash": "83471a2e51d59fcdeaac8505a58fae257a1562229469ad0390870445888f4dbc",
+    "sha256": "1ec3ef98f22bd03a06038d1fa9c6d0a0170c0e4fbb3d51afec9dd922388070b2"
+  },
+  {
+    "team": "H",
+    "version": "V002",
+    "role": "review",
+    "started": "2026-12-19T04:19:42.024792+00:00",
+    "ended": "2026-12-19T04:20:09.321188+00:00",
+    "model": "anthropic/claude-sonnet-4.6",
+    "input_hash": "d7cb632faeae2200682771fe964af77594db89d71ac59a0c87bce1d836e17a80",
+    "sha256": "d10a872b4ddf48df75805043f692f1dc74ea48b189a27d0515481d549924ace5"
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "title": "KCB-001/v1 External Ramp Road, 10 m Rise Screen",
+  "concept": "Single straight compacted-rubble ramp, south face, direct drag only, no multipliers, no water credit. Wet-sledge friction reduction uncredited and out of scope here.",
+  "T001_plan": "2500 kg sledge towed 500 m level by 56 pullers at 200 N each; available 11200 N versus required 4905 N at mu=0.2. Launch on supervisor call, stop with four wooden chock blocks, crew walks sledge back unloaded.",
+  "stages": [
+    {
+      "name": "Level approach to ramp foot",
+      "kind": "slide",
+      "run_m": 20,
+      "rise_m": 0,
+      "M": 1,
+      "eta": 1,
+      "mechanism": "Flat prepared limestone-chip surface, 1 repetition per block. At mu=0.2 F=4905 N, mu=0.3 F=7358 N, mu=0.1 F=2452 N; all under 12000 N cap."
+    },
+    {
+      "name": "Ramp ascent to 10 m working surface",
+      "kind": "slide",
+      "run_m": 200,
+      "rise_m": 10,
+      "M": 1,
+      "eta": 1,
+      "mechanism": "Compacted-rubble ramp grade 0.05, 1 repetition per block. At mu=0.2 F=6124 N; mu=0.3 F=8574 N; mu=0.1 F=3674 N. All pass 12000 N cap. Crest chock blocks arrest sledge on grade."
+    }
+  ],
+  "geometry": "Ramp crest width 4 m usable plus 0.5 m formed-rubble kerb each side giving 5 m total crest. Side slopes 1 vertical to 2 horizontal, compacted rubble. Base width at grade: 4 + 2*(10*2) = 44 m. Ramp core volume approximately 44*220*0.5*10 = 48400 m3 triangular prism estimate, rough order of magnitude. No turns. South-face interface trimmed per course rise.",
+  "workforce": "56 pullers; 2 rope handlers; 1 supervisor; 4 chock crew; 4 ramp maintenance and kerb workers; total 67 per shift.",
+  "materials": "Ramp core 48400 m3 desert rubble and aggregate, estimate only; limestone-chip running surface 220 m2 at 0.1 m depth; hemp rope 80 m; wooden sledge 1; chock blocks 6; wooden guide stakes 20; fastenings and tools omitted.",
+  "energy_reset": "Return trip unloaded sledge pulled down by small crew under chock control. No stored energy, no water, no descending counterweight.",
+  "handoff": "At crest sledge is chocked, block levered onto working surface by placement crew. Horizontal position free per T002 rules.",
+  "teardown": "Ramp rubble reused as pyramid infill or leveling fill per course; side slopes cut back as courses rise; stakes and timber recovered; no permanent external waste assumed.",
+  "whole_build": [
+    "Foundation to 30 m: bedrock leveled, low ramp extended incrementally, same direct-drag method, ramp volume grows to roughly 500000 m3 at this stage.",
+    "Exceptional 50 m granite delivery: Aswan blocks river-floated to Giza harbor, dragged to ramp foot, hauled up extended ramp; ramp by now dominates logistics and constrains placement operations on south face.",
+    "75 to 120 m: ramp length and mass become logistically prohibitive on this straight-ramp model; this design has no credible continuation and that failure is recorded here.",
+    "Summit and finish: not supported by this ramp family; a different unassessed method would be required; casing laid top-down during ramp removal."
+  ],
+  "prediction": "A straight south-face ramp of this geometry would leave a 44 m wide compacted-rubble deposit with consistent horizontal grain layering extending at least 200 m from the pyramid face.",
+  "falsifier": "Absence of any rubble deposit wider than 20 m and deeper than 2 m with horizontal compaction layers within 250 m of the south face contradicts this design.",
+  "uncertainty": "Ramp volume estimate uncertain by factor 2; mu dominates force uncertainty but all three test values pass; crest chock retention on 5 percent grade unanalyzed; whole-build continuity beyond 30 m not supported.",
+  "next_test": "Core sample the south-face rubble apron to test for horizontal compaction layering and grain-size consistency expected from built-up ramp fill versus natural deposit."
+}

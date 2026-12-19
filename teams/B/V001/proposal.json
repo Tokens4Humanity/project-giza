@@ -1,0 +1,68 @@
+{
+  "title": "Outer switchback sled route to 10 m working surface",
+  "concept": "Dry control candidate using an external earthen/stone switchback route hugging one face and one corner. Carrier is a timber sledge under a dressed stone block. T001 is a straight level haul on prepared track by direct drag only. T002 adds a short approach, two inclined slide legs, one flat corner turn landing with rope redirection, and a final flat delivery onto a 10 m working surface. No unsupported friction reduction credited. This is executable in principle but labor-heavy; likely slow. Uncertainty is high on practical track wear, rope life, and crowding at turns.",
+  "T001_plan": "Prepare a 500 m straight level haul road about 4 m wide with compacted earth and limestone fines. Load on timber sledge at rest, align with road axis, and use direct drag only: 25 pullers at 200 N each exceed idealized 4.9 kN sliding need at mu 0.2; use 30 pullers for launch and margin, with 6 handlers and 2 brakes using drag-poles. Constant-speed screen only. Stop by reducing pull and adding rear drag-poles/chocks. Return is empty-sledge drag by 8 pullers on same road. No optimization claimed.",
+  "stages": [
+    {
+      "name": "Approach from T001 road to ramp foot",
+      "kind": "slide",
+      "run_m": 20,
+      "rise_m": 0,
+      "M": 1,
+      "eta": 1,
+      "mechanism": "Direct drag on prepared level approach, same sledge and load; 30 pullers, 6 handlers, 2 chock crew."
+    },
+    {
+      "name": "Lower inclined haul",
+      "kind": "slide",
+      "run_m": 40,
+      "rise_m": 5,
+      "M": 1,
+      "eta": 1,
+      "mechanism": "Direct drag up 1:8 slope on compacted earthen ramp with stone-edged track; no multiplier; 45 pullers. Carrier unchanged."
+    },
+    {
+      "name": "Corner landing and 90 deg turn",
+      "kind": "slide",
+      "run_m": 12,
+      "rise_m": 0,
+      "M": 2,
+      "eta": 0.7,
+      "mechanism": "On 8 m by 8 m level landing at corner, re-rig with two anchored wooden posts and a capstan-like horizontal roller pair for controlled quarter-turn. One rope pulls, one checks swing. Repetition count 1. Same sledge. Includes survey clearance and chocking."
+    },
+    {
+      "name": "Upper inclined haul",
+      "kind": "slide",
+      "run_m": 40,
+      "rise_m": 5,
+      "M": 1,
+      "eta": 1,
+      "mechanism": "Direct drag up second 1:8 slope after reorientation; 45 pullers. Same carrier."
+    },
+    {
+      "name": "Final delivery on working surface",
+      "kind": "slide",
+      "run_m": 15,
+      "rise_m": 0,
+      "M": 1,
+      "eta": 1,
+      "mechanism": "Direct drag across level working surface to stable set-down point, then chock and unload. Same sledge."
+    }
+  ],
+  "geometry": "T002 total path 127 m, total rise 10 m, within 250 m and max slide grade 0.125. Route width 4 m on straights, 5 m on inclines, 8 m by 8 m landing at the single real turn, 6 m clear survey strip beside inner edge. Two ramps supported by compacted earth embankment retained with rough limestone sidewalls; outer toe widened to limit sloughing. Anchors are buried timber deadmen and paired wooden posts set behind the landing. Working surface receives a 6 m by 6 m stable arrival area.",
+  "workforce": "Pullers 45 on inclines, 30 on flats, never above 60. Non-pullers: 1 foreman, 2 surveyors, 6 track maintainers, 6 rope/rigging crew, 4 chock/brake crew, 4 landing turn crew, 8 water/food/logistics, 2 medics, 8 earthwork attendants kept nearby for repair. Peak present about 86 including pullers.",
+  "materials": "For T002 route only: earth fill about 900 m3 assuming two 40 m ramps average 5 m wide and 2.25 m mean fill thickness; rough limestone revetment about 180 m3 for sidewalls and landing edge; timber about 12 m3 for one sledge, rollers at landing, posts, deadmen, chocks; rope about 220 m total working length of plant fiber in multiple lines, nominally 40-60 mm equivalent; limestone fines/gravel surfacing about 120 m3. Omits camp, quarry extraction tools, and whole-monument route growth beyond this 10 m test.",
+  "energy_reset": "No descending counterweight or stored water used. Reset consists of repositioning ropes at landing, returning empty sledge by hand, regrading ruts, and replacing chocks. Mechanical assistance at the turn is only redirection/control; worker energy still supplies all useful work and losses.",
+  "handoff": "At T001 end, align the sledge onto the T002 approach using a broad nose transition and chocks. At the landing, unload no mass; only rotate the same loaded sledge 90 degrees, inspect lashings, and continue. At the top, set the sledge on level ground, chock, then transfer block by short pry-and-pack onto bedding if needed; that final placement is not credited as extra lift.",
+  "teardown": "After the 10 m test, remove ropes and timber, salvage posts and deadmen, cut back unstable fill noses, and leave one ramp segment for trace study. Stone edging can remain or be robbed into later works.",
+  "whole_build": [
+    "Base to 30 m: enlarge this external switchback around two faces with repeated landings and short direct drags.",
+    "Exceptional 50 m granite delivery and placement: conservative dry control is smaller increments and larger crews on the same route; unsupported special placement effects uncredited.",
+    "75-120 m: route narrows and steepens only if additional verified mechanics appear; otherwise productivity likely collapses.",
+    "Summit and finish: final cap and casing by short upper terraces, heavy re-rigging, and extensive hand placement."
+  ],
+  "prediction": "If this method was used even briefly, a test build should leave asymmetric compacted ramp toes, corner landing wear with concentrated post-socket or deadman disturbance, and heavier rut maintenance near the single turn than on equal-length straights.",
+  "falsifier": "For T002 at mu 0.3, if sustained direct drag on the 1:8 ramps requires more than 60 pullers in repeated trials, or if the 8 m by 8 m landing cannot complete a controlled 90 degree turn without derailment in 3 consecutive attempts, reject this candidate.",
+  "uncertainty": "High. The screen gives idealized force only. Real launch peaks, rutting, rope creep, weather, crowd interference, anchor pullout, and edge collapse may dominate. The turn mechanism is conservative but may be too slow. Archaeological compatibility is not established.",
+  "next_test": "Build a full-scale 10 m rise mockup with the stated geometry, one 2500 kg total load on a timber sledge, and measure pull force, cycle time, rut depth, anchor movement, and turn reliability at mu targets 0.1, 0.2, 0.3."
+}

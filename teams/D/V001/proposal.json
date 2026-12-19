@@ -1,0 +1,41 @@
+{
+  "title": "Stepped lever-jack raise to 10 m working surface",
+  "concept": "Dry control candidate: after a 500 m level haul, move onto a prepared stone-and-timber approach, then use repeated short lever-jack lifts with chocks on a stepped support bank to gain 10 m. This avoids a long 10 m ramp under the 250 m path cap. Carrier starts as a wooden sledge for T001 and approach, then transfers onto a timber lifting cradle with crossbars for lever purchase and anti-slip catches. Speculative element is large repeated wooden lever-jacking under heavy cyclic load; unsupported effects such as lubrication beyond stated mu are not credited.",
+  "T001_plan": "Reference control only: one sledge carrying 2500 kg total on prepared level track for 500 m, direct drag, constant speed. Pull team 25 gives 5000 N available versus screen force about 4905 N at mu 0.2, so feasible but near limit. Launch by gradual rope take-up with 2 foremen coordinating; stop by reverse bracing with 6 handlers on tail ropes and timber wheel-chocks beside track. Return is empty sledge drag by 8 pullers on same route. No optimization claimed for this leg.",
+  "stages": [
+    {
+      "name": "Approach drag to lifting bank",
+      "kind": "slide",
+      "run_m": 40,
+      "rise_m": 2,
+      "M": 1,
+      "eta": 1,
+      "mechanism": "Direct drag on wooden sledge over prepared 1:20 approach and level sections included in run; repetition count 1; pullers on two ropes, side handlers control yaw."
+    },
+    {
+      "name": "Stepped lever-jack ascent",
+      "kind": "lift",
+      "run_m": 12,
+      "rise_m": 8,
+      "M": 4,
+      "eta": 0.6,
+      "mechanism": "Carrier changed from sledge to timber cradle at 2 m bench. Twenty repeated lifts of 0.4 m each using two opposed first-class wooden levers. Each lever about 5 m long, short arm 1 m under cradle shoe, long arm 4 m for pull line; paired operation gives nominal force multiplier 4. Stroke per cycle about 0.5 m at lever tip yielding 0.125 m cradle rise per bite; four bites per 0.4 m step. After each bite, hardwood catches and stacked cribbing hold load, levers reset unloaded. Horizontal run counts bench shuffles and cradle indexing totaling about 12 m across all repetitions."
+    }
+  ],
+  "geometry": "Route after T001: straight 40 m approach on compacted limestone chips, width 4 m, rising 2 m; then a stepped lifting bank beside the pyramid face. Working lane width 5 m to allow side crews. No turns required. Support: stone retaining cheeks flanking the bank, timber sleepers under all contact lines, crib towers under cradle during jack cycles, deadman anchors buried upslope for hauling lever tails where needed. Stable point is a 10 m bench tied into the first courses.",
+  "workforce": "57 total: 40 pullers or lever-line operators active in any one bite, 6 crib/chock handlers, 4 rope handlers, 2 carpenters, 2 stone-track maintainers, 1 banksman, 1 safety caller, 1 water/logistics runner. This stays within 60 simultaneous pullers; non-pullers counted separately.",
+  "materials": "Approximate temporary works for one active lane: timber 18 m3 total basis: 2 long levers, cradle, 40 sleepers, crib members, chocks, guard posts; rope 350 m total of mixed diameters basis: two main pull lines, tail lines, lashings; stone and earth fill about 220 m3 for 40 m approach plus retaining cheeks; limestone chip surfacing about 35 m3. Omissions flagged: exact timber species strengths, joinery details, wear rates, anchor burial dimensions, weather allowances.",
+  "energy_reset": "Screen useful work for T002 at mu 0.2: approach slide W about 39.2 kJ plus vertical rise W about 196.2 kJ. With eta 0.6 on lift stage, minimum worker work for the lift portion is about 327 kJ; total human work for T002 about 366 kJ plus losses from handling and pauses. Reset energy is mainly lever repositioning and empty rope hauling; catches carry the load between bites so no descending counterweight or stored-water recharge is used.",
+  "handoff": "At the 2 m bench, sledge is braced, stone load and carrier are strapped into a timber cradle with underside shoes and side cheeks. At 10 m bench, cradle is lowered onto sleepers, then either transferred back to a sledge for onward horizontal movement or directly set for the next build operation. All carrier changes are explicit; no unsupported friction reduction credited.",
+  "teardown": "Approach can be regraded into lower course fill. Timber levers, cradle, cribbing and ropes are reusable on the next lane or higher bank. Retaining cheeks may remain as part of a broader terrace if adopted, otherwise dismantled. Anchor pits backfilled.",
+  "whole_build": [
+    "Foundations to 30 m: broad external haul roads and short stepped banks feeding many faces.",
+    "Exceptional 50 m granite delivery and placement: conservative dry control is repeated terrace handoff with local lever-jacks; any internal-channel theory left uncredited.",
+    "75–120 m: reduce lane count, increase reliance on small terraces, cradles, cribbing, and direct setting close to edges.",
+    "Summit and finish: narrow summit platform, short lever placements for capstone and casing completion, then remove temporary terraces top-down."
+  ],
+  "prediction": "If this method family were used at scale, one would expect localized concentrations of crushed limestone chip surfacing, repetitive crib-socket damage patterns, and anchor-pit disturbances aligned with short steep approach lanes rather than one dominant long 10 m ramp.",
+  "falsifier": "For T002 gate: if a full-scale dry trial with 2500 kg total load requires more than 60 pullers at any bite, or if timber/crib deformation causes more than 0.05 m uncontrolled settlement per 0.4 m step, reject this candidate.",
+  "uncertainty": "Moderate to high. Screen mechanics pass for force using M=4 and eta=0.6, but durability, stability, cycle time, anchor reliability, and safe repeated transfer between sledge and cradle are uncertain. The near-vertical portion is honestly treated as lift, not disguised slide. This is a plausible executable candidate, not a historical claim.",
+  "next_test": "Build one 2 m rise prototype lane with the stated cradle, levers, catches and cribbing; run at mu 0.1, 0.2, 0.3 and measure operator count, cycle time, settlement, rope loads, and transfer losses before scaling to 10 m."
+}

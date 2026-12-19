@@ -1,0 +1,199 @@
+[
+  {
+    "id": "EXP-001",
+    "name": "Ideal lift",
+    "teams": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H"
+    ],
+    "source": "https://github.com/igmarinelli/project-giza/blob/main/docs/04-lift.md",
+    "purpose": "Energy reference"
+  },
+  {
+    "id": "EXP-002",
+    "name": "Sliding haul",
+    "teams": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H"
+    ],
+    "source": "https://github.com/igmarinelli/project-giza/blob/main/docs/05-haul.md",
+    "purpose": "Force and work screen"
+  },
+  {
+    "id": "EXP-003A",
+    "name": "Hill volume",
+    "teams": [
+      "A",
+      "C",
+      "G",
+      "H"
+    ],
+    "source": "https://github.com/igmarinelli/project-giza/blob/main/docs/11-bedrock.md",
+    "purpose": "Bounds, not a terrain survey"
+  },
+  {
+    "id": "EXP-003B",
+    "name": "Synthetic density",
+    "teams": [
+      "B",
+      "C",
+      "G",
+      "H"
+    ],
+    "source": "https://github.com/igmarinelli/project-giza/blob/main/docs/13-synthetic.md",
+    "purpose": "Visibility of hidden fabric"
+  },
+  {
+    "id": "EXP-003C",
+    "name": "Bedrock grid / CAM-002",
+    "teams": [
+      "A",
+      "C",
+      "G",
+      "H"
+    ],
+    "source": "https://github.com/igmarinelli/project-giza/blob/main/docs/15-twin.md",
+    "purpose": "Sensitivity to exposure coordinates"
+  },
+  {
+    "id": "EXP-004A",
+    "name": "Granite beams / CAM-003",
+    "teams": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H"
+    ],
+    "source": "https://github.com/igmarinelli/project-giza/blob/main/docs/16-beams.md",
+    "purpose": "Heavy-load stress cases"
+  },
+  {
+    "id": "EXP-005",
+    "name": "Shaft registration",
+    "teams": [
+      "B",
+      "C",
+      "D",
+      "E",
+      "G",
+      "H"
+    ],
+    "source": "https://github.com/igmarinelli/project-giza/blob/main/docs/21-shaft-blocks.md",
+    "purpose": "Course alignment"
+  },
+  {
+    "id": "EXP-005B",
+    "name": "Four shaft profiles",
+    "teams": [
+      "B",
+      "C",
+      "D",
+      "E",
+      "G",
+      "H"
+    ],
+    "source": "https://github.com/igmarinelli/project-giza/blob/main/docs/22-shaft-installation.md",
+    "purpose": "Projected spans"
+  },
+  {
+    "id": "EXP-005C",
+    "name": "Conduit solids",
+    "teams": [
+      "B",
+      "C",
+      "D",
+      "E",
+      "G",
+      "H"
+    ],
+    "source": "https://github.com/igmarinelli/project-giza/blob/main/docs/22-shaft-installation.md",
+    "purpose": "Component geometry"
+  },
+  {
+    "id": "EXP-005D",
+    "name": "Installation order",
+    "teams": [
+      "B",
+      "C",
+      "D",
+      "E",
+      "G",
+      "H"
+    ],
+    "source": "https://github.com/igmarinelli/project-giza/blob/main/docs/22-shaft-installation.md",
+    "purpose": "Clearance exclusions"
+  },
+  {
+    "id": "EXP-005E",
+    "name": "Restraint",
+    "teams": [
+      "B",
+      "C",
+      "D",
+      "E",
+      "G",
+      "H"
+    ],
+    "source": "https://github.com/igmarinelli/project-giza/blob/main/docs/22-shaft-installation.md",
+    "purpose": "Force checks"
+  },
+  {
+    "id": "EXP-006",
+    "name": "Closure evidence triage",
+    "teams": [
+      "C",
+      "E",
+      "F",
+      "G",
+      "H"
+    ],
+    "source": "https://github.com/igmarinelli/project-giza/blob/main/docs/20-shafts.md",
+    "purpose": "Evidence only; no functional conclusion"
+  },
+  {
+    "id": "DT-001",
+    "name": "Chamber survey",
+    "teams": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H"
+    ],
+    "source": "https://github.com/igmarinelli/project-giza/blob/main/docs/18-walls.md",
+    "purpose": "Geometry qualification pending"
+  },
+  {
+    "id": "DT-002",
+    "name": "Replay and assembly",
+    "teams": [
+      "B",
+      "C",
+      "D",
+      "E",
+      "G",
+      "H"
+    ],
+    "source": "https://github.com/igmarinelli/project-giza/blob/main/docs/22-shaft-installation.md",
+    "purpose": "Preview, not chronology"
+  }
+]

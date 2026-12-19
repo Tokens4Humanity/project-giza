@@ -1,0 +1,1 @@
+Combine at least two different methods within the first ten meters and plan transitions as working faces shrink. Budget for handoffs, duplicate equipment and conversion delays. Do not assume that every method can use the same access corridor.

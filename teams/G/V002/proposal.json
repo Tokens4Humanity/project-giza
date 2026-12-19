@@ -1,0 +1,50 @@
+{
+  "title": "KCB-001/v1 Ramp Slide then Lever Lift, 10 m Rise",
+  "concept": "T002 uses two distinct methods: compacted-rubble ramp slide (0-6 m rise, direct drag) then timber lever-and-crib vertical lift (6-10 m rise, repeated short strokes). Separate approach corridors; explicit handoff at ramp crown. Fixed pulley alone rejected per revision; lever provides genuine force multiplication with finite stroke.",
+  "T001_plan": "60 pullers available; F=mg*mu=2500*9.81*0.2=4905 N; 25 pullers at 200 N=5000 N, barely sufficient. Launch by lever-pry to break static friction. Stop by gradual release. Return empty sled with 10 brake-rope handlers. T001 force was misstated in prior draft; corrected here.",
+  "stages": [
+    {
+      "name": "Ramp slide 0 to 6 m rise",
+      "kind": "slide",
+      "run_m": 180,
+      "rise_m": 6,
+      "M": 1,
+      "eta": 1.0,
+      "mechanism": "Single straight compacted-rubble ramp, grade 0.033, wetted limestone-chip surface mu=0.2. F=24525*(0.2*180+6)/180.10=5719 N; 29 pullers required at mu=0.2 (mu=0.1: 3264 N 17 pullers; mu=0.3: 8174 N 41 pullers). Direct drag, no multiplier. Sled transferred from T001 track to ramp foot by lever-pry, 1 repetition."
+    },
+    {
+      "name": "Handoff at ramp crown to lever platform",
+      "kind": "slide",
+      "run_m": 5,
+      "rise_m": 0,
+      "M": 1,
+      "eta": 1.0,
+      "mechanism": "Level timber-decked transfer pad at ramp crown elevation 6 m, founded on compacted rubble fill with cross-timber grillage. Sled pushed laterally 5 m on greased timber rails by 8 handlers. No gravity assist; F=mg*mu=4905 N; 25 pullers. Sling attachment occurs here before lift. Estimated delay 10 min per block."
+    },
+    {
+      "name": "Lever-and-crib lift 6 to 10 m rise",
+      "kind": "lift",
+      "run_m": 0,
+      "rise_m": 4,
+      "M": 4,
+      "eta": 0.75,
+      "mechanism": "Timber lever 4 m long, fulcrum at 1 m from load end giving mechanical advantage M=4 (lever arm ratio 3:1 confirmed geometry; eta=0.75 for rope-and-sling losses). Required input force=24525/(4*0.75)=8175 N; 41 pullers at mu=0.2. Stroke per cycle 0.2 m rise; crib timbers inserted after each stroke; 20 cycles to complete 4 m. Reset: 6 crib crew reposition timbers and re-tension sling, 30 s per cycle. Anchor: buried timber grillage deadman 1 m x 2 m x 0.3 m at platform level, pullout capacity unverified, flagged speculative."
+    }
+  ],
+  "geometry": "Ramp width 4 m; transfer pad 4 m x 5 m timber grillage at crown; lift platform 3 m square adjacent; total horizontal path T002: 180+5+0=185 m, within 250 m limit. Ramp and lift share base corridor; lateral offset 5 m at crown only.",
+  "workforce": "29 pullers ramp, 41 pullers lift, 8 transfer handlers, 6 crib crew, 4 lever operators, 2 water carriers, 2 supervisors; puller counts are maximums not simultaneous totals.",
+  "materials": "Ramp fill ~1700 m3 compacted rubble (geometric estimate, not measured); transfer pad 20 timber planks 3 m x 0.2 m; lever beam 1 unit 4 m x 0.25 m; crib timbers 60 units 0.5 m x 0.1 m; rope 40 m heavy papyrus 50 mm flagged unverified strength; water ~200 L per cycle; deadman grillage 4 timbers 2 m flagged speculative.",
+  "energy_reset": "Lever reset is manual reposition by 4 operators between strokes; crib insertion by 6 crew; no stored water or counterweight; sled returns empty on ramp under gravity with brake-rope team.",
+  "handoff": "At ramp crown sled halts on grillage pad, 8 handlers push sled 5 m laterally on greased rails, slings attached, lever crew takes tension; 10 min estimated delay per block; duplicate slings staged to avoid re-rigging delay.",
+  "teardown": "Ramp rubble reused as fill for next course; lever beam and crib timbers stockpiled; grillage pad partially retained as staging for next lift increment.",
+  "whole_build": [
+    "Foundation to 30 m: bedrock leveled, core masonry placed via short low-angle ramps on multiple faces with direct-drag sleds; lever-crib lifts used at each course step.",
+    "Exceptional 50 m granite delivery: beams rafted from Aswan, dragged from river landing on sledges, raised by extended rubble ramps and repeated lever-crib lifts at reduced daily throughput.",
+    "75 to 120 m: surviving single-access ramp forces increasing grade and reduced block rate; lever-crib lifts dominate; workforce density limits placement; throughput drops significantly.",
+    "Summit and finish: casing stones placed top-down during ramp removal; capstone raised by final lever rig; ramp demolished and debris used for site leveling and causeways."
+  ],
+  "prediction": "Repeated lever-and-crib placement should leave systematic timber-compression imprints and grillage slot patterns at consistent 0.2 m intervals on any preserved platform surface near the 6 m elevation band.",
+  "falsifier": "If no lateral transfer pad debris or grillage timber remains are found at any ramp-crown elevation in excavated ramp remnants, the dual-corridor handoff model is falsified.",
+  "uncertainty": "mu range 0.1-0.3 changes ramp pullers from 17 to 41; lever M=4 assumes rigid beam and clean fulcrum, eta=0.75 is a correction not a measurement; deadman pullout capacity unverified; rope strength unverified; ramp volume is geometric only.",
+  "next_test": "Build 1:5 scale ramp-to-lever-crib rig and measure actual stroke count, transfer time, and anchor movement at mu=0.1, 0.2, 0.3 against these predictions."
+}

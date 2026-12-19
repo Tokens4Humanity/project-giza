@@ -1,0 +1,41 @@
+{
+  "title": "KCB-001/v1 Khufu 10 m Rise: Counterload Peak-Shave Study",
+  "concept": "Straight rubble ramp, grade 0.167, direct dry drag; a parallel descending counterload on a separate rope-and-pulley path is quantified for peak-force shaving but rejected as non-creditable after reset accounting; conservative M=eta=1 dry slide is the sole credited result.",
+  "T001_plan": "60 pullers haul 2500 kg sledge 500 m level at constant speed; 4-person brake team chocks on stop; 8-person crew returns empty sledge; no mechanical advantage claimed.",
+  "stages": [
+    {
+      "name": "Level approach to ramp foot",
+      "kind": "slide",
+      "run_m": 10,
+      "rise_m": 0,
+      "M": 1,
+      "eta": 1,
+      "mechanism": "Direct drag on prepared limestone-chip surface; mu=0.2; F=2500*9.81*0.2=4905 N; 25 pullers; 1 repetition; carrier is loaded sledge from T001."
+    },
+    {
+      "name": "Ramp ascent to 10 m working surface",
+      "kind": "slide",
+      "run_m": 60,
+      "rise_m": 10,
+      "M": 1,
+      "eta": 1,
+      "mechanism": "Direct drag; grade=0.167 within 0.2 limit; F=2500*9.81*(0.2*60+10)/60.83=8870 N; 45 pullers; counterload assist evaluated in energy_reset and rejected; 1 repetition; same sledge carrier throughout."
+    }
+  ],
+  "geometry": "Ramp 4 m wide, single straight alignment, no turns, compacted rubble core, limestone-chip running surface, total horizontal path 70 m within 250 m limit; top of ramp abuts pyramid face with 2 m flat offload pad; puller standing area on ramp flanks; chock crew operates on pad.",
+  "workforce": "45 pullers peak; 8 side-guides; 4 brake/chock handlers; 1 foreman; 2 rope inspectors; total non-pullers 15.",
+  "materials": "Ramp rubble: 1200 m3 estimated from trapezoidal section 4 m wide, 10 m tall, 60 m long, flagged rough order-of-magnitude; palm-fibre rope 80 m; sledge from T001; no additional consumables credited.",
+  "energy_reset": "Counterload study: a 1500 kg stone block descends 10 m on a parallel 62 m inclined timber track at the same grade, connected via rope over a wooden roller at ramp head. Peak-shave force reduction: counterload component along ramp = 1500*9.81*sin(arctan(10/60))=2384 N, reducing required pullers from 45 to 33. Reset cost: returning the 1500 kg block to top of its track requires 2384 N over 60 m horizontal path = 143040 J net work paid by a separate gang of 12 pullers per cycle, plus turn friction losses at roller estimated 15 percent, raising reset cost to 164496 J. Net cycle energy is non-negative but reset gang competes with main gang for rope and path space within the 250 m limit. No stored water, no expendable mass. Verdict: counterload shaves peak force credibly but provides no free energy; total workforce and cycle time increase; rejected as non-creditable improvement under dry screen. Dry direct-drag reference stands.",
+  "handoff": "Sledge rests stable on 2 m flat offload pad at 10 m elevation; chocks placed fore and aft; T002 endpoint is horizontally free; ready for next cycle.",
+  "teardown": "Ramp rubble stockpiled for reuse at higher tiers; chips swept and reused; ropes coiled and inspected.",
+  "whole_build": [
+    "Foundation to 30 m: level bedrock platform, horizontal courses, short ramp embankments rebuilt each tier, ramp volume grows quadratically with height.",
+    "Exceptional 50 m granite delivery: Aswan quarry, Nile raft to Giza canal, sledge offload, extended ramp haul; no flotation multiplier credited without separate hydraulic audit.",
+    "75 to 120 m: ramp length exceeds site boundary if straight; spiral or zigzag embankment required, increasing path length and logistics complexity; rate slows.",
+    "Summit and finish: crib-stack or minimal final ramp for capstone; casing dressed descending; ramp demolished tier by tier and rubble redeployed."
+  ],
+  "prediction": "A straight ramp of this geometry leaves a rubble deposit roughly 60 m long, 4 m wide, 10 m tall abutting one pyramid face, volume approximately 1200 m3, detectable by ground-penetrating radar as a linear anomaly.",
+  "falsifier": "If ground-penetrating radar finds no linear rubble anomaly exceeding 800 m3 within 80 m of any pyramid face, this ramp geometry is falsified for lower-course construction.",
+  "uncertainty": "mu spans 0.1 to 0.3; at mu=0.1 ramp-ascent F=6450 N (33 pullers); at mu=0.3 F=11290 N (58 pullers); all pass force cap; ramp volume uncertain by factor 2; counterload roller friction estimated not measured.",
+  "next_test": "Instrument a scale sledge on a prepared rubble incline to measure mu under dry conditions and bound friction uncertainty before counterload integration is reconsidered."
+}

@@ -1,0 +1,254 @@
+[
+  {
+    "mu": 0.1,
+    "assist": false,
+    "status": "in range",
+    "issues": [],
+    "peak": 33,
+    "run": 70,
+    "rise": 10,
+    "work_J": 416925.0,
+    "direct": 33,
+    "assisted": [],
+    "events": [
+      {
+        "id": 1,
+        "name": "Level approach to ramp foot",
+        "kind": "slide",
+        "x0": 0,
+        "z0": 0,
+        "x1": 10,
+        "z1": 0,
+        "path_m": 10.0,
+        "pull_N": 2452.5,
+        "crew": 13,
+        "input_J": 24525.0,
+        "ideal_input_travel_m": 10.0
+      },
+      {
+        "id": 2,
+        "name": "Ramp ascent to 10 m working surface",
+        "kind": "slide",
+        "x0": 10,
+        "z0": 0,
+        "x1": 70,
+        "z1": 10,
+        "path_m": 60.8276253029822,
+        "pull_N": 6451.01626186222,
+        "crew": 33,
+        "input_J": 392400.0,
+        "ideal_input_travel_m": 60.8276253029822
+      }
+    ]
+  },
+  {
+    "mu": 0.1,
+    "assist": true,
+    "status": "in range",
+    "issues": [],
+    "peak": 33,
+    "run": 70,
+    "rise": 10,
+    "work_J": 416925.0,
+    "direct": 33,
+    "assisted": [],
+    "events": [
+      {
+        "id": 1,
+        "name": "Level approach to ramp foot",
+        "kind": "slide",
+        "x0": 0,
+        "z0": 0,
+        "x1": 10,
+        "z1": 0,
+        "path_m": 10.0,
+        "pull_N": 2452.5,
+        "crew": 13,
+        "input_J": 24525.0,
+        "ideal_input_travel_m": 10.0
+      },
+      {
+        "id": 2,
+        "name": "Ramp ascent to 10 m working surface",
+        "kind": "slide",
+        "x0": 10,
+        "z0": 0,
+        "x1": 70,
+        "z1": 10,
+        "path_m": 60.8276253029822,
+        "pull_N": 6451.01626186222,
+        "crew": 33,
+        "input_J": 392400.0,
+        "ideal_input_travel_m": 60.8276253029822
+      }
+    ]
+  },
+  {
+    "mu": 0.2,
+    "assist": false,
+    "status": "in range",
+    "issues": [],
+    "peak": 45,
+    "run": 70,
+    "rise": 10,
+    "work_J": 588600.0,
+    "direct": 45,
+    "assisted": [],
+    "events": [
+      {
+        "id": 1,
+        "name": "Level approach to ramp foot",
+        "kind": "slide",
+        "x0": 0,
+        "z0": 0,
+        "x1": 10,
+        "z1": 0,
+        "path_m": 10.0,
+        "pull_N": 4905.0,
+        "crew": 25,
+        "input_J": 49050.0,
+        "ideal_input_travel_m": 10.0
+      },
+      {
+        "id": 2,
+        "name": "Ramp ascent to 10 m working surface",
+        "kind": "slide",
+        "x0": 10,
+        "z0": 0,
+        "x1": 70,
+        "z1": 10,
+        "path_m": 60.8276253029822,
+        "pull_N": 8870.147360060551,
+        "crew": 45,
+        "input_J": 539550.0,
+        "ideal_input_travel_m": 60.8276253029822
+      }
+    ]
+  },
+  {
+    "mu": 0.2,
+    "assist": true,
+    "status": "in range",
+    "issues": [],
+    "peak": 45,
+    "run": 70,
+    "rise": 10,
+    "work_J": 588600.0,
+    "direct": 45,
+    "assisted": [],
+    "events": [
+      {
+        "id": 1,
+        "name": "Level approach to ramp foot",
+        "kind": "slide",
+        "x0": 0,
+        "z0": 0,
+        "x1": 10,
+        "z1": 0,
+        "path_m": 10.0,
+        "pull_N": 4905.0,
+        "crew": 25,
+        "input_J": 49050.0,
+        "ideal_input_travel_m": 10.0
+      },
+      {
+        "id": 2,
+        "name": "Ramp ascent to 10 m working surface",
+        "kind": "slide",
+        "x0": 10,
+        "z0": 0,
+        "x1": 70,
+        "z1": 10,
+        "path_m": 60.8276253029822,
+        "pull_N": 8870.147360060551,
+        "crew": 45,
+        "input_J": 539550.0,
+        "ideal_input_travel_m": 60.8276253029822
+      }
+    ]
+  },
+  {
+    "mu": 0.3,
+    "assist": false,
+    "status": "in range",
+    "issues": [],
+    "peak": 57,
+    "run": 70,
+    "rise": 10,
+    "work_J": 760275.0,
+    "direct": 57,
+    "assisted": [],
+    "events": [
+      {
+        "id": 1,
+        "name": "Level approach to ramp foot",
+        "kind": "slide",
+        "x0": 0,
+        "z0": 0,
+        "x1": 10,
+        "z1": 0,
+        "path_m": 10.0,
+        "pull_N": 7357.5,
+        "crew": 37,
+        "input_J": 73575.0,
+        "ideal_input_travel_m": 10.0
+      },
+      {
+        "id": 2,
+        "name": "Ramp ascent to 10 m working surface",
+        "kind": "slide",
+        "x0": 10,
+        "z0": 0,
+        "x1": 70,
+        "z1": 10,
+        "path_m": 60.8276253029822,
+        "pull_N": 11289.278458258885,
+        "crew": 57,
+        "input_J": 686700.0,
+        "ideal_input_travel_m": 60.8276253029822
+      }
+    ]
+  },
+  {
+    "mu": 0.3,
+    "assist": true,
+    "status": "in range",
+    "issues": [],
+    "peak": 57,
+    "run": 70,
+    "rise": 10,
+    "work_J": 760275.0,
+    "direct": 57,
+    "assisted": [],
+    "events": [
+      {
+        "id": 1,
+        "name": "Level approach to ramp foot",
+        "kind": "slide",
+        "x0": 0,
+        "z0": 0,
+        "x1": 10,
+        "z1": 0,
+        "path_m": 10.0,
+        "pull_N": 7357.5,
+        "crew": 37,
+        "input_J": 73575.0,
+        "ideal_input_travel_m": 10.0
+      },
+      {
+        "id": 2,
+        "name": "Ramp ascent to 10 m working surface",
+        "kind": "slide",
+        "x0": 10,
+        "z0": 0,
+        "x1": 70,
+        "z1": 10,
+        "path_m": 60.8276253029822,
+        "pull_N": 11289.278458258885,
+        "crew": 57,
+        "input_J": 686700.0,
+        "ideal_input_travel_m": 60.8276253029822
+      }
+    ]
+  }
+]

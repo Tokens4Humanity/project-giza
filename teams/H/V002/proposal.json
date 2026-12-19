@@ -1,0 +1,41 @@
+{
+  "title": "Direct drag on straight dry ramp control",
+  "concept": "Conservative executable control: no credited force multiplier in T002. Keep the same wooden sledge from T001, use a straight compacted earth-and-rubble ramp at 1:8 grade to reach 10 m. This explores a trade-off often skipped: longer but gentler path can pass the 60-puller cap at mu 0.2 without any purchase, while admitting failure at mu 0.3. Unsupported effects such as wetting, rollers, counterweights, or hidden capstan gain are omitted and uncredited.",
+  "T001_plan": "Reference only, unoptimized: pry block onto timber sledge, drag 500 m on prepared level haul lane by 60 pullers on two ropes at constant speed, stop by stern rope around a deadman plus chocks, then return ropes and small crew with empty sledge. Launch and stop are by levers, packing and chocks only.",
+  "stages": [
+    {
+      "name": "Apron approach and alignment",
+      "kind": "slide",
+      "run_m": 20,
+      "rise_m": 0,
+      "M": 1,
+      "eta": 1,
+      "mechanism": "Direct sled drag from T001 endpoint onto a widened toe apron; same carrier; final alignment onto ramp centerline; one pull."
+    },
+    {
+      "name": "Straight ramp ascent to 10 m pad",
+      "kind": "slide",
+      "run_m": 80,
+      "rise_m": 10,
+      "M": 1,
+      "eta": 0.75,
+      "mechanism": "Direct uphill drag on wooden sledge over compacted dry ramp with timber wear strips and chock-hold between short advances; no capstan or tackle credit; repetition count about 40 advances of 2 m, with chocks reset each time; carrier unchanged."
+    }
+  ],
+  "geometry": "Path length in T002 is 100 m horizontal total. Ramp run 80 m, rise 10 m, grade 0.125. Clear width 5 m, toe apron 10 m by 12 m, top pad 8 m by 8 m, no turns. Support is compacted earth core with rubble crust, side berms, and one buried stern-post anchor for braking only.",
+  "workforce": "T002 active crew: 53 pullers at mu 0.2 case, 4 chock and lever attendants, 2 rope tenders, 2 ramp maintainers, 1 caller, 2 safety watchers; 64 total people but only 53 simultaneous pullers. At mu 0.3 this method needs about 69 pullers and fails the cap.",
+  "materials": "Ramp fill about 1200 m3 by triangular prism estimate 0.5x80x10x3 m average structural width; plus local widening and pad gives about 1400 m3 total. Timber: sledge and strips about 3 m3. Rope about 120 m working length. Omits exact rope diameter, timber species, soil compaction and wear replacement.",
+  "energy_reset": "T002 useful work is 637650 J at mu 0.2 and 833850 J at mu 0.3. With eta 0.75, minimum worker work is about 850200 J and 1111800 J. Chock resets and crew walking are included only qualitatively; no stored-energy reset is claimed.",
+  "handoff": "After T001 the block stays on the same sledge. At the toe, align to ramp, attach main haul and stern safety rope, advance in short pulls with chock holds, then stop on sleepers on the 10 m pad with ropes slack and removable.",
+  "teardown": "Ramp can be reused upward or robbed back into other fills. Sledge, ropes and braking post are recoverable. No descending mass, stored water, or expendable energy source creates replenishment debt.",
+  "whole_build": [
+    "0-30 m: broad straight ramps and direct drag",
+    "50 m granite: same method but slower, larger crews, special ramps",
+    "75-120 m: perched short ramps, smaller stones, more relay handling",
+    "Summit/finish: cribbing, tiny pads, final dressing after ramp removal"
+  ],
+  "prediction": "If used repeatedly, this should leave a narrow straight zone of exceptional compaction and chock-seat wear concentrated on one axis at ramp toes and heads, rather than broad fan-shaped scuffing.",
+  "falsifier": "If measured effective mu on the dry route exceeds 0.24, ascent input exceeds 12000 N and needs more than 60 pullers at eta 0.75; or if the ramp deforms enough to increase grade above 0.14, reject this control.",
+  "uncertainty": "Moderate. The T002 control passes at mu 0.1 and 0.2, fails at mu 0.3, and may be too slow or maintenance-heavy for whole-build use. Temporary works quantity is rough.",
+  "next_test": "Run a dry half-scale trial: 1250 kg on 40 m run and 5 m rise, same grade and sledge style. Measure actual mu, average pull force, crew cadence, chock delay and ramp rutting. If scaled mu stays at or below 0.2, retain as baseline; otherwise discard."
+}

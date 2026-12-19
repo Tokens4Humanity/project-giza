@@ -1,0 +1,59 @@
+{
+  "title": "Outer switchback sled route to 10 m",
+  "concept": "Conservative dry control: a loaded timber sledge on prepared earthen-and-stone ramps outside one face, with one real 90 degree corner landing. No unsupported friction reduction or force multiplier credited. This is executable in principle and screen-checkable, but likely slow and may fail at high friction.",
+  "T001_plan": "Use a straight 500 m level haul road about 4 m wide, compacted earth with limestone fines. Load starts at rest on the same sledge used for T002. Direct drag only, M=1 eta=1. At mu 0.2, level force is 4905 N, so 30 pullers give margin over the 25 ideal minimum; use 30 pullers, 6 handlers, 2 brake/chock crew. Stop by easing pull and chocking. Return empty sledge by 8 pullers. No optimization claimed.",
+  "stages": [
+    {
+      "name": "Approach to ramp foot",
+      "kind": "slide",
+      "run_m": 18,
+      "rise_m": 0,
+      "M": 1,
+      "eta": 1,
+      "mechanism": "Direct drag on level prepared approach; same loaded sledge; repetition count 1."
+    },
+    {
+      "name": "Lower inclined haul",
+      "kind": "slide",
+      "run_m": 50,
+      "rise_m": 5,
+      "M": 1,
+      "eta": 1,
+      "mechanism": "Direct drag up straight ramp at grade 0.10 on compacted fill with stone-edged track; same carrier; repetition count 1."
+    },
+    {
+      "name": "Corner landing 90 degree turn",
+      "kind": "slide",
+      "run_m": 16,
+      "rise_m": 0,
+      "M": 1,
+      "eta": 1,
+      "mechanism": "Level 10 m by 10 m landing at outer corner. Pull team shifts from rear-axis haul to side-axis haul using two anchored redirection posts only; no force multiplication credited. Turn is stepwise: chock, slack, re-rig, quarter-swing, re-center, inspect lashings. Same sledge; repetition count 1."
+    },
+    {
+      "name": "Upper inclined haul and delivery",
+      "kind": "slide",
+      "run_m": 66,
+      "rise_m": 5,
+      "M": 1,
+      "eta": 1,
+      "mechanism": "Direct drag up second straight ramp, then continue on level top working surface to free stable set-down. Includes final level section in run. Same carrier; repetition count 1."
+    }
+  ],
+  "geometry": "Total T002 path 150 m, rise 10 m. Ramp widths 5 m, landing 10 by 10 m, top arrival pad 6 by 6 m, survey strip 1.5 m on inner side. Swept envelope allows about 3 m sledge length plus rope angle changes without edge overrun. One outer-corner switchback around the monument face. Support is compacted earth embankment with rough limestone revetment and widened outer toe.",
+  "workforce": "Peak 60 pullers on ramps. Others: 1 foreman, 2 surveyors, 6 riggers, 6 track maintainers, 4 chock/brake crew, 6 earthwork repair crew, 6 logistics/water, 2 medical; peak present about 93.",
+  "materials": "T002 only: about 1100 m3 earth fill, 220 m3 rough limestone revetment, 10 m3 timber for one sledge, posts, chocks and deadmen, 240 m rope, 140 m3 fines/gravel surfacing. Quantities are rough from stated geometry. Omits quarrying gear, camps, and later route growth.",
+  "energy_reset": "No counterweight, stored water or descending load used. Reset is rope re-leading at the turn, empty-sledge return, regrading ruts, replacing chocks, and occasional post resetting.",
+  "handoff": "T001 feeds directly onto the T002 approach. At the landing the load stays on the same sledge; only haul direction changes. At top, chock on level pad and hand-place onto bedding by pry-and-pack if needed; no extra lift credited.",
+  "teardown": "Salvage rope, timber, posts and deadmen; trim unstable fill noses; leave or rob revetment as needed.",
+  "whole_build": [
+    "0-30 m: extend external switchbacks with repeated landings.",
+    "50 m granite: same dry route with smaller increments; special placement effects uncredited.",
+    "75-120 m: route crowding and volume likely become severe.",
+    "Summit: short terraces, heavy re-rigging, hand placement."
+  ],
+  "prediction": "A trial should show the corner landing becoming the dominant wear and delay point, with deeper rut repair and more anchor disturbance there than on equal-length straight sections.",
+  "falsifier": "Reject if full-scale tests at mu 0.3 cannot sustain either ramp within 60 pullers, specifically if required force exceeds 12000 N, or if the 10 by 10 m landing cannot complete three consecutive controlled 90 degree turns without edge departure or uncontrolled yaw.",
+  "uncertainty": "Moderate to high. At mu 0.3 each 5 m rise over 50 m run needs about 9630 N and can pass the screen with 60 pullers, but launch peaks, rutting, anchor pullout, rope wear, and landing congestion may still defeat it.",
+  "next_test": "Build the 10 m rise mockup exactly, instrument pull force and landing sweep, and run repeated trials at mu 0.1, 0.2 and 0.3 with the same 2500 kg total load."
+}

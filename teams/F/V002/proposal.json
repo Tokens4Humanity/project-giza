@@ -1,0 +1,32 @@
+{
+  "title": "Dry sled to 10 m via 1:5 ramp; wet prep separate",
+  "concept": "Executable screen candidate: loaded wooden sled dragged on a prepared dry track from T001 arrival to a straight earth-and-rubble ramp rising exactly 10 m in one slide stage, then chocked on the 10 m working surface and block transferred off sled by short horizontal handling not counted in T002. Water is supplied only as an uncredited preparation comparison; no friction reduction or buoyancy is claimed under the dry screen.",
+  "T001_plan": "Reference control is direct drag of the 2500 kg loaded sled over 500 m level at constant speed with 25 pullers on a dressed lane. Launch by prying against wedges, stop by rear restraining ropes plus chocks, empty sled returned by 8 pullers. Dry common control stays unassisted. Conditional wet comparison uses the same crew and speed target, applying water ahead of runners from jars to visibly dampen but not flood the lane; this effect is outside the dry screen and needs separate pull measurements.",
+  "stages": [
+    {
+      "name": "Approach and ascent to 10 m surface",
+      "kind": "slide",
+      "run_m": 60,
+      "rise_m": 10,
+      "M": 1,
+      "eta": 1,
+      "mechanism": "Direct drag on same sled over one straight 1:5 ramp including short level landing within the 60 m total run; repetition count 1; no carrier change during T002."
+    }
+  ],
+  "geometry": "Lane and ramp 3 m clear width, straight, no turns. Ramp founded on compacted rubble-and-earth embankment built against one face-side working area, stone toe at grade, side berms for containment, crest widened for chocking. Horizontal path in T002 is 60 m; grade 0.167.",
+  "workforce": "60 pullers maximum for T002 dry haul, plus 1 foreman, 4 rope handlers, 6 chock men, 6 ramp maintainers, 12 water carriers for conditional wet prep, 4 empty-sled return crew; total 93.",
+  "materials": "Ramp fill about 900 m3 assuming triangular section averaging 10 m base width over 60 m run; sled timber about 3 m3; cribbing not credited in T002; rope about 250 m total around 40 mm; wedges and chocks several dozen. Omissions flagged: timber species, rope construction, wear rates, exact ramp rebuild burden over full monument.",
+  "energy_reset": "Dry T002 slide force is about 8860 N and useful work about 540000 J; within 12000 N cap. No mechanical multiplier, no stored-energy reset. Conditional wet schedule for one 500 m T001 lane plus 60 m T002 lane at 3 m width: about 2.2 m3/day applied in two light passes at about 1.2 L/m2 each over 1680 m2 with about 10% visible loss; replenished by roughly 220 trips of 10 L jars per day or equivalent skins. Under the dry screen this water earns zero credit.",
+  "handoff": "At the 10 m landing the sled is stopped with rear ropes and chocks, left stable and horizontally free on the working surface; later off-sled transfer is separate from T002 and unsupported effects are uncredited.",
+  "teardown": "After placement the lane is regraded, chocks and ropes reused, water jars refilled, and the ramp either patched for more cycles at 10 m or extended/rebuilt upward for later building stages.",
+  "whole_build": [
+    "Foundation to 30 m: broad straight face ramp segments, direct sled haul, heavy track maintenance.",
+    "Exceptional 50 m granite: same haul logic, lower throughput, stronger ropes, more staging at chambers.",
+    "75–120 m: shorter ramps and more frequent face-side rebuilds; likely low throughput and may fail economy.",
+    "Summit and finish: very small blocks, short ramps, careful casing placement, temporary works stripped downward."
+  ],
+  "prediction": "If used repeatedly, a face-side working zone should show concentrated compacted ramp toes and crest chock wear rather than a continuous monument-encircling traffic trace.",
+  "falsifier": "Reject if measured steady pull on the 2.5 t sled over the dry 60 m ramp exceeds 12000 N, or if the straight 3 m wide ramp cannot remain stable at 0.167 grade with routine traffic.",
+  "uncertainty": "Moderate for the 10 m screen pass, high for whole-build scalability; water benefit is speculative until measured and full-ramp rebuild cost may dominate.",
+  "next_test": "Run full-scale dry and wet-controlled pulls on a 60 m by 3 m 1:5 ramp with rope load recording, travel time, stopping distance, water volume tracking, and repeated-lane degradation over several cycles."
+}

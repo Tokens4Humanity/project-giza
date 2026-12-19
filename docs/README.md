@@ -28,6 +28,8 @@ This is a living, edited history of the investigation, beginning with the foundi
 | [20 · Was there ever a draft?](20-shafts.md) | Which channels were originally open? | Distinguish uncut wall stone, fitted slabs, debris and missing casing. |
 | [21 · A shaft across courses](21-shaft-blocks.md) | Could a grooved block fit in one ordinary layer? | Compare 18 projected spans at 201 offsets. |
 | [22 · Installing an inclined shaft](22-shaft-installation.md) | Could a vertical joint ease installation? | Compare two approaches and two end faces. |
+| [23 · Eight teams, one stone](23-first-tournament.md) | What happens when the plans compete? | Screen 16 submissions, retain failures and correct claims. |
+| [24 · The guided investigation](24-research-journey.md) | How can visitors test a claim? | Review the journey and track scientific gaps. |
 
 ## How to read a claim
 

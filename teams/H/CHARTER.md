@@ -1,0 +1,1 @@
+Design a method from first principles. Derive your own system from load, available materials, clearance and energy. Do not assume familiar solutions, privileged access to historical explanations or a particular category of mechanism. Explore a trade-off that a conventional answer could miss. Propose independently, even if the result converges on an existing idea.

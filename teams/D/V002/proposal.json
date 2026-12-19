@@ -1,0 +1,59 @@
+{
+  "title": "Stepped lever-jack raise with separate indexing",
+  "concept": "Dry control candidate using short approach drag, then repeated vertical lever-jack lifts on a timber cradle with cribbing and catches, with separate level indexing slides between lift stations. No lubrication or hidden hydraulic effect credited. Speculative point is repeated timber lever-jacking under cyclic load.",
+  "T001_plan": "Reference only: 2500 kg on wooden sledge over 500 m level prepared haul, direct drag, M 1 eta 1. Force about 4905 N at mu 0.2, so 25 pullers suffice narrowly. Launch by gradual rope take-up, stop with tail ropes and side chocks, return empty sledge by 8 pullers.",
+  "stages": [
+    {
+      "name": "Approach drag to 2 m bench",
+      "kind": "slide",
+      "run_m": 40,
+      "rise_m": 2,
+      "M": 1,
+      "eta": 1,
+      "mechanism": "Direct drag on wooden sledge over prepared straight bank, repetition count 1. Grade 0.05. Requires about 6120 N at mu 0.2, so 31 pullers; 43 at mu 0.3."
+    },
+    {
+      "name": "Carrier transfer and first vertical lifts",
+      "kind": "lift",
+      "run_m": 0,
+      "rise_m": 4,
+      "M": 4,
+      "eta": 0.6,
+      "mechanism": "Change carrier from sledge to timber cradle at 2 m bench. Two first-class wooden levers, each 5 m long with 1 m short arm and 4 m long arm, acting against crib-supported shoes under cradle crossbars. Ten repeats of 0.4 m station gain; each station uses four 0.125 m bites with hardwood catches holding load during unloaded resets."
+    },
+    {
+      "name": "Level indexing on upper steps",
+      "kind": "slide",
+      "run_m": 12,
+      "rise_m": 0,
+      "M": 1,
+      "eta": 1,
+      "mechanism": "Cradle slides level on timber sleepers between lift stations, repetition count 10 combined. Side ropes control yaw; catches and chocks secure before each new lift."
+    },
+    {
+      "name": "Final vertical lifts to 10 m",
+      "kind": "lift",
+      "run_m": 0,
+      "rise_m": 4,
+      "M": 4,
+      "eta": 0.6,
+      "mechanism": "Same paired lever-jack method for ten more 0.4 m stations to reach total 10 m above grade. About 10220 N steady input needed at mu-independent pure lift screen, so 52 pullers at 200 N each."
+    }
+  ],
+  "geometry": "One straight 40 m approach lane, width 4 m, then stepped bank beside face with 5 m working width. No turns. Support by compacted fill, stone retaining cheeks, timber sleepers, crib towers, buried deadman anchors, and a stable 10 m working bench.",
+  "workforce": "60 pullers maximum active at lift peak, plus 6 crib and chock handlers, 4 rope handlers, 2 carpenters, 2 track maintainers, 1 banksman, 1 safety caller, 1 runner; total 77.",
+  "materials": "About 18 m3 timber for levers, cradle, sleepers, cribbing and chocks; 350 m rope; 220 m3 stone-earth fill; 35 m3 chip surfacing. Omissions flagged: timber species strength, exact shoe area, catch sizing, anchor dimensions, wear and weather.",
+  "energy_reset": "T002 useful work at mu 0.2 is about 39 kJ approach plus 196 kJ total lift plus about 59 kJ level indexing. With eta 0.6 on lifts, minimum worker work is about 425 kJ excluding handling losses. Resets are unloaded lever return and rope repositioning only.",
+  "handoff": "At 2 m bench the load is strapped from sledge into cradle. At 10 m bench the cradle lands on sleepers and can transfer back to sledge or direct placement supports.",
+  "teardown": "Reusable levers, cradle, cribbing and ropes; fill can remain as terrace or be regraded; anchors removed and pits backfilled.",
+  "whole_build": [
+    "Broad lower haul roads and short stepped banks to 30 m.",
+    "Exceptional 50 m granite: terrace handoff plus local lever-jacks only.",
+    "Above 75 m: fewer lanes, smaller terraces, more direct edge setting.",
+    "Summit: narrow platform, short lever placements, then top-down removal."
+  ],
+  "prediction": "If scaled, expect clustered short steep lane traces with localized crib wear and anchor-pit alignments, not one dominant 10 m ramp.",
+  "falsifier": "Reject if full-scale 2500 kg trial needs more than 60 pullers on any stage, or if crib or catch settlement exceeds 0.05 m cumulative per 4 m lift segment, or if a catch cannot hold full load after one slipped bite.",
+  "uncertainty": "High. Screen force passes, but timber bearing, catch shock load, anchor reliability, and cycle time are weakly bounded. This is executable in principle but may fail in repeated operation.",
+  "next_test": "Build a 2 m prototype with specified lever geometry and measured shoe area; run approach at mu 0.1, 0.2, 0.3, then 40 lift bites, recording pull count, rope load, bearing settlement, drift, and catch performance."
+}

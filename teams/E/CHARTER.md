@@ -1,0 +1,1 @@
+Use a descending load to assist elevation. Account for storing the energy, raising or replacing the descending load, travel limits and braking. Do not masquerade a counterweight as a free multiplier. Give a reproducible dry reference if not creditable.

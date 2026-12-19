@@ -1,0 +1,287 @@
+[
+  {
+    "mu": 0.1,
+    "assist": false,
+    "status": "fails",
+    "issues": [
+      "Stage 2: lift includes horizontal run; separate the moves.",
+      "Stage 2: 123 simultaneous pullers exceed 60.",
+      "Total rise differs from 10 m."
+    ],
+    "peak": 123,
+    "run": 60.5,
+    "rise": 10.5,
+    "work_J": 404662.5,
+    "direct": 123,
+    "assisted": [
+      2
+    ],
+    "events": [
+      {
+        "id": 1,
+        "name": "Approach and ramp drag",
+        "kind": "slide",
+        "x0": 0,
+        "z0": 0,
+        "x1": 60,
+        "z1": 10,
+        "path_m": 60.8276253029822,
+        "pull_N": 6451.01626186222,
+        "crew": 33,
+        "input_J": 392400.0,
+        "ideal_input_travel_m": 60.8276253029822
+      },
+      {
+        "id": 2,
+        "name": "Crib lift to set height",
+        "kind": "lift",
+        "x0": 60,
+        "z0": 10,
+        "x1": 60.5,
+        "z1": 10.5,
+        "path_m": 0.5,
+        "pull_N": 24525.0,
+        "crew": 123,
+        "input_J": 12262.5,
+        "ideal_input_travel_m": 0.5
+      }
+    ]
+  },
+  {
+    "mu": 0.1,
+    "assist": true,
+    "status": "fails",
+    "issues": [
+      "Stage 2: lift includes horizontal run; separate the moves.",
+      "Total rise differs from 10 m."
+    ],
+    "peak": 44,
+    "run": 60.5,
+    "rise": 10.5,
+    "work_J": 409917.85714285716,
+    "direct": 123,
+    "assisted": [
+      2
+    ],
+    "events": [
+      {
+        "id": 1,
+        "name": "Approach and ramp drag",
+        "kind": "slide",
+        "x0": 0,
+        "z0": 0,
+        "x1": 60,
+        "z1": 10,
+        "path_m": 60.8276253029822,
+        "pull_N": 6451.01626186222,
+        "crew": 33,
+        "input_J": 392400.0,
+        "ideal_input_travel_m": 60.8276253029822
+      },
+      {
+        "id": 2,
+        "name": "Crib lift to set height",
+        "kind": "lift",
+        "x0": 60,
+        "z0": 10,
+        "x1": 60.5,
+        "z1": 10.5,
+        "path_m": 0.5,
+        "pull_N": 8758.928571428572,
+        "crew": 44,
+        "input_J": 17517.857142857145,
+        "ideal_input_travel_m": 2.0
+      }
+    ]
+  },
+  {
+    "mu": 0.2,
+    "assist": false,
+    "status": "fails",
+    "issues": [
+      "Stage 2: lift includes horizontal run; separate the moves.",
+      "Stage 2: 123 simultaneous pullers exceed 60.",
+      "Total rise differs from 10 m."
+    ],
+    "peak": 123,
+    "run": 60.5,
+    "rise": 10.5,
+    "work_J": 551812.5,
+    "direct": 123,
+    "assisted": [
+      2
+    ],
+    "events": [
+      {
+        "id": 1,
+        "name": "Approach and ramp drag",
+        "kind": "slide",
+        "x0": 0,
+        "z0": 0,
+        "x1": 60,
+        "z1": 10,
+        "path_m": 60.8276253029822,
+        "pull_N": 8870.147360060551,
+        "crew": 45,
+        "input_J": 539550.0,
+        "ideal_input_travel_m": 60.8276253029822
+      },
+      {
+        "id": 2,
+        "name": "Crib lift to set height",
+        "kind": "lift",
+        "x0": 60,
+        "z0": 10,
+        "x1": 60.5,
+        "z1": 10.5,
+        "path_m": 0.5,
+        "pull_N": 24525.0,
+        "crew": 123,
+        "input_J": 12262.5,
+        "ideal_input_travel_m": 0.5
+      }
+    ]
+  },
+  {
+    "mu": 0.2,
+    "assist": true,
+    "status": "fails",
+    "issues": [
+      "Stage 2: lift includes horizontal run; separate the moves.",
+      "Total rise differs from 10 m."
+    ],
+    "peak": 45,
+    "run": 60.5,
+    "rise": 10.5,
+    "work_J": 557067.8571428572,
+    "direct": 123,
+    "assisted": [
+      2
+    ],
+    "events": [
+      {
+        "id": 1,
+        "name": "Approach and ramp drag",
+        "kind": "slide",
+        "x0": 0,
+        "z0": 0,
+        "x1": 60,
+        "z1": 10,
+        "path_m": 60.8276253029822,
+        "pull_N": 8870.147360060551,
+        "crew": 45,
+        "input_J": 539550.0,
+        "ideal_input_travel_m": 60.8276253029822
+      },
+      {
+        "id": 2,
+        "name": "Crib lift to set height",
+        "kind": "lift",
+        "x0": 60,
+        "z0": 10,
+        "x1": 60.5,
+        "z1": 10.5,
+        "path_m": 0.5,
+        "pull_N": 8758.928571428572,
+        "crew": 44,
+        "input_J": 17517.857142857145,
+        "ideal_input_travel_m": 2.0
+      }
+    ]
+  },
+  {
+    "mu": 0.3,
+    "assist": false,
+    "status": "fails",
+    "issues": [
+      "Stage 2: lift includes horizontal run; separate the moves.",
+      "Stage 2: 123 simultaneous pullers exceed 60.",
+      "Total rise differs from 10 m."
+    ],
+    "peak": 123,
+    "run": 60.5,
+    "rise": 10.5,
+    "work_J": 698962.5,
+    "direct": 123,
+    "assisted": [
+      2
+    ],
+    "events": [
+      {
+        "id": 1,
+        "name": "Approach and ramp drag",
+        "kind": "slide",
+        "x0": 0,
+        "z0": 0,
+        "x1": 60,
+        "z1": 10,
+        "path_m": 60.8276253029822,
+        "pull_N": 11289.278458258885,
+        "crew": 57,
+        "input_J": 686700.0,
+        "ideal_input_travel_m": 60.8276253029822
+      },
+      {
+        "id": 2,
+        "name": "Crib lift to set height",
+        "kind": "lift",
+        "x0": 60,
+        "z0": 10,
+        "x1": 60.5,
+        "z1": 10.5,
+        "path_m": 0.5,
+        "pull_N": 24525.0,
+        "crew": 123,
+        "input_J": 12262.5,
+        "ideal_input_travel_m": 0.5
+      }
+    ]
+  },
+  {
+    "mu": 0.3,
+    "assist": true,
+    "status": "fails",
+    "issues": [
+      "Stage 2: lift includes horizontal run; separate the moves.",
+      "Total rise differs from 10 m."
+    ],
+    "peak": 57,
+    "run": 60.5,
+    "rise": 10.5,
+    "work_J": 704217.8571428572,
+    "direct": 123,
+    "assisted": [
+      2
+    ],
+    "events": [
+      {
+        "id": 1,
+        "name": "Approach and ramp drag",
+        "kind": "slide",
+        "x0": 0,
+        "z0": 0,
+        "x1": 60,
+        "z1": 10,
+        "path_m": 60.8276253029822,
+        "pull_N": 11289.278458258885,
+        "crew": 57,
+        "input_J": 686700.0,
+        "ideal_input_travel_m": 60.8276253029822
+      },
+      {
+        "id": 2,
+        "name": "Crib lift to set height",
+        "kind": "lift",
+        "x0": 60,
+        "z0": 10,
+        "x1": 60.5,
+        "z1": 10.5,
+        "path_m": 0.5,
+        "pull_N": 8758.928571428572,
+        "crew": 44,
+        "input_J": 17517.857142857145,
+        "ideal_input_travel_m": 2.0
+      }
+    ]
+  }
+]

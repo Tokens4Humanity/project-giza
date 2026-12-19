@@ -1,0 +1,41 @@
+{
+  "title": "KCB-001/v1 Internal Reserved Shaft Haul, 10 m Rise",
+  "concept": "A rectangular haul shaft 2.0 m wide by 2.2 m tall is reserved inside the pyramid body on the south axis, rising at approximately 10.7 degrees through successive courses. Rubble infill blocks occupy the shaft until needed, then are removed one course ahead of use. Sled is dragged up the inclined shaft floor. No mechanical multiplier claimed; M=1, eta=1. Shaft closed course-by-course from top down after each zone is passed; final ground-level opening sealed with a fitted limestone block from outside after last crew exit.",
+  "T001_plan": "Sled loaded to 2500 kg on prepared limestone-chip bed inside shaft entry at grade; 60 pullers on two ropes, 200 N each, 12000 N available; launch on unified command; stop by hardwood wedge blocks dropped behind runners; return sled unloaded by gravity with rope-brake team of 6.",
+  "stages": [
+    {
+      "name": "Level entry passage to shaft foot",
+      "kind": "slide",
+      "run_m": 10,
+      "rise_m": 0,
+      "M": 1,
+      "eta": 1,
+      "mechanism": "Flat limestone-chip floor inside reserved shaft base; mu=0.2; F=2500*9.81*(0.2*10)/10=4905 N; 25 pullers; carrier wooden sled throughout; 1 pass"
+    },
+    {
+      "name": "Inclined shaft ascent to 10 m working surface",
+      "kind": "slide",
+      "run_m": 53,
+      "rise_m": 10,
+      "M": 1,
+      "eta": 1,
+      "mechanism": "Reserved internal shaft grade 10/53=0.189 under 0.2 limit; hypot=53.94 m; mu=0.2; F=2500*9.81*(0.2*53+10)/53.94=10178 N; 51 pullers at 200 N=10200 N feasible; fails at mu=0.3 giving 64 pullers exceeding 60 cap; 1 pass; same wooden sled; rope anchored to reserved cross-wall stubs at each course"
+    }
+  ],
+  "geometry": "Shaft 2.0 m wide, 2.2 m tall, total horizontal path 63 m, well within 250 m; no turns; shaft walls are pyramid masonry courses corbelled 0.1 m per side at top to form closing arch; 0.3 m clearance each side of sled; shaft axis placed outside horizontal projection of King Chamber and relieving chambers; total path 63 m",
+  "workforce": "51 pullers on ascent; 6 rope-brake handlers on descent; 2 wedge operators; 4 sled guides; 1 overseer; 2 shaft clearance workers removing infill ahead; total 66 persons per move; pullers 51, non-pullers 15",
+  "materials": "Shaft lining: existing pyramid courses, no extra stone; infill blocks approximately 180 limestone blocks 0.5 m cube removed and restacked as haul proceeds; 2 papyrus ropes 70 m x 60 mm; wooden sled 3x1 m hardwood; 6 hardwood wedges; quantities from shaft geometry",
+  "energy_reset": "Sled returns unloaded under gravity; rope-brake team absorbs energy; no stored water, descending mass or external energy claimed",
+  "handoff": "At shaft top sled reaches reserved flat course; stone levered off sled with wooden levers onto prepared course bed; sled pulled clear through shaft for next cycle",
+  "teardown": "Shaft infill blocks replaced course by course from top down after last use of each section; final ground-level opening 2.0 m x 2.2 m sealed with fitted limestone block seated from outside by lever gang after last crew climbs out; no casing gap required above grade",
+  "whole_build": [
+    "Foundation to 30 m: bedrock-levelled platform, short internal shaft segments extended upward with each course group, infill cleared and replaced per zone.",
+    "Exceptional 50 m granite delivery: barge to site canal, ground-level entry via same shaft widened temporarily to 2.5 m, dedicated 60-puller gang, lever-and-crib placement at destination course.",
+    "75 to 120 m: shaft geometry requires near-vertical orientation, switching to crib-and-lever stacking only; shaft haul method is out of scope above 70 m and uncredited.",
+    "Summit: pyramidion placed by crib-and-lever stack from final course; all shaft infill restored; ground entry block seated; workforce exits before final seating."
+  ],
+  "prediction": "A linear low-density anomaly aligned with the shaft axis should be detectable by muon tomography as a closed but less-dense seam distinct from solid masonry.",
+  "falsifier": "If muon tomography shows no linear low-density seam on the south axis below 10 m elevation with cross-section at least 2 m x 2 m, this internal shaft geometry is inconsistent.",
+  "uncertainty": "mu varies plus or minus 0.1; method fails force cap at mu=0.3; shaft closure block seating from outside is mechanically unverified; upper pyramid path above 70 m is unresolved and uncredited; rope load sharing between pullers is idealized.",
+  "next_test": "Instrument a full-scale drag of 2500 kg sled on a 0.189 grade enclosed timber channel measuring steady and startup force, rope tension distribution across 51 pullers, and stopping distance under wedge braking."
+}

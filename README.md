@@ -1,4 +1,14 @@
-# Project GIZA · Khufu in 3D
+# Project GIZA · Eight teams, one stone
+
+Can a team pull a 2.5-tonne load 500 meters and then raise it ten meters? Follow a proposed route, challenge its physics and inspect what changed after review.
+
+![Engineering tournament: first eight method families](docs/figures/arenaFull.jpg)
+
+**[Read the tournament](docs/23-first-tournament.md) · [Investigate the evidence](research/evidence.json) · [Take the guided journey](docs/24-research-journey.md) · [Open the lab guide](docs/running.md)**
+
+Compare two versions of each plan. Remove the claimed mechanical advantage, change surface resistance and inspect the force needed at each stage. An inviting 3D scene is only the start: the research notebook explains where each calculation stops.
+
+## Khufu in 3D
 
 **Follow the build from the first course to the last roof beam.** Explore an idealized research model of Khufu’s pyramid. Inspect the surveyed architecture, try a different buried hill, then rewind and ask whether a proposed delivery route can reach the work face.
 

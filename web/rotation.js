@@ -2,6 +2,7 @@
 (() => {
   const key = "giza.drag.speed.v3";
   const bar = document.createElement("div");
+  bar.className="rotationControls";
   bar.style.cssText =
     "display:flex;gap:10px;align-items:center;margin:8px 0 14px";
   bar.innerHTML = `<small>DRAG TO ROTATE</small><select aria-label="Rotation speed" style="width:auto;margin:0;padding:6px 10px"><option value="0.55">Slow</option><option value="1" selected>Normal</option><option value="1.6">Fast</option></select>`;

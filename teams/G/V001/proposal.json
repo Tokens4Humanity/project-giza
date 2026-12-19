@@ -1,0 +1,41 @@
+{
+  "title": "KCB-001/v1 Dual-Method 10 m Rise Screen, Giza",
+  "concept": "T001 level drag establishes baseline; T002 combines an earthen access ramp slide (0–6 m rise) with a vertical timber-crib assisted lift (6–10 m rise), requiring separate corridors and explicit handoff.",
+  "T001_plan": "60 pullers drag 2500 kg sled 500 m level on wetted limestone chip bed at mu=0.2, requiring F=490 N steady against 4900 N load, force met by 25 pullers at 200 N each; launch by lever-pry to break static friction, stop by gradual puller release, return sled empty with 10 pullers.",
+  "stages": [
+    {
+      "name": "Ramp slide to 6 m rise",
+      "kind": "slide",
+      "run_m": 180,
+      "rise_m": 6,
+      "M": 1,
+      "eta": 1.0,
+      "mechanism": "Single straight compacted rubble ramp, grade 0.0333 (below 0.2 limit), wetted surface mu=0.2, direct drag, no mechanical advantage; sled transferred from T001 track onto ramp foot by lever-pry; 1 repetition."
+    },
+    {
+      "name": "Vertical crib lift to 10 m rise",
+      "kind": "lift",
+      "run_m": 0,
+      "rise_m": 4,
+      "M": 3,
+      "eta": 0.75,
+      "mechanism": "Timber A-frame gin-pole with single fixed pulley block giving M=3; rope hauled by 20 pullers over 3 stroke cycles of 1.33 m each resetting rope hand-over-hand; sled transferred from ramp top onto lift platform via wooden rollers at handoff node; anchor is buried timber deadman 2 m deep; 3 stroke repetitions to complete 4 m rise."
+    }
+  ],
+  "geometry": "Ramp width 4 m, lift platform 3 m square; ramp and lift occupy separate lateral corridors offset 5 m; single 90-degree transfer turn at ramp crown using roller bed; anchors on bedrock or buried timber deadman.",
+  "workforce": "25 pullers T001, 40 pullers ramp stage, 20 pullers lift stage, 4 lever operators, 6 rope-reset crew, 4 roller handlers, 2 water carriers, 2 supervisors; total 57 non-puller support staff across both stages.",
+  "materials": "Ramp: ~1800 m3 compacted rubble and limestone chips (estimated from ramp geometry, not measured); timber A-frame: 4 poles ~6 m x 0.2 m diameter; rope: ~60 m heavy papyrus, 50 mm diameter; roller logs: 10 units; deadman timber: 2 units 2 m; water for wetting: ~200 L per cycle; flag: rope strength not certified here.",
+  "energy_reset": "Rope reset is manual hand-over-hand by 6 crew between strokes, consuming ~15 s per reset; sled return on ramp is gravity-assisted empty descent with 10 brake-rope handlers; no stored water or descending counterweight used.",
+  "handoff": "At ramp crown, sled halts on level pad, roller crew inserts 6 logs beneath sled, sled is slid laterally 5 m on rollers into lift corridor, lift slings attached before pullers take tension; estimated delay 8 minutes per block.",
+  "teardown": "Ramp is partially demolished to supply fill for next ramp lift stage; timber crib is disassembled and stockpiled for reuse; corridor cleared by 10 laborers in one shift.",
+  "whole_build": [
+    "Foundation to 30 m: bedrock leveling and core masonry placed via short low-angle ramps on all four faces, block supply from quarry haul roads.",
+    "Exceptional 50 m granite delivery: granite beams rafted from Aswan, dragged from river to base on sledges, raised by extended ramps and gin-pole lifts at reduced throughput.",
+    "75 to 120 m: ramp geometry forces single surviving access ramp spiral or frontal with increasing grade, throughput drops and workforce density limits placement rate.",
+    "Summit and finish: casing stones placed top-down during ramp removal, capstone raised by final gin-pole rig, ramp demolished and debris used for site leveling."
+  ],
+  "prediction": "Handoff platform debris and roller-log wear marks should concentrate at a consistent elevation band near 6 m on any surviving ramp remnant if this dual-method sequence was used.",
+  "falsifier": "If ramp archaeology or wear-pattern evidence shows no lateral corridor offset and no transfer platform at mid-rise, the dual-corridor handoff model is falsified.",
+  "uncertainty": "mu varies 0.1–0.3 changing required pullers by factor 1.5; gin-pole M=3 assumes frictionless pulley which eta=0.75 partially corrects but block-and-tackle wear is unverified; ramp volume is geometric estimate only.",
+  "next_test": "Build a 1:10 scale ramp-to-lift handoff rig and measure actual transfer time and rope-reset stroke count against these predictions."
+}

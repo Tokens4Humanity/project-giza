@@ -1,3 +1,5 @@
+import { tour } from "./guide-tour.js";
+let explainMode;
 import { shaftLab } from "./shaft-lab.js";
 import "../web/rotation.js";
 import {
@@ -233,7 +235,7 @@ function select(k, fly = false) {
     scene.aim(f.point, f.span, [0.46, 0.35, 1]);
   }
   sync();
-  if (!fly && tab === "scene")
+  if (!fly && tab === "scene"&&!document.body.classList.contains("guided"))
     $("evidence").scrollIntoView({ block: "nearest" });
 }
 function metric(title, value) {
@@ -437,6 +439,7 @@ function sync() {
       : "Selected beam is not seated.",
   ).className = "pill";
   inspector();
+  explainMode?.();
   scene.update(st);
   film();
 }
@@ -807,3 +810,22 @@ if (location.hash === "#blocks") {
   preset("Shafts");
   $("presets").parentElement.before($("shaftStudy"));
 }
+
+const makeGuide = () =>
+  tour({
+    preset,
+    move,
+    stop,
+    uiState: () => st,
+    stages: () => events,
+    beam: (i, g) => {
+      beamIndex = i - 1;
+      if (!g) return;
+      st.r = { ...rig, grade: g };
+      sync();
+      aimDefault();
+      return { ...haul(st.r, beamIndex), ...ramp(g, st.z) };
+    },
+  });
+explainMode = makeGuide();
+explainMode();

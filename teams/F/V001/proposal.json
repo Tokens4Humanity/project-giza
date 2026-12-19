@@ -1,0 +1,41 @@
+{
+  "title": "Dry sled with wet prep control and short crib lift",
+  "concept": "Use the required dry-screen candidate as a timber-sled haul on a straight prepared track to a 1:5 earth ramp, then a short crib-and-jack lift, while separately provisioning water only for track preparation and dust control without any credited friction or buoyancy benefit.",
+  "T001_plan": "Reference leg is direct drag of the 2500 kg loaded sled over 500 m level at constant speed by 25 pullers on a dressed track, with a foreman calling launch on wedges, rear rope crews and chock-men stopping at the end, and the empty carrier returned by the same route by 8 pullers; wetting rate for comparison is about 2 m3/day over a 3 m by 500 m lane at 1.3 L/m2 per pass with two passes and about 30% loss, replenished from jars or skins from the river or canals by 12 water carriers, but this earns no reduction under the dry screen and must later be audited as a separate wet-friction test.",
+  "stages": [
+    {
+      "name": "Approach and ramp drag",
+      "kind": "slide",
+      "run_m": 60,
+      "rise_m": 10,
+      "M": 1,
+      "eta": 1,
+      "mechanism": "Direct sled drag on a straight earth-and-rubble ramp at grade 1:5 including a short level approach and landing, carrier remains the same sled, one total ascent only."
+    },
+    {
+      "name": "Crib lift to set height",
+      "kind": "lift",
+      "run_m": 0.5,
+      "rise_m": 0.5,
+      "M": 4,
+      "eta": 0.7,
+      "mechanism": "Final transfer by paired wooden levers lifting onto timber cribbing in repeated short strokes with rope lashings and wedges, repetition count about 5 strokes total, then sled removed after set-down."
+    }
+  ],
+  "geometry": "Track and ramp width 3 m clear with side berms, no turns in the 10 m raise path, ramp built against a compacted embankment with stone toe and timber anchor posts at the crest for safety lines and lever reactions.",
+  "workforce": "60 pullers on the haul, plus 1 foreman, 4 rope handlers, 6 chock and wedge men, 8 crib and lever crew, 6 ramp maintainers, 12 water carriers, and 4 haulers for empty gear return, total about 101 people.",
+  "materials": "About 1800 m3 earth and rubble for a 60 m by 3 m ramp averaging roughly 5 m fill, 20 m3 timber for sled, cribbing, rollers under crib only, levers and anchor posts, 250 m of rope around 40 mm diameter, several dozen wooden wedges and stone chocks; omission flagged for exact timber species, rope construction, and wear replacement.",
+  "energy_reset": "Dry-screen useful work is about 98 kJ on the slide plus 12 kJ on the final lift, worker input for the assisted lift is about 18 kJ after efficiency, and reset is manual re-setting of levers, wedges and cribbing with no descending counterweight or stored-water credit.",
+  "handoff": "At the ramp crest the load is chocked on the sled, safety ropes are transferred to crest anchors, then the block is levered onto cribbing and slid or nudged onto the working surface with the endpoint left horizontally free.",
+  "teardown": "After placement the cribbing and levers are stripped for reuse, anchor posts pulled, ramp face patched or extended upward, and the wet-prep lane dries or is reworked for the next cycle.",
+  "whole_build": [
+    "Foundation to 30 m uses broad straight or slightly dog-legged earthen ramps and direct sled haul with heavy reuse of fill and track maintenance.",
+    "Exceptional 50 m granite delivery and placement uses the same haul logic with lower daily throughput, thicker ropes, stronger sleds and more crib-lift handoffs near chambers.",
+    "From 75 m to 120 m the proposal shifts to shorter steeper ramps feeding frequent crib-and-lever lifts because a single long ramp becomes too voluminous.",
+    "Summit and finish use small crews, short ramps, cribbing, levers and careful casing alignment with final temporary works removed downward."
+  ],
+  "prediction": "If this method were used at scale, one distinctive trace would be repeated shallow post-socket lines and cribbing crush pads concentrated near ramp crests rather than continuous heavy anchor works along the full path.",
+  "falsifier": "This candidate fails the screen if sustained pull on the 60 m, 10 m rise drag exceeds 12000 N for more than one stage or if a practical ramp-and-crest arrangement cannot fit within 250 m horizontal path and stable 3 m width.",
+  "uncertainty": "Moderate to high, because the dry mechanics pass numerically for the 10 m test but ramp volume, timber supply, rope durability, traffic management and any real wet-friction benefit remain unresolved.",
+  "next_test": "Build a full-scale 2.5 t sled trial on a 60 m, 1:5 ramp with measured pull, rope loads, stopping distance, water use and crest crib-lift cycle time, then separately audit any statistically significant wetting effect without altering the dry screen first."
+}

@@ -1,0 +1,170 @@
+[
+  {
+    "mu": 0.1,
+    "assist": false,
+    "status": "in range",
+    "issues": [],
+    "peak": 33,
+    "run": 60,
+    "rise": 10,
+    "work_J": 392400.0,
+    "direct": 33,
+    "assisted": [],
+    "events": [
+      {
+        "id": 1,
+        "name": "Approach and ascent to 10 m surface",
+        "kind": "slide",
+        "x0": 0,
+        "z0": 0,
+        "x1": 60,
+        "z1": 10,
+        "path_m": 60.8276253029822,
+        "pull_N": 6451.01626186222,
+        "crew": 33,
+        "input_J": 392400.0,
+        "ideal_input_travel_m": 60.8276253029822
+      }
+    ]
+  },
+  {
+    "mu": 0.1,
+    "assist": true,
+    "status": "in range",
+    "issues": [],
+    "peak": 33,
+    "run": 60,
+    "rise": 10,
+    "work_J": 392400.0,
+    "direct": 33,
+    "assisted": [],
+    "events": [
+      {
+        "id": 1,
+        "name": "Approach and ascent to 10 m surface",
+        "kind": "slide",
+        "x0": 0,
+        "z0": 0,
+        "x1": 60,
+        "z1": 10,
+        "path_m": 60.8276253029822,
+        "pull_N": 6451.01626186222,
+        "crew": 33,
+        "input_J": 392400.0,
+        "ideal_input_travel_m": 60.8276253029822
+      }
+    ]
+  },
+  {
+    "mu": 0.2,
+    "assist": false,
+    "status": "in range",
+    "issues": [],
+    "peak": 45,
+    "run": 60,
+    "rise": 10,
+    "work_J": 539550.0,
+    "direct": 45,
+    "assisted": [],
+    "events": [
+      {
+        "id": 1,
+        "name": "Approach and ascent to 10 m surface",
+        "kind": "slide",
+        "x0": 0,
+        "z0": 0,
+        "x1": 60,
+        "z1": 10,
+        "path_m": 60.8276253029822,
+        "pull_N": 8870.147360060551,
+        "crew": 45,
+        "input_J": 539550.0,
+        "ideal_input_travel_m": 60.8276253029822
+      }
+    ]
+  },
+  {
+    "mu": 0.2,
+    "assist": true,
+    "status": "in range",
+    "issues": [],
+    "peak": 45,
+    "run": 60,
+    "rise": 10,
+    "work_J": 539550.0,
+    "direct": 45,
+    "assisted": [],
+    "events": [
+      {
+        "id": 1,
+        "name": "Approach and ascent to 10 m surface",
+        "kind": "slide",
+        "x0": 0,
+        "z0": 0,
+        "x1": 60,
+        "z1": 10,
+        "path_m": 60.8276253029822,
+        "pull_N": 8870.147360060551,
+        "crew": 45,
+        "input_J": 539550.0,
+        "ideal_input_travel_m": 60.8276253029822
+      }
+    ]
+  },
+  {
+    "mu": 0.3,
+    "assist": false,
+    "status": "in range",
+    "issues": [],
+    "peak": 57,
+    "run": 60,
+    "rise": 10,
+    "work_J": 686700.0,
+    "direct": 57,
+    "assisted": [],
+    "events": [
+      {
+        "id": 1,
+        "name": "Approach and ascent to 10 m surface",
+        "kind": "slide",
+        "x0": 0,
+        "z0": 0,
+        "x1": 60,
+        "z1": 10,
+        "path_m": 60.8276253029822,
+        "pull_N": 11289.278458258885,
+        "crew": 57,
+        "input_J": 686700.0,
+        "ideal_input_travel_m": 60.8276253029822
+      }
+    ]
+  },
+  {
+    "mu": 0.3,
+    "assist": true,
+    "status": "in range",
+    "issues": [],
+    "peak": 57,
+    "run": 60,
+    "rise": 10,
+    "work_J": 686700.0,
+    "direct": 57,
+    "assisted": [],
+    "events": [
+      {
+        "id": 1,
+        "name": "Approach and ascent to 10 m surface",
+        "kind": "slide",
+        "x0": 0,
+        "z0": 0,
+        "x1": 60,
+        "z1": 10,
+        "path_m": 60.8276253029822,
+        "pull_N": 11289.278458258885,
+        "crew": 57,
+        "input_J": 686700.0,
+        "ideal_input_travel_m": 60.8276253029822
+      }
+    ]
+  }
+]

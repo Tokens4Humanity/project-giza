@@ -1,0 +1,449 @@
+[
+  {
+    "mu": 0.1,
+    "assist": false,
+    "status": "fails",
+    "issues": [
+      "Stage 2: 123 simultaneous pullers exceed 60.",
+      "Stage 4: 123 simultaneous pullers exceed 60."
+    ],
+    "peak": 123,
+    "run": 52,
+    "rise": 10,
+    "work_J": 372780.0,
+    "direct": 123,
+    "assisted": [
+      2,
+      4
+    ],
+    "events": [
+      {
+        "id": 1,
+        "name": "Approach drag to 2 m bench",
+        "kind": "slide",
+        "x0": 0,
+        "z0": 0,
+        "x1": 40,
+        "z1": 2,
+        "path_m": 40.049968789001575,
+        "pull_N": 3674.160166646871,
+        "crew": 19,
+        "input_J": 147150.0,
+        "ideal_input_travel_m": 40.049968789001575
+      },
+      {
+        "id": 2,
+        "name": "Carrier transfer and first vertical lifts",
+        "kind": "lift",
+        "x0": 40,
+        "z0": 2,
+        "x1": 40,
+        "z1": 6,
+        "path_m": 4,
+        "pull_N": 24525.0,
+        "crew": 123,
+        "input_J": 98100.0,
+        "ideal_input_travel_m": 4
+      },
+      {
+        "id": 3,
+        "name": "Level indexing on upper steps",
+        "kind": "slide",
+        "x0": 40,
+        "z0": 6,
+        "x1": 52,
+        "z1": 6,
+        "path_m": 12.0,
+        "pull_N": 2452.5000000000005,
+        "crew": 13,
+        "input_J": 29430.000000000004,
+        "ideal_input_travel_m": 12.0
+      },
+      {
+        "id": 4,
+        "name": "Final vertical lifts to 10 m",
+        "kind": "lift",
+        "x0": 52,
+        "z0": 6,
+        "x1": 52,
+        "z1": 10,
+        "path_m": 4,
+        "pull_N": 24525.0,
+        "crew": 123,
+        "input_J": 98100.0,
+        "ideal_input_travel_m": 4
+      }
+    ]
+  },
+  {
+    "mu": 0.1,
+    "assist": true,
+    "status": "conditional",
+    "issues": [],
+    "peak": 52,
+    "run": 52,
+    "rise": 10,
+    "work_J": 503580.0,
+    "direct": 123,
+    "assisted": [
+      2,
+      4
+    ],
+    "events": [
+      {
+        "id": 1,
+        "name": "Approach drag to 2 m bench",
+        "kind": "slide",
+        "x0": 0,
+        "z0": 0,
+        "x1": 40,
+        "z1": 2,
+        "path_m": 40.049968789001575,
+        "pull_N": 3674.160166646871,
+        "crew": 19,
+        "input_J": 147150.0,
+        "ideal_input_travel_m": 40.049968789001575
+      },
+      {
+        "id": 2,
+        "name": "Carrier transfer and first vertical lifts",
+        "kind": "lift",
+        "x0": 40,
+        "z0": 2,
+        "x1": 40,
+        "z1": 6,
+        "path_m": 4,
+        "pull_N": 10218.75,
+        "crew": 52,
+        "input_J": 163500.0,
+        "ideal_input_travel_m": 16
+      },
+      {
+        "id": 3,
+        "name": "Level indexing on upper steps",
+        "kind": "slide",
+        "x0": 40,
+        "z0": 6,
+        "x1": 52,
+        "z1": 6,
+        "path_m": 12.0,
+        "pull_N": 2452.5000000000005,
+        "crew": 13,
+        "input_J": 29430.000000000004,
+        "ideal_input_travel_m": 12.0
+      },
+      {
+        "id": 4,
+        "name": "Final vertical lifts to 10 m",
+        "kind": "lift",
+        "x0": 52,
+        "z0": 6,
+        "x1": 52,
+        "z1": 10,
+        "path_m": 4,
+        "pull_N": 10218.75,
+        "crew": 52,
+        "input_J": 163500.0,
+        "ideal_input_travel_m": 16
+      }
+    ]
+  },
+  {
+    "mu": 0.2,
+    "assist": false,
+    "status": "fails",
+    "issues": [
+      "Stage 2: 123 simultaneous pullers exceed 60.",
+      "Stage 4: 123 simultaneous pullers exceed 60."
+    ],
+    "peak": 123,
+    "run": 52,
+    "rise": 10,
+    "work_J": 500310.0,
+    "direct": 123,
+    "assisted": [
+      2,
+      4
+    ],
+    "events": [
+      {
+        "id": 1,
+        "name": "Approach drag to 2 m bench",
+        "kind": "slide",
+        "x0": 0,
+        "z0": 0,
+        "x1": 40,
+        "z1": 2,
+        "path_m": 40.049968789001575,
+        "pull_N": 6123.600277744785,
+        "crew": 31,
+        "input_J": 245250.0,
+        "ideal_input_travel_m": 40.049968789001575
+      },
+      {
+        "id": 2,
+        "name": "Carrier transfer and first vertical lifts",
+        "kind": "lift",
+        "x0": 40,
+        "z0": 2,
+        "x1": 40,
+        "z1": 6,
+        "path_m": 4,
+        "pull_N": 24525.0,
+        "crew": 123,
+        "input_J": 98100.0,
+        "ideal_input_travel_m": 4
+      },
+      {
+        "id": 3,
+        "name": "Level indexing on upper steps",
+        "kind": "slide",
+        "x0": 40,
+        "z0": 6,
+        "x1": 52,
+        "z1": 6,
+        "path_m": 12.0,
+        "pull_N": 4905.000000000001,
+        "crew": 25,
+        "input_J": 58860.00000000001,
+        "ideal_input_travel_m": 12.0
+      },
+      {
+        "id": 4,
+        "name": "Final vertical lifts to 10 m",
+        "kind": "lift",
+        "x0": 52,
+        "z0": 6,
+        "x1": 52,
+        "z1": 10,
+        "path_m": 4,
+        "pull_N": 24525.0,
+        "crew": 123,
+        "input_J": 98100.0,
+        "ideal_input_travel_m": 4
+      }
+    ]
+  },
+  {
+    "mu": 0.2,
+    "assist": true,
+    "status": "conditional",
+    "issues": [],
+    "peak": 52,
+    "run": 52,
+    "rise": 10,
+    "work_J": 631110.0,
+    "direct": 123,
+    "assisted": [
+      2,
+      4
+    ],
+    "events": [
+      {
+        "id": 1,
+        "name": "Approach drag to 2 m bench",
+        "kind": "slide",
+        "x0": 0,
+        "z0": 0,
+        "x1": 40,
+        "z1": 2,
+        "path_m": 40.049968789001575,
+        "pull_N": 6123.600277744785,
+        "crew": 31,
+        "input_J": 245250.0,
+        "ideal_input_travel_m": 40.049968789001575
+      },
+      {
+        "id": 2,
+        "name": "Carrier transfer and first vertical lifts",
+        "kind": "lift",
+        "x0": 40,
+        "z0": 2,
+        "x1": 40,
+        "z1": 6,
+        "path_m": 4,
+        "pull_N": 10218.75,
+        "crew": 52,
+        "input_J": 163500.0,
+        "ideal_input_travel_m": 16
+      },
+      {
+        "id": 3,
+        "name": "Level indexing on upper steps",
+        "kind": "slide",
+        "x0": 40,
+        "z0": 6,
+        "x1": 52,
+        "z1": 6,
+        "path_m": 12.0,
+        "pull_N": 4905.000000000001,
+        "crew": 25,
+        "input_J": 58860.00000000001,
+        "ideal_input_travel_m": 12.0
+      },
+      {
+        "id": 4,
+        "name": "Final vertical lifts to 10 m",
+        "kind": "lift",
+        "x0": 52,
+        "z0": 6,
+        "x1": 52,
+        "z1": 10,
+        "path_m": 4,
+        "pull_N": 10218.75,
+        "crew": 52,
+        "input_J": 163500.0,
+        "ideal_input_travel_m": 16
+      }
+    ]
+  },
+  {
+    "mu": 0.3,
+    "assist": false,
+    "status": "fails",
+    "issues": [
+      "Stage 2: 123 simultaneous pullers exceed 60.",
+      "Stage 4: 123 simultaneous pullers exceed 60."
+    ],
+    "peak": 123,
+    "run": 52,
+    "rise": 10,
+    "work_J": 627840.0,
+    "direct": 123,
+    "assisted": [
+      2,
+      4
+    ],
+    "events": [
+      {
+        "id": 1,
+        "name": "Approach drag to 2 m bench",
+        "kind": "slide",
+        "x0": 0,
+        "z0": 0,
+        "x1": 40,
+        "z1": 2,
+        "path_m": 40.049968789001575,
+        "pull_N": 8573.040388842699,
+        "crew": 43,
+        "input_J": 343350.0,
+        "ideal_input_travel_m": 40.049968789001575
+      },
+      {
+        "id": 2,
+        "name": "Carrier transfer and first vertical lifts",
+        "kind": "lift",
+        "x0": 40,
+        "z0": 2,
+        "x1": 40,
+        "z1": 6,
+        "path_m": 4,
+        "pull_N": 24525.0,
+        "crew": 123,
+        "input_J": 98100.0,
+        "ideal_input_travel_m": 4
+      },
+      {
+        "id": 3,
+        "name": "Level indexing on upper steps",
+        "kind": "slide",
+        "x0": 40,
+        "z0": 6,
+        "x1": 52,
+        "z1": 6,
+        "path_m": 12.0,
+        "pull_N": 7357.499999999999,
+        "crew": 37,
+        "input_J": 88289.99999999999,
+        "ideal_input_travel_m": 12.0
+      },
+      {
+        "id": 4,
+        "name": "Final vertical lifts to 10 m",
+        "kind": "lift",
+        "x0": 52,
+        "z0": 6,
+        "x1": 52,
+        "z1": 10,
+        "path_m": 4,
+        "pull_N": 24525.0,
+        "crew": 123,
+        "input_J": 98100.0,
+        "ideal_input_travel_m": 4
+      }
+    ]
+  },
+  {
+    "mu": 0.3,
+    "assist": true,
+    "status": "conditional",
+    "issues": [],
+    "peak": 52,
+    "run": 52,
+    "rise": 10,
+    "work_J": 758640.0,
+    "direct": 123,
+    "assisted": [
+      2,
+      4
+    ],
+    "events": [
+      {
+        "id": 1,
+        "name": "Approach drag to 2 m bench",
+        "kind": "slide",
+        "x0": 0,
+        "z0": 0,
+        "x1": 40,
+        "z1": 2,
+        "path_m": 40.049968789001575,
+        "pull_N": 8573.040388842699,
+        "crew": 43,
+        "input_J": 343350.0,
+        "ideal_input_travel_m": 40.049968789001575
+      },
+      {
+        "id": 2,
+        "name": "Carrier transfer and first vertical lifts",
+        "kind": "lift",
+        "x0": 40,
+        "z0": 2,
+        "x1": 40,
+        "z1": 6,
+        "path_m": 4,
+        "pull_N": 10218.75,
+        "crew": 52,
+        "input_J": 163500.0,
+        "ideal_input_travel_m": 16
+      },
+      {
+        "id": 3,
+        "name": "Level indexing on upper steps",
+        "kind": "slide",
+        "x0": 40,
+        "z0": 6,
+        "x1": 52,
+        "z1": 6,
+        "path_m": 12.0,
+        "pull_N": 7357.499999999999,
+        "crew": 37,
+        "input_J": 88289.99999999999,
+        "ideal_input_travel_m": 12.0
+      },
+      {
+        "id": 4,
+        "name": "Final vertical lifts to 10 m",
+        "kind": "lift",
+        "x0": 52,
+        "z0": 6,
+        "x1": 52,
+        "z1": 10,
+        "path_m": 4,
+        "pull_N": 10218.75,
+        "crew": 52,
+        "input_J": 163500.0,
+        "ideal_input_travel_m": 16
+      }
+    ]
+  }
+]

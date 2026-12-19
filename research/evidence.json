@@ -1,1 +1,428 @@
-[]
+[
+  {
+    "id": "EVD-001",
+    "source": "https://hal.science/hal-00319586/document",
+    "locator": "Raynaud et al. 2008, p. 18",
+    "kind": "reported observation",
+    "claim": "Natural rock is visible at the base on three faces. No western exposure reported is not absence of buried rock.",
+    "teams": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H"
+    ],
+    "review": "indexed; not independently certified"
+  },
+  {
+    "id": "EVD-002",
+    "source": "https://hal.science/hal-00319586/document",
+    "locator": "Raynaud et al. 2008, p. 20",
+    "kind": "conditional estimate",
+    "claim": "The 600,000 m³ figure uses a reconstructed profile; do not subtract it as a measured minimum.",
+    "teams": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H"
+    ],
+    "review": "indexed; not independently certified"
+  },
+  {
+    "id": "EVD-003",
+    "source": "https://github.com/igmarinelli/project-giza/blob/main/docs/11-bedrock.md",
+    "locator": "Ch. 11, Fig. 19 hand trace",
+    "kind": "manual approximation",
+    "claim": "The 70 m contour encloses approximately 35% of the footprint on our trace. Registration to pavement unresolved.",
+    "teams": [
+      "A",
+      "C",
+      "G",
+      "H"
+    ],
+    "review": "indexed; not independently certified"
+  },
+  {
+    "id": "EVD-004",
+    "source": "https://aeraweb.org/great-pyramid-quarry/",
+    "locator": "AERA, quarry survey",
+    "kind": "reported observation",
+    "claim": "A southern limestone quarry has channels, sockets and a maximum depth near 30 m. This is not its average delivery elevation.",
+    "teams": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H"
+    ],
+    "review": "indexed; not independently certified"
+  },
+  {
+    "id": "EVD-005",
+    "source": "https://www.ronaldbirdsall.com/gizeh/petrie/photo/plate8.html",
+    "locator": "Petrie 1883, Plate VIII",
+    "kind": "transcription",
+    "claim": "203 NE course levels provisionally transcribed. Interior courses need not be level with a corner.",
+    "teams": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "G",
+      "H"
+    ],
+    "review": "indexed; not independently certified"
+  },
+  {
+    "id": "EVD-006",
+    "source": "https://www.ronaldbirdsall.com/gizeh/petrie/c6.html",
+    "locator": "Petrie 1883, §26",
+    "kind": "reported observation",
+    "claim": "The reported mean casing joint at the sample is 0.020 in. Do not generalize this to all core blocks.",
+    "teams": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H"
+    ],
+    "review": "indexed; not independently certified"
+  },
+  {
+    "id": "EVD-007",
+    "source": "https://www.ronaldbirdsall.com/gizeh/petrie/c7.html",
+    "locator": "Petrie 1883, §§35–37",
+    "kind": "reported observation",
+    "claim": "The descending passage transitions from built fabric into rock; the subterranean spaces are cut into rock.",
+    "teams": [
+      "B",
+      "C",
+      "G",
+      "H"
+    ],
+    "review": "indexed; not independently certified"
+  },
+  {
+    "id": "EVD-008",
+    "source": "https://www.ronaldbirdsall.com/gizeh/petrie/c7.html",
+    "locator": "Petrie 1883, §40",
+    "kind": "calculation",
+    "claim": "1,307 inches gives a floor step station at about 33.20 m. This is not the chamber doorway.",
+    "teams": [
+      "C",
+      "E",
+      "G",
+      "H"
+    ],
+    "review": "indexed; not independently certified"
+  },
+  {
+    "id": "EVD-009",
+    "source": "https://www.ronaldbirdsall.com/gizeh/petrie/c7.html",
+    "locator": "Petrie 1883, §42",
+    "kind": "reported observation",
+    "claim": "Rough Queen’s Chamber floor masonry contrasts with nearby fine stonework.",
+    "teams": [
+      "A",
+      "C",
+      "G",
+      "H"
+    ],
+    "review": "indexed; not independently certified"
+  },
+  {
+    "id": "EVD-010",
+    "source": "https://www.ronaldbirdsall.com/gizeh/petrie/c7.html",
+    "locator": "Petrie 1883, §53",
+    "kind": "reported observation",
+    "claim": "Nine granite beams span the King’s Chamber. Measured breadths alone do not fix individual masses.",
+    "teams": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H"
+    ],
+    "review": "indexed; not independently certified"
+  },
+  {
+    "id": "EVD-011",
+    "source": "https://www.ronaldbirdsall.com/gizeh/petrie/c7.html",
+    "locator": "Petrie 1883, §64",
+    "kind": "calculation",
+    "claim": "King’s floor reference 1,692.8 inches ≈ 43.00 m above pavement; distinguish the ceiling near 48.84 m.",
+    "teams": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H"
+    ],
+    "review": "indexed; not independently certified"
+  },
+  {
+    "id": "EVD-012",
+    "source": "https://www.ronaldbirdsall.com/gizeh/petrie/photo/plate13.html",
+    "locator": "Petrie 1883, Plate XIII",
+    "kind": "transcription",
+    "claim": "Floor offset from mean wall base: 5.11 inches. Drawn deviations use a different scale than nominal wall lengths.",
+    "teams": [
+      "C",
+      "D",
+      "E",
+      "G",
+      "H"
+    ],
+    "review": "indexed; not independently certified"
+  },
+  {
+    "id": "EVD-013",
+    "source": "https://www.ronaldbirdsall.com/gizeh/petrie/c7.html",
+    "locator": "Petrie 1883, §§62–63",
+    "kind": "reported observation",
+    "claim": "The underside of an upper granite beam can be dressed while its upper surface remains irregular.",
+    "teams": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "G",
+      "H"
+    ],
+    "review": "indexed; not independently certified"
+  },
+  {
+    "id": "EVD-014",
+    "source": "https://d1g9lvwdq3dcse.cloudfront.net/images/MFA-images/Giza/GizaImage/full/library/maragioglio_piramidi_4tav.pdf#page=7",
+    "locator": "Maragioglio & Rinaldi 1965, Plate 6",
+    "kind": "interpretation",
+    "claim": "About 5.07 m of the lower junction opens into the gallery. Any temporary bridge still needs a support and clearance test.",
+    "teams": [
+      "C",
+      "D",
+      "E",
+      "G",
+      "H"
+    ],
+    "review": "indexed; not independently certified"
+  },
+  {
+    "id": "EVD-015",
+    "source": "https://doi.org/10.1038/nature24647",
+    "locator": "Morishima et al. 2017, abstract",
+    "kind": "geophysical observation",
+    "claim": "A large void above the Grand Gallery has a minimum reported length of 30 m. Its use is unknown.",
+    "teams": [
+      "C",
+      "E",
+      "G",
+      "H"
+    ],
+    "review": "indexed; not independently certified"
+  },
+  {
+    "id": "EVD-016",
+    "source": "https://doi.org/10.1038/s41467-023-36351-0",
+    "locator": "Procureur et al. 2023, NFC fit",
+    "kind": "geophysical observation",
+    "claim": "North Face Corridor fit: 9.06 × 2.02 × 2.18 m. The chevron coordinate frame needs registration.",
+    "teams": [
+      "B",
+      "C",
+      "E",
+      "G",
+      "H"
+    ],
+    "review": "indexed; not independently certified"
+  },
+  {
+    "id": "EVD-017",
+    "source": "https://doi.org/10.1038/s41598-025-91115-8",
+    "locator": "Scientific Reports 2025, abstract",
+    "kind": "geophysical observation",
+    "claim": "Three profiles around the chevrons combine multiple sensing techniques; not a whole-monument scan.",
+    "teams": [
+      "B",
+      "C",
+      "G",
+      "H"
+    ],
+    "review": "indexed; not independently certified"
+  },
+  {
+    "id": "EVD-018",
+    "source": "https://doi.org/10.4000/14fx6",
+    "locator": "Inside the Great Pyramid (2024), §3",
+    "kind": "reported coverage",
+    "claim": "High-definition scanning included the upper gallery and chambers. Registered data not in hand.",
+    "teams": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H"
+    ],
+    "review": "indexed; not independently certified"
+  },
+  {
+    "id": "EVD-019",
+    "source": "https://dspace.cuni.cz/handle/20.500.11956/216626",
+    "locator": "Monnier et al., pp. 103, 112",
+    "kind": "interpretation",
+    "claim": "Upper joint returns support investigation of temporary openings. Not a demonstrated haul corridor.",
+    "teams": [
+      "B",
+      "C",
+      "D",
+      "E",
+      "G",
+      "H"
+    ],
+    "review": "indexed; not independently certified"
+  },
+  {
+    "id": "EVD-020",
+    "source": "https://doi.org/10.1186/s40494-020-0356-9",
+    "locator": "Hemeda & Sonbol 2020, Tables 11–12",
+    "kind": "reported measurement",
+    "claim": "Five tested backing limestone samples: 12.14–15.16 MPa compressive strength. Not an allowable joint stress or granite strength.",
+    "teams": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H"
+    ],
+    "review": "indexed; not independently certified"
+  },
+  {
+    "id": "EVD-021",
+    "source": "https://www.ronaldbirdsall.com/gizeh/petrie/c7.html",
+    "locator": "Petrie 1883, §44",
+    "kind": "reported observation",
+    "claim": "Queen’s shaft mouths were covered by uncut wall stone. A finished-room air inlet cannot simply be assumed.",
+    "teams": [
+      "C",
+      "F",
+      "G",
+      "H"
+    ],
+    "review": "indexed; not independently certified"
+  },
+  {
+    "id": "EVD-022",
+    "source": "https://web.archive.org/web/20100221010849/http://www.cheops.org/startpage/thefindings/thefindings.htm",
+    "locator": "Upuaut general remarks",
+    "kind": "reported observation",
+    "claim": "Typical shaft arrangement described as grooved cover, floor and wedges. Not a verified inventory of concealed stones.",
+    "teams": [
+      "B",
+      "C",
+      "D",
+      "E",
+      "G",
+      "H"
+    ],
+    "review": "indexed; not independently certified"
+  },
+  {
+    "id": "EVD-023",
+    "source": "https://web.archive.org/web/20100221010849/http://www.cheops.org/startpage/thefindings/thefindings.htm",
+    "locator": "Upuaut additional measurements",
+    "kind": "disputed registration",
+    "claim": "Upper mouths reported at 78.43 m north and 77.55 m south. Course assignments conflict with earlier literature.",
+    "teams": [
+      "B",
+      "C",
+      "G",
+      "H"
+    ],
+    "review": "indexed; not independently certified"
+  },
+  {
+    "id": "EVD-024",
+    "source": "https://doi.org/10.1002/rob.21451",
+    "locator": "Djedi robotic exploration, abstract",
+    "kind": "reported observation",
+    "claim": "A robot ascended the Queen’s southern shaft and deployed a camera. Occupant access is not a premise.",
+    "teams": [
+      "C",
+      "E",
+      "F",
+      "G",
+      "H"
+    ],
+    "review": "indexed; not independently certified"
+  },
+  {
+    "id": "EVD-025",
+    "source": "https://doi.org/10.1073/pnas.2202530119",
+    "locator": "Sheisha et al. 2022",
+    "kind": "bibliographic lead",
+    "claim": "Regional water access must be distinguished from navigability at a particular elevation. Not calibrated here.",
+    "teams": [
+      "A",
+      "F",
+      "G",
+      "H"
+    ],
+    "review": "lead only"
+  },
+  {
+    "id": "EVD-026",
+    "source": "https://doi.org/10.1103/PhysRevLett.112.175502",
+    "locator": "Fall et al. 2014",
+    "kind": "bibliographic lead",
+    "claim": "Wet-sand experiments warrant comparison; no ancient full-load coefficient transferred to the screen.",
+    "teams": [
+      "A",
+      "B",
+      "C",
+      "F",
+      "G",
+      "H"
+    ],
+    "review": "lead only"
+  },
+  {
+    "id": "EVD-027",
+    "source": "https://doi.org/10.1073/pnas.0709692105",
+    "locator": "Rossel et al. 2008",
+    "kind": "bibliographic lead",
+    "claim": "Evidence for pack animals elsewhere does not establish animal stone haulage at Khufu.",
+    "teams": [
+      "A",
+      "B",
+      "F",
+      "G",
+      "H"
+    ],
+    "review": "lead only"
+  }
+]

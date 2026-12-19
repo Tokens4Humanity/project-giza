@@ -1,0 +1,1 @@
+Use incremental leverage and supported lifting stages rather than a continuous incline. Specify arm lengths, strokes, fulcrums, catches, resets and supports. Account for the near-vertical portion as lift.

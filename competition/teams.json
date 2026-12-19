@@ -1,0 +1,10 @@
+{
+ "A":["Traditionalists","Straight external ramp","Build a direct external road. Minimize temporary fill while testing usable width, crest handoff, side slopes, stability and dismantling. Keep site access realistic."],
+ "B":["Spiralists","Wrapping or zigzag ramp","Use an external wrapping or switchback route that can grow with the monument. Design at least one real turn. Include landing size, rope redirection, re-rigging and survey access. Separate turn travel from inclines."],
+ "C":["Internalists","Embedded access route","Reserve a path within the growing fabric. Show the support, working clearances and temporary openings needed, how the final crew exits and the closure sequence. Protect planned interior architecture."],
+ "D":["Mechanists","Staged lifting","Use incremental leverage and supported lifting stages rather than a continuous incline. Specify arm lengths, strokes, fulcrums, catches, resets and supports. Account for the near-vertical portion as lift."],
+ "E":["Counterweights","Gravity assistance","Use a descending load to assist elevation. Account for storing the energy, raising or replacing the descending load, travel limits and braking. Do not masquerade a counterweight as a free multiplier. Give a reproducible dry reference if not creditable."],
+ "F":["Hydraulists","Water and buoyancy","Quantify a water-assisted operation using historically plausible resources. Include supply, replenishment and losses. No anachronistic pumps. Under the common dry screen do not lower mu or claim free buoyancy. Explain which wet comparison must follow."],
+ "G":["Hybridists","Phase changes","Combine at least two different methods within the first ten meters and plan transitions as working faces shrink. Budget for handoffs, duplicate equipment and conversion delays. Do not assume that every method can use the same access corridor."],
+ "H":["First Principles","Independent invention","See original restricted charter; original reply sealed before A–G. Never retrofit the initial prompt."]
+}

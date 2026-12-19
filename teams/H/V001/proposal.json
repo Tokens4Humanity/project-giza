@@ -1,0 +1,41 @@
+{
+  "title": "Counterweighted capstan on stepped dry ramp",
+  "concept": "Use a conservative dry system that credits only mechanics supported by the screen: a straight prepared haul for T001, then a stepped earth-and-rubble ramp to 10 m with direct sled drag assisted by two anchored capstans giving total force multiplier M=2.5 at eta=0.75. This is not a free-energy counterweight system; any balancing effect from descending masses is uncredited and omitted. Trade-off explored: accept longer path and more infrastructure to keep instantaneous puller count below 60 while avoiding unsupported lubrication or hydraulic claims. Expected to be buildable in principle but labor-heavy and possibly too slow at pyramid scale.",
+  "T001_plan": "Reference control only: place block on wooden sledge with timber cross-bearers; launch by prying and packing onto haul lane; 500 m direct level drag by 60 pullers on two ropes at constant speed; braking by stern rope around deadman post and chocks at destination; unload not required; return by carrying ropes back and walking sled or dragging empty with small crew. No optimization claimed.",
+  "stages": [
+    {
+      "name": "Approach and align on ramp toe",
+      "kind": "slide",
+      "run_m": 20,
+      "rise_m": 0,
+      "M": 1,
+      "eta": 1,
+      "mechanism": "Direct sled drag from T001 endpoint onto widened staging apron; carrier remains same wooden sledge; includes final alignment and stop with chocks."
+    },
+    {
+      "name": "Ramp ascent to 10 m platform",
+      "kind": "slide",
+      "run_m": 80,
+      "rise_m": 10,
+      "M": 2.5,
+      "eta": 0.75,
+      "mechanism": "Single straight stepped earthen ramp at grade 0.125 with compacted rubble surface and timber runners under sled shoes; pull by 40 rope pullers plus 8 capstan crew operating two vertical wooden capstans anchored to buried stone-and-timber deadmen; each capstan gives about 1.25 multiplication through drum radius to handspike radius and haul geometry, combined total M=2.5; repeated short strokes with chock-hold between strokes; repetition count about 160 strokes at 0.5 m sled advance/stroke; carrier unchanged."
+    }
+  ],
+  "geometry": "Carrier: timber sledge about 3.5 m by 1.6 m, track gauge 1.2 m. Ramp: 80 m run, 10 m rise, top working pad 8 m by 8 m, base apron 12 m by 12 m, width 6 m clear between berms. One straight alignment, no turns in T002. Support: compacted earth core with limestone-rubble facing, side berms, timber edge curbs, deadman anchors buried transverse to pull line near ramp head. Omits detailed timber joinery and bearing pressures.",
+  "workforce": "T002 active crew about 60 total: 40 pullers on capstan bars and hauling tails, 6 sled attendants with levers/chocks, 4 rope tenders, 4 ramp maintainers/wet-not-credited dust control omitted from mechanics, 2 foremen, 2 safety signalers, 2 anchor/capstan inspectors. Additional construction crew for ramp/anchors not included in simultaneous puller cap.",
+  "materials": "One 2.5 t total moving load on timber sledge. Ramp fill roughly 1200 m3 earth and rubble assuming average triangular prism with local widening; timber for sled and runners about 2 m3; two capstans and bars about 1.5 m3 timber; rope about 250 m total working length, likely plant fiber; anchor stones/timbers about 20 t combined. Quantities are rough first-pass bases; omissions flagged: exact rope diameter, timber species, soil shear strength, wear rates, and maintenance losses.",
+  "energy_reset": "Useful work for T002 ascent at mu 0.2 is mg(mu x + z)=2500*9.81*(0.2*80+10) about 637650 J. With eta 0.75, minimum human work about 850000 J, excluding setup and starts. Capstan reset energy is paid by crew during repeated strokes; no descending counterweight, no stored water, no unaccounted replenishment. T001 control useful work is about 2452500 J at 500 m level.",
+  "handoff": "After T001, block remains on same sledge. At ramp toe, align onto timber runners, attach uphill haul line and stern safety line, set wheel-less chock routine. At top, transfer onto chocked timber sleepers on the 10 m working pad; endpoint left horizontally free with ropes slackened and removed.",
+  "teardown": "Ramp can be trimmed and reused for later lifts or robbed back into fill. Capstans and ropes are recoverable. Deadman anchors require excavation to remove timbers; stone anchor mass can be reused. No disposable descending mass used, so no replenishment debt.",
+  "whole_build": [
+    "0-30 m: broad straight and zig-zag earth ramps, heavy reuse of sledges and capstans, dense logistics lanes",
+    "50 m granite: special widened ramp, larger anchor fields, more capstans in parallel, likely much slower and riskier",
+    "75-120 m: switch to shorter steeper stepped ramps perched on growing faces, smaller delivery batches, higher reset overhead",
+    "Summit/finish: tiny pads, direct lifts and cribbing for capstones and casing, then systematic ramp removal and surface dressing"
+  ],
+  "prediction": "If this system were used extensively, one would expect clustered buried anchor disturbances or unusually compacted linear working surfaces near ramp heads, with repeated chock wear patterns aligned to a constant pull axis rather than broad fan-shaped haul scuffs.",
+  "falsifier": "For T002 at mu=0.3, required steady input on the ascent stage exceeds the 60-person cap: F=mg(0.3*80+10)/hypot(80,10) gives about 10108 N at sled, so input is about 5391 N; this is below cap. But if measured effective eta is below 0.55 or practical M below 2.0, input exceeds 9810 N/60? Specifically with M*eta under 1.53, required person count exceeds 60 at 200 N each. Observation of anchor pullout or inability to hold between strokes also falsifies.",
+  "uncertainty": "Moderate to high. Mechanics pass the screen for mu 0.1 to 0.3, but schedule, rope durability, capstan geometry, anchor reliability, and ramp maintenance are uncertain. Whole-build extrapolation is especially uncertain; this is a candidate executable leg, not a proven historical method.",
+  "next_test": "Build a one-third-scale dry trial with 830 kg total on a 27 m run, 3.3 m rise ramp and two timber capstans. Measure effective eta, stroke length, anchor movement, rope wear, and stoppage control. If M*eta stays above 1.6 and average progress exceeds 0.05 m/s without route failure, retain; otherwise revert to direct drag control and admit reduced capability."
+}

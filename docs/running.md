@@ -1,5 +1,7 @@
 # Run locally
 
+**Start with `web/arena.html` in your browser.** It reads all eight versioned designs, calculations and reviews from local files. The five guided labs work best on the local HTTP server below. Start the guided sequence at `/index.html` or use `/twin.html#lab` for the full 3D controls.
+
 Python 3.12, standard library only. From the repository root:
 
 ```sh
@@ -29,3 +31,14 @@ The hill JSON contains the grid counts and a single least-flagged example for ea
 
 ## Shaft assembly
 Open `web/modules.html` or use `/modules.html#ks15` on the local server. The bundle is self-contained apart from its neighboring HTML file. Run `node twin/module-test.js` to recompute distances and band counts and check both end-plane variants from the published numerical inputs. `npm run build` in `twin/` builds both browser bundles. Inspection of the original drawing is a separate step; source artwork and private research ledgers are not bundled.
+
+## Recompute the tournament without any model calls
+
+From the repository root with Python 3.12:
+
+```sh
+python3 -m unittest competition.test_screen
+python3 -m competition.assemble
+```
+
+The second command rebuilds the results from archived responses, the benchmark, the curated evidence index and editorial audits. It checks hashes and ordering, not historical truth. T-001 is a control and T-002 is an idealized mechanics comparison. AI output is unverified data; do not treat raw proposals as directions for moving physical loads. The public lab has no account access or paid orchestration backend.

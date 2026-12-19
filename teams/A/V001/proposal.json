@@ -1,0 +1,41 @@
+{
+  "title": "KCB-001/v1 External Ramp Road, 10 m Rise Screen",
+  "concept": "A single straight compacted-rubble external ramp rises from grade to 10 m elevation on the pyramid's south face approach; no internal passages, no water, no counterweights; direct drag only with wet-sledge friction reduction flagged as speculative and uncredited.",
+  "T001_plan": "2500 kg sledge towed level 500 m on prepared limestone-chip surface by up to 60 pullers at 200 N each giving 12000 N available versus required F=2500*9.81*0.2=4905 N at mu=0.2; launch by team leader call, stop by wooden chock blocks, return crew walks sledge back unloaded.",
+  "stages": [
+    {
+      "name": "Level approach to ramp foot",
+      "kind": "slide",
+      "run_m": 20,
+      "rise_m": 0,
+      "M": 1,
+      "eta": 1,
+      "mechanism": "Direct drag on flat prepared surface; run_m=20 covers transition from T001 endpoint to ramp base; rise=0 included per instructions for level sections."
+    },
+    {
+      "name": "Ramp ascent to 10 m working surface",
+      "kind": "slide",
+      "run_m": 200,
+      "rise_m": 10,
+      "M": 1,
+      "eta": 1,
+      "mechanism": "Single straight compacted-rubble ramp, grade 10/200=0.05 well within 0.2 limit; 1 repetition per block delivery; direct drag, no multiplier; F=2500*9.81*(0.2*200+10)/hypot(200,10)=12255 N, marginally exceeds 12000 N cap at mu=0.2, fails at mu=0.3 (F=17186 N), passes at mu=0.1 (F=7378 N); result preserved per screen rules."
+    }
+  ],
+  "geometry": "Ramp width 4 m usable surface with 1 m shoulders each side on 1:4 side slopes of compacted rubble; single straight alignment, no turns; total footprint at base roughly 6 m wide by 220 m long; crest platforms 6 m wide at pyramid face for sledge handoff and crew turnaround; side slopes require ongoing maintenance against erosion.",
+  "workforce": "56 pullers on rope; 2 rope handlers and pace callers; 1 supervisor; 4 chock-and-wedge crew; 3 ramp maintenance workers; total 66 on shift.",
+  "materials": "Ramp core approximately 3500 m3 compacted rubble and desert aggregate per construction phase estimated from ramp geometry; limestone chip running surface roughly 200 m2 at 0.1 m depth; wooden sledge 1 unit; rope 80 m hemp or papyrus; wooden chock blocks 4 units; quantities are order-of-magnitude estimates, omits fastenings and tools.",
+  "energy_reset": "Return trip is unloaded sledge dragged back down ramp by small crew; no stored energy claimed; no water or descending load used.",
+  "handoff": "At ramp crest sledge is received by placement crew on working surface; horizontal position at delivery is free per T002 rules; sledge is unchocked and block levered off.",
+  "teardown": "Ramp rubble is usable as pyramid infill or leveling material; side slopes are cut back progressively as pyramid courses rise; minimal permanent waste; temporary wooden guide stakes removed.",
+  "whole_build": [
+    "Foundation to 30 m: level bedrock plateau, lay courses on prepared base using short low ramps extended incrementally as mass accumulates.",
+    "Exceptional 50 m granite delivery: quarried at Aswan, river-floated to Giza harbor, dragged on sledges up ramp extended to current course height, placed by levering teams.",
+    "75 to 120 m: ramp length and mass become prohibitive; ramp is narrowed, steepened to grade limit, or supplemented by internal logistics not evaluated here.",
+    "Summit and finish: final capstone lifted by concentrated crew on minimal crest ramp; casing stones laid top-down during ramp removal."
+  ],
+  "prediction": "A straight external ramp would leave a broad compacted-rubble apron deposit of consistent grain size and orientation extending from the south face.",
+  "falsifier": "Absence of any compacted-rubble deposit exceeding 50 m length and 3 m depth adjacent to any face would contradict this design.",
+  "uncertainty": "Friction coefficient mu is the dominant unknown; at mu=0.2 the design marginally fails the force cap and is borderline; wet-sledge reduction is speculative and uncredited here.",
+  "next_test": "Measure bulk density and grain sorting of any rubble apron deposits adjacent to the pyramid to test ramp-core material hypothesis."
+}

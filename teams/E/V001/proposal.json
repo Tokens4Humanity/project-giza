@@ -1,0 +1,41 @@
+{
+  "title": "KCB-001/v1 Khufu Ramp Screening: 10 m Rise Test",
+  "concept": "Straight packed-rubble ramp, grade 0.1667, dry sledge drag with wetted-clay lubrication flagged speculative and excluded; counterweight descending-load assist accounted with explicit reset cost.",
+  "T001_plan": "60 pullers on rope haul 2500 kg sledge 500 m level at constant speed; foreman calls cadence; brake team of 4 sets chock on stop; return crew of 8 drag empty sledge back; no mechanical advantage claimed.",
+  "stages": [
+    {
+      "name": "Level approach to ramp foot",
+      "kind": "slide",
+      "run_m": 10,
+      "rise_m": 0,
+      "M": 1,
+      "eta": 1,
+      "mechanism": "Direct drag on prepared limestone-chip surface, mu=0.2, F=2500*9.81*0.2=4905 N, requires 25 pullers; 1 repetition."
+    },
+    {
+      "name": "Ramp ascent to 10 m working surface",
+      "kind": "slide",
+      "run_m": 60,
+      "rise_m": 10,
+      "M": 1,
+      "eta": 1,
+      "mechanism": "Direct drag, grade=0.1667 within 0.2 limit, F=2500*9.81*(0.2*60+10)/hypot(60,10)=2500*9.81*22/60.83=8857 N, requires 45 pullers; counterweight assist evaluated below but rejected as non-creditable; 1 repetition; carrier is same sledge throughout."
+    }
+  ],
+  "geometry": "Ramp width 4 m, single straight alignment, no turns, compacted rubble core with limestone-chip surface, anchored to pyramid face at top; total horizontal path 70 m, well within 250 m limit.",
+  "workforce": "45 pullers on ramp stage (peak), 8 side-guides, 4 brake/chock handlers, 1 foreman, 2 rope inspectors; total 60 non-pullers excluded from force cap count per rules.",
+  "materials": "Ramp: ~1400 m3 rubble fill estimated from trapezoidal cross-section 4 m wide, flagged as rough order-of-magnitude; rope: ~80 m of palm-fibre braid; sledge: existing T001 carrier; no fresh consumables.",
+  "energy_reset": "Counterweight assist rejected: descending load requires lifted replacement mass equal to energy recovered divided by g*drop, consuming pullers on reset cycle with net zero benefit before friction losses; dry reference retained as sole creditable result.",
+  "handoff": "Sledge and load rest stable on 4 m wide working surface at 10 m elevation; chocks placed; T002 endpoint satisfied; ready for next placement cycle.",
+  "teardown": "Ramp rubble stockpiled for reuse at higher courses; surface chips swept and reused; ropes coiled and inspected.",
+  "whole_build": [
+    "Foundation to 30 m: level bedrock, lay core masonry in horizontal courses using short ramp embankments rebuilt per course tier.",
+    "Exceptional 50 m granite delivery: quarried at Aswan, river-rafted to Giza canal, offloaded to sledge, hauled on extended ramp to placement elevation by expanded puller gangs; no flotation multiplier credited without separate hydraulic audit.",
+    "75 to 120 m: ramp geometry lengthened or switched to spiral embankment to maintain grade under 0.2; workforce rotated; logistics distance grows and rate slows.",
+    "Summit and finish: small final ramp or crib-stacking for capstone; casing stones dressed in place descending after core complete; ramp demolished course by course."
+  ],
+  "prediction": "A straight ramp serving this design would leave a linear rubble deposit of distinct cross-section abutting the pyramid's west or south face detectable by resistivity survey.",
+  "falsifier": "If no rubble deposit of volume exceeding 5000 m3 is found within 100 m of any pyramid face, this ramp geometry is falsified for the lower courses.",
+  "uncertainty": "Friction coefficient mu spans 0.1 to 0.3; at mu=0.1 required pullers drop to 34, at mu=0.3 rises to 55, all within cap; ramp volume estimate uncertain by factor 2; lubrication effect unquantified and excluded.",
+  "next_test": "Instrument a scale sledge on a prepared rubble surface to measure mu directly under dry and wetted-clay conditions and bound the friction uncertainty."
+}

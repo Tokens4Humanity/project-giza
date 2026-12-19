@@ -1,0 +1,1 @@
+Use an external wrapping or switchback route that can grow with the monument. Design at least one real turn. Include landing size, rope redirection, re-rigging and survey access. Separate turn travel from inclines.
