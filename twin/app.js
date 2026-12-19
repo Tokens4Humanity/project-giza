@@ -1,3 +1,4 @@
+import { support, project } from "./chamber.js";
 import {
   H,
   R,
@@ -160,6 +161,7 @@ function aimDefault() {
 function preset(mode) {
   stop();
   st.mode = mode;
+  st.xray = false;
   st.layers = Object.fromEntries(
     Object.keys(fields).map((k) => [k, presets[mode].includes(k)]),
   );
@@ -260,6 +262,30 @@ function inspector() {
     "p",
     "S / E / height · display anchor, not positional accuracy.",
   ).className = "concise";
+}
+let pixels,
+  prevProjection = "";
+function film() {
+  const show = st.mode === "King’s Chamber" && st.xray;
+  $("film").hidden = !show;
+  $("filmControls").hidden = !show;
+  $("xray").setAttribute("aria-pressed", !!show);
+  if (!show) return;
+  const deg = +$("direction").value;
+  txt("directionV", deg + "°");
+  const key = [
+    deg,
+    st.z,
+    st.seated,
+    st.r.density,
+    st.r.depth,
+    st.r.length,
+  ].join("|");
+  if (key !== prevProjection) {
+    pixels = project($("image"), st.r, st.seated, st.z, deg);
+    prevProjection = key;
+    txt("reading", "Move across the image for column density");
+  }
 }
 function sync() {
   const event = events[st.step],
@@ -373,8 +399,17 @@ function sync() {
     );
     metric("SIDE AT STAGE", (2 * radius(event.z)).toFixed(1) + " m");
   }
+  const r = support(st.r, beamIndex);
+  make(
+    "load",
+    "p",
+    st.seated.includes(beams[beamIndex].id)
+      ? `Self-weight only · N / S reactions ${r.rN.toFixed(1)} / ${r.rS.toFixed(1)} kN. Mean contact pressures ${r.kPaN.toFixed(1)} / ${r.kPaS.toFixed(1)} kPa. Two ideal support patches, no upper load.`
+      : "Selected beam is not seated.",
+  ).className = "pill";
   inspector();
   scene.update(st);
+  film();
 }
 function studyView(mode) {
   study = mode;
@@ -499,6 +534,22 @@ for (const k of ["minus", "plus"])
     scene.cam.updateProjectionMatrix();
     scene.paint();
   };
+$("xray").onclick = () => {
+  if (st.mode !== "King’s Chamber") preset("King’s Chamber");
+  st.xray = !st.xray;
+  film();
+};
+$("direction").oninput = film;
+$("image").onpointermove = (e) => {
+  const el = $("image"),
+    x = Math.floor((e.offsetX * el.width) / el.clientWidth),
+    y = Math.floor((e.offsetY * el.height) / el.clientHeight);
+  if (pixels && x >= 0 && x < el.width && y >= 0 && y < el.height)
+    txt(
+      "reading",
+      `${pixels[y * el.width + x].toFixed(2)} t/m² · elevation ${(41.65 + (el.height - y - 0.5) / 41).toFixed(2)} m`,
+    );
+};
 $("road").onclick = () => preset("Ramp");
 $("explode").onclick = () => {
   st.exploded = !st.exploded;
@@ -620,9 +671,11 @@ $("export").onclick = () => {
 };
 reset();
 studyView("hill");
-if (location.hash === "#beams") {
+if (["#beams", "#density"].includes(location.hash)) {
   preset("King’s Chamber");
   studyView("haul");
 }
 if (location.hash === "#ramp") preset("Ramp");
 if (location.hash === "#site") preset("Plateau");
+
+if (location.hash === "#density") $("xray").click();

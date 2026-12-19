@@ -1,10 +1,10 @@
 # Project GIZA · Khufu in 3D
 
-**Follow the build from the first course to the last roof beam.** Explore a single coordinate model of Khufu’s pyramid. Inspect the surveyed architecture, try a different buried hill, then rewind and ask whether a proposed delivery route can reach the work face.
+**Follow the build from the first course to the last roof beam.** Explore an idealized research model of Khufu’s pyramid. Inspect the surveyed architecture, try a different buried hill, then rewind and ask whether a proposed delivery route can reach the work face.
 
-![Khufu digital twin](docs/figures/twin.jpg)
+![Khufu research model](docs/figures/twin.jpg)
 
-[Explore the twin](docs/15-twin.md) · [Nine-beam engineering lab](docs/16-beams.md) · [Research notebook](docs/README.md) · [Local guide](docs/running.md)
+[Explore the model](docs/15-twin.md) · [Nine-beam engineering lab](docs/16-beams.md) · [Research notebook](docs/README.md) · [Local guide](docs/running.md)
 
 - **Scrub the construction preview.** Follow 203 provisional course levels, reverse the beam order and export a 214-transition sequence. These are event steps, not historical dates.
 - **Cross-examine the geometry.** Inspect a passage, compare survey references with scan markers, or shift the proposed rock core against six explicitly approximate checks.

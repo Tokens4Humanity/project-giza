@@ -1,3 +1,4 @@
+import { walls as wallParts, stones, passage, edge, west } from "./chamber.js";
 import * as T from "three";
 import { ramp } from "./analysis.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -387,16 +388,19 @@ export function build(onSelect) {
     false,
     18,
   );
-  pipe(
+  const volumeMesh = ({ poly, z0, z1 }) =>
+    facets(
+      [z0, z1].flatMap((z) => poly.map(([s, e]) => [s, e, z])),
+      walls,
+    );
+  box(
     "ante",
-    [
-      [1.57, 7.23, 43.5],
-      [8.4, 7.23, 43.5],
-    ],
-    1.1,
+    [(1.57 + 2.89) / 2, 7.23, 43.52],
+    [2.89 - 1.57, 1.02, 1.04],
     ivory,
   );
-  box("ante", [4.36, 7.23, 44.85], [2.95, 1.68, 3.75], ivory);
+  box("ante", [4.365, 7.23, 44.85], [2.95, 1.68, 3.75], ivory);
+  add("ante", volumeMesh(passage), ivory, 0.23);
   feature(
     "king",
     "chambers",
@@ -408,7 +412,13 @@ export function build(onSelect) {
     true,
     26,
   );
-  box("king", [11.015, 2.51, 45.915], [5.23, 10.47, 5.83], 0xffbc72, 0.38);
+  box(
+    "king",
+    [11.015, (edge + west) / 2, 45.915],
+    [5.23, edge - west, 5.83],
+    0xffbc72,
+    0.38,
+  );
   feature(
     "bearing",
     "granite",
@@ -420,15 +430,16 @@ export function build(onSelect) {
     false,
     22,
   );
-  for (const s of [7.4, 14.63])
-    for (let j = 0; j < 5; j++)
-      box(
-        "bearing",
-        [s, 2.51, 43 + (j + 0.5) * 1.166],
-        [2, 10.47, 1.14],
-        j % 2 ? 0x9f5944 : 0xbb7357,
-      );
-  box("bearing", [11.015, 2.51, 42.7], [9.23, 10.47, 0.6], 0xa4614c);
+  for (const part of wallParts) {
+    const end = /^(east|west)/.test(part.name);
+    const o = add(
+      "bearing",
+      volumeMesh(part),
+      Number(part.name.slice(-1)) % 2 ? 0xa6654b : 0xbf795b,
+      end ? 0.24 : 1,
+    );
+    o.userData.part = part.name;
+  }
   let en = 7.746,
     es = en;
   const pieces = beams.map(({ id, n, s, mean }, i) => {
@@ -868,15 +879,10 @@ export function build(onSelect) {
       lift = st.mode === "King’s Chamber" && st.exploded ? 5 : 0;
     if (lastBeam !== L + ":" + D + ":" + lift) {
       lastBeam = L + ":" + D + ":" + lift;
-      pieces.forEach(({ obj, n, s, north, south }) => {
-        const ring = (z) => [
-          [11.015 - L / 2, north - 0.009, z],
-          [11.015 + L / 2, south - 0.009, z],
-          [11.015 + L / 2, south - s + 0.009, z],
-          [11.015 - L / 2, north - n + 0.009, z],
-        ];
+      const blocks = stones(st.r);
+      pieces.forEach(({ obj }, i) => {
         obj.geometry.dispose();
-        obj.geometry = facets([...ring(48.83), ...ring(48.83 + D)], walls);
+        obj.geometry = volumeMesh(blocks[i]);
       });
       lofts.forEach(
         (o, i) => (o.position.y = 48.83 + D + lift + 0.58 + i * 1.125),
@@ -926,6 +932,9 @@ export function build(onSelect) {
         g = f.group,
         mat = o.material;
       let visible = st.layers[g];
+      if (o.userData.part && /^(east|west)/.test(o.userData.part))
+        mat.opacity = st.mode === "King’s Chamber" ? 0.25 : 1;
+
       if (k === "ramp") visible = visible && side >= 12;
       if (o === deck) visible = visible && st.z > 0 && st.z < H;
       if (g === "hill") visible = visible && h.h > 0;

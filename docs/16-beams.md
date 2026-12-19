@@ -8,7 +8,7 @@ A beam that reaches an elevation of 48.83 m is not yet a ceiling. It must reach 
 
 ## EXP-004A · Read the roof from both ends
 
-The room is drawn near its surveyed position. The golden translucent volume is the interior, not a solid filling. The two opposing wall stacks visualize bearings flanking the 5.23 m clear span. The east and west sides are deliberately open for inspection. This is not a complete wall inventory. The thicker elements above the nine beams represent an upper stack of schematic floors and spaces, not nine more surveyed beam sets. The lift control moves the stack for display only.
+The room is drawn near its surveyed position. The golden translucent volume is the interior, not a solid filling. The two opposing wall stacks visualize bearings flanking the 5.23 m clear span. The original illustration shows open ends. The revised model includes both end walls, rendered translucent in the chamber view. This is not a complete wall inventory. The thicker elements above the nine beams represent an upper stack of schematic floors and spaces, not nine more surveyed beam sets. The lift control moves the stack for display only.
 
 Select an element. We indexed east to west, retaining different observed widths at the north and south sides where [Petrie §53](https://www.ronaldbirdsall.com/gizeh/petrie/c7.html) reports them. The rendered taper is illustrative: the table is not a scan of concealed stone faces. An edge beam with a hidden extension is flagged with an asterisk. The calculator uses the exposed mean width, while a narrow rendering seam separates pieces visually. The control for total length and mean depth applies a shared scenario across the row. Material density is an input, not a lab result for these particular stones.
 
@@ -42,3 +42,13 @@ The result excludes side slopes, retaining walls, delivery from quarry or harbor
 Before modeling an army of pullers, draw one complete working party on the road at 1:1 scale: rope lanes, spacing, load, handlers and a clear return path. Freeze it at the crest. Where can the pullers continue once the stone approaches the edge? If the last rope team has nowhere to stand, adding more nominal pullers does not repair the design. This is the point at which the construction clock should stop until a feasible handoff is proposed.
 
 [Reproduction guide](running.md) · [Numerical implementation](../twin/analysis.js) · [Sweep definitions](../twin/sweep.js)
+
+## Geometry audit: a successful render did not validate the assembly
+
+The first room model separated five courses with display gaps: 1.140 m solids on a 1.166 m pitch left the highest bearing 13 mm below the ideal roof. The passage marker intersected a solid wall and the end walls were absent. These were modeling errors, not gaps observed at Giza. The revised room shares its wall solids, floor and nine beam outlines with the projection. It has an assumed opening at the north wall, abutting courses, and end walls. These are **idealized connections**, not verified doorway or joint measurements. The upper diagram, other shafts and surrounding mass remain separate. The model is not a validated digital twin.
+
+![Synthetic parallel projection, chamber assembly only](figures/density.jpg)
+
+The density view integrates horizontal ray lengths through each modeled granite solid multiplied by the selected bulk density. Brightness is a nonlinear display map of column mass, not a measured transmission signal. No X-ray spectrum, detector response, muon scattering or surrounding pyramid is included. At equal density, faces of touching pieces can disappear from the projection. No decorative joint lines were added.
+
+The reaction calculation assumes one uniformly dense, linearly tapered beam and two flat contact patches on rigid walls. Vertical reactions act at the patch centroids. They sum to beam self-weight and balance its north–south moment. Dividing each by its nominal footprint yields a mean pressure, not a local maximum or failure criterion. No joint compliance, bedding gaps, other bearings, overhead stress, frictional slip, transverse moment or fracture are solved. Tests check the internal consistency of these assumptions only.
