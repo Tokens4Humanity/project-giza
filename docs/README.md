@@ -25,6 +25,7 @@ This is a living, edited history of the investigation, beginning with the foundi
 | [17 · Which passages are real?](17-routes.md) | Can we recover the floor profile? | Separate survey stations from inferred access. |
 | [18 · The four walls](18-walls.md) | Where does the first course start? | Separate the floor datum, wall bases and measured corner trends. |
 | [19 · Where the rising floor disappears](19-junction.md) | How did the routes cross? | Test a proposed removable deck separately from the observed opening. |
+| [20 · Was there ever a draft?](20-shafts.md) | Which channels were originally open? | Distinguish uncut wall stone, fitted slabs, debris and missing casing. |
 
 ## How to read a claim
 

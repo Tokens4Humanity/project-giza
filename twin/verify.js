@@ -150,3 +150,16 @@ assert.equal(walls.filter((x) => x.name.startsWith("south4")).length, 2);
 console.log(
   "Plate XIII mean heights, joint closure and north-wall rise checked",
 );
+import { channels } from "./shafts.js";
+import { radius as atHeight } from "./model.js";
+for (const [id, c] of Object.entries(channels)) {
+  const end = c.path.at(-1);
+  assert(Math.abs(end[0]) < atHeight(end[2]));
+  if (id.startsWith("k")) {
+    close(Math.abs(c.projection[0]), atHeight(c.projection[2]));
+    assert(end[2] > 77 && end[2] < 80);
+  } else {
+    assert(!c.projection);
+    close(Math.abs(c.path[0][0]) - 2.59, 0.17);
+  }
+}

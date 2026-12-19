@@ -80,6 +80,23 @@ export const beams = widths.map(([n, s], i) => ({
   mean: inch((n + s) / 2),
 }));
 export const sources = {
+  upper: [
+    "Petrie · VI §33",
+    "https://www.ronaldbirdsall.com/gizeh/petrie/c6.html",
+  ],
+  kingShafts: [
+    "Maragioglio & Rinaldi · upper outlets",
+    "https://d1g9lvwdq3dcse.cloudfront.net/images/MFA-images/Giza/GizaImage/full/library/maragioglio_piramidi.pdf#page=51",
+  ],
+  queenShafts: [
+    "Maragioglio & Rinaldi · wall closure",
+    "https://d1g9lvwdq3dcse.cloudfront.net/images/MFA-images/Giza/GizaImage/full/library/maragioglio_piramidi.pdf#page=43",
+  ],
+  rover: [
+    "2002 robot · northern block",
+    "https://web.archive.org/web/20080727013900/http://news.nationalgeographic.com/news/2002/09/0923_020923_egypt.html",
+  ],
+  djedi: ["Djedi · southern camera", "https://doi.org/10.1002/rob.21451"],
   plate6: [
     "Maragioglio & Rinaldi · Plate 6",
     "https://d1g9lvwdq3dcse.cloudfront.net/images/MFA-images/Giza/GizaImage/full/library/maragioglio_piramidi_4tav.pdf#page=7",

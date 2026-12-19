@@ -1,3 +1,4 @@
+import { channels } from "./shafts.js";
 import { floor as chamberFloor, roof as ceiling } from "./plate.js";
 import { horizontal, roofed, openFloor, splitS, incline } from "./routes.js";
 import { walls as wallParts, stones, passage, edge, west } from "./chamber.js";
@@ -687,60 +688,43 @@ export function build(onSelect) {
     8.3,
     0xe2c490,
   );
-  const shaft = (key, title, pts, ref) => {
+  for (const [k, { path, course, projection }] of Object.entries(channels)) {
+    const end = path.at(-1),
+      upper = k[0] === "k",
+      north = k[1] === "n";
+    const title =
+      (upper ? "King" : "Queen") + " · " + (north ? "north" : "south");
+    const notes = upper
+      ? `Exterior mouth reported in course ${course}. Marker uses an approximate corner level. Continuation through the lost casing to course ${course + 2} is inferred, not observed.`
+      : "Uncut wall stone at the room end, opened in 1872. The stop marks a blocking slab with copper fittings, not a confirmed end of the channel.";
     feature(
-      key,
+      k,
       "shafts",
       title,
-      pts[1],
+      end,
       "reconstruction",
-      "survey",
-      ref + " Path schematic; line enlarged. No function assumed.",
-      false,
-      105,
+      upper ? "kingShafts" : north ? "rover" : "djedi",
+      notes +
+        " Approximate route; bends and lateral offsets schematic. Tube enlarged.",
+      true,
+      75,
     );
-    pipe(key, pts, 0.6, 0xe1c3a2);
-  };
-  shaft(
-    "kn",
-    "King · north channel",
-    [
-      [8.4, 5, 44.3],
-      [6.3, 5, 44.3],
-      [-62.5, 5, 67.1],
-    ],
-    "§56 and VI §24. Course bends omitted.",
-  );
-  shaft(
-    "ks",
-    "King · south channel",
-    [
-      [13.63, 5, 44.3],
-      [15.5, 5, 44.3],
-      [62.5, 5, 68.05],
-    ],
-    "§56 and VI §24. Exterior height approximate.",
-  );
-  shaft(
-    "qn",
-    "Queen · north channel",
-    [
-      [-2.59, 5, 22.6],
-      [-4.5, 5, 22.6],
-      [-50, 5, 61],
-    ],
-    "§44. Interior termination schematic.",
-  );
-  shaft(
-    "qs",
-    "Queen · south channel",
-    [
-      [2.59, 5, 22.6],
-      [4.5, 5, 22.6],
-      [50, 5, 61],
-    ],
-    "§44. Interior termination schematic.",
-  );
+    pipe(k, path, 0.63, upper ? 0x84eed4 : 0xffbb75);
+    const dot = add(
+      k,
+      new T.SphereGeometry(1.25, 16, 10),
+      upper ? 0x84eed4 : 0xff965d,
+      1,
+      false,
+      true,
+    );
+    dot.position.copy(V(...end));
+    if (upper) {
+      features[k].projectedCasing = projection;
+      features[k].outletCourse = course;
+      lines(k, [end, projection], 0xd9afff, 1);
+    }
+  }
   feature(
     "davison",
     "passages",
@@ -984,22 +968,30 @@ export function build(onSelect) {
         x = Math.max(1, Math.min(w - el.offsetWidth - 12, ((p.x + 1) * w) / 2)),
         y =
           ((1 - p.y) * h) / 2 +
-          (state.mode === "Passages"
-            ? key === "horizontal"
-              ? 26
-              : key === "lower"
-                ? 24
-                : key === "sub"
-                  ? -18
-                  : key === "blind"
-                    ? 16
-                    : key === "queen"
-                      ? -15
-                      : 0
-            : 0);
+          (state.mode === "Shafts"
+            ? { king: 17, queen: 17, kn: -18, ks: -18, qs: 15, qn: 15 }[key] ||
+              0
+            : state.mode === "Passages"
+              ? key === "horizontal"
+                ? 26
+                : key === "lower"
+                  ? 24
+                  : key === "sub"
+                    ? -18
+                    : key === "blind"
+                      ? 16
+                      : key === "queen"
+                        ? -15
+                        : 0
+              : 0);
       const show =
         state.labels &&
+        !(
+          state.mode === "Shafts" &&
+          ["sub", "ante", "relief", "well"].includes(key)
+        ) &&
         state.mode !== "Junction" &&
+        (state.mode === "Shafts" || !["kn", "ks", "qn", "qs"].includes(key)) &&
         state.layers[f.group] &&
         !(key === "ramp" && 2 * radius(state.z) < 12) &&
         !(key === "hill" && !state.p.height) &&
@@ -1162,6 +1154,8 @@ export function build(onSelect) {
         mat.opacity = st.mode === "King’s Chamber" ? 0.25 : 1;
 
       if (ledges.includes(o)) visible = visible && st.mode === "Junction";
+      if (st.mode === "Shafts" && ["well", "relief", "sub", "ante"].includes(k))
+        visible = false;
       if (st.mode === "Junction") {
         visible =
           visible &&

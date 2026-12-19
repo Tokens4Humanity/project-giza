@@ -48,6 +48,7 @@ const full = Object.keys(fields).filter(
 );
 const presets = {
   Cutaway: full,
+  Shafts: ["frame", "shell", "shafts", "chambers"],
   Junction: ["passages"],
   Passages: ["chambers", "passages", "shafts", "scan"],
   Exterior: ["shell", "courses", "frame"],
@@ -155,6 +156,10 @@ function panel(name) {
   $("right").scrollTop = 0;
 }
 function aimDefault() {
+  if (st.mode === "Shafts") {
+    scene.aim([0, 0, 70], 251, [0, 0.01, 1]);
+    return;
+  }
   if (st.mode === "Junction") {
     scene.aim([-38.7, 7.28, 22.6], 12, [0.52, 0.52, 1]);
     return;
@@ -192,6 +197,7 @@ function preset(mode) {
   st.selected = {
     Ramp: "ramp",
     Cutaway: "gallery",
+    Shafts: "qs",
     Junction: "junction",
     Passages: "horizontal",
     Exterior: "courses",
@@ -304,6 +310,7 @@ function film() {
   }
 }
 function sync() {
+  $("shaftInfo").hidden = st.mode !== "Shafts";
   $("junctionInfo").hidden = st.mode !== "Junction";
   $("tryBridge").checked = st.layers.bridge;
   $("routes").hidden = st.mode !== "Passages";
@@ -789,3 +796,5 @@ $("tryBridge").onchange = (e) => {
   sync();
 };
 if (location.hash === "#junction") preset("Junction");
+
+if (location.hash === "#shafts") preset("Shafts");
