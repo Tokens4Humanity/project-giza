@@ -8,3 +8,7 @@ Interactive scenario: `web/interior.html`. Run `node test_interior.cjs` for 54 g
 
 ## CAM-002 / CAM-003 and EXP-004A
 Local deterministic sweeps, no paid jobs. Reproduce in twin/ using node sweep.js hill, node sweep.js haul, npm test. Grid summaries are not evidence. See chapters 15 and 16.
+
+## EXP-005 · Shaft course compatibility
+
+Run `node twin/shaft-test.js`. Compare 18 upper north grooved blocks against the NE level series, varying registration ±1 m in 1 cm steps. Test of span, not archaeological sequence. See research notebook chapter 21.

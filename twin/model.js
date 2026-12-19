@@ -80,6 +80,10 @@ export const beams = widths.map(([n, s], i) => ({
   mean: inch((n + s) / 2),
 }));
 export const sources = {
+  upuaut: [
+    "Gantenbrink · Findings",
+    "https://web.archive.org/web/20100221010849/http://www.cheops.org/startpage/thefindings/thefindings.htm",
+  ],
   upper: [
     "Petrie · VI §33",
     "https://www.ronaldbirdsall.com/gizeh/petrie/c6.html",

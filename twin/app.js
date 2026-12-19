@@ -1,3 +1,4 @@
+import { shaftLab } from "./shaft-lab.js";
 import "../web/rotation.js";
 import {
   roof as ceiling,
@@ -798,3 +799,11 @@ $("tryBridge").onchange = (e) => {
 if (location.hash === "#junction") preset("Junction");
 
 if (location.hash === "#shafts") preset("Shafts");
+
+shaftLab();
+$("inspectBlocks").onclick = () =>
+  $("shaftStudy").scrollIntoView({ block: "start" });
+if (location.hash === "#blocks") {
+  preset("Shafts");
+  $("presets").parentElement.before($("shaftStudy"));
+}

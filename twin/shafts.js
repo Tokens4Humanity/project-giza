@@ -1,14 +1,14 @@
 import { levels, radius } from "./model.js";
-// Diagram, not surveyed centerlines. NE corner course levels approximate the face levels.
+// Diagram, not surveyed centerlines. Reported Upuaut mouth elevations; casing extension is a separate illustrative projection.
 function upper(sign) {
   const north = sign < 0,
     start = north ? 8.4 : 13.63,
     z = 43.95,
     e = 5,
     turn = start + sign * (north ? 2.63 : 1.72);
-  const course = north ? 101 : 102,
-    lip = (levels[course - 1] + levels[course]) / 2,
-    projected = levels[course + 1];
+  const course = north ? 102 : 101,
+    lip = north ? 78.43 : 77.55,
+    projected = levels[north ? 102 : 103];
   const end = [sign * radius(projected), north ? 1 : 5, projected];
   const line = north
     ? [

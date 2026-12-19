@@ -695,7 +695,7 @@ export function build(onSelect) {
     const title =
       (upper ? "King" : "Queen") + " · " + (north ? "north" : "south");
     const notes = upper
-      ? `Exterior mouth reported in course ${course}. Marker uses an approximate corner level. Continuation through the lost casing to course ${course + 2} is inferred, not observed.`
+      ? `Upuaut: ${end[2].toFixed(2)} m above paving, course ${course}. Maragioglio and Rinaldi reverse the north/south course assignments. The lost casing projection is separate and hypothetical.`
       : "Uncut wall stone at the room end, opened in 1872. The stop marks a blocking slab with copper fittings, not a confirmed end of the channel.";
     feature(
       k,
@@ -703,7 +703,7 @@ export function build(onSelect) {
       title,
       end,
       "reconstruction",
-      upper ? "kingShafts" : north ? "rover" : "djedi",
+      upper ? "upuaut" : north ? "rover" : "djedi",
       notes +
         " Approximate route; bends and lateral offsets schematic. Tube enlarged.",
       true,
