@@ -1,0 +1,963 @@
+{
+  "mode": "hill",
+  "counts": {
+    "total": 1811565,
+    "inward0.5": 11,
+    "inward1": 21,
+    "inward2": 44,
+    "valid": 1166622,
+    "flags3": 566094,
+    "flags2": 81,
+    "flags1": 9,
+    "flags0": 1,
+    "flags4": 600437
+  },
+  "records": [
+    {
+      "height": 5,
+      "width": 100,
+      "ratio": 90,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure",
+        "East exposure"
+      ],
+      "volume": 239555.3731666667,
+      "share": 0.09242837653478855
+    },
+    {
+      "height": 5.5,
+      "width": 100,
+      "ratio": 90,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure",
+        "East exposure"
+      ],
+      "volume": 263510.91048333334,
+      "share": 0.1016712141882674
+    },
+    {
+      "height": 6,
+      "width": 100,
+      "ratio": 90,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure",
+        "East exposure"
+      ],
+      "volume": 287466.4478,
+      "share": 0.11091405184174626
+    },
+    {
+      "height": 6.5,
+      "width": 100,
+      "ratio": 90,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure",
+        "East exposure"
+      ],
+      "volume": 311421.9851166667,
+      "share": 0.12015688949522511
+    },
+    {
+      "height": 7,
+      "width": 100,
+      "ratio": 90,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure",
+        "East exposure"
+      ],
+      "volume": 335377.5224333334,
+      "share": 0.12939972714870399
+    },
+    {
+      "height": 7.5,
+      "width": 100,
+      "ratio": 90,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure",
+        "East exposure"
+      ],
+      "volume": 359333.05975,
+      "share": 0.13864256480218282
+    },
+    {
+      "height": 8,
+      "width": 100,
+      "ratio": 90,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure",
+        "East exposure"
+      ],
+      "volume": 383288.5970666667,
+      "share": 0.14788540245566167
+    },
+    {
+      "height": 8.5,
+      "width": 100,
+      "ratio": 90,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure",
+        "East exposure"
+      ],
+      "volume": 407244.1343833334,
+      "share": 0.15712824010914053
+    },
+    {
+      "height": 9,
+      "width": 100,
+      "ratio": 90,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure"
+      ],
+      "volume": 431199.67170000006,
+      "share": 0.1663710777626194
+    },
+    {
+      "height": 9.5,
+      "width": 100,
+      "ratio": 90,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure"
+      ],
+      "volume": 455155.2090166667,
+      "share": 0.17561391541609825
+    },
+    {
+      "height": 10,
+      "width": 100,
+      "ratio": 90,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure"
+      ],
+      "volume": 479110.7463333334,
+      "share": 0.1848567530695771
+    },
+    {
+      "height": 10.5,
+      "width": 100,
+      "ratio": 90,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure"
+      ],
+      "volume": 503066.28365000006,
+      "share": 0.19409959072305596
+    },
+    {
+      "height": 11,
+      "width": 100,
+      "ratio": 90,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure"
+      ],
+      "volume": 527021.8209666667,
+      "share": 0.2033424283765348
+    },
+    {
+      "height": 11.5,
+      "width": 100,
+      "ratio": 90,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure"
+      ],
+      "volume": 550977.3582833334,
+      "share": 0.21258526603001365
+    },
+    {
+      "height": 12,
+      "width": 100,
+      "ratio": 90,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure"
+      ],
+      "volume": 574932.8956,
+      "share": 0.2218281036834925
+    },
+    {
+      "height": 12.5,
+      "width": 100,
+      "ratio": 90,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure"
+      ],
+      "volume": 598888.4329166667,
+      "share": 0.23107094133697137
+    },
+    {
+      "height": 13,
+      "width": 100,
+      "ratio": 90,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure"
+      ],
+      "volume": 622843.9702333334,
+      "share": 0.24031377899045023
+    },
+    {
+      "height": 13.5,
+      "width": 100,
+      "ratio": 90,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure"
+      ],
+      "volume": 646799.5075500001,
+      "share": 0.24955661664392909
+    },
+    {
+      "height": 14,
+      "width": 100,
+      "ratio": 90,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure"
+      ],
+      "volume": 670755.0448666668,
+      "share": 0.25879945429740797
+    },
+    {
+      "height": 14.5,
+      "width": 100,
+      "ratio": 90,
+      "south": 0,
+      "east": 0,
+      "flags": [],
+      "volume": 694710.5821833335,
+      "share": 0.2680422919508868
+    },
+    {
+      "height": 15,
+      "width": 100,
+      "ratio": 85,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure"
+      ],
+      "volume": 682202.432625,
+      "share": 0.2632162346521146
+    },
+    {
+      "height": 15.5,
+      "width": 100,
+      "ratio": 85,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure"
+      ],
+      "volume": 704942.5137125001,
+      "share": 0.27199010914051847
+    },
+    {
+      "height": 16,
+      "width": 100,
+      "ratio": 85,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure"
+      ],
+      "volume": 727682.5948000001,
+      "share": 0.28076398362892224
+    },
+    {
+      "height": 16.5,
+      "width": 100,
+      "ratio": 85,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure"
+      ],
+      "volume": 750422.6758875,
+      "share": 0.2895378581173261
+    },
+    {
+      "height": 17,
+      "width": 100,
+      "ratio": 85,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure"
+      ],
+      "volume": 773162.7569750001,
+      "share": 0.2983117326057299
+    },
+    {
+      "height": 17.5,
+      "width": 100,
+      "ratio": 85,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure"
+      ],
+      "volume": 795902.8380625001,
+      "share": 0.30708560709413374
+    },
+    {
+      "height": 18,
+      "width": 100,
+      "ratio": 85,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure"
+      ],
+      "volume": 818642.9191500001,
+      "share": 0.31585948158253757
+    },
+    {
+      "height": 18.5,
+      "width": 100,
+      "ratio": 85,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure"
+      ],
+      "volume": 841383.0002375002,
+      "share": 0.3246333560709414
+    },
+    {
+      "height": 19,
+      "width": 100,
+      "ratio": 85,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure"
+      ],
+      "volume": 864123.0813250002,
+      "share": 0.33340723055934524
+    },
+    {
+      "height": 19.5,
+      "width": 100,
+      "ratio": 85,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure"
+      ],
+      "volume": 886863.1624125001,
+      "share": 0.342181105047749
+    },
+    {
+      "height": 20,
+      "width": 100,
+      "ratio": 85,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure"
+      ],
+      "volume": 909603.2435000002,
+      "share": 0.3509549795361529
+    },
+    {
+      "height": 20.5,
+      "width": 100,
+      "ratio": 85,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure"
+      ],
+      "volume": 932343.3245875001,
+      "share": 0.3597288540245566
+    },
+    {
+      "height": 21,
+      "width": 100,
+      "ratio": 85,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure"
+      ],
+      "volume": 955083.405675,
+      "share": 0.36850272851296045
+    },
+    {
+      "height": 21.5,
+      "width": 100,
+      "ratio": 85,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "Queen’s chamber footing"
+      ],
+      "volume": 977823.4867625,
+      "share": 0.3772766030013643
+    },
+    {
+      "height": 22,
+      "width": 100,
+      "ratio": 80,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure",
+        "Queen’s chamber footing"
+      ],
+      "volume": 949028.2237333334,
+      "share": 0.3661664392905867
+    },
+    {
+      "height": 22.5,
+      "width": 100,
+      "ratio": 80,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure",
+        "Queen’s chamber footing"
+      ],
+      "volume": 970597.0470000001,
+      "share": 0.3744884038199182
+    },
+    {
+      "height": 23,
+      "width": 100,
+      "ratio": 80,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure",
+        "Queen’s chamber footing"
+      ],
+      "volume": 992165.8702666668,
+      "share": 0.3828103683492497
+    },
+    {
+      "height": 23.5,
+      "width": 100,
+      "ratio": 80,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure",
+        "Queen’s chamber footing"
+      ],
+      "volume": 1013734.6935333335,
+      "share": 0.39113233287858123
+    },
+    {
+      "height": 24,
+      "width": 100,
+      "ratio": 80,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure",
+        "Queen’s chamber footing"
+      ],
+      "volume": 1035303.5168,
+      "share": 0.39945429740791266
+    },
+    {
+      "height": 24.5,
+      "width": 100,
+      "ratio": 80,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure",
+        "Queen’s chamber footing"
+      ],
+      "volume": 1056872.3400666667,
+      "share": 0.4077762619372442
+    },
+    {
+      "height": 25,
+      "width": 100,
+      "ratio": 80,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure",
+        "Queen’s chamber footing"
+      ],
+      "volume": 1078441.1633333333,
+      "share": 0.41609822646657574
+    },
+    {
+      "height": 25.5,
+      "width": 100,
+      "ratio": 80,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure",
+        "Queen’s chamber footing"
+      ],
+      "volume": 1100009.9866000002,
+      "share": 0.4244201909959073
+    },
+    {
+      "height": 26,
+      "width": 100,
+      "ratio": 80,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure",
+        "Queen’s chamber footing"
+      ],
+      "volume": 1121578.8098666668,
+      "share": 0.4327421555252388
+    },
+    {
+      "height": 26.5,
+      "width": 100,
+      "ratio": 80,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure",
+        "Queen’s chamber footing"
+      ],
+      "volume": 1143147.6331333334,
+      "share": 0.4410641200545703
+    },
+    {
+      "height": 27,
+      "width": 100,
+      "ratio": 80,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure",
+        "Queen’s chamber footing"
+      ],
+      "volume": 1164716.4564000003,
+      "share": 0.4493860845839019
+    },
+    {
+      "height": 27.5,
+      "width": 100,
+      "ratio": 80,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "Queen’s chamber footing"
+      ],
+      "volume": 1186285.2796666666,
+      "share": 0.45770804911323326
+    },
+    {
+      "height": 28,
+      "width": 100,
+      "ratio": 80,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "Queen’s chamber footing"
+      ],
+      "volume": 1207854.1029333335,
+      "share": 0.46603001364256486
+    },
+    {
+      "height": 28.5,
+      "width": 100,
+      "ratio": 80,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "Queen’s chamber footing"
+      ],
+      "volume": 1229422.9262,
+      "share": 0.47435197817189634
+    },
+    {
+      "height": 29,
+      "width": 100,
+      "ratio": 80,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "Queen’s chamber footing"
+      ],
+      "volume": 1250991.7494666667,
+      "share": 0.4826739427012279
+    },
+    {
+      "height": 29.5,
+      "width": 100,
+      "ratio": 75,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure",
+        "Queen’s chamber footing"
+      ],
+      "volume": 1206064.0673958333,
+      "share": 0.4653393587994543
+    },
+    {
+      "height": 30,
+      "width": 100,
+      "ratio": 75,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure",
+        "Queen’s chamber footing"
+      ],
+      "volume": 1226505.83125,
+      "share": 0.47322646657571626
+    },
+    {
+      "height": 30.5,
+      "width": 100,
+      "ratio": 75,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure",
+        "Queen’s chamber footing"
+      ],
+      "volume": 1246947.5951041668,
+      "share": 0.4811135743519782
+    },
+    {
+      "height": 31,
+      "width": 100,
+      "ratio": 75,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure",
+        "Queen’s chamber footing"
+      ],
+      "volume": 1267389.3589583335,
+      "share": 0.48900068212824016
+    },
+    {
+      "height": 31.5,
+      "width": 100,
+      "ratio": 75,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure",
+        "Queen’s chamber footing"
+      ],
+      "volume": 1287831.1228125,
+      "share": 0.49688778990450205
+    },
+    {
+      "height": 32,
+      "width": 100,
+      "ratio": 75,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure",
+        "Queen’s chamber footing"
+      ],
+      "volume": 1308272.8866666667,
+      "share": 0.504774897680764
+    },
+    {
+      "height": 32.5,
+      "width": 100,
+      "ratio": 75,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure",
+        "Queen’s chamber footing"
+      ],
+      "volume": 1328714.6505208334,
+      "share": 0.512662005457026
+    },
+    {
+      "height": 33,
+      "width": 100,
+      "ratio": 75,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure",
+        "Queen’s chamber footing"
+      ],
+      "volume": 1349156.414375,
+      "share": 0.5205491132332878
+    },
+    {
+      "height": 33.5,
+      "width": 100,
+      "ratio": 75,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure",
+        "Queen’s chamber footing"
+      ],
+      "volume": 1369598.1782291667,
+      "share": 0.5284362210095498
+    },
+    {
+      "height": 34,
+      "width": 100,
+      "ratio": 75,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "Queen’s chamber footing"
+      ],
+      "volume": 1390039.9420833334,
+      "share": 0.5363233287858118
+    },
+    {
+      "height": 34.5,
+      "width": 100,
+      "ratio": 75,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "Queen’s chamber footing"
+      ],
+      "volume": 1410481.7059375,
+      "share": 0.5442104365620737
+    },
+    {
+      "height": 35,
+      "width": 100,
+      "ratio": 75,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "Queen’s chamber footing"
+      ],
+      "volume": 1430923.4697916666,
+      "share": 0.5520975443383356
+    },
+    {
+      "height": 35.5,
+      "width": 100,
+      "ratio": 75,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "Queen’s chamber footing"
+      ],
+      "volume": 1451365.2336458333,
+      "share": 0.5599846521145976
+    },
+    {
+      "height": 36,
+      "width": 100,
+      "ratio": 75,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "Queen’s chamber footing"
+      ],
+      "volume": 1471806.9974999998,
+      "share": 0.5678717598908594
+    },
+    {
+      "height": 36.5,
+      "width": 100,
+      "ratio": 75,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "Queen’s chamber footing"
+      ],
+      "volume": 1492248.7613541668,
+      "share": 0.5757588676671215
+    },
+    {
+      "height": 37,
+      "width": 100,
+      "ratio": 70,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure",
+        "Queen’s chamber footing"
+      ],
+      "volume": 1432558.8109,
+      "share": 0.5527285129604366
+    },
+    {
+      "height": 37.5,
+      "width": 100,
+      "ratio": 70,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure",
+        "Queen’s chamber footing"
+      ],
+      "volume": 1451917.7137499999,
+      "share": 0.5601978171896316
+    },
+    {
+      "height": 38,
+      "width": 100,
+      "ratio": 70,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure",
+        "Queen’s chamber footing"
+      ],
+      "volume": 1471276.6166,
+      "share": 0.5676671214188268
+    },
+    {
+      "height": 38.5,
+      "width": 100,
+      "ratio": 70,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure",
+        "Queen’s chamber footing"
+      ],
+      "volume": 1490635.5194499998,
+      "share": 0.5751364256480217
+    },
+    {
+      "height": 39,
+      "width": 100,
+      "ratio": 70,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure",
+        "Queen’s chamber footing"
+      ],
+      "volume": 1509994.4222999997,
+      "share": 0.5826057298772168
+    },
+    {
+      "height": 39.5,
+      "width": 100,
+      "ratio": 70,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure",
+        "Queen’s chamber footing"
+      ],
+      "volume": 1529353.32515,
+      "share": 0.5900750341064119
+    },
+    {
+      "height": 40,
+      "width": 100,
+      "ratio": 70,
+      "south": 0,
+      "east": 0,
+      "flags": [
+        "North exposure",
+        "South exposure",
+        "Queen’s chamber footing"
+      ],
+      "volume": 1548712.228,
+      "share": 0.597544338335607
+    }
+  ]
+}

@@ -4,3 +4,7 @@ Question: how much gravitational work moves a uniform solid square pyramid’s m
 ## EXP-003B · The invisible interior
 
 Interactive scenario: `web/interior.html`. Run `node test_interior.cjs` for 54 geometric configurations, including 38,070 equal-density rays, symmetry checks and independent numerical volume and moment integration. See the model assumptions on the page. No real detector observations are used.
+Interactive scenario: `web/interior.html`. Run `node test_interior.cjs` for 54 geometric configurations, including 38,070 equal-density rays, symmetry checks and independent numerical volume and moment integration. See the model assumptions on the page. No real detector observations are used.
+
+## CAM-002 / CAM-003 and EXP-004A
+Local deterministic sweeps, no paid jobs. Reproduce in twin/ using node sweep.js hill, node sweep.js haul, npm test. Grid summaries are not evidence. See chapters 15 and 16.

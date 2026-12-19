@@ -10,3 +10,19 @@ python3 -m http.server 8714 --bind 127.0.0.1 --directory web
 Open http://127.0.0.1:8714/ in a browser. The first command compares the analytical model to 10,000 horizontal slices for each scenario and regenerates `web/run.json`. A relative discrepancy above 1e-7 fails the check.
 
 Visit `/interior.html` for EXP-003B or follow the 3D interior link. The 3D page also works directly in a browser without a server.
+
+## Digital twin & beam laboratory
+
+Open `web/twin.html` in a WebGL 2 browser, or use `/twin.html` on the server above. The bundle includes Three.js (see [license](../twin/THREE-LICENSE.txt)); it makes no third-party requests to render. A local server gives browser storage a stable origin. The `#beams`, `#site` and `#ramp` URL fragments open specific scenes.
+
+To regenerate the two deterministic grids, run these commands from `twin/` with Node.js and npm:
+
+```sh
+npm ci
+node sweep.js hill
+node sweep.js haul
+npm test
+npm run build
+```
+
+The hill JSON contains the grid counts and a single least-flagged example for each height, preferring larger volume on ties. The haul JSON includes extrema and the fixed baseline slice, not every combination. The export button captures the current model inputs, display anchors, preview event order, view, probes and selected load calculation. Save/restore retains a single view locally; JSON is for analysis, not a video or an import format.

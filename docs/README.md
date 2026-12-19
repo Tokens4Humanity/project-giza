@@ -20,6 +20,8 @@ This is a living, edited history of the investigation, beginning with the foundi
 | [12 · Behind the casing](12-inside.md) | Is the interior cut stone or natural hill? | Compare exposed joints, geometric bounds and scans. |
 | [13 · The hill that disappears](13-synthetic.md) | Can a large hill leave zero density contrast? | Compare the mass ledger with synthetic rays. |
 | [14 · Before we lift a beam](14-survey-audit.md) | What do the surveys actually constrain? | Check rock clearance, elevation signs and missing beam dimensions. |
+| [15 · One monument, two clocks](15-twin.md) | How do we separate an illustrated sequence from elapsed history? | Map common coordinates and test proxy sensitivity. |
+| [16 · The last beam](16-beams.md) | Where does a delivery become an installation? | Replay both orders and calculate the missing handoff. |
 
 ## How to read a claim
 
