@@ -8,8 +8,8 @@ function canvas(id){
 function draw(){
  if($('synthetic').hidden)return;
  const {w,h,c}=canvas('view'),a=Math.cos(yaw),b=Math.sin(yaw),e=Math.sin(pitch),f=Math.cos(pitch);
- const scale=Math.min((w-28)/338,(h-43)/(H*f+164*Math.abs(e)));
- const point=([x,y,z])=>[w/2+(x*a+y*b)*scale,h/2+((x*b-y*a)*e-z*f+(H*f-164*Math.abs(e))/2)*scale];
+ const scale=Math.min((w-28)/338,(h-43)/246);
+ const point=([x,y,z])=>[w/2+(x*a+y*b)*scale,h/2+((x*b-y*a)*e-(z-36)*f)*scale];
  function path(ps,fill,stroke,close=true){if(!ps.length)return;c.beginPath();ps.forEach((p,i)=>c[i?'lineTo':'moveTo'](...point(p)));if(close)c.closePath();if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.stroke()}}
  const line=(p,q,color)=>path([p,q],null,color,false);
  c.lineWidth=.7;for(let i=-120;i<=120;i+=20){line([i,-126,0],[i,126,0],'#87bdb728');line([-126,i,0],[126,i,0],'#87bdb728')}
@@ -105,10 +105,10 @@ const features=[
 let focus=0,az=0,tilt=0,closeUp=false,drag=null;
 function surveyDraw(){
  if($('architecture').hidden)return;
- const {w,h,c}=canvas('survey'),cos=Math.cos(az),sin=Math.sin(az),s=Math.min((w-34)/Math.max(245,230.3*(Math.abs(cos)+Math.abs(sin))),(h-54)/(185+163*Math.abs(Math.sin(tilt))))*(closeUp?2.9:1);
+ const {w,h,c}=canvas('survey'),cos=Math.cos(az),sin=Math.sin(az),s=Math.min((w-34)/326,(h-54)/264)*(closeUp?2.9:1);
  const target=features[focus].slice(3);
  const project=([x,y,z])=>[s*(x*cos+y*sin),s*((x*sin-y*cos)*Math.sin(tilt)-z*Math.cos(tilt))];
- const center=project(closeUp?target:[0,0,55-65*Math.abs(Math.sin(tilt))]);
+ const center=project(closeUp?target:[0,0,32]);
  const pos=p=>{const [x,y]=project(p);return [x+w/2-center[0],y+h/2-center[1]]};
  function shape(ps,fill,stroke,width=1){c.beginPath();ps.forEach((p,i)=>c[i?'lineTo':'moveTo'](...pos(p)));if(fill){c.closePath();c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke()}}
  const pyramid=[[-R,-R,0],[R,-R,0],[R,R,0],[-R,R,0]];
