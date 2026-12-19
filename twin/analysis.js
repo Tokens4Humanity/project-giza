@@ -1,3 +1,4 @@
+import { roof } from "./plate.js";
 import { at, beams, levels, topIndex, below, H } from "./model.js";
 export function haul(
   { length, depth, density, mu, grade, effort, sledge },
@@ -8,7 +9,7 @@ export function haul(
     mass = volume * density,
     weight = (mass + sledge) * 9810,
     slope = grade / 100,
-    rise = 48.83;
+    rise = roof;
   const run = rise / slope,
     travel = Math.hypot(run, rise),
     force = (weight * (mu + slope)) / Math.hypot(1, slope);
@@ -48,11 +49,11 @@ export function schedule(west = true) {
   for (let i = 1; i <= topIndex; i++) {
     const z = at(i),
       prev = at(i - 1);
-    if (prev < 48.83 && z >= 48.83) {
-      add("seat", "Prepare wall bearings", 48.83, "bearing");
+    if (prev < roof && z >= roof) {
+      add("seat", "Prepare wall bearings", roof, "bearing");
       for (let n = 0; n < 9; n++) {
         const j = west ? 8 - n : n;
-        add(beams[j].id, `Seat beam ${j + 1}`, 48.83, "beam", { beam: j + 1 });
+        add(beams[j].id, `Seat beam ${j + 1}`, roof, "beam", { beam: j + 1 });
       }
     }
     add(
@@ -82,7 +83,7 @@ export function schedule(west = true) {
 
 // Conceptual external road, rectangular cross-section with vertical retaining sides.
 // Subtract the wedge occupied by the pyramid itself. Does not include any lateral apron.
-export function ramp(grade, z = 48.83, width = 12) {
+export function ramp(grade, z = roof, width = 12) {
   const run = (z * 100) / grade,
     foot = 115.15 * (1 - z / H) + run;
   return {

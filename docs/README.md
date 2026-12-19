@@ -23,6 +23,7 @@ This is a living, edited history of the investigation, beginning with the foundi
 | [15 · One monument, two clocks](15-twin.md) | How do we separate an illustrated sequence from elapsed history? | Map common coordinates and test proxy sensitivity. |
 | [16 · The last beam](16-beams.md) | Where does a delivery become an installation? | Replay both orders and calculate the missing handoff. |
 | [17 · Which passages are real?](17-routes.md) | Can we recover the floor profile? | Separate survey stations from inferred access. |
+| [18 · The four walls](18-walls.md) | Where does the first course start? | Separate the floor datum, wall bases and measured corner trends. |
 
 ## How to read a claim
 

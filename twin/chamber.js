@@ -1,8 +1,16 @@
 // Local idealization of King's Chamber; meters in south/east/elevation axes.
 import { beams } from "./model.js";
-export const floor = 43,
-  roof = 48.83,
-  north = 8.4,
+import {
+  floor,
+  roof,
+  foot,
+  levels as rows,
+  northJoints,
+  southJoints,
+  px,
+} from "./plate.js";
+export { floor, roof };
+export const north = 8.4,
   south = 13.63,
   edge = 7.746,
   west = edge - 412.3 * 0.0254,
@@ -17,13 +25,34 @@ const solid = (name, poly, z0, z1) => ({ name, poly, z0, z1 });
 export const walls = [];
 const wall = (id, a, b, l, r, z0, z1) =>
   walls.push(solid(id, rect(a, b, l, r), z0, z1));
-wall("floor", north - 2, south + 2, west - 1, edge + 1, 42.4, floor);
-// Equalized courses, not a claim that Petrie measured five equal courses.
+// Assumed slab under the clear chamber, separate from load-bearing course bases.
+wall("floor", north, south, west, edge, 42.4, floor);
+wall("sill", north - 2, north, doorWest, edge, foot, floor);
 for (let k = 0; k < 5; k++) {
-  const z0 = floor + ((roof - floor) * k) / 5,
-    z1 = floor + ((roof - floor) * (k + 1)) / 5;
-  wall("north" + k, north - 2, north, west, k === 0 ? doorWest : edge, z0, z1);
-  wall("south" + k, south, south + 2, west, edge, z0, z1);
+  const z0 = rows[k],
+    z1 = rows[k + 1];
+  for (const side of ["north", "south"]) {
+    const isN = side === "north",
+      end = isN && k === 0 ? doorWest : edge;
+    const stops =
+      k === 4
+        ? [
+            edge,
+            ...(isN ? northJoints : southJoints).map((x) => edge - x * px),
+            west,
+          ]
+        : [end, west];
+    for (let j = 1; j < stops.length; j++)
+      wall(
+        side + k + (k === 4 ? "_" + j : ""),
+        isN ? north - 2 : south,
+        isN ? north : south + 2,
+        stops[j],
+        stops[j - 1],
+        z0,
+        z1,
+      );
+  }
   wall("east" + k, north - 2, south + 2, edge, edge + 1, z0, z1);
   wall("west" + k, north - 2, south + 2, west - 1, west, z0, z1);
 }
@@ -31,7 +60,7 @@ export const passage = solid(
   "door",
   rect(5.84, north, doorWest, edge),
   floor,
-  floor + (roof - floor) / 5,
+  rows[1],
 );
 export function stones(r) {
   let n = edge,

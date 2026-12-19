@@ -1,3 +1,4 @@
+import { foot, levels as rows13, audit } from "./plate.js";
 import assert from "node:assert/strict";
 import { beams, levels, full, H, hill, profile, conflicts } from "./model.js";
 import { schedule, rig, haul } from "./analysis.js";
@@ -54,7 +55,7 @@ for (let j = 1; j < 8; j++)
     const r = haul({ ...rig, grade }, j);
     close(
       r.work,
-      ((r.mass + rig.sledge) * 9810 * (48.83 + r.run * rig.mu)) / 1e6,
+      ((r.mass + rig.sledge) * 9810 * (roof + r.run * rig.mu)) / 1e6,
     );
     assert(r.crew * rig.effort >= r.force);
   }
@@ -67,14 +68,14 @@ for (const grade of [2, 5, 10, 25]) {
   close(r.run, haul({ ...rig, grade }, 1).run);
   const cross = Array.from(
     { length: 1000 },
-    (_, i) => (48.83 * (i + 0.5)) / 1000,
+    (_, i) => (roof * (i + 0.5)) / 1000,
   );
   close(
     r.fill,
     cross.reduce(
       (sum, z) =>
         sum +
-        (12 * (r.foot - (z * 100) / grade - 115.15 * (1 - z / H)) * 48.83) /
+        (12 * (r.foot - (z * 100) / grade - 115.15 * (1 - z / H)) * roof) /
           1000,
       0,
     ),
@@ -93,9 +94,17 @@ import {
 } from "./chamber.js";
 for (const side of ["north", "south", "east", "west"]) {
   const rows = walls.filter((w) => w.name.startsWith(side));
-  close(rows[0].z0, floor);
+  close(rows[0].z0, foot);
   close(rows.at(-1).z1, roof);
-  for (let i = 1; i < 5; i++) close(rows[i - 1].z1, rows[i].z0);
+  for (let i = 0; i < 5; i++) {
+    const parts = rows.filter((x) => x.name.startsWith(side + i));
+    for (const x of parts) {
+      close(x.z0, rows13[i]);
+      close(x.z1, rows13[i + 1]);
+    }
+    for (let j = 1; j < parts.length; j++)
+      close(parts[j - 1].poly[0][1], parts[j].poly[2][1]);
+  }
 }
 const northRow = walls.find((w) => w.name === "north0");
 close(northRow.poly[2][1], passage.poly[0][1]);
@@ -128,3 +137,12 @@ close(horizontal.at(-1)[0] - horizontal[0][0], 38.72992);
 close(horizontal[5][0] - horizontal[0][0], 33.1978);
 close(horizontal[5][1] - horizontal[6][1], 0.50038);
 for (const [s, z, t] of horizontal) assert(t > z);
+
+close(roof - floor, 230.09 * 0.0254);
+close(rows13[1] - floor, 41.93 * 0.0254);
+assert(Math.abs(audit[0].rise - 0.82 * 25.4) < 1);
+assert.equal(walls.filter((x) => x.name.startsWith("north4")).length, 3);
+assert.equal(walls.filter((x) => x.name.startsWith("south4")).length, 2);
+console.log(
+  "Plate XIII mean heights, joint closure and north-wall rise checked",
+);

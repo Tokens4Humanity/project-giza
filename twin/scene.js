@@ -1,3 +1,4 @@
+import { floor as chamberFloor, roof as ceiling } from "./plate.js";
 import { horizontal } from "./routes.js";
 import { walls as wallParts, stones, passage, edge, west } from "./chamber.js";
 import * as T from "three";
@@ -462,14 +463,14 @@ export function build(onSelect) {
     [11, 2.51, 45.9],
     "survey",
     "survey",
-    "Clear space about 10.47 × 5.23 m. Floor +43.00 m and ceiling near +48.83 m. Inspect individual granite ceiling beams in Beam lab. §§51–55.",
+    "Clear space about 10.47 × 5.23 m. Floor +43.00 m and ceiling near +48.84 m. Inspect individual granite ceiling beams in Beam lab. §§51–55.",
     true,
     26,
   );
   box(
     "king",
-    [11.015, (edge + west) / 2, 45.915],
-    [5.23, edge - west, 5.83],
+    [11.015, (edge + west) / 2, (chamberFloor + ceiling) / 2],
+    [5.23, edge - west, ceiling - chamberFloor],
     0xffbc72,
     0.38,
   );
@@ -480,7 +481,7 @@ export function build(onSelect) {
     [8, 2.5, 46],
     "reconstruction",
     "survey",
-    "Wall thickness is illustrative. Opposing supports flank a 5.23 m clear span; the transparent chamber volume marks the space between them.",
+    "Plate XIII mean course levels; §52 top joints. Wall thickness is illustrative. Opposing supports flank a 5.23 m clear span; the transparent chamber volume marks the space between them.",
     false,
     22,
   );
@@ -965,9 +966,9 @@ export function build(onSelect) {
         obj.geometry = volumeMesh(blocks[i]);
       });
       lofts.forEach(
-        (o, i) => (o.position.y = 48.83 + D + lift + 0.58 + i * 1.125),
+        (o, i) => (o.position.y = ceiling + D + lift + 0.58 + i * 1.125),
       );
-      roof.position.y = 48.83 + D + lift + 10.14;
+      roof.position.y = ceiling + D + lift + 10.14;
     }
     if (st.layers.ramp && roadKey !== st.z + ":" + st.r.grade) {
       roadKey = st.z + ":" + st.r.grade;

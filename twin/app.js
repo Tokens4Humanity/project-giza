@@ -1,3 +1,10 @@
+import {
+  roof as ceiling,
+  floor as chamberFloor,
+  foot,
+  levels as rows13,
+  audit,
+} from "./plate.js";
 import { routes } from "./routes.js";
 import { support, project } from "./chamber.js";
 import {
@@ -368,7 +375,7 @@ function sync() {
   make(
     "load",
     "p",
-    `${outer ? "*Partial width only. " : ""}${(a.force / 1000).toFixed(1)} kN · ${a.crew} ideal pullers · ${a.run.toFixed(0)} m run · ${a.work.toFixed(1)} MJ. Straight haul to 48.83 m; no start-up or handling.`,
+    `${outer ? "*Partial width only. " : ""}${(a.force / 1000).toFixed(1)} kN · ${a.crew} ideal pullers · ${a.run.toFixed(0)} m run · ${a.work.toFixed(1)} MJ. Straight haul to 48.84 m; no start-up or handling.`,
   );
   [...$("beamButtons").children].forEach((b, i) =>
     b.setAttribute("aria-pressed", beamIndex === i),
@@ -508,7 +515,7 @@ $("feature").onchange = (e) => select(e.target.value);
 $("all").onclick = () => preset("Cutaway");
 $("axis").onchange = (e) => {
   st.axis = e.target.value;
-  st.offset = st.axis === "height" ? 48.83 : 0;
+  st.offset = st.axis === "height" ? ceiling : 0;
   if (st.axis === "east") scene.aim([0, 0, 48], 315, [0, 0.05, 1]);
   if (st.axis === "south") scene.aim([0, 0, 48], 315, [1, 0.05, 0]);
   sync();
@@ -585,7 +592,7 @@ for (const [title, z] of [
   ["Entrance", 16.97],
   ["Queen’s Chamber", 21.2],
   ["King’s floor", 43],
-  ["Roof seats", 48.83],
+  ["Roof seats", ceiling],
   ["Upper spaces", 62],
   ["NE 203", levels.at(-1)],
   ["Summit", H],
@@ -644,6 +651,7 @@ function data() {
     events,
     features: scene.features,
     levels,
+    chamberSurvey: { audit, foot, floor: chamberFloor, rows13 },
     beams,
     sources,
     checks: conflicts(st.p),
@@ -697,3 +705,73 @@ if (location.hash === "#site") preset("Plateau");
 if (location.hash === "#density") $("xray").click();
 
 if (location.hash === "#passages") preset("Passages");
+
+function surveyPage() {
+  const canvas = $("surveyChart"),
+    c = canvas.getContext("2d");
+  const gain = +$("gain").value;
+  txt("gainV", gain + "×");
+  c.clearRect(0, 0, 1100, 365);
+  let left = 35;
+  c.font = "17px system-ui";
+  c.textAlign = "center";
+  for (const w of audit) {
+    const span = w.nominal * 0.0254 * 30;
+    c.fillStyle = "#b4d6cd";
+    c.fillText(
+      w.side + " · " + (w.nominal * 0.0254).toFixed(3) + " m",
+      left + span / 2,
+      28,
+    );
+    const x = (e) => left + span - e * 0.0254 * 30;
+    const y = (h) => 287 - (h - chamberFloor) * 30;
+    for (let i = 0; i < 5; i++) {
+      c.fillStyle = i % 2 ? "#90674b" : "#ac7d56";
+      c.fillRect(
+        left,
+        y(rows13[i + 1]),
+        span,
+        y(rows13[i]) - y(rows13[i + 1]) - 1,
+      );
+    }
+    c.fillStyle = "#17282a";
+    for (const j of w.side === "N"
+      ? [62.1, 248.8]
+      : w.side === "S"
+        ? [189.2]
+        : [])
+      c.fillRect(
+        w.side === "S" ? left + j * 0.0254 * 30 : x(j),
+        y(ceiling),
+        2,
+        y(rows13[4]) - y(ceiling),
+      );
+    c.fillStyle = "#ffe4b6";
+    c.fillRect(left, y(chamberFloor), span, 2);
+    c.strokeStyle = "#95ffdf";
+    c.lineWidth = 3;
+    c.beginPath();
+    c.moveTo(left, y(ceiling + (w.deviation[0] * gain) / 1000));
+    c.lineTo(left + span, y(ceiling + (w.deviation[1] * gain) / 1000));
+    c.stroke();
+    c.fillStyle = "#c6e8e0";
+    c.fillText(`${w.start} → ${w.end}`, left + span / 2, 318);
+    c.fillText(
+      `${w.rise > 0 ? "+" : ""}${w.rise.toFixed(1)} mm`,
+      left + span / 2,
+      343,
+    );
+    left += span + 23;
+  }
+}
+$("gain").oninput = surveyPage;
+surveyPage();
+$("plateOpen").onclick = () => {
+  $("platePanel").open = true;
+  $("platePanel").scrollIntoView({ block: "start" });
+};
+if (location.hash === "#plate") {
+  preset("King’s Chamber");
+  $("presets").parentElement.before($("platePanel"));
+  $("platePanel").open=true;
+}
