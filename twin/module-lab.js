@@ -188,7 +188,7 @@ function fit(m) {
   camera.position.copy(orbit.target).addScaledVector(dir.normalize(), 16);
   base =
     m === "end"
-      ? Math.min(host.clientWidth, host.clientHeight) / (L + 1.8)
+      ? Math.min(host.clientWidth, host.clientHeight) / 1.42
       : Math.min(
           host.clientWidth / (x + 2.3),
           host.clientHeight / (y + 2.3 + (ex ? 1.6 : 0)),
@@ -201,6 +201,7 @@ function fit(m) {
   render();
 }
 function resize() {
+  if (!host.clientWidth || !host.clientHeight) return;
   const w = host.clientWidth,
     h = host.clientHeight;
   renderer.setSize(w, h);
@@ -257,6 +258,9 @@ function stage() {
       );
       if (collision) clipped = true;
     } else o.position.addScaledVector(i === 2 ? vec : up, offset);
+  }
+  if (mode === "end") {
+    parts[0].visible = parts[3].visible = stop.visible = false;
   }
   const ev = chosen.events[Math.min(3, Math.floor(t / 2))];
   set(
@@ -442,19 +446,33 @@ for (const k of ["gap", "method", "neighbor", "mu"])
     pause();
     update();
   };
-for (const k of ["fit", "side", "end"]) $(k).onclick = () => fit(k);
+for (const k of ["fit", "side", "end"])
+  $(k).onclick = () => {
+    pause();
+    if (k === "end") {
+      ex = false;
+      $("time").value = 8;
+    }
+    fit(k);
+    stage();
+    if (k === "end")
+      set(
+        "action",
+        "Looking through the dark opening. The wedges are hidden to show the groove and floor.",
+      );
+  };
 $("assembled").onclick = () => {
   pause();
   ex = false;
   $("time").value = 8;
-  stage();
   fit("fit");
+  stage();
 };
 $("separate").onclick = () => {
   pause();
   ex = true;
-  stage();
   fit("fit");
+  stage();
 };
 $("rare").onclick = () => {
   $("joint").value = "square";
@@ -505,6 +523,45 @@ $("export").onclick = () => {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 };
+function guide(page) {
+  pause();
+  const lab = page === 3;
+  $("cutArt").toggleAttribute("hidden", page !== 1);
+  $("slopeArt").toggleAttribute("hidden", page !== 2);
+  $("guide").hidden = lab;
+  $("engineering").hidden = !lab;
+  $("introText").hidden = page !== 1;
+  $("slopeText").hidden = page !== 2;
+  for (const [i, k] of ["explain", "wedges", "tryIt"].entries())
+    $(k).setAttribute("aria-pressed", page === i + 1);
+  if (lab) {
+    resize();
+    fit("fit");
+    update();
+  }
+}
+$("liftCap").onclick = () => {
+  const lifted = $("cutArt").classList.toggle("up");
+  $("liftCap").setAttribute("aria-pressed", lifted);
+  set("liftCap", lifted ? "Put the cover back ↓" : "Lift the gold stone ↑");
+  set(
+    "lesson",
+    lifted
+      ? "The mason can cut this groove before placing the stone. No one needs to crawl through the shaft."
+      : "The floor closes the open side. The remaining dark square is the channel.",
+  );
+};
+$("explain").onclick = () => guide(1);
+$("wedges").onclick = $("nextGuide").onclick = () => guide(2);
+$("tryIt").onclick = () => guide(3);
+$("enterLab").onclick = () => {
+  guide(3);
+  host.scrollIntoView({ block: "center" });
+  play();
+};
+$("engineering").hidden = false;
+resize();
 ex = true;
 shaft("kn", "kn23");
-if(location.hash==='#ks15')$('rare').click();
+guide(["#ks15", "#lab"].includes(location.hash) ? 3 : 1);
+if (location.hash === "#ks15") $("rare").click();
