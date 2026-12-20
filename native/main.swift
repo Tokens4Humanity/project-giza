@@ -1,22 +1,26 @@
 import AppKit
+import UniformTypeIdentifiers
 import SceneKit
 
 let root = Bundle.main.bundleURL.deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
 let recordings = root.appendingPathComponent(".local/recordings")
 let testCamp=CommandLine.arguments.contains("--camp-smoke")
-let smoke = testCamp || CommandLine.arguments.contains("--smoke")
+let testUp=CommandLine.arguments.contains("--up-smoke")
+let smoke = testUp || testCamp || CommandLine.arguments.contains("--smoke")
 struct Part: Decodable { let kind:String; let p,d,q:[Double] }
 struct Frame: Decodable {
-    let squads:[Squad]?,stores:Stores?,foreman:Bool?
-    let team,phase:String; let time,work:Double; let trial,version:Int; let done:Bool
-    let load,q,water,road:[Double]; let carriers:[[Double]]; let stock:[Part]
-    var valid:Bool { version == 1 && load.count==3 && q.count==4 && carriers.count<=48 && road.count<=179 && (team=="F" ? water.count==6 : team=="H" || (team=="RTS" && squads?.count==6 && stores != nil)) && carriers.allSatisfy{$0.count==3} && stock.count<440 && stock.allSatisfy{$0.p.count==3 && $0.d.count==3 && $0.q.count==4} }
+    var build:Construction?
+    var squads:[Squad]?,stores:Stores?,foreman:Bool?
+    let team,phase:String; var time,work:Double; let trial,version:Int; let done:Bool
+    var load,q,water,road:[Double]; var carriers:[[Double]]; let stock:[Part]
+    var valid:Bool { version == 1 && load.count==3 && q.count==4 && carriers.count<=48 && road.count<=179 && (team=="F" ? water.count==6 : team=="H" || (team=="UP" && build?.valid==true) || (team=="RTS" && squads?.count==6 && stores != nil)) && carriers.allSatisfy{$0.count==3} && stock.count<440 && stock.allSatisfy{$0.p.count==3 && $0.d.count==3 && $0.q.count==4} }
 }
 func color(_ x:Int)->NSColor { NSColor(srgbRed:CGFloat(x>>16)/255,green:CGFloat((x>>8)&255)/255,blue:CGFloat(x&255)/255,alpha:1) }
 func v(_ x:Double,_ y:Double,_ z:Double)->SCNVector3{SCNVector3(x,y,z)}
 func point(_ a:[Double])->SCNVector3{v(a[0],a[1]+73.3,a[2])}
 func orient(_ n:SCNNode,_ q:[Double]){n.orientation=SCNQuaternion(q[0],q[1],q[2],q[3])}
 final class Site: SCNView {
+    var bridges=[SCNNode](),gangs=[SCNNode](),bundles=[SCNNode](),stage=SCNNode(),catalog=[Bay]()
     var camera=SCNNode(),stone=SCNNode(),level=SCNNode(),items=[SCNNode](),people=[SCNNode](),jars=[SCNNode](),road=[SCNNode]()
     var groups=[SCNNode](),rings=[SCNNode](),loads=[SCNNode](),destinations=[SCNNode](),lines=[SCNNode](),timber=[SCNNode](),earth=[SCNNode]()
     var zoom=1.0,panX = -75.0,panZ=57.5
@@ -50,6 +54,7 @@ final class Site: SCNView {
         stone=box(base,v(0,0,0),v(1.3,0.9,1.1),0xff9f23)
         box(base,v(5,73.312,57.575),v(2.1,0.024,1.9),0x15967e)
         if id=="RTS"{buildCamp(base)}
+        if id=="UP"{startAscent(base)}
         if id != "F" {return}
         let L=hypot(439.8,73.3)
         for i in 0..<179 {
@@ -100,11 +105,16 @@ final class Site: SCNView {
         if mode==1 {camera.position=v(-445,5.8,55.8);camera.look(at:v(-439.8,0.6,63))}
         if mode==2 {camera.position=v(-210,290,-475);camera.look(at:v(-155,24,57))}
         if mode==3 {camera.position=v(-10,81,47);camera.look(at:v(5,73,57))}
+        if let b=f.build {drawAscent(f,b)}
     }
 }
 
 final class Field:NSObject,NSApplicationDelegate {
     var window:NSWindow!,site=Site(frame:.zero),title=NSTextField(labelWithString:"GIZA  /  FIELD LAB"),info=NSTextField(labelWithString:""),detail=NSTextField(labelWithString:""),state=NSTextField(labelWithString:"Starting engine…")
+    var timeline:Timeline?,lastTick=0.0,firstLine=Data()
+    let duration=NSPopUpButton()
+    let gradient=NSPopUpButton(),budget=NSPopUpButton()
+    var climbBar:NSStackView!
     let crew=NSPopUpButton(),turn=NSPopUpButton(),count=NSPopUpButton(),action=NSSegmentedControl(labels:labels,trackingMode:.selectOne,target:nil,action:nil)
     var orders=[[String:Any]](),paletteBar:NSStackView!
     let team=NSPopUpButton(),speed=NSPopUpButton(),camera=NSPopUpButton(),play=NSButton(),slider=NSSlider()
@@ -116,21 +126,29 @@ final class Field:NSObject,NSApplicationDelegate {
         window.title="Project GIZA   ·   Ground to terrace";window.minSize=NSSize(width:1100,height:600);window.center();window.appearance=NSAppearance(named:.darkAqua)
         window.backgroundColor=color(0x102027)
         let rootView=window.contentView!
-        team.addItems(withTitles:["F  ·  4,000 L / near first","F  ·  4,000 L / far first","F  ·  2,000 L / shortage","F  ·  dry control","H  ·  First Principles","RTS  ·  Command camp"])
-        if !smoke || testCamp{team.selectItem(at:5)}
-        camera.addItems(withTitles:["Follow stone","Cistern","Overview","Landing","Free orbit","Auto director","Command map"]);camera.target=self;camera.action=#selector(changeCamera)
-        speed.addItems(withTitles:["1×","5×","30×","120×","240×"]);speed.selectItem(at:3)
+        team.addItems(withTitles:["F  ·  4,000 L / near first","F  ·  4,000 L / far first","F  ·  2,000 L / shortage","F  ·  dry control","H  ·  First Principles","RTS  ·  Command camp","UP  ·  Build to 73.3 m"])
+        if !smoke || testUp{team.selectItem(at:6)}else if testCamp{team.selectItem(at:5)}
+        camera.addItems(withTitles:["Follow stone","Cistern","Overview","Landing","Free orbit","Auto director","Command map","Build front","Walk with crew"]);camera.target=self;camera.action=#selector(changeCamera)
+        speed.addItems(withTitles:["1×","5×","30×","120×","240×","3,000×","36,000×"]);speed.selectItem(at:3)
+        duration.addItems(withTitles:["15 s","30 s","60 s","120 s"]);duration.selectItem(at:1);duration.isHidden=true
         play.title="Run";play.bezelStyle = .rounded;play.target=self;play.action=#selector(toggle)
         slider.minValue=0;slider.maxValue=1;slider.isContinuous=true;slider.target=self;slider.action=#selector(scrub)
         title.font = .systemFont(ofSize:20,weight:.semibold);title.textColor=color(0xffcc84)
         info.font = .monospacedDigitSystemFont(ofSize:16,weight:.medium);info.textColor=color(0xb6eddc);detail.font = .monospacedDigitSystemFont(ofSize:14,weight:.regular)
         for field in [info,detail,state]{field.lineBreakMode = .byTruncatingTail;field.setContentCompressionResistancePriority(.defaultLow,for:.horizontal)}
-        let header=NSStackView(views:[title,NSView(),team,button("New trial",#selector(start)),button("Open replay…",#selector(loadFile)),button("Recordings",#selector(showFolder))]);header.spacing=12
-        let tools=NSStackView(views:[play,button("Order…",#selector(order)),button("Rewind",#selector(rewind)),speed,camera,slider]);tools.spacing=12
-        paletteBar=commands()
-        let all=NSStackView(views:[header,info,site,paletteBar,tools,detail,state]);all.orientation = .vertical;all.spacing=13;all.alignment = .leading;all.translatesAutoresizingMaskIntoConstraints=false;rootView.addSubview(all)
+        let header=NSStackView(views:[title,NSView(),team,button("New trial",#selector(start)),button("Watch ascent",#selector(latestAscent)),button("Open replay…",#selector(loadFile)),button("Recordings",#selector(showFolder))]);header.spacing=12
+        let tools=NSStackView(views:[play,button("Order…",#selector(order)),button("Rewind",#selector(rewind)),speed,duration,camera,slider]);tools.spacing=12
+        paletteBar=commands();climbBar=ascentControls()
+        let all=NSStackView(views:[header,info,site,paletteBar,climbBar,tools,detail,state]);all.orientation = .vertical;all.spacing=13;all.alignment = .leading;all.translatesAutoresizingMaskIntoConstraints=false;rootView.addSubview(all)
         for a in all.arrangedSubviews {a.widthAnchor.constraint(equalTo:all.widthAnchor).isActive=true}
         NSLayoutConstraint.activate([all.leadingAnchor.constraint(equalTo:rootView.leadingAnchor,constant:20),all.trailingAnchor.constraint(equalTo:rootView.trailingAnchor,constant:-20),all.topAnchor.constraint(equalTo:rootView.topAnchor,constant:18),all.bottomAnchor.constraint(equalTo:rootView.bottomAnchor,constant:-18),site.heightAnchor.constraint(greaterThanOrEqualToConstant:320)])
+        if CommandLine.arguments.contains("--film"){
+            latestAscent();playing=false
+            DispatchQueue.main.async { [self] in
+                do { try film(recordings.appendingPathComponent("GIZA-Ascent-\(UUID().uuidString.prefix(6)).mp4"));NSApp.terminate(nil) }
+                catch { print(error);exit(1) }
+            };return
+        }
         window.makeKeyAndOrderFront(nil);if !smoke {NSApp.activate(ignoringOtherApps:true)}
         do {
             try FileManager.default.createDirectory(at:recordings,withIntermediateDirectories:true)
@@ -144,60 +162,92 @@ final class Field:NSObject,NSApplicationDelegate {
                 }
                 DispatchQueue.main.async {self.fail("Simulation process ended. Replays are still available.")}
             }
-            start();Timer.scheduledTimer(withTimeInterval:1/30,repeats:true){[weak self] _ in self?.tick()}
+            if CommandLine.arguments.contains("--latest"){latestAscent()}else{start()};Timer.scheduledTimer(withTimeInterval:1/30,repeats:true){[weak self] _ in self?.tick()}
         }catch{fail(error.localizedDescription)}
     }
     func fail(_ text:String){playing=false;pending=false;state.stringValue=text;if smoke{print(text);exit(1)}}
     func send(_ m:[String:Any]){do{guard engine.isRunning else{return fail("Engine unavailable")};pending=true;var data=try JSONSerialization.data(withJSONObject:m);data.append(10);try input.fileHandleForWriting.write(contentsOf:data)}catch{fail(error.localizedDescription)}}
     @objc func start(){
-        playing=false;guard !pending else{DispatchQueue.main.asyncAfter(deadline:.now()+0.08){self.start()};return};let i=team.indexOfSelectedItem;playing=false;live=true;frames=[];cursor=0;site.team="";play.title="Run";slider.doubleValue=0
-        let id=i==5 ? "RTS":i==4 ? "H":"F"
-        orders=[];paletteBar.isHidden=i != 5;speed.selectItem(at:i==5 ? 1:i==4 ? 1:3)
+        playing=false;guard !pending else{DispatchQueue.main.asyncAfter(deadline:.now()+0.08){self.start()};return};let i=team.indexOfSelectedItem;timeline=nil;speed.isHidden=false;duration.isHidden=true;firstLine=Data();playing=false;live=true;frames=[];cursor=0;site.team="";play.title="Run";slider.doubleValue=0
+        let id=i==6 ? "UP":i==5 ? "RTS":i==4 ? "H":"F"
+        orders=[];paletteBar.isHidden=i != 5;climbBar.isHidden=i != 6;site.catalog=[];speed.selectItem(at:i==6 ? 6:i==5 ? 1:i==4 ? 1:3)
         site.panX = -72;site.panZ=57.5;site.zoom=0.69;camera.selectItem(at:i==5 ? 6:i==4 ? 0:5);site.mode=camera.indexOfSelectedItem
-        do{try writer?.close();let url=recordings.appendingPathComponent("GIZA-\(id)-\(UUID().uuidString).jsonl");runURL=url;try Data().write(to:url);writer=try FileHandle(forWritingTo:url)}catch{return fail(error.localizedDescription)}
-        send(["op":"start","team":id,"liters":[4000,4000,2000,0,0,0][i],"policy":i==1 ? "far":"near","seed":73])
+        do{try writer?.close();let url=recordings.appendingPathComponent("GIZA-\(id)-\(UUID().uuidString).jsonl");runURL=url;writer=nil}catch{return fail(error.localizedDescription)}
+        send(["op":"start","team":id,"timber":[1100,150,2000][budget.indexOfSelectedItem],"grade":[0.12,0.115,0.15][gradient.indexOfSelectedItem],"liters":[4000,4000,2000,0,0,0,0][i],"policy":i==1 ? "far":"near","seed":73])
     }
     func receive(_ data:Data){pending=false
         defer{flushOrders()}
         if let e=try? JSONDecoder().decode([String:String].self,from:data),let text=e["error"]{playing=false;play.title="Run";fail(text);return}
         guard let f=try? JSONDecoder().decode(Frame.self,from:data),f.valid else{return fail(String(decoding:data.prefix(180),as:UTF8.self))}
+        if let b=f.build {
+            guard b.count==site.catalog.count+b.add.count else{return fail("Missing frame geometry")}
+            site.catalog.append(contentsOf:b.add)
+            if b.waiting {playing=false;play.title="Run"}
+            if b.mode=="haul" && frames.last?.build?.mode != "haul" && speed.indexOfSelectedItem>4{speed.selectItem(at:3)}
+        }
         // Store regular samples plus every event, without keeping 30 fps of idle frames.
         if let prior=frames.last, !f.done, f.phase==prior.phase, f.time-prior.time<(f.team=="F" ? 0.5:0.1),data.range(of:Data("\"events\":[]".utf8)) != nil {
             site.drawFrame(f);return
         }
-        do{var line=data;line.append(10);try writer?.write(contentsOf:line)}catch{return fail(error.localizedDescription)}
+        do{var line=data;line.append(10)
+            if writer==nil,let url=runURL {firstLine.append(line);if f.time>0 {try firstLine.write(to:url);firstLine=Data();writer=try FileHandle(forWritingTo:url);try writer?.seekToEnd()}}
+            else {try writer?.write(contentsOf:line)}
+        }catch{return fail(error.localizedDescription)}
         frames.append(f);cursor=frames.count-1;slider.maxValue=Double(max(1,cursor));show()
         if f.done {playing=false;play.title="Replay";try? writer?.close();writer=nil}
+        if testUp && f.time==0 && f.phase.hasPrefix("Bare"){queue(["op":"survey"]);return}
+        if testUp && !f.done {
+            if f.build?.waiting==true {fail("Stopped before delivery");return}
+            send(["op":"step","ticks":f.build?.mode=="haul" ? 7200:360000]);return
+        }
         if testCamp && f.time==0 && f.phase.hasPrefix("Ready"){queue(["op":"foreman"]);return}
         if smoke {if f.time<(testCamp ? 53:735) && !f.done {send(["op":"step","ticks":testCamp ? 120:3600])}else{
             DispatchQueue.main.asyncAfter(deadline:.now()+0.3){[self] in
-                if let data=site.snapshot().tiffRepresentation,let png=NSBitmapImageRep(data:data)?.representation(using:.png,properties:[:]){try? png.write(to:recordings.appendingPathComponent(testCamp ? "camp.png":"smoke.png"))}
+                if let data=site.snapshot().tiffRepresentation,let png=NSBitmapImageRep(data:data)?.representation(using:.png,properties:[:]){try? png.write(to:recordings.appendingPathComponent(testUp ? "ascent.png":testCamp ? "camp.png":"smoke.png"))}
                 print("Recorded",frames.count,"frames",f.phase,f.water);try? writer?.close();writer=nil
-                let count=frames.count;readReplay(runURL!);guard frames.count==count && !live else{exit(1)};print("Replay OK");NSApp.terminate(nil)
+                let count=frames.count;readReplay(runURL!);guard frames.count==count && !live else{exit(1)};if testUp {
+                    renderTime(0.25);guard site.bridges.count>0 && site.bridges.count<site.catalog.count else {exit(1)}
+                    renderTime(0.75);guard site.stone.position.y>1 && site.stone.position.y<73.3 else{exit(1)}
+                    print("Timelapse quarter, three-quarters, final and rewind checks")
+                    site.mode=2;renderTime(1)
+                    guard site.bridges.count==frames.last!.build!.count && frames.last!.phase=="At target · settled" else {exit(1)}
+                    if let data=site.snapshot().tiffRepresentation,let png=NSBitmapImageRep(data:data)?.representation(using:.png,properties:[:]){try? png.write(to:recordings.appendingPathComponent("ascent-map.png"))}
+                    rewind();guard site.bridges.isEmpty else {exit(1)}
+                }
+                print("Replay OK");NSApp.terminate(nil)
             }
         }}
     }
-    var rate:Int{[1,5,30,120,240][speed.indexOfSelectedItem]}
+    var rate:Int{let n=[1,5,30,120,240,3000,36000][speed.indexOfSelectedItem];return frames.indices.contains(cursor) && frames[cursor].team=="UP" && frames[cursor].build?.mode != "haul" ? n:min(n,240)}
     func tick(){guard playing && !pending && !frames.isEmpty else{return}
+        if timeline != nil {playbackTick();return}
         if cursor < frames.count-1 {replayTime+=Double(rate)/30;while cursor+1<frames.count && frames[cursor+1].time<=replayTime {cursor+=1};show();return}
         if live && !frames[cursor].done {send(["op":"step","ticks":rate*4])}else{playing=false;play.title="Replay"}
     }
-    func show(){guard !frames.isEmpty else{return};let f=frames[cursor];slider.integerValue=cursor;site.drawFrame(f)
-        paletteBar.isHidden=f.team != "RTS"
+    func show(_ visual:Frame?=nil){guard !frames.isEmpty else{return};let f=visual ?? frames[cursor];if timeline==nil{slider.integerValue=cursor};site.drawFrame(f)
+        paletteBar.isHidden=timeline != nil || f.team != "RTS";climbBar.isHidden=timeline != nil || f.team != "UP"
         let replay = !live || cursor<frames.count-1
         info.stringValue="\(replay ? "REPLAY" : f.done ? "FINISHED" : "LIVE")   /   \(f.team) · \(f.trial)    \(Int(f.time)) s    ↑ \(String(format:"%.2f",f.load[1]+72.85)) / 73.30 m    \(f.phase)"
         detail.stringValue=f.team=="F" ? String(format:"Tank %.1f L     Carried %.1f L     Applied %.1f L     Lost %.1f L     Trips %.0f     Total %.0f L",arguments:f.water):"Local search    ·    \(f.stock.count) loose parts    ·    \(Int(f.work)) J    ·    failed trials remain in the timeline"
         state.stringValue="\(replay ? "Playing recorded poses" : "Local recording")  ·  \(runURL?.lastPathComponent ?? "")  ·  \(f.team=="F" ? "Guided haul + jar agents" : "Bullet physics")"
+        if let b=f.build {
+            detail.stringValue=String(format:"Deck %.2f m   ·   %d sections   ·   %.1f / %.0f m³ timber   ·   %d loads   ·   Crew reached %.2f m",b.tip[1],b.count,b.used,b.timber,b.massTrips,b.highest)
+            state.stringValue=replay ? "Replay · completed spans are restored from the recording" : "Survey + build runs the route agent. Or issue Flight, Landing, Walk and Haul. Fixed trestle supports are assumed after assembly."
+        }
         if let ss=f.squads,let supplies=f.stores {
             let selected=ss[site.chosen-1]
             detail.stringValue="Crew \(site.chosen) · \(selected.state) · \(selected.queued) orders   |   Timber \(supplies.wood)   Earth \(String(format:"%.2f",supplies.earth)) m³   Water \(Int(supplies.water)) L   Rope \(Int(supplies.rope)) m   |   48 workers · instant relief"
             state.stringValue=replay ? "Replay · orders disabled" : "Select crew + tool, click ground to queue, right-click to move. Scroll to zoom. Run starts work. Foreman tests a roller haul."
         }
     }
-    @objc func toggle(){guard !frames.isEmpty else{return};if !playing && cursor==frames.count-1 && (!live || frames[cursor].done){rewind()};playing.toggle();play.title=playing ? "Pause":"Run";replayTime=frames[cursor].time}
+    @objc func toggle(){guard !frames.isEmpty else{return};
+        if timeline==nil && live && frames.last!.done {live=false;present(true);return}
+        if timeline != nil {if replayTime>=1{renderTime(0)};playing.toggle();play.title=playing ? "Pause":"Play";lastTick=now;return}
+        if !playing && live && cursor==frames.count-1 && frames.last?.build?.waiting==true && frames.last?.done==false{survey();return};if !playing && cursor==frames.count-1 && (!live || frames[cursor].done){rewind()};playing.toggle();play.title=playing ? "Pause":"Run";replayTime=frames[cursor].time}
     @objc func order(){
         playing=false;play.title="Run"
         guard live,cursor==frames.count-1,let f=frames.last,!f.done else{return}
+        if f.team=="UP"{flight();return}
         if f.team=="RTS"{camera.selectItem(at:6);changeCamera();return}
         let alert=NSAlert();alert.messageText=f.team=="F" ? "Dispatch the next available carrier":"Take over this attempt"
         alert.informativeText=f.team=="F" ? "New assignments only. Filled jars keep their current destinations.":"A manual command replaces automatic search for this attempt. No pose changes."
@@ -209,16 +259,19 @@ final class Field:NSObject,NSApplicationDelegate {
         if f.team=="H"{guard let obj=try? JSONSerialization.jsonObject(with:Data(field.stringValue.utf8)) as? [String:Any] else{return fail("Invalid JSON command")};cmd=obj}
         send(["op":"issue","command":cmd])
     }
-    @objc func changeCamera(){site.mode=camera.indexOfSelectedItem;show()}
-    @objc func scrub(){guard !pending && !frames.isEmpty else{return};playing=false;play.title="Run";cursor=min(slider.integerValue,frames.count-1);show()}
+    @objc func changeCamera(){site.mode=camera.indexOfSelectedItem;if timeline != nil{renderTime(replayTime)}else{show()}}
+    @objc func scrub(){guard !pending && !frames.isEmpty else{return};playing=false;if timeline==nil && frames.last!.done {let value=slider.doubleValue/slider.maxValue;live=false;present(false);slider.doubleValue=value};if timeline != nil {play.title="Play";renderTime(slider.doubleValue);return};play.title="Run";cursor=min(slider.integerValue,frames.count-1);if frames[cursor].team=="UP" && cursor==0{speed.selectItem(at:6)};show()}
     @objc func rewind(){slider.integerValue=0;scrub()}
     @objc func showFolder(){NSWorkspace.shared.open(recordings)}
-    @objc func loadFile(){playing=false;play.title="Run";let panel=NSOpenPanel();panel.directoryURL=recordings;if panel.runModal() == .OK,let url=panel.url {readReplay(url)}}
+    @objc func loadFile(){playing=false;play.title="Run";let panel=NSOpenPanel();panel.directoryURL=recordings;panel.showsHiddenFiles=true;if let type=UTType(filenameExtension:"jsonl"){panel.allowedContentTypes=[type]};if panel.runModal() == .OK,let url=panel.url {readReplay(url)}}
     func readReplay(_ url:URL){guard !pending else{return};do{
         guard (try url.resourceValues(forKeys:[.fileSizeKey]).fileSize ?? 0)<256_000_000 else{return fail("Replay exceeds 256 MB")}
         let lines=try Data(contentsOf:url).split(separator:10);let decoded=try lines.map{try JSONDecoder().decode(Frame.self,from:Data($0))}
         guard !decoded.isEmpty,decoded.allSatisfy({$0.valid && $0.team==decoded[0].team}) else{return fail("Invalid GIZA replay")}
-        try writer?.close();writer=nil;live=false;frames=decoded;site.team="";runURL=url;slider.maxValue=Double(max(1,frames.count-1));site.mode=decoded[0].team=="RTS" ? 6:decoded[0].team=="F" ? 1:0;camera.selectItem(at:site.mode);rewind()
+        guard decoded.count>1,decoded.last!.time>decoded.first!.time,zip(decoded,decoded.dropFirst()).allSatisfy({$0.time <= $1.time}) else{return fail("No elapsed motion in this recording. Click Watch ascent for the latest complete run.")}
+        var bays=[Bay]()
+        for item in decoded {if let b=item.build {bays+=b.add;guard bays.count==b.count else{return fail("Incomplete geometry recording")}}}
+        try writer?.close();writer=nil;live=false;frames=decoded;site.catalog=bays;site.team="";runURL=url;slider.maxValue=Double(max(1,frames.count-1));site.mode=decoded[0].team=="UP" ? 5:decoded[0].team=="RTS" ? 6:decoded[0].team=="F" ? 1:0;camera.selectItem(at:site.mode);present(!smoke)
     }catch{fail(error.localizedDescription)}}
     func applicationShouldTerminateAfterLastWindowClosed(_ sender:NSApplication)->Bool{true}
     func applicationWillTerminate(_ notification:Notification){try? writer?.close();try? input.fileHandleForWriting.close();if engine.isRunning{engine.terminate()}}

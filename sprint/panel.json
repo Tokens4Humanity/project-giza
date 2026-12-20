@@ -1,0 +1,452 @@
+[
+  {
+    "id": 1,
+    "brief": "Design from first principles. Ignore famous theories.",
+    "seed": 1100,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "Slope-Carved Vertical Relay | 64 | 12 | 1.8 | 0.25 | 120000 | 10 | 1.5",
+    "revisionSeed": 1200
+  },
+  {
+    "id": 2,
+    "brief": "Think like a shipwright who must build on dry land.",
+    "seed": 1100,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "Slope-Sliding Stack | 64 | 18 | 1.2 | 0.15 | 180000 | 10 | 2.3",
+    "revisionSeed": 1200
+  },
+  {
+    "id": 3,
+    "brief": "Think like a quarry manager minimizing total cuts and moves.",
+    "seed": 1100,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "Quarry Ratchet | 8 | 12 | 1.8 | 0.25 | 120000 | 10 | 2.5",
+    "revisionSeed": 1200
+  },
+  {
+    "id": 4,
+    "brief": "Think like a harbormaster managing tidal deliveries.",
+    "seed": 1100,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "Silt-Slurry Tidal Lift | 64 | 30 | 1.8 | 0.25 | 1,200,000 | 5 | 1.5",
+    "revisionSeed": 1200
+  },
+  {
+    "id": 5,
+    "brief": "Think like a traffic engineer avoiding queues.",
+    "seed": 1100,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "Ramp-Stacked Serpentine Flow | 32 | 15 | 4.2 | 0.18 | 120000 | 12 | 2.3",
+    "revisionSeed": 1200
+  },
+  {
+    "id": 6,
+    "brief": "Think like a master of temporary timber works with very little timber.",
+    "seed": 1105,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "Short original title | 8 | 15 | 2.1 | 0.3 | 85000 | 16 | 2.0",
+    "revisionSeed": 1205
+  },
+  {
+    "id": 7,
+    "brief": "Think like a mathematician exploiting the change in volume by height.",
+    "seed": 1105,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "Build | 8 | 45 | 2.0 | 0.18 | 850000 | 15 | 1.8",
+    "revisionSeed": 1205
+  },
+  {
+    "id": 8,
+    "brief": "Think like a surveyor who needs four visible corners.",
+    "seed": 1105,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "First Stone | 32 | 20 | 12 | 0.32 | 85000 | 14 | 1.8",
+    "revisionSeed": 1205
+  },
+  {
+    "id": 9,
+    "brief": "Think like a potter using ceramic, mud, and water.",
+    "seed": 1105,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "Mud-Clay Ladder | 64 | 15 | 12 | 0.3 | 180000 | 10 | 1.2",
+    "revisionSeed": 1205
+  },
+  {
+    "id": 10,
+    "brief": "Think like a labor organizer managing staggered shifts.",
+    "seed": 1105,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "Slab-Stacked Spiral Ascent | 64 | 12 | 2.5 | 0.2 | 180000 | 10 | 1.5",
+    "revisionSeed": 1205
+  },
+  {
+    "id": 11,
+    "brief": "Make the structure under construction double as the transport system.",
+    "seed": 1110,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "Serpent Ladder | 32 | 15 | 12 | 0.18 | 1000000 | 14 | 1.5",
+    "revisionSeed": 1210
+  },
+  {
+    "id": 12,
+    "brief": "Design so moving one load helps move another. Pay for resetting.",
+    "seed": 1110,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "Momentum Ladder | 64 | 30 | 1.8 | 0.15 | 120000 | 10 | 1.2",
+    "revisionSeed": 1210
+  },
+  {
+    "id": 13,
+    "brief": "Use the desert itself as an active part of construction.",
+    "seed": 1110,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "Desert Rhythm Lattice | 32 | 20 | 1.8 | 0.18 | 85000 | 15 | 1.1",
+    "revisionSeed": 1210
+  },
+  {
+    "id": 14,
+    "brief": "Think like a weaver: tensile structures, friction, knots and networks.",
+    "seed": 1110,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "Ladder of Weaving Stone | 64 | 15 | 18 | 0.12 | 120000 | 16 | 1.8",
+    "revisionSeed": 1210
+  },
+  {
+    "id": 15,
+    "brief": "Exploit bedrock without assuming the volume away.",
+    "seed": 1110,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "Ramp-Siphon Lattice | 64 | 15 | 12 | 0.25 | 450000 | 10 | 1.2",
+    "revisionSeed": 1210
+  },
+  {
+    "id": 16,
+    "brief": "Design a system based on mass parallelism, not speed.",
+    "seed": 1115,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "Mass Raising Lattice | 64 | 30 | 2.5 | 0.15 | 180000 | 14 | 1.2",
+    "revisionSeed": 1215
+  },
+  {
+    "id": 17,
+    "brief": "Design an intermittent process that stores then releases energy.",
+    "seed": 1115,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "Rising Tilted Lanes | 64 | 30 | 12 | 0.15 | 180000 | 10 | 3.2",
+    "revisionSeed": 1215
+  },
+  {
+    "id": 18,
+    "brief": "Think like a stone mason exploiting offcuts.",
+    "seed": 1115,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "Slope-Sliding Grid | 64 | 15 | 12 | 0.25 | 180000 | 32 | 1.8",
+    "revisionSeed": 1215
+  },
+  {
+    "id": 19,
+    "brief": "Solve the uppermost 15 m first, then work backward.",
+    "seed": 1115,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "Slab-Sliding Ascension | 64 | 12 | 1.8 | 0.15 | 120000 | 10 | 1.2",
+    "revisionSeed": 1215
+  },
+  {
+    "id": 20,
+    "brief": "Find a way to turn construction waste into transport capacity.",
+    "seed": 1115,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "Khufu Slide | 32 | 10 | 12 | 0.18 | 85000 | 16 | 2.1",
+    "revisionSeed": 1215
+  },
+  {
+    "id": 21,
+    "brief": "Minimize movement at the moment the stone changes height.",
+    "seed": 1120,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "120|32|15|4.2|0.15|180000|14|1.8",
+    "revisionSeed": 1220
+  },
+  {
+    "id": 22,
+    "brief": "Think like a naval architect exploiting flotation without free water head.",
+    "seed": 1120,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "Floating Ramp Ascension System | 64 | 180 | 4.2 | 0.15 | 120000 | 3 | 1.8",
+    "revisionSeed": 1220
+  },
+  {
+    "id": 23,
+    "brief": "Design for zero traffic crossing the main haul corridor.",
+    "seed": 1120,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "Magnetic Lattice Ascension | 32 | 12 | 4 | 0.1 | 180000 | 14 | 1.8",
+    "revisionSeed": 1220
+  },
+  {
+    "id": 24,
+    "brief": "Explore self-similar nested structures.",
+    "seed": 1120,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "Mound-Stacked Lattice Ascension | 64 | 15 | 1.8 | 0.25 | 320000 | 10 | 1.2",
+    "revisionSeed": 1220
+  },
+  {
+    "id": 25,
+    "brief": "Exploit repetition and a chain of short transfers.",
+    "seed": 1120,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "Slope-Slide Stack | 64 | 15 | 1.2 | 0.15 | 280000 | 10 | 1.2",
+    "revisionSeed": 1220
+  },
+  {
+    "id": 26,
+    "brief": "Find a useful function for the unfinished faces.",
+    "seed": 1125,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "KhufuRise | 16 | 20 | 8 | 0.18 | 210000 | 14 | 1.9",
+    "revisionSeed": 1225
+  },
+  {
+    "id": 27,
+    "brief": "Solve the problem with sliding contacts but no wheels or sheaves.",
+    "seed": 1125,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "Sliding Ladder Core | 64 | 15 | 12 | 0.15 | 180000 | 10 | 1.2",
+    "revisionSeed": 1225
+  },
+  {
+    "id": 28,
+    "brief": "Prefer rolling or rocking motion over sliding.",
+    "seed": 1125,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "Rising Stone Lattice | 64 | 15 | 12 | 0.08 | 180000 | 14 | 2.3",
+    "revisionSeed": 1225
+  },
+  {
+    "id": 29,
+    "brief": "Design with artificial embankments and reuse their material.",
+    "seed": 1125,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "Rising Earth Ladder | 64 | 15 | 18 | 0.3 | 120000 | 10 | 1.2",
+    "revisionSeed": 1225
+  },
+  {
+    "id": 30,
+    "brief": "Think like a rigger delivering rare heavy roof beams.",
+    "seed": 1125,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "Rising Ladder of Stone | 64 | 15 | 3.2 | 0.25 | 120000 | 10 | 1.8",
+    "revisionSeed": 1225
+  },
+  {
+    "id": 31,
+    "brief": "Use a low-tech elevator concept. Include the return trip.",
+    "seed": 1130,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "Short original title | 8 ascending lanes | 15 | 3.2 | 0.18 | 320000 | 15 | 1.8",
+    "revisionSeed": 1230
+  },
+  {
+    "id": 32,
+    "brief": "Explore deliberately different transport systems at different heights.",
+    "seed": 1130,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "Serpent Spine | 32 | 15 | 2.1 | 0.15 | 450000 | 3 | 1.8",
+    "revisionSeed": 1230
+  },
+  {
+    "id": 33,
+    "brief": "Build outward from a central spine while preserving chamber clearances.",
+    "seed": 1130,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "Spire-Weave | 32 | 40 | 1.2 | 0.25 | 85000 | 14 | 1.0",
+    "revisionSeed": 1230
+  },
+  {
+    "id": 34,
+    "brief": "Exploit replenishable ballast without free potential energy.",
+    "seed": 1130,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "Short original title | 8 | 20 | 3.0 | 0.12 | 80000 | 14 | 2.1",
+    "revisionSeed": 1230
+  },
+  {
+    "id": 35,
+    "brief": "Give hundreds of teams independent work fronts.",
+    "seed": 1130,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "Slope-Stacked Spiral Ladders | 64 | 15 | 2.8 | 0.25 | 320,000 | 12 | 1.8",
+    "revisionSeed": 1230
+  },
+  {
+    "id": 36,
+    "brief": "Use water as a tool rather than a source of energy.",
+    "seed": 1135,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "Water-Powered Elevator Ladder | 64 | 12 | 1.5 | 0.15 | 280000 | 5 | 1.8",
+    "revisionSeed": 1235
+  },
+  {
+    "id": 37,
+    "brief": "Explore repositionable support frames and localized leverage.",
+    "seed": 1135,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "Slope-Slide Ladder Network | 64 | 15 | 1.2 | 0.15 | 140000 | 12 | 1.0",
+    "revisionSeed": 1235
+  },
+  {
+    "id": 38,
+    "brief": "Question whether the final casing should be placed first or last.",
+    "seed": 1135,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "Build | 12 | 18 | 8 | 0.12 | 210000 | 15 | 2.1",
+    "revisionSeed": 1235
+  },
+  {
+    "id": 39,
+    "brief": "Think like a logistics planner scheduling seasonal flood and dry work.",
+    "seed": 1135,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "Khufu Ladder | 64 | 15 | 12 | 0.3 | 450000 | 14 | 1.8",
+    "revisionSeed": 1235
+  },
+  {
+    "id": 40,
+    "brief": "Optimize the interface between quarry, road and placement.",
+    "seed": 1135,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "Quarry Triage Pipeline | 8 | 15 | 1.4 | 0.3 | 130000 | 12 | 1.5",
+    "revisionSeed": 1235
+  },
+  {
+    "id": 41,
+    "brief": "Explore a route which is permanently buried, but give the last crew an exit.",
+    "seed": 1140,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "Deep Crawl | 64 | 15 | 3.2 | 0.18 | 120000 | 10 | 1.2",
+    "revisionSeed": 1240
+  },
+  {
+    "id": 42,
+    "brief": "Invent a solution minimizing temporary works at all costs.",
+    "seed": 1140,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "100m ascent | 32 | 8 | 2.1 | 0.25 | 82000 | 5 | 1.8",
+    "revisionSeed": 1240
+  },
+  {
+    "id": 43,
+    "brief": "Invent a solution that trades a huge initial investment for rapid repetition.",
+    "seed": 1140,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "Rising Scaffolds with Vertical Tunnels | 64 | 30 | 2.5 | 0.15 | 1200000 | 4 | 1.2",
+    "revisionSeed": 1240
+  },
+  {
+    "id": 44,
+    "brief": "Imagine no historical explanations have ever been published. Surprise us.",
+    "seed": 1140,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "Sloped Earth Ladder System | 64 | 12 | 1.8 | 0.15 | 120000 | 5 | 1.2",
+    "revisionSeed": 1240
+  },
+  {
+    "id": 45,
+    "brief": "Solve the 5-year challenge, even if it fails on capacity.",
+    "seed": 1140,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "48-hour ramp | 64 | 90 | 1.4 | 0.15 | 150000 | 12 | 1.0",
+    "revisionSeed": 1240
+  },
+  {
+    "id": 46,
+    "brief": "Find a conservative solution under a 20-year target.",
+    "seed": 1145,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "Short original title | 12 | 10 | 1.3 | 0.18 | 80000 | 14 | 1.5",
+    "revisionSeed": 1245
+  },
+  {
+    "id": 47,
+    "brief": "Make a plan which still works if the road friction doubles.",
+    "seed": 1145,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "3000 m | 120 | 15 | 1.8 | 0.35 | 120000 | 12 | 1.2",
+    "revisionSeed": 1245
+  },
+  {
+    "id": 48,
+    "brief": "Exploit continuous motion with slow moving components.",
+    "seed": 1145,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "Rising Granite Ladder | 64 | 15 | 1.8 | 0.15 | 120000 | 5 | 1.2",
+    "revisionSeed": 1245
+  },
+  {
+    "id": 49,
+    "brief": "Use multiple scales: one system for foundation, one for core, one for summit.",
+    "seed": 1145,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "Ground-piled spiral | 64 | 15 | 12 | 0.15 | 800000 | 5 | 3.2",
+    "revisionSeed": 1245
+  },
+  {
+    "id": 50,
+    "brief": "Design a radical alternative and identify its strongest falsifier.",
+    "seed": 1145,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "revisionText": "Ramp-Slide Monorail | 64 | 12 | 1.8 | 0.15 | 120000 | 5 | 1.2",
+    "revisionSeed": 1245
+  }
+]

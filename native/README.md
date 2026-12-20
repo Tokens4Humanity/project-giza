@@ -1,8 +1,9 @@
 # GIZA Field Lab · macOS preview
 
-A native Swift/AppKit and SceneKit spectator with a separate, browser-independent simulation process. It is a project-local macOS build, not a standalone signed distribution. Three playable modes:
+A native Swift/AppKit and SceneKit spectator with a separate, browser-independent simulation process. It is a project-local macOS build, not a standalone signed distribution. Four playable modes:
 
-- **RTS • Command camp (default):** select one of six crews and a tool, then click a site in the staging yard. Right-click sends a move order; scroll over the point to zoom. Run advances time. Foreman runs a local roller-handling probe using the same dispatch interface. Relief swaps workers in place without changing active headcount or force. No individual fatigue or recovery wait.
+- **UP • Build to 73.3 m (default):** start bare, let a local surveyor order successive timber spans, inspect the route and haul. See the experiment notes below.
+- **RTS • Command camp:** select one of six crews and a tool, then click a site in the staging yard. Right-click sends a move order; scroll over the point to zoom. Run advances time. Foreman runs a local roller-handling probe using the same dispatch interface. Relief swaps workers in place without changing active headcount or force. No individual fatigue or recovery wait.
 - **F • Hydraulists:** observe a guided ground-to-terrace route and water dispatch. Orders change the priority for the next free carrier, never the destination of a full jar already in transit. Pick 4,000 L, 2,000 L or a dry comparison.
 - **H • First Principles:** watch a seeded, bounded local search in Bullet. Inspect the motion of the ground stone and loose parts. Orders take over the current attempt using the field command language. It is not an unrestricted AI investigator. Rope geometry is not drawn in the native view yet.
 
@@ -57,3 +58,24 @@ The 2,500 kg stone starts at grade beside a half-built pyramid. No lifting machi
 The agent may `move`, request `beam`, `plank`, `log`, `chock`, `bank`, `pad` or `tank`, `press` a placed member, `haul` with `groups` from 1–6, `swap` workers or `stop`. The optional `foreman` controller is a bounded test policy, not an independent pyramid solver. Observation includes dimensions, quantities, remaining stores, destinations, queue counts, moving-body poses and velocity. No pose writes. The 24 timber units represent assorted standardized pieces, not interchangeable measured timber volumes. Reservations deduct stock at order time. A cancelled delivery after pickup does not get free restocking.
 
 Physics scope: 120 Hz Bullet contacts with 10 Hz crew logistics. Pathfinding is on a ground grid for formation centers, not individual body collisions. Crew hauling uses projected aggregate force, not deformable ropes. Tools are abstract carried cargo until hand placement; ramp and pad sections become fixed terrain. Cisterns require delivered wall material, supported floors and a finite water allocation. No excavation, shoring, timber breakage, human biomechanics, or general elevated navigation yet. The camp tests construction at the base; it cannot itself run the full 73.3 m delivery. `node native/test-camp.mjs` tests orders, resources, mass and stalls; `native/build/GIZA.app/Contents/MacOS/GIZA --camp-smoke` exercises rendering and replay.
+
+## UP · incremental switchback experiment
+
+Press **Survey + build** or Run. Use **Build front** or **Walk with crew** for details and **Overview** for the full growing structure. Default 36,000× construction speed drops for the haul. Change grade or initial stock to start a fresh trial. The 150 m³ case stops early. Choose Manual to take command at the end of the current order; Flight takes run and rise in meters, then Landing creates a turn. Walk checks the built chain before Haul is permitted. A partial route cannot earn a terrace result. A switchback is one candidate, not mandatory infrastructure for other teams or an answer supplied to H.
+
+```jsonl
+{"op":"start","team":"UP","crew":48,"grade":0.12,"timber":1100}
+{"op":"issue","command":{"op":"survey"}}
+{"op":"step","ticks":360000}
+{"op":"observe"}
+```
+
+UP permits up to 360,000 ticks per request. Step repeatedly; it returns at the transition to hauling. Alternative orders: `span` with `run` and `rise`, `landing`, `manual`, `walk`, `haul`, `hold`, `resume`, `swap`. Each piece needs volume from a depot, 20 kg allotments, travel up already completed edges and assembly time. Posts checked against ideal masonry and a simplified buckling bound. Completed bays become fixed Bullet surfaces. Decks are not present at launch. On the return from installation the crew retraces the old route. Replay stores incremental geometry. Coordinates in build records are height above grade, not the solver's terrace-relative y.
+
+**Scope:** planning and carrying follow a one-dimensional connected graph with a cohort clock, not physical individual assembly, lateral contact, general pathfinding or fatigue. Supports and bracing are represented, not independently erected or collapse-tested. No joined-beam, anchor, bedding, cross-traffic, material procurement, demolition or return-road validation. A 120 Hz rigid body receives bounded horizontal guidance at turns after inspection, without an explicit rope train. This is one demonstration, not proof of feasibility or a whole-pyramid time. Test with `node native/test-up.mjs` and `native/build/GIZA.app/Contents/MacOS/GIZA --up-smoke`.
+
+## Timelapse playback
+
+**Watch ascent** opens the newest completed, settled ascent, skipping blank and incomplete runs. **Open replay…** accepts other JSONL recordings and starts playback immediately. Pick 15, 30 (default), 60 or 120 seconds for the entire recording. Drag the timeline to seek, then press Play; Rewind returns to the first frame. **New trial** returns to simulation controls. New recordings appear on disk only after simulated time advances.
+
+Playback runs on a wall clock. With a complete ascent, 52% of the time is for construction and inspection, 48% for the haul. Captured poses are interpolated for display only; the physics engine is not rerun. Old, sparse captures cannot recover unrecorded movement. Use `open -n native/build/GIZA.app --args --latest` for immediate viewing or `native/build/GIZA.app/Contents/MacOS/GIZA --film` for a local 30-second MP4 of the latest completed ascent, including a final hold. No recording is uploaded.

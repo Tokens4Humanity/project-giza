@@ -4,7 +4,7 @@
   "scripts": {
     "yard": "node build-yard.js",
     "build": "npm run yard && esbuild app.js --bundle --minify --legal-comments=inline --outfile=../web/twin.js && esbuild module-lab.js --bundle --minify --legal-comments=inline --outfile=../web/modules.js",
-    "test": "node verify.js && node module-test.js && node yard-test.js && node ascent-test.js && node test-world.js && node test-delivery.js && node test-variants.js && node guide-screen.js && node test-charters.js && node test-search.js && node test-water.js && node ../native/test.mjs && node ../native/test-camp.mjs"
+    "test": "node verify.js && node module-test.js && node yard-test.js && node ascent-test.js && node test-world.js && node test-delivery.js && node test-variants.js && node guide-screen.js && node test-charters.js && node test-search.js && node test-water.js && node ../native/test.mjs && node ../native/test-camp.mjs && node ../native/test-up.mjs"
   },
   "dependencies": {
     "three": "0.180.0"

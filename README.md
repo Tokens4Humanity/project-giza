@@ -2,6 +2,20 @@
 
 **Can a 2.5-tonne stone reach a marked seat 73.3 m up an unfinished pyramid?** Watch the carriers, change the supply order and rewind a failed attempt. The native Mac field lab puts six crews under your command, alongside the water and First Principles experiments. The web yard compares eleven hypotheses, from recessed spirals to a timber crane.
 
+## The Roads Within the Stone · 4K film
+
+[![The Roads Within the Stone — cinematic reconstruction of Khufu’s pyramid](docs/figures/roads-within.jpg)](https://github.com/igmarinelli/project-giza/releases/tag/cinema-01)
+
+**[Watch or download the film](https://github.com/igmarinelli/project-giza/releases/download/cinema-01/GIZA-The-Roads-Within-the-Stone-4K.mp4)** · 2:20 · 3840 × 2160 · stereo • [Sources and production notes](cinema/README.md)
+
+Follow the proposed four edge ramps from the first courses to the summit. See how the model treats the granite roof beams separately, and what laser surveys and muon imaging can actually tell us. The construction sequence is a hypothesis, not a recording of ancient events.
+
+## Build the route before the haul
+
+The Mac lab now opens on bare ground. A local surveyor orders timber bays and landings, sends a crew to inspect the growing switchback, and attempts a full 73.3 m delivery. Watch the ascent as a timelapse, or change the timber budget and see where construction stops. Completed decks are fixed collision surfaces, not a proof of structural stability.
+
+**[50-proposal scheduling report](sprint/GIZA-50.pdf)** · [Numerical results](sprint/screen.csv) · **[Expedition L: the return route](expedition/Expedition-L.pdf)**
+
 ![Command Camp: six crews haul a stone beside the pyramid](docs/figures/command-camp.jpg)
 
 **[Mac field lab and agent protocol](native/README.md) · [Eleven-method yard](web/yard.html) · [Experiment log](experiments/registry.md) · [Pulley evidence](research/Team-I-pulley-evidence.md)**

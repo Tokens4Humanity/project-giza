@@ -1,3 +1,4 @@
+import {frontier} from '../twin/frontier.js';
 // Browser-independent, one JSON command per line. Simulation time advances
 // only on request. No agent code is evaluated and poses are never accepted live.
 import {readFileSync} from 'node:fs';
@@ -17,7 +18,8 @@ async function bullet(){
  return physics=await init({wasmBinary:readFileSync(path+'wasm')});
 }
 const round=x=>Math.round(x*1000)/1000;
-export async function session({team='F',liters=4000,policy='near',seed=73,trials=12}={}){
+export async function session({team='F',liters=4000,policy='near',seed=73,trials=12,crew,timber,grade}={}){
+ if(team==='UP')return frontier(await bullet(),{crew,timber,grade});
  if(team==='RTS')return camp(await bullet());
  if(!['H','F'].includes(team)||!Number.isInteger(liters)||liters<0||liters>4000||!Number.isInteger(trials)||trials<1||trials>100||!Number.isInteger(seed))throw Error('Invalid run');
  const h=team==='H',A=h?await bullet():null,agent=h?search(seed):null;

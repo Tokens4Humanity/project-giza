@@ -1,0 +1,411 @@
+{
+  "inputs": {
+    "laneWidth": 3.8,
+    "bridgeDepth": 0.4,
+    "passageHeight": 2.2,
+    "clearWidth": 2,
+    "stone": 2500,
+    "car": 200,
+    "riders": 60,
+    "riderKg": 70,
+    "trackMu": 0.2,
+    "postMu": 0.08,
+    "loadedSpeed": 0.35,
+    "emptySpeed": 0.5,
+    "handlingSeconds": 180,
+    "returnEfficiency": 0.85,
+    "effort": 200,
+    "power": 80
+  },
+  "returns": [
+    {
+      "lifts": 1,
+      "share": 1,
+      "crew": 48,
+      "headway": 8,
+      "feed": 100,
+      "ordinary": 22.5,
+      "arrivals": 1080,
+      "demand": 341.3802144661576,
+      "minimumShare": 0.31609279117236816,
+      "served": 5.689670241102627,
+      "net": 28.189670241102625,
+      "walkDown": 738.6197855338423
+    },
+    {
+      "lifts": 2,
+      "share": 1,
+      "crew": 48,
+      "headway": 8,
+      "feed": 100,
+      "ordinary": 22.5,
+      "arrivals": 1080,
+      "demand": 682.7604289323152,
+      "minimumShare": 0.6321855823447363,
+      "served": 11.379340482205254,
+      "net": 33.87934048220525,
+      "walkDown": 397.2395710676848
+    },
+    {
+      "lifts": 2,
+      "share": 0.5,
+      "crew": 48,
+      "headway": 8,
+      "feed": 100,
+      "ordinary": 22.5,
+      "arrivals": 1080,
+      "demand": 682.7604289323152,
+      "minimumShare": 0.6321855823447363,
+      "served": 9,
+      "net": 31.5,
+      "walkDown": 540
+    },
+    {
+      "lifts": 2,
+      "share": 0.25,
+      "crew": 48,
+      "headway": 8,
+      "feed": 100,
+      "ordinary": 22.5,
+      "arrivals": 1080,
+      "demand": 682.7604289323152,
+      "minimumShare": 0.6321855823447363,
+      "served": 4.5,
+      "net": 27,
+      "walkDown": 810
+    },
+    {
+      "lifts": 2,
+      "share": 1,
+      "crew": 48,
+      "headway": 8,
+      "feed": 20,
+      "ordinary": 20,
+      "arrivals": 960,
+      "demand": 682.7604289323152,
+      "minimumShare": 0.7112087801378284,
+      "served": 0,
+      "net": 20,
+      "walkDown": 960
+    }
+  ],
+  "plan": [
+    [
+      [
+        -55.675,
+        0,
+        -55.675
+      ],
+      [
+        -35.66689471350645,
+        25.472759313937928,
+        150.81689471350643
+      ],
+      [
+        134.3436616314757,
+        46.44519500499922,
+        134.34366163147575
+      ],
+      [
+        120.78078777164558,
+        63.712388299407365,
+        -5.630787771645551
+      ],
+      [
+        43.059953470451966,
+        73.3,
+        1.9000000000000057
+      ]
+    ],
+    [
+      [
+        -55.67500000000001,
+        0,
+        170.825
+      ],
+      [
+        150.8168947135064,
+        25.472759313937928,
+        150.81689471350649
+      ],
+      [
+        134.34366163147575,
+        46.44519500499922,
+        -19.193661631475678
+      ],
+      [
+        -5.630787771645537,
+        63.712388299407365,
+        -5.630787771645579
+      ],
+      [
+        1.9000000000000057,
+        73.3,
+        72.09004652954803
+      ]
+    ],
+    [
+      [
+        170.825,
+        0,
+        170.82500000000002
+      ],
+      [
+        150.81689471350649,
+        25.472759313937928,
+        -35.66689471350641
+      ],
+      [
+        -19.193661631475678,
+        46.44519500499922,
+        -19.193661631475763
+      ],
+      [
+        -5.630787771645579,
+        63.712388299407365,
+        120.78078777164555
+      ],
+      [
+        72.09004652954803,
+        73.3,
+        113.25
+      ]
+    ],
+    [
+      [
+        170.82500000000002,
+        0,
+        -55.67499999999998
+      ],
+      [
+        -35.66689471350641,
+        25.472759313937928,
+        -35.666894713506466
+      ],
+      [
+        -19.193661631475763,
+        46.44519500499922,
+        134.3436616314757
+      ],
+      [
+        120.78078777164555,
+        63.712388299407365,
+        120.78078777164558
+      ],
+      [
+        113.25,
+        73.3,
+        43.05995347045198
+      ]
+    ]
+  ],
+  "cross": [
+    {
+      "lane": 1,
+      "leg": 1,
+      "face": "stone",
+      "height": 13.970475675599381,
+      "inset": 1.9000000000000092,
+      "centerHead": 2.0189318280503805
+    },
+    {
+      "lane": 3,
+      "leg": 1,
+      "face": "ballast",
+      "height": 13.970475675599388,
+      "inset": 1.9000000000000181,
+      "centerHead": 2.018931828050392
+    },
+    {
+      "lane": 2,
+      "leg": 2,
+      "face": "ballast",
+      "height": 36.97504295227648,
+      "inset": 1.900000000000027,
+      "centerHead": 2.018931828050403
+    },
+    {
+      "lane": 4,
+      "leg": 2,
+      "face": "stone",
+      "height": 36.97504295227648,
+      "inset": 1.8999999999999986,
+      "centerHead": 2.018931828050367
+    },
+    {
+      "lane": 1,
+      "leg": 3,
+      "face": "ballast",
+      "height": 55.915347057721974,
+      "inset": 1.90000000000002,
+      "centerHead": 2.0189318280503943
+    },
+    {
+      "lane": 3,
+      "leg": 3,
+      "face": "stone",
+      "height": 55.915347057721974,
+      "inset": 1.9000000000000128,
+      "centerHead": 2.0189318280503854
+    },
+    {
+      "lane": 2,
+      "leg": 4,
+      "face": "stone",
+      "height": 71.50942954109277,
+      "inset": 1.9000000000000057,
+      "centerHead": 2.018931828050376
+    },
+    {
+      "lane": 4,
+      "leg": 4,
+      "face": "ballast",
+      "height": 71.50942954109277,
+      "inset": 1.90000000000002,
+      "centerHead": 2.0189318280503943
+    }
+  ],
+  "usableWidth": 1.7577762619372437,
+  "shiftNeeded": 0.24222373806275632,
+  "lift": {
+    "length": 93.20821114579981,
+    "margin": 755.076616746177,
+    "threshold": 59,
+    "resetForce": 897.5703223073974,
+    "resetJ": 83660.92411983148,
+    "climbJ": 3020106.6,
+    "cycle": 632.7255969938848,
+    "climbSeconds": 629.188875,
+    "minCohorts": 2,
+    "hourly": 5.689670241102627
+  },
+  "beams": [
+    {
+      "tonnes": 50.82,
+      "endReactionKN": 249.27210000000002,
+      "ballastRiders": 1154,
+      "idealRiseMJ": 24.348898728000005
+    },
+    {
+      "tonnes": 67.76,
+      "endReactionKN": 332.36280000000005,
+      "ballastRiders": 1538,
+      "idealRiseMJ": 32.46519830400001
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "Four haul lanes",
+      "params": {
+        "roads": 4
+      },
+      "ample": {
+        "status": "conditional",
+        "roadCapacity": 30,
+        "ascent": 30,
+        "throughput": 30
+      },
+      "limited": {
+        "status": "conditional",
+        "roadCapacity": 30,
+        "ascent": 30,
+        "throughput": 20
+      }
+    },
+    {
+      "name": "Three haul + one access",
+      "params": {
+        "roads": 3
+      },
+      "ample": {
+        "status": "conditional",
+        "roadCapacity": 22.5,
+        "ascent": 22.5,
+        "throughput": 22.5
+      },
+      "limited": {
+        "status": "conditional",
+        "roadCapacity": 22.5,
+        "ascent": 22.5,
+        "throughput": 20
+      }
+    },
+    {
+      "name": "Add one opposed lift, no bypass",
+      "params": {
+        "roads": 3,
+        "lifts": 1
+      },
+      "ample": {
+        "status": "crossing blocked",
+        "roadCapacity": 22.5
+      },
+      "limited": {
+        "status": "crossing blocked",
+        "roadCapacity": 22.5
+      }
+    },
+    {
+      "name": "Local 0.5 m recess at crossings",
+      "params": {
+        "roads": 3,
+        "lifts": 1,
+        "shift": 0.5
+      },
+      "ample": {
+        "status": "conditional",
+        "roadCapacity": 22.5,
+        "ascent": 28.189670241102625,
+        "throughput": 28.189670241102625
+      },
+      "limited": {
+        "status": "conditional",
+        "roadCapacity": 22.5,
+        "ascent": 28.189670241102625,
+        "throughput": 20
+      }
+    },
+    {
+      "name": "Two opposed lifts + recesses",
+      "params": {
+        "roads": 3,
+        "lifts": 2,
+        "shift": 0.5
+      },
+      "ample": {
+        "status": "conditional",
+        "roadCapacity": 22.5,
+        "ascent": 33.87934048220525,
+        "throughput": 33.87934048220525
+      },
+      "limited": {
+        "status": "conditional",
+        "roadCapacity": 22.5,
+        "ascent": 33.87934048220525,
+        "throughput": 20
+      }
+    },
+    {
+      "name": "Two lifts, one 3-minute hook for every stone",
+      "params": {
+        "roads": 3,
+        "lifts": 2,
+        "shift": 0.5,
+        "stations": 1,
+        "serviceMin": 3
+      },
+      "ample": {
+        "status": "conditional",
+        "roadCapacity": 22.5,
+        "ascent": 33.87934048220525,
+        "throughput": 20
+      },
+      "limited": {
+        "status": "conditional",
+        "roadCapacity": 22.5,
+        "ascent": 33.87934048220525,
+        "throughput": 20
+      }
+    }
+  ]
+}

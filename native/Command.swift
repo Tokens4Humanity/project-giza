@@ -2,7 +2,7 @@ import AppKit
 import SceneKit
 
 struct Squad: Decodable {
-    let cargo:String?,crew:Int, x,z:Double, state:String, carrying:Bool, queued:Int, target:[Double]?
+    let cargo:String?,crew:Int; var x,z:Double; let state:String, carrying:Bool, queued:Int, target:[Double]?
 }
 struct Stores: Decodable {let wood:Int,earth,rope,water:Double}
 let palette=[0x1b8b8d,0xb74231,0x4860b0,0x9463a0,0x387241,0xbc7620]
@@ -112,7 +112,7 @@ extension Field {
     @objc func relieve(){queue(["op":"swap","crew":site.chosen])}
     @objc func halt(){orders=[];queue(["op":"stop"])}
     func queue(_ cmd:[String:Any]){
-        guard live,cursor==frames.count-1,frames.last?.team=="RTS",frames.last?.done==false else{return}
+        guard live,cursor==frames.count-1,(frames.last?.team=="RTS" || frames.last?.team=="UP"),frames.last?.done==false else{return}
         orders.append(cmd);flushOrders()
     }
     func flushOrders(){guard !pending,!orders.isEmpty else{return};send(["op":"issue","command":orders.removeFirst()])}

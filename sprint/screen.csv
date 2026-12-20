@@ -1,0 +1,51 @@
+id,brief,source,title,lanes,minutes,path_ratio,mu,works_m3,stages,handling,gang,direct_geometry,cap_4,cap_8,cap_16,cap_64,fast,slow
+1,Design from first principles. Ignore famous theories.,revision,Slope-Carved Vertical Relay,64.0,12.0,1.8,0.25,120000.0,10.0,1.5,94,outside,76.25,38.2,19.2,11.22,25.27,71.68
+2,Think like a shipwright who must build on dry land.,revision,Slope-Sliding Stack,64.0,18.0,1.2,0.15,180000.0,10.0,2.3,113,outside,114.38,57.3,28.8,11.58,37.9,107.52
+3,Think like a quarry manager minimizing total cuts and moves.,revision,Quarry Ratchet,8.0,12.0,1.8,0.25,120000.0,10.0,2.5,94,outside,76.25,38.2,38.2,38.2,25.27,71.68
+4,Think like a harbormaster managing tidal deliveries.,revision,Silt-Slurry Tidal Lift,64.0,30.0,1.8,0.25,1200000.0,5.0,1.5,94,outside,190.79,95.64,48.15,13.06,63.22,179.91
+5,Think like a traffic engineer avoiding queues.,revision,Ramp-Stacked Serpentine Flow,32.0,15.0,4.2,0.18,120000.0,12.0,2.3,51,outside,95.31,47.74,24.0,13.11,31.59,89.57
+6,Think like a master of temporary timber works with very little timber.,revision,Short original title,8.0,15.0,2.1,0.3,85000.0,16.0,2.0,91,outside,95.31,47.74,47.74,47.74,31.58,89.54
+7,Think like a mathematician exploiting the change in volume by height.,revision,Build,8.0,45.0,2.0,0.18,850000.0,15.0,1.8,81,outside,286.02,143.31,143.31,143.31,94.78,269.11
+8,Think like a surveyor who needs four visible corners.,revision,First Stone,32.0,20.0,12.0,0.32,85000.0,14.0,1.8,50,check,127.07,63.64,31.98,15.99,42.11,119.37
+9,"Think like a potter using ceramic, mud, and water.",revision,Mud-Clay Ladder,64.0,15.0,12.0,0.3,180000.0,10.0,1.2,47,check,95.32,47.75,24.01,12.28,31.59,89.62
+10,Think like a labor organizer managing staggered shifts.,revision,Slab-Stacked Spiral Ascent,64.0,12.0,2.5,0.2,180000.0,10.0,1.5,72,outside,76.26,38.21,19.21,11.26,25.27,71.72
+11,Make the structure under construction double as the transport system.,revision,Serpent Ladder,32.0,15.0,12.0,0.18,1000000.0,14.0,1.5,33,check,95.46,47.89,24.14,13.39,31.63,90.27
+12,Design so moving one load helps move another. Pay for resetting.,revision,Momentum Ladder,64.0,30.0,1.8,0.15,120000.0,10.0,1.2,84,outside,190.61,95.46,47.97,12.89,63.17,179.05
+13,Use the desert itself as an active part of construction.,revision,Desert Rhythm Lattice,32.0,20.0,1.8,0.18,85000.0,15.0,1.1,87,outside,127.07,63.64,31.98,15.99,42.11,119.37
+14,"Think like a weaver: tensile structures, friction, knots and networks.",revision,Ladder of Weaving Stone,64.0,15.0,18.0,0.12,120000.0,16.0,1.8,22,check,95.31,47.74,24.0,12.22,31.59,89.57
+15,Exploit bedrock without assuming the volume away.,revision,Ramp-Siphon Lattice,64.0,15.0,12.0,0.25,450000.0,10.0,1.2,41,check,95.37,47.8,24.05,12.14,31.6,89.83
+16,"Design a system based on mass parallelism, not speed.",revision,Mass Raising Lattice,64.0,30.0,2.5,0.15,180000.0,14.0,1.2,66,outside,190.62,95.47,47.98,12.95,63.17,179.1
+17,Design an intermittent process that stores then releases energy.,revision,Rising Tilted Lanes,64.0,30.0,12.0,0.15,180000.0,10.0,3.2,29,check,190.62,95.47,47.98,13.35,63.17,179.1
+18,Think like a stone mason exploiting offcuts.,revision,Slope-Sliding Grid,64.0,15.0,12.0,0.25,180000.0,32.0,1.8,41,check,95.32,47.75,24.01,13.13,31.59,89.62
+19,"Solve the uppermost 15 m first, then work backward.",revision,Slab-Sliding Ascension,64.0,12.0,1.8,0.15,120000.0,10.0,1.2,84,outside,76.25,38.2,19.2,11.1,25.27,71.68
+20,Find a way to turn construction waste into transport capacity.,revision,Khufu Slide,32.0,10.0,12.0,0.18,85000.0,16.0,2.1,33,check,63.54,31.83,16.0,12.51,21.06,60.11
+21,Minimize movement at the moment the stone changes height.,revision,120,32.0,15.0,4.2,0.15,180000.0,14.0,1.8,48,outside,95.32,47.75,24.01,13.07,31.59,89.62
+22,Think like a naval architect exploiting flotation without free water head.,invalid,,,,,,,,,,,,,,,,
+23,Design for zero traffic crossing the main haul corridor.,revision,Magnetic Lattice Ascension,32.0,12.0,4.0,0.1,180000.0,14.0,1.8,43,outside,76.26,38.21,19.21,12.17,25.27,71.72
+24,Explore self-similar nested structures.,revision,Mound-Stacked Lattice Ascension,64.0,15.0,1.8,0.25,320000.0,10.0,1.2,94,outside,95.35,47.77,24.03,11.28,31.59,89.73
+25,Exploit repetition and a chain of short transfers.,revision,Slope-Slide Stack,64.0,15.0,1.2,0.15,280000.0,10.0,1.2,113,outside,95.34,47.77,24.02,11.19,31.59,89.7
+26,Find a useful function for the unfinished faces.,revision,KhufuRise,16.0,20.0,8.0,0.18,210000.0,14.0,1.9,38,check,127.09,63.66,32.0,32.0,42.12,119.47
+27,Solve the problem with sliding contacts but no wheels or sheaves.,revision,Sliding Ladder Core,64.0,15.0,12.0,0.15,180000.0,10.0,1.2,29,check,95.32,47.75,24.01,11.71,31.59,89.62
+28,Prefer rolling or rocking motion over sliding.,revision,Rising Stone Lattice,64.0,15.0,12.0,0.08,180000.0,14.0,2.3,20,check,95.32,47.75,24.01,11.91,31.59,89.62
+29,Design with artificial embankments and reuse their material.,revision,Rising Earth Ladder,64.0,15.0,18.0,0.3,120000.0,10.0,1.2,44,check,95.31,47.74,24.0,12.89,31.59,89.57
+30,Think like a rigger delivering rare heavy roof beams.,revision,Rising Ladder of Stone,64.0,15.0,3.2,0.25,120000.0,10.0,1.8,68,outside,95.31,47.74,24.0,11.52,31.59,89.57
+31,Use a low-tech elevator concept. Include the return trip.,revision,Short original title,8.0,15.0,3.2,0.18,320000.0,15.0,1.8,60,outside,95.35,47.77,47.77,47.77,31.59,89.73
+32,Explore deliberately different transport systems at different heights.,revision,Serpent Spine,32.0,15.0,2.1,0.15,450000.0,3.0,1.8,75,outside,95.37,47.8,24.05,12.92,31.6,89.83
+33,Build outward from a central spine while preserving chamber clearances.,revision,Spire-Weave,32.0,40.0,1.2,0.25,85000.0,14.0,1.0,120,outside,254.13,127.27,63.95,31.97,84.22,238.67
+34,Exploit replenishable ballast without free potential energy.,revision,Short original title,8.0,20.0,3.0,0.12,80000.0,14.0,2.1,55,outside,127.07,63.64,63.64,63.64,42.11,119.37
+35,Give hundreds of teams independent work fronts.,revision,Slope-Stacked Spiral Ladders,64.0,15.0,2.8,0.25,320000.0,12.0,1.8,73,outside,95.35,47.77,24.03,11.59,31.59,89.73
+36,Use water as a tool rather than a source of energy.,revision,Water-Powered Elevator Ladder,64.0,12.0,1.5,0.15,280000.0,5.0,1.8,96,outside,76.28,38.22,19.23,11.06,25.28,71.8
+37,Explore repositionable support frames and localized leverage.,revision,Slope-Slide Ladder Network,64.0,15.0,1.2,0.15,140000.0,12.0,1.0,113,outside,95.32,47.74,24.0,11.16,31.59,89.59
+38,Question whether the final casing should be placed first or last.,revision,Build,12.0,18.0,8.0,0.12,210000.0,15.0,2.1,30,check,114.39,57.3,38.4,38.4,37.91,107.54
+39,Think like a logistics planner scheduling seasonal flood and dry work.,revision,Khufu Ladder,64.0,15.0,12.0,0.3,450000.0,14.0,1.8,47,check,95.37,47.8,24.05,12.64,31.6,89.83
+40,"Optimize the interface between quarry, road and placement.",revision,Quarry Triage Pipeline,8.0,15.0,1.4,0.3,130000.0,12.0,1.5,114,outside,95.31,47.74,47.74,47.74,31.59,89.58
+41,"Explore a route which is permanently buried, but give the last crew an exit.",revision,Deep Crawl,64.0,15.0,3.2,0.18,120000.0,10.0,1.2,60,outside,95.31,47.74,24.0,11.3,31.59,89.57
+42,Invent a solution minimizing temporary works at all costs.,revision,100m ascent,32.0,8.0,2.1,0.25,82000.0,5.0,1.8,86,outside,50.84,25.46,13.37,11.27,16.85,51.44
+43,Invent a solution that trades a huge initial investment for rapid repetition.,revision,Rising Scaffolds with Vertical Tunnels,64.0,30.0,2.5,0.15,1200000.0,4.0,1.2,66,outside,190.79,95.64,48.15,13.03,63.22,179.91
+44,Imagine no historical explanations have ever been published. Surprise us.,revision,Sloped Earth Ladder System,64.0,12.0,1.8,0.15,120000.0,5.0,1.2,84,outside,76.25,38.2,19.2,10.97,25.27,71.68
+45,"Solve the 5-year challenge, even if it fails on capacity.",invalid,,,,,,,,,,,,,,,,
+46,Find a conservative solution under a 20-year target.,revision,Short original title,12.0,10.0,1.3,0.18,80000.0,14.0,1.5,109,outside,63.54,31.83,21.33,21.33,21.06,60.03
+47,Make a plan which still works if the road friction doubles.,invalid,,,,,,,,,,,,,,,,
+48,Exploit continuous motion with slow moving components.,revision,Rising Granite Ladder,64.0,15.0,1.8,0.15,120000.0,5.0,1.2,84,outside,95.31,47.74,24.0,11.08,31.59,89.57
+49,"Use multiple scales: one system for foundation, one for core, one for summit.",revision,Ground-piled spiral,64.0,15.0,12.0,0.15,800000.0,5.0,3.2,29,check,95.43,47.85,24.11,11.97,31.62,90.11
+50,Design a radical alternative and identify its strongest falsifier.,revision,Ramp-Slide Monorail,64.0,12.0,1.8,0.15,120000.0,5.0,1.2,84,outside,76.25,38.2,19.2,10.97,25.27,71.68

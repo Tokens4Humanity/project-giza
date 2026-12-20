@@ -46,4 +46,4 @@ The second command rebuilds the results from archived responses, the benchmark, 
 
 ## Field Lab and construction yard
 
-The [native macOS preview](../native/README.md) runs Command Camp, F and H without a browser. The companion web playground is at `/yard.html` on the local static server. Select a team or append `#H` for open search, `#F` for water, or `#I` for the tower. `npm run yard` in `twin` rebuilds the web bundle. Node 22.12+ recommended. This bundles the local Three.js distribution of Ammo.js (Bullet, zlib license).
+The [native macOS preview](../native/README.md) runs the elevated construction trial, Command Camp, F and H without a browser. The companion web playground is at `/yard.html` on the local static server. Select a team or append `#H` for open search, `#F` for water, or `#I` for the tower. `npm run yard` in `twin` rebuilds the web bundle. Node 22.12+ recommended. This bundles the local Three.js distribution of Ammo.js (Bullet, zlib license).
