@@ -1,0 +1,86 @@
+name: Report an experiment
+description: Share a physical test, simulation, replication or failure.
+title: '[Experiment] '
+labels:
+- experiment
+- needs review
+body:
+- type: markdown
+  attributes:
+    value: Public submission. No contact details, secrets or restricted materials. [Research standards](https://github.com/igmarinelli/project-giza/blob/main/RESEARCH_CHARTER.md).
+- type: dropdown
+  id: workstream
+  attributes:
+    label: Research interests
+    options:
+    - A — Straight ramps
+    - B — Integrated edge routes
+    - C — Internal paths
+    - D — Lever stages
+    - E — Counterweights
+    - F — Water-assisted transport
+    - G — Hybrid systems
+    - H — Independent invention
+    - I — Timber cranes
+    - J — Human ballast
+    - K — Hydraulic shafts
+    - L — Integrated logistics
+    - Cross-team review
+    - New direction / unsure
+    multiple: true
+  validations:
+    required: true
+- type: dropdown
+  id: kind
+  attributes:
+    label: Type
+    options:
+    - Physical model
+    - Simulation
+    - Analytical test
+    - Replication
+    multiple: false
+  validations:
+    required: true
+- type: textarea
+  id: protocol
+  attributes:
+    label: Reproduction steps
+    description: Identify benchmark, materials, controls, units, scale, code version, seed and safe procedure.
+  validations:
+    required: true
+- type: textarea
+  id: result
+  attributes:
+    label: Results, including failures
+    description: Compare expected and actual values. Include labor, time, energy and traces where applicable.
+  validations:
+    required: true
+- type: textarea
+  id: limits
+  attributes:
+    label: Uncertainty and next test
+    description: What remains untested? What would count as a failed replication?
+  validations:
+    required: true
+- type: textarea
+  id: references
+  attributes:
+    label: Supporting references or data
+    description: Give locators where possible; identify anything unverified.
+  validations:
+    required: false
+- type: textarea
+  id: disclosure
+  attributes:
+    label: AI assistance and credit
+    description: If relevant, describe tools used and human checks. Add preferred public credit if desired.
+  validations:
+    required: false
+- type: checkboxes
+  id: permission
+  attributes:
+    label: Public participation
+    options:
+    - label: I will follow the code of conduct and share only material I have permission to post.
+      required: true

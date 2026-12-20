@@ -1,0 +1,74 @@
+name: Submit an engineering calculation
+description: Check a force, geometry, material quantity or schedule.
+title: '[Calculation] '
+labels:
+- calculation
+- needs review
+body:
+- type: markdown
+  attributes:
+    value: Public submission. No contact details, secrets or restricted materials. [Research standards](https://github.com/igmarinelli/project-giza/blob/main/RESEARCH_CHARTER.md).
+- type: dropdown
+  id: workstream
+  attributes:
+    label: Research interests
+    options:
+    - A — Straight ramps
+    - B — Integrated edge routes
+    - C — Internal paths
+    - D — Lever stages
+    - E — Counterweights
+    - F — Water-assisted transport
+    - G — Hybrid systems
+    - H — Independent invention
+    - I — Timber cranes
+    - J — Human ballast
+    - K — Hydraulic shafts
+    - L — Integrated logistics
+    - Cross-team review
+    - New direction / unsure
+    multiple: true
+  validations:
+    required: true
+- type: textarea
+  id: problem
+  attributes:
+    label: Question and inputs
+    description: Name the configuration and give SI values, assumptions and uncertainty.
+  validations:
+    required: true
+- type: textarea
+  id: method
+  attributes:
+    label: Show the calculation
+    description: Equations, substitutions and result with units. Link an optional spreadsheet or notebook.
+  validations:
+    required: true
+- type: textarea
+  id: check
+  attributes:
+    label: Checks and limitations
+    description: Sensitivity, comparison or alternative method, and what is omitted.
+  validations:
+    required: true
+- type: textarea
+  id: references
+  attributes:
+    label: Supporting references or data
+    description: Give locators where possible; identify anything unverified.
+  validations:
+    required: false
+- type: textarea
+  id: disclosure
+  attributes:
+    label: AI assistance and credit
+    description: If relevant, describe tools used and human checks. Add preferred public credit if desired.
+  validations:
+    required: false
+- type: checkboxes
+  id: permission
+  attributes:
+    label: Public participation
+    options:
+    - label: I will follow the code of conduct and share only material I have permission to post.
+      required: true

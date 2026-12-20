@@ -1,0 +1,74 @@
+name: Submit archaeological evidence
+description: Share an artifact, publication, survey or measurement.
+title: '[Evidence] '
+labels:
+- evidence
+- needs review
+body:
+- type: markdown
+  attributes:
+    value: Public submission. No contact details, secrets or restricted materials. [Research standards](https://github.com/igmarinelli/project-giza/blob/main/RESEARCH_CHARTER.md).
+- type: dropdown
+  id: workstream
+  attributes:
+    label: Research interests
+    options:
+    - A — Straight ramps
+    - B — Integrated edge routes
+    - C — Internal paths
+    - D — Lever stages
+    - E — Counterweights
+    - F — Water-assisted transport
+    - G — Hybrid systems
+    - H — Independent invention
+    - I — Timber cranes
+    - J — Human ballast
+    - K — Hydraulic shafts
+    - L — Integrated logistics
+    - Cross-team review
+    - New direction / unsure
+    multiple: true
+  validations:
+    required: true
+- type: textarea
+  id: source
+  attributes:
+    label: Source and locator
+    description: Link or full citation, plus page, plate, passage, object number or dataset ID.
+  validations:
+    required: true
+- type: textarea
+  id: observed
+  attributes:
+    label: What was actually recorded?
+    description: Date, site, context, method, dimensions, units, datum and uncertainty as applicable.
+  validations:
+    required: true
+- type: textarea
+  id: interpret
+  attributes:
+    label: What follows and what does not?
+    description: Separate your interpretation from observation. Note rights and access limits.
+  validations:
+    required: true
+- type: textarea
+  id: references
+  attributes:
+    label: Supporting references or data
+    description: Give locators where possible; identify anything unverified.
+  validations:
+    required: false
+- type: textarea
+  id: disclosure
+  attributes:
+    label: AI assistance and credit
+    description: If relevant, describe tools used and human checks. Add preferred public credit if desired.
+  validations:
+    required: false
+- type: checkboxes
+  id: permission
+  attributes:
+    label: Public participation
+    options:
+    - label: I will follow the code of conduct and share only material I have permission to post.
+      required: true

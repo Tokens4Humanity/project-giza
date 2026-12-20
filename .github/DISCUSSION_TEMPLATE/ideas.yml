@@ -1,0 +1,18 @@
+body:
+- type: markdown
+  attributes:
+    value: Welcome! Avoid personal contact details. Share only material you may publish.
+- type: textarea
+  id: question
+  attributes:
+    label: What is the mechanism?
+    description: Tell us how it might work, including the reset. What would disprove it?
+  validations:
+    required: true
+- type: textarea
+  id: context
+  attributes:
+    label: Supporting material
+    description: Links, units, illustrations, uncertainties or AI assistance, if relevant.
+  validations:
+    required: false

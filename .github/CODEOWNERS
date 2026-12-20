@@ -1,0 +1,16 @@
+# Owner review for common rules, the evidence trail, and CI changes.
+/.github/ @igmarinelli
+/competition/ @igmarinelli
+/teams/ @igmarinelli
+/twin/ @igmarinelli
+/native/ @igmarinelli
+/research/ @igmarinelli
+/experiments/ @igmarinelli
+/sprint/ @igmarinelli
+/expedition/ @igmarinelli
+/web/ @igmarinelli
+/*.py @igmarinelli
+/LICENSE* @igmarinelli
+/licenses/ @igmarinelli
+/GOVERNANCE.md @igmarinelli
+/RESEARCH_CHARTER.md @igmarinelli

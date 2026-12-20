@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Cite this project and the exact commit or release you used. Cite the underlying archaeological publications separately."
+title: "Project GIZA: How was Khufu’s Great Pyramid built?"
+type: software
+authors:
+  - name: "Project GIZA contributors"
+    website: "https://github.com/igmarinelli/project-giza"
+repository-code: "https://github.com/igmarinelli/project-giza"
+url: "https://github.com/igmarinelli/project-giza"
+keywords:
+  - archaeology
+  - Egyptology
+  - construction engineering
+  - simulation
+license:
+  - Apache-2.0
+  - CC-BY-4.0

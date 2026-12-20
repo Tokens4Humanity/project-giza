@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+- name: Ask a question or meet the researchers
+  url: https://github.com/igmarinelli/project-giza/discussions/8
+  about: Not ready to submit a formal result? Start here.
+- name: Pick a starter task
+  url: https://github.com/igmarinelli/project-giza/issues/15
+  about: Find an open question, including work requiring no code.

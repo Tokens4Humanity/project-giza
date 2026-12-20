@@ -1,0 +1,74 @@
+name: Propose a hypothesis
+description: Describe a mechanism and how we could rule it out.
+title: '[Hypothesis] '
+labels:
+- hypothesis
+- needs review
+body:
+- type: markdown
+  attributes:
+    value: Public submission. No contact details, secrets or restricted materials. [Research standards](https://github.com/igmarinelli/project-giza/blob/main/RESEARCH_CHARTER.md).
+- type: dropdown
+  id: workstream
+  attributes:
+    label: Research interests
+    options:
+    - A — Straight ramps
+    - B — Integrated edge routes
+    - C — Internal paths
+    - D — Lever stages
+    - E — Counterweights
+    - F — Water-assisted transport
+    - G — Hybrid systems
+    - H — Independent invention
+    - I — Timber cranes
+    - J — Human ballast
+    - K — Hydraulic shafts
+    - L — Integrated logistics
+    - Cross-team review
+    - New direction / unsure
+    multiple: true
+  validations:
+    required: true
+- type: textarea
+  id: claim
+  attributes:
+    label: What is the idea?
+    description: What does it explain? Give the steps from start through reset, exit and removal.
+  validations:
+    required: true
+- type: textarea
+  id: needs
+  attributes:
+    label: Materials, labor and energy
+    description: State assumptions, equipment, technology, dimensions and supplies. Unknowns are fine.
+  validations:
+    required: true
+- type: textarea
+  id: traces
+  attributes:
+    label: Predictions and failure test
+    description: What trace should survive? What observation would make you revise this idea?
+  validations:
+    required: true
+- type: textarea
+  id: references
+  attributes:
+    label: Supporting references or data
+    description: Give locators where possible; identify anything unverified.
+  validations:
+    required: false
+- type: textarea
+  id: disclosure
+  attributes:
+    label: AI assistance and credit
+    description: If relevant, describe tools used and human checks. Add preferred public credit if desired.
+  validations:
+    required: false
+- type: checkboxes
+  id: permission
+  attributes:
+    label: Public participation
+    options:
+    - label: I will follow the code of conduct and share only material I have permission to post.
+      required: true

@@ -1,0 +1,11 @@
+# Contributors and credit
+
+| Contributor | Role |
+|---|---|
+| [@igmarinelli](https://github.com/igmarinelli) | Founder, project director and maintainer |
+
+[Commit contributors](https://github.com/igmarinelli/project-giza/graphs/contributors) are only part of this community. Sources, measurement corrections, drawings, practical insights, translations, independent checks and failed experiments all count.
+
+For public acknowledgment, add your GitHub handle or preferred name, role and a link to the contribution in a PR, or ask a maintainer in the relevant issue. No private details. Listing is opt-in; ask for corrections or removal in the same thread. A public post remains visible even if you decline directory credit. Do not list an outside author as a team member merely for citing them.
+
+Use [CITATION.cff](CITATION.cff) and cite the specific release or commit, original source publications and individual contributors. Describe AI tools and their roles in the methods, not as human reviewers or institutional endorsements.

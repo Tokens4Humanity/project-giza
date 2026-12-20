@@ -1,0 +1,53 @@
+name: Join a research team
+description: Volunteer as a researcher, builder, reviewer, translator or developer.
+title: '[Join A Team] '
+labels:
+- join a team
+- no code
+body:
+- type: markdown
+  attributes:
+    value: Public submission. No contact details, secrets or restricted materials. [Team directory](https://github.com/igmarinelli/project-giza/blob/main/teams/README.md).
+- type: dropdown
+  id: workstream
+  attributes:
+    label: Research interests
+    options:
+    - A — Straight ramps
+    - B — Integrated edge routes
+    - C — Internal paths
+    - D — Lever stages
+    - E — Counterweights
+    - F — Water-assisted transport
+    - G — Hybrid systems
+    - H — Independent invention
+    - I — Timber cranes
+    - J — Human ballast
+    - K — Hydraulic shafts
+    - L — Integrated logistics
+    - Cross-team review
+    - New direction / unsure
+    multiple: true
+  validations:
+    required: true
+- type: textarea
+  id: interest
+  attributes:
+    label: What would you like to investigate?
+    description: Describe one question, contribution, or skill you would like to learn. Beginners welcome.
+  validations:
+    required: true
+- type: textarea
+  id: help
+  attributes:
+    label: Would you like a partner?
+    description: 'Optional: tell us what support would help. Your GitHub handle is enough.'
+  validations:
+    required: false
+- type: checkboxes
+  id: permission
+  attributes:
+    label: Public participation
+    options:
+    - label: I will follow the code of conduct and share only material I have permission to post.
+      required: true

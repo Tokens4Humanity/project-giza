@@ -1,0 +1,18 @@
+body:
+- type: markdown
+  attributes:
+    value: Welcome! Avoid personal contact details. Share only material you may publish.
+- type: textarea
+  id: question
+  attributes:
+    label: What did you test?
+    description: Give a safe repeatable method, your results, limitations and sources. Negative results welcome.
+  validations:
+    required: true
+- type: textarea
+  id: context
+  attributes:
+    label: Supporting material
+    description: Links, units, illustrations, uncertainties or AI assistance, if relevant.
+  validations:
+    required: false

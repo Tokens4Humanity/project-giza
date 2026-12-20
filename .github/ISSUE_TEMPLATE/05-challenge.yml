@@ -1,0 +1,74 @@
+name: Challenge a hypothesis or result
+description: Request independent review of a specific claim.
+title: '[Peer Review] '
+labels:
+- peer review
+- needs review
+body:
+- type: markdown
+  attributes:
+    value: Public submission. No contact details, secrets or restricted materials. [Research standards](https://github.com/igmarinelli/project-giza/blob/main/RESEARCH_CHARTER.md).
+- type: dropdown
+  id: workstream
+  attributes:
+    label: Research interests
+    options:
+    - A — Straight ramps
+    - B — Integrated edge routes
+    - C — Internal paths
+    - D — Lever stages
+    - E — Counterweights
+    - F — Water-assisted transport
+    - G — Hybrid systems
+    - H — Independent invention
+    - I — Timber cranes
+    - J — Human ballast
+    - K — Hydraulic shafts
+    - L — Integrated logistics
+    - Cross-team review
+    - New direction / unsure
+    multiple: true
+  validations:
+    required: true
+- type: textarea
+  id: target
+  attributes:
+    label: Claim to challenge
+    description: Link the issue, source, experiment, version and exact statement.
+  validations:
+    required: true
+- type: textarea
+  id: objection
+  attributes:
+    label: Counterexample or objection
+    description: Explain the disagreement and evidence. Disclose any involvement in the original claim.
+  validations:
+    required: true
+- type: textarea
+  id: resolution
+  attributes:
+    label: Decisive test
+    description: What survives the challenge? What result would settle the disagreement?
+  validations:
+    required: true
+- type: textarea
+  id: references
+  attributes:
+    label: Supporting references or data
+    description: Give locators where possible; identify anything unverified.
+  validations:
+    required: false
+- type: textarea
+  id: disclosure
+  attributes:
+    label: AI assistance and credit
+    description: If relevant, describe tools used and human checks. Add preferred public credit if desired.
+  validations:
+    required: false
+- type: checkboxes
+  id: permission
+  attributes:
+    label: Public participation
+    options:
+    - label: I will follow the code of conduct and share only material I have permission to post.
+      required: true
