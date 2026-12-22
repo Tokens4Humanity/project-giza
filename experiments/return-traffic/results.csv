@@ -1,0 +1,43 @@
+height_m,interval_min,mode,bay_spacing_m,departures,top_arrivals,returns_completed,peak_on_lane,peak_ascending,peak_returning,peak_waiting_returning,peak_base_queue,return_queue_at_end,mean_departure_delay_min,max_departure_delay_min,mean_return_min,max_return_min,mean_bay_wait_min,sustained_top_per_hour,crew_pool_lower_bound,verdict
+36.65,8,dedicated,none,60,58,57,4,3,1,0,0,1,0.0,0.0,6.08,6.08,0.0,7.5,4,sustains interval
+36.65,8,shared,50,60,58,56,5,3,2,2,0,2,0.0,0.0,10.08,10.08,4.0,7.5,4,sustains interval
+36.65,8,shared,100,60,58,56,4,3,2,1,0,2,0.0,0.0,13.67,13.67,7.58,7.5,4,sustains interval
+36.65,8,shared,150,60,58,0,5,3,2,2,0,58,0.0,0.0,0.0,0.0,0.0,7.5,4,does not sustain interval (returns starve)
+36.65,8,shared,200,60,58,0,3,3,0,0,0,58,0.0,0.0,0.0,0.0,0.0,7.5,4,does not sustain interval (returns starve)
+36.65,8,shared,300,60,58,0,5,3,2,2,0,58,0.0,0.0,0.0,0.0,0.0,7.5,4,does not sustain interval (returns starve)
+36.65,8,shared,none,60,58,0,3,3,0,0,0,58,0.0,0.0,0.0,0.0,0.0,7.5,4,does not sustain interval (returns starve)
+36.65,15,dedicated,none,32,31,30,3,2,1,0,0,1,0.0,0.0,6.08,6.08,0.0,4.0,3,sustains interval
+36.65,15,shared,50,32,31,30,3,2,1,1,0,1,0.0,0.0,8.08,8.08,2.0,4.0,3,sustains interval
+36.65,15,shared,100,32,31,30,3,2,1,1,0,1,0.0,0.0,11.67,11.67,5.58,4.0,3,sustains interval
+36.65,15,shared,150,32,31,30,3,2,2,1,0,1,0.0,0.0,15.25,15.25,9.17,4.0,3,sustains interval
+36.65,15,shared,200,32,31,30,2,2,1,1,0,1,0.0,0.0,18.92,18.92,12.83,4.0,3,sustains interval
+36.65,15,shared,300,32,31,0,4,2,2,2,0,31,0.0,0.0,0.0,0.0,0.0,4.0,3,does not sustain interval (returns starve)
+36.65,15,shared,none,32,31,0,2,2,0,0,0,31,0.0,0.0,0.0,0.0,0.0,4.0,3,does not sustain interval (returns starve)
+73.3,8,dedicated,none,60,55,53,8,6,2,0,0,2,0.0,0.0,12.25,12.25,0.0,7.5,8,sustains interval
+73.3,8,shared,50,60,55,53,8,6,3,2,0,2,0.0,0.0,17.17,17.17,4.92,7.5,8,sustains interval
+73.3,8,shared,100,60,55,53,8,6,3,2,0,2,0.0,0.0,17.17,17.17,4.92,7.5,8,sustains interval
+73.3,8,shared,150,60,55,0,8,6,2,2,0,55,0.0,0.0,0.0,0.0,0.0,7.5,8,does not sustain interval (returns starve)
+73.3,8,shared,200,60,55,0,8,6,2,2,0,55,0.0,0.0,0.0,0.0,0.0,7.5,8,does not sustain interval (returns starve)
+73.3,8,shared,300,60,55,0,8,6,2,2,0,55,0.0,0.0,0.0,0.0,0.0,7.5,8,does not sustain interval (returns starve)
+73.3,8,shared,none,60,55,0,6,6,0,0,0,55,0.0,0.0,0.0,0.0,0.0,7.5,8,does not sustain interval (returns starve)
+73.3,15,dedicated,none,32,30,29,4,3,1,0,0,1,0.0,0.0,12.25,12.25,0.0,4.0,4,sustains interval
+73.3,15,shared,50,32,30,28,5,3,2,1,0,2,0.0,0.0,17.26,17.58,5.01,4.0,4,sustains interval
+73.3,15,shared,100,32,30,28,5,3,2,1,0,2,0.0,0.0,20.85,21.17,8.6,4.0,4,sustains interval
+73.3,15,shared,150,32,30,28,5,3,2,2,0,2,0.0,0.0,24.51,24.75,12.26,4.0,4,sustains interval
+73.3,15,shared,200,32,30,28,5,3,2,2,0,2,0.0,0.0,28.18,28.42,15.93,4.0,4,sustains interval
+73.3,15,shared,300,32,30,0,5,3,2,2,0,30,0.0,0.0,0.0,0.0,0.0,4.0,4,does not sustain interval (returns starve)
+73.3,15,shared,none,32,30,0,3,3,0,0,0,30,0.0,0.0,0.0,0.0,0.0,4.0,4,does not sustain interval (returns starve)
+146.6,8,dedicated,none,60,50,47,14,11,4,0,0,3,0.0,0.0,24.5,24.5,0.0,7.5,14,sustains interval
+146.6,8,shared,50,60,50,45,16,11,5,3,0,5,0.0,0.0,36.67,36.67,12.17,7.5,14,sustains interval
+146.6,8,shared,100,60,50,45,15,11,5,3,0,5,0.0,0.0,40.25,40.25,15.75,7.5,14,sustains interval
+146.6,8,shared,150,60,50,0,13,11,2,2,0,50,0.0,0.0,0.0,0.0,0.0,7.5,14,does not sustain interval (returns starve)
+146.6,8,shared,200,60,50,0,13,11,2,2,0,50,0.0,0.0,0.0,0.0,0.0,7.5,14,does not sustain interval (returns starve)
+146.6,8,shared,300,60,50,0,11,11,0,0,0,50,0.0,0.0,0.0,0.0,0.0,7.5,14,does not sustain interval (returns starve)
+146.6,8,shared,none,60,50,0,11,11,0,0,0,50,0.0,0.0,0.0,0.0,0.0,7.5,14,does not sustain interval (returns starve)
+146.6,15,dedicated,none,32,27,25,8,6,2,0,0,2,0.0,0.0,24.5,24.5,0.0,4.0,8,sustains interval
+146.6,15,shared,50,32,27,25,8,6,2,1,0,2,0.0,0.0,28.83,28.83,4.33,4.0,8,sustains interval
+146.6,15,shared,100,32,27,25,8,6,3,2,0,2,0.0,0.0,32.5,32.5,8.0,4.0,8,sustains interval
+146.6,15,shared,150,32,27,23,10,6,4,3,0,4,0.0,0.0,58.83,58.83,34.33,4.0,8,sustains interval
+146.6,15,shared,200,32,27,25,8,6,3,2,0,2,0.0,0.0,32.5,32.5,8.0,4.0,8,sustains interval
+146.6,15,shared,300,32,27,0,6,6,0,0,0,27,0.0,0.0,0.0,0.0,0.0,4.0,8,does not sustain interval (returns starve)
+146.6,15,shared,none,32,27,0,6,6,0,0,0,27,0.0,0.0,0.0,0.0,0.0,4.0,8,does not sustain interval (returns starve)
