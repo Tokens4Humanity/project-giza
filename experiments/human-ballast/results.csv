@@ -1,0 +1,10 @@
+case,stones_per_shift,stones_per_worker_hour
+walking_288,150,0.0651
+riding_elig0.25,0,0.0
+riding_elig0.5,31,0.0135
+riding_elig1.0,31,0.0135
+screen_riders,,0.0307
+screen_partial,,0.0726
+screen_inert,,0.0332
+race_walking_mean,,0.0677
+race_partial_mean,,0.0664
