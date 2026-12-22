@@ -2,7 +2,7 @@
 
 **Could we build Khufu’s pyramid with the resources of his time? And would our method leave the traces we find at Giza?**
 
-This is a living, edited history of the investigation, beginning with the founding proposal. It records arguments, evidence, calculations, decisions and corrections rather than a conversation transcript. Start at Chapter 1 for the story, or jump to a question.
+This is a living, edited history of the investigation, beginning with the founding proposal. It records arguments, evidence, calculations, decisions and corrections rather than a conversation transcript. Read [how the investigation began](early-notes.md), start at Chapter 1, or jump to a question.
 
 | Chapter | Question | What changed |
 |---|---|---|
