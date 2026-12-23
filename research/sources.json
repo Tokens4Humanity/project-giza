@@ -1068,5 +1068,193 @@
       "web/gc.html",
       "teams/GC/hypothesis.json"
     ]
+  },
+  {
+    "id": "merer-annex",
+    "topic": "Transport",
+    "kind": "Book",
+    "title": "Le Journal de Merer: abstracts and translation annexes",
+    "by": "Pierre Tallet · 2017",
+    "description": "English and Arabic translations of the connected sections of papyri A and B.",
+    "links": {
+      "Open PDF": "https://www.orient-mediterranee.com/wp-content/uploads/2022/04/1705_tallet.pdf"
+    }
+  },
+  {
+    "id": "tallet-crai-2013",
+    "topic": "Transport",
+    "kind": "Article",
+    "title": "Les papyrus de la mer Rouge (ouadi el-Jarf, golfe de Suez)",
+    "by": "Pierre Tallet · CRAI 157-2 · 2013",
+    "description": "Preliminary report with the transliteration of four days of the logbook.",
+    "links": {
+      "Persée": "https://www.persee.fr/doc/crai_0065-0536_2013_num_157_2_95268"
+    }
+  },
+  {
+    "id": "tallet-bsfe-188",
+    "topic": "Transport",
+    "kind": "Article",
+    "title": "Des papyrus du temps de Chéops au ouadi el-Jarf",
+    "by": "Pierre Tallet · BSFE 188 · 2014",
+    "description": "Preliminary account of the site, the team names and the papyri.",
+    "links": {
+      "Persée": "https://www.persee.fr/doc/bsfe_0037-9379_2014_num_188_1_1208"
+    }
+  },
+  {
+    "id": "tallet-bsfe-198",
+    "topic": "Transport",
+    "kind": "Article",
+    "title": "Les journaux de bord du règne de Chéops au ouadi el-Jarf (P. Jarf A-F)",
+    "by": "Pierre Tallet · BSFE 198 · 2017",
+    "description": "Overview of the six logbooks and their proposed sequence.",
+    "links": {
+      "Persée": "https://www.persee.fr/doc/bsfe_0037-9379_2017_num_198_1_1260"
+    }
+  },
+  {
+    "id": "weiss-port-papyri",
+    "topic": "Transport",
+    "kind": "Article",
+    "title": "Journeys of the Pyramid Builders",
+    "by": "Weiss · Archaeology magazine · 2022",
+    "description": "Magazine report on Wadi al-Jarf and the papyri.",
+    "links": {
+      "Article": "https://archaeology.org/issues/july-august-2022/features/egypt-wadi-el-jarf-port-papyri/"
+    }
+  },
+  {
+    "id": "aera-jubilee",
+    "topic": "Historical context",
+    "kind": "Article",
+    "title": "Khufu’s 30-Year Jubilee",
+    "by": "AERA",
+    "description": "Compares the logbook date with dated marks in the western boat pit.",
+    "links": {
+      "AERA": "https://aeraweb.org/khufus-30-year-jubilee/"
+    }
+  },
+  {
+    "id": "takahashi-graffiti-2016",
+    "topic": "Transport",
+    "kind": "Article",
+    "title": "Graffiti on the cover stones of the second boat pit of Khufu",
+    "by": "Takahashi and Nishisaka · Orient 59-1 · 2016",
+    "description": "Japanese article on marks and dates on the cover stones.",
+    "links": {
+      "J-STAGE": "https://www.jstage.jst.go.jp/article/jorient/59/1/59_2/_article/-char/en"
+    }
+  },
+  {
+    "id": "takahashi-sasakawa",
+    "topic": "Transport",
+    "kind": "Field report",
+    "title": "Research summary on the second boat pit cover stones",
+    "by": "Takahashi · Sasakawa grant",
+    "description": "Japanese grant report with stone dimensions and weight.",
+    "links": {
+      "PDF": "https://www.jss.or.jp/ikusei/sasakawa/shoureishou/data/2602.pdf"
+    }
+  },
+  {
+    "id": "yoshimura-second-boat",
+    "topic": "Historical context",
+    "kind": "Field report",
+    "title": "Brief Report of the Project of the Second Boat of King Khufu",
+    "by": "Yoshimura and Kurokochi · JAEI 5:1 · 2013",
+    "description": "Excavators’ report with cartouche counts on the cover stones.",
+    "links": {
+      "JAEI": "https://journals.librarypublishing.arizona.edu/jaei/article/1046/galley/1041/download/"
+    }
+  },
+  {
+    "id": "dubray-choi-preprint",
+    "topic": "Transport",
+    "kind": "Paper",
+    "title": "Transport model for the casing, preprint version 2",
+    "by": "Dubray and Choi · 2026",
+    "description": "Preprint, not peer reviewed.",
+    "links": {
+      "DOI": "https://doi.org/10.20944/preprints202609.1287.v2"
+    }
+  },
+  {
+    "id": "sparavigna-timekeeping",
+    "topic": "Transport",
+    "kind": "Paper",
+    "title": "Timekeeping at Akhet Khufu, as shown by the Diary of Merer",
+    "by": "Sparavigna · arXiv",
+    "description": "Preprint. Opening parts read, not used for any claim.",
+    "links": {
+      "arXiv": "https://arxiv.org/pdf/2411.08061"
+    }
+  },
+  {
+    "id": "wikipedia-merer",
+    "topic": "Historical context",
+    "kind": "Article",
+    "title": "Diary of Merer",
+    "by": "Wikipedia",
+    "description": "Encyclopedia article used to find other sources.",
+    "links": {
+      "Wikipedia": "https://en.wikipedia.org/wiki/Diary_of_Merer"
+    }
+  },
+  {
+    "id": "wikipedia-khufu",
+    "topic": "Historical context",
+    "kind": "Article",
+    "title": "Khufu",
+    "by": "Wikipedia",
+    "description": "Encyclopedia article; its source for the western pit dates was not checked.",
+    "links": {
+      "Wikipedia": "https://en.wikipedia.org/wiki/Khufu"
+    }
+  },
+  {
+    "id": "wikipedia-great-pyramid",
+    "topic": "Historical context",
+    "kind": "Article",
+    "title": "Great Pyramid of Giza",
+    "by": "Wikipedia",
+    "description": "Encyclopedia article used for the relieving chamber gang names.",
+    "links": {
+      "Wikipedia": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"
+    }
+  },
+  {
+    "id": "photo-ankhhaf",
+    "topic": "Historical context",
+    "kind": "Object",
+    "title": "Bust of Ankhhaf, photograph",
+    "by": "Implacable18 · CC0",
+    "description": "Photograph shown on the Merer board.",
+    "links": {
+      "Image page": "https://commons.wikimedia.org/wiki/File:Ankhhaf_Bust.jpg",
+      "Image file": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Ankhhaf_Bust.jpg/1280px-Ankhhaf_Bust.jpg"
+    }
+  },
+  {
+    "id": "photo-khufu-boat",
+    "topic": "Historical context",
+    "kind": "Object",
+    "title": "The first boat of Khufu, photograph",
+    "by": "Alena Belova for Exhibo · CC BY-SA 4.0",
+    "description": "Photograph shown on the Merer board.",
+    "links": {
+      "Image file": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Grand_Egyptian_Museum_-_Khufu_ship.jpg/960px-Grand_Egyptian_Museum_-_Khufu_ship.jpg"
+    }
+  },
+  {
+    "id": "photo-djedefre",
+    "topic": "Historical context",
+    "kind": "Object",
+    "title": "Head of Djedefre, Louvre E 12626, photograph",
+    "by": "Shonagon · CC0",
+    "description": "Photograph shown on the Merer board.",
+    "links": {
+      "Image file": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/T%C3%AAte_de_Djedefr%C3%AA_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_%C3%A9gyptiennes_E_12626.jpg/960px-T%C3%AAte_de_Djedefr%C3%AA_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_%C3%A9gyptiennes_E_12626.jpg"
+    }
   }
 ]

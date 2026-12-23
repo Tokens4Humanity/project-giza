@@ -576,6 +576,86 @@ Later slope problems provide a comparison for the workshop geometry. They do not
 
 Related work · [experiments/gc/README.md](../experiments/gc/README.md)
 
+### Khufu’s 30-Year Jubilee
+
+AERA
+
+Compares the logbook date with dated marks in the western boat pit.
+
+[AERA](<https://aeraweb.org/khufus-30-year-jubilee/>)
+
+Related work · [experiments/merer-logbook/board/mural-dados.js](../experiments/merer-logbook/board/mural-dados.js)
+
+### Brief Report of the Project of the Second Boat of King Khufu
+
+Yoshimura and Kurokochi · JAEI 5:1 · 2013
+
+Excavators’ report with cartouche counts on the cover stones.
+
+[JAEI](<https://journals.librarypublishing.arizona.edu/jaei/article/1046/galley/1041/download/>)
+
+Related work · [experiments/merer-logbook/board/mural-dados.js](../experiments/merer-logbook/board/mural-dados.js)
+
+### Diary of Merer
+
+Wikipedia
+
+Encyclopedia article used to find other sources.
+
+[Wikipedia](<https://en.wikipedia.org/wiki/Diary_of_Merer>)
+
+Related work · [experiments/merer-logbook/board/mural-dados.js](../experiments/merer-logbook/board/mural-dados.js)
+
+### Khufu
+
+Wikipedia
+
+Encyclopedia article; its source for the western pit dates was not checked.
+
+[Wikipedia](<https://en.wikipedia.org/wiki/Khufu>)
+
+Related work · [experiments/merer-logbook/board/mural-dados.js](../experiments/merer-logbook/board/mural-dados.js)
+
+### Great Pyramid of Giza
+
+Wikipedia
+
+Encyclopedia article used for the relieving chamber gang names.
+
+[Wikipedia](<https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza>)
+
+Related work · [experiments/merer-logbook/board/mural-dados.js](../experiments/merer-logbook/board/mural-dados.js)
+
+### Bust of Ankhhaf, photograph
+
+Implacable18 · CC0
+
+Photograph shown on the Merer board.
+
+[Image page](<https://commons.wikimedia.org/wiki/File:Ankhhaf_Bust.jpg>) · [Image file](<https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Ankhhaf_Bust.jpg/1280px-Ankhhaf_Bust.jpg>)
+
+Related work · [experiments/merer-logbook/board/dados.js](../experiments/merer-logbook/board/dados.js)
+
+### The first boat of Khufu, photograph
+
+Alena Belova for Exhibo · CC BY-SA 4.0
+
+Photograph shown on the Merer board.
+
+[Image file](<https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Grand_Egyptian_Museum_-_Khufu_ship.jpg/960px-Grand_Egyptian_Museum_-_Khufu_ship.jpg>)
+
+Related work · [experiments/merer-logbook/board/mural-dados.js](../experiments/merer-logbook/board/mural-dados.js)
+
+### Head of Djedefre, Louvre E 12626, photograph
+
+Shonagon · CC0
+
+Photograph shown on the Merer board.
+
+[Image file](<https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/T%C3%AAte_de_Djedefr%C3%AA_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_%C3%A9gyptiennes_E_12626.jpg/960px-T%C3%AAte_de_Djedefr%C3%AA_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_%C3%A9gyptiennes_E_12626.jpg>)
+
+Related work · [experiments/merer-logbook/board/mural-dados.js](../experiments/merer-logbook/board/mural-dados.js)
+
 ## Transport
 
 ### Le Journal de Merer
@@ -703,3 +783,93 @@ A model of waiting and running times at passing points, used as an analogy for r
 [Open paper](<https://doi.org/10.1287/trsc.8.1.65>)
 
 Related work · [experiments/return-traffic/README.md](../experiments/return-traffic/README.md)
+
+### Le Journal de Merer: abstracts and translation annexes
+
+Pierre Tallet · 2017
+
+English and Arabic translations of the connected sections of papyri A and B.
+
+[Open PDF](<https://www.orient-mediterranee.com/wp-content/uploads/2022/04/1705_tallet.pdf>)
+
+Related work · [experiments/merer-logbook/README.md](../experiments/merer-logbook/README.md) · [experiments/merer-logbook/board/mural-dados.js](../experiments/merer-logbook/board/mural-dados.js)
+
+### Les papyrus de la mer Rouge (ouadi el-Jarf, golfe de Suez)
+
+Pierre Tallet · CRAI 157-2 · 2013
+
+Preliminary report with the transliteration of four days of the logbook.
+
+[Persée](<https://www.persee.fr/doc/crai_0065-0536_2013_num_157_2_95268>)
+
+Related work · [experiments/merer-logbook/README.md](../experiments/merer-logbook/README.md) · [experiments/merer-logbook/board/mural-dados.js](../experiments/merer-logbook/board/mural-dados.js)
+
+### Des papyrus du temps de Chéops au ouadi el-Jarf
+
+Pierre Tallet · BSFE 188 · 2014
+
+Preliminary account of the site, the team names and the papyri.
+
+[Persée](<https://www.persee.fr/doc/bsfe_0037-9379_2014_num_188_1_1208>)
+
+Related work · [experiments/merer-logbook/README.md](../experiments/merer-logbook/README.md) · [experiments/merer-logbook/board/mural-dados.js](../experiments/merer-logbook/board/mural-dados.js)
+
+### Les journaux de bord du règne de Chéops au ouadi el-Jarf (P. Jarf A-F)
+
+Pierre Tallet · BSFE 198 · 2017
+
+Overview of the six logbooks and their proposed sequence.
+
+[Persée](<https://www.persee.fr/doc/bsfe_0037-9379_2017_num_198_1_1260>)
+
+Related work · [experiments/merer-logbook/README.md](../experiments/merer-logbook/README.md) · [experiments/merer-logbook/board/mural-dados.js](../experiments/merer-logbook/board/mural-dados.js)
+
+### Journeys of the Pyramid Builders
+
+Weiss · Archaeology magazine · 2022
+
+Magazine report on Wadi al-Jarf and the papyri.
+
+[Article](<https://archaeology.org/issues/july-august-2022/features/egypt-wadi-el-jarf-port-papyri/>)
+
+Related work · [experiments/merer-logbook/board/mural-dados.js](../experiments/merer-logbook/board/mural-dados.js)
+
+### Graffiti on the cover stones of the second boat pit of Khufu
+
+Takahashi and Nishisaka · Orient 59-1 · 2016
+
+Japanese article on marks and dates on the cover stones.
+
+[J-STAGE](<https://www.jstage.jst.go.jp/article/jorient/59/1/59_2/_article/-char/en>)
+
+Related work · [experiments/merer-logbook/board/mural-dados.js](../experiments/merer-logbook/board/mural-dados.js)
+
+### Research summary on the second boat pit cover stones
+
+Takahashi · Sasakawa grant
+
+Japanese grant report with stone dimensions and weight.
+
+[PDF](<https://www.jss.or.jp/ikusei/sasakawa/shoureishou/data/2602.pdf>)
+
+Related work · [experiments/merer-logbook/board/mural-dados.js](../experiments/merer-logbook/board/mural-dados.js)
+
+### Transport model for the casing, preprint version 2
+
+Dubray and Choi · 2026
+
+Preprint, not peer reviewed.
+
+[DOI](<https://doi.org/10.20944/preprints202609.1287.v2>)
+
+Related work · [experiments/merer-logbook/board/mural-dados.js](../experiments/merer-logbook/board/mural-dados.js)
+
+### Timekeeping at Akhet Khufu, as shown by the Diary of Merer
+
+Sparavigna · arXiv
+
+Preprint. Opening parts read, not used for any claim.
+
+[arXiv](<https://arxiv.org/pdf/2411.08061>)
+
+Related work · [experiments/merer-logbook/board/mural-dados.js](../experiments/merer-logbook/board/mural-dados.js)

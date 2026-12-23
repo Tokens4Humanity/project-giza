@@ -1,0 +1,51 @@
+section,day,from,to,night,cargo_or_task,certainty
+AI,1,,,,"spends the day, place lost",lost
+AI,2,,,,"spends the day, place lost",lost
+AI,3,royal palace?,TURA,TURA,,restored
+AI,4,TURA,AK,unstated,,clear
+AI,5,TURA,AK,,,clear
+AI,6,AK,TURA,,,clear
+AI,7,lost,,,,lost
+AI,8,TURA,AK,AK,,clear
+AI,9,AK,upriver,unstated,,clear
+AI,10,TURA,AK,,"aper-teams mentioned, reading unclear",restored
+AII,11,,,,dyke of Ro-She Khufu,restored
+AII,12,,,,dyke of Ro-She Khufu,restored
+AII,13,,,,"dyke, with 15(?) phyles of aper-teams",restored
+AII,14,,,,dyke,restored
+AII,15,,,,in Ro-She Khufu,lost
+AII,16,,,,"in Ro-She Khufu, with a noble?",restored
+AII,17,,,,lifting the piles of the dyke,restored
+AII,18,,,,,lost
+AII,19,,,,,lost
+AII,20,,,,"rudder?, aper-teams",lost
+BI,25,,,TS,hauling stone,restored
+BI,26,TS,AK,SHE,stone,restored
+BI,27,SHE,AK,AK,stone,clear
+BI,28,AK,TS,,,clear
+BI,29,,,TS,hauling stone,clear
+BI,30,,,TS,hauling stone,clear
+BII,1,,,,food fetched from Heliopolis by another man,restored
+BII,2,,,TN,hauling stone,clear
+BII,3,TN,AK,,stone,clear
+BII,4,,,,bread arrives; Elite hauls in TN (Merer's own action lost),restored
+BII,5,,,TURA,loading stone at TN,clear
+BII,6,TN?,AK,RS,,clear
+BII,7,RS?,AK then TN,lost,towing,clear
+BII,8,RS,TN,,,restored
+BII,9,lost,,,,lost
+BII,10,,,,,lost
+BIII,13,,SHE?,TS,,restored
+BIII,14,,,TS,hauling stone,restored
+BIII,15,,,TS,hauling stone,restored
+BIII,16,TS?,downriver,SHE,loading stone,restored
+BIII,17,SHE,AK,SHE,,restored
+BIII,18,,,TS,,restored
+BIII,19,,,TS?,hauling stone,restored
+BIII,20,,,TURA,"hauling stone, loads 5 craft",restored
+BIV,21,TN,,,loading a craft,clear
+BIV,22,TURA,AK,AK chapels,,clear
+BIV,23,,,RS,another officer's section,clear
+BIV,24,,,,"hauling with Elite, aper-teams and Ankhhaf",restored
+BIV,25,,,TN,hauling stone,clear
+BIV,26,,lost,,,lost

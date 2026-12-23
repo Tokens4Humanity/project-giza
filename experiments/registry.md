@@ -102,3 +102,7 @@ Open experiments outside the blind rounds. [Methods, inputs, controls, resource 
 - EXP-GC-02 tests the paired lift and communication delays. Tipping and fixed-frame checks against 203 northeast rises are separate comparisons.
 - EXP-GC-03 calculates effort and sling demand for eight levers on the compact granite frame. No horizontal movement is credited.
 - EXP-GC-04 tests small piles and repeated terraces at the full 230.3 × 146.6 m scale using 203 northeast rises and a separately estimated summit. It also counts quarry interfaces. Fracture and access remain untested.
+
+## Merer logbook: destination and installation point (issue #11)
+
+Documentary analysis of Papyrus Jarf B, days 26–27, with an investigation board, a movement ledger and a transport estimate over assumed ranges. The entries name Akhet-Khufu as destination and record no unloading or installation point. Run `python3 ledger.py` in `experiments/merer-logbook/research/`. No new reading is claimed. Provisional, needs review by a reader of hieratic; maintainer to assign registry ID. See [report](merer-logbook/README.md).
