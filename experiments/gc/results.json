@@ -1,0 +1,468 @@
+{
+  "version": 3,
+  "base": {
+    "lift": {
+      "inputs": {
+        "mass": 2500,
+        "radius": 5,
+        "crew": 4,
+        "efficiency": 75
+      },
+      "results": {
+        "demand_N": 5083.502811913375,
+        "available_N": 36000,
+        "margin_N": 30916.497188086625,
+        "turns": 12.047572702474932,
+        "take_m": 3.7848565895684176,
+        "walk_m": 227.09139537410508,
+        "seconds": 567.7284884352625,
+        "ideal_gain": 360,
+        "min_gain": 108.54965963760404,
+        "output_J": 15941.25,
+        "handle_work_J": 26568.749999999996,
+        "peak_effort_N": 28.241682288407638,
+        "per_tip_N": 6131.25,
+        "beam_moment_Nm": 5763.375,
+        "beam_stress_Pa": 7338156.9611380175
+      }
+    },
+    "haul": {
+      "inputs": {
+        "mass": 2500,
+        "radius": 5,
+        "crew": 4,
+        "mu": 0.2,
+        "efficiency": 75
+      },
+      "results": {
+        "demand_N": 5199.3,
+        "available_N": 36000,
+        "margin_N": 30800.7,
+        "turns": 9.549296585513721,
+        "travel_m": 3,
+        "walk_m": 180,
+        "seconds": 450,
+        "handle_work_J": 20797.2,
+        "effort_N": 28.885000000000005,
+        "gain": 60,
+        "torque_Nm": 259.96500000000003,
+        "drum_shear_Pa": 5555330.775185064,
+        "direct_crew": 26,
+        "direct_seconds": 7.5
+      }
+    },
+    "ramp": {
+      "inputs": {
+        "mass": 2500,
+        "radius": 5,
+        "grade": 7,
+        "mu": 0.2,
+        "crew": 4
+      },
+      "results": {
+        "demand_N": 8328.721592060641,
+        "available_N": 36000,
+        "margin_N": 27671.27840793936,
+        "turns": 9.549296585513721,
+        "travel_m": 3,
+        "walk_m": 180,
+        "seconds": 450,
+        "handle_work_J": 33314.886368242565,
+        "effort_N": 46.27067551144801,
+        "gain": 60,
+        "torque_Nm": 416.4360796030321,
+        "drum_shear_Pa": 8899044.7518556,
+        "direct_crew": 42,
+        "direct_seconds": 7.5
+      }
+    },
+    "carrier": {
+      "inputs": {
+        "tonnes": 60,
+        "ratio": 3,
+        "stroke": 45,
+        "efficiency": 75
+      },
+      "results": {
+        "levers": 8,
+        "slings": 4,
+        "peak_effort_N": 37391.247877557704,
+        "peak_link_N": 90009.62580136531,
+        "demand_N": 588600,
+        "lift_m": 0.45000000000002327,
+        "drop_m": 1.2203514574797942,
+        "output_J": 264870.0000000137,
+        "handle_work_J": 353160.0000000182,
+        "handle_clearance_m": 3.3175857191261384,
+        "forward_m": 0
+      }
+    },
+    "quarry": {
+      "inputs": {
+        "depth": 100,
+        "density": 2400
+      },
+      "results": {
+        "volume_m3": 1.1199999999999999,
+        "mass_kg": 2687.9999999999995,
+        "fracture_area_m2": 4.12
+      }
+    },
+    "core": {
+      "inputs": {
+        "width": 12,
+        "length": 130,
+        "depth": 110
+      },
+      "results": {
+        "piles": 807283,
+        "infill": 1503988,
+        "total": 2311271,
+        "stacks": 650,
+        "terraces": 11,
+        "courses": 217,
+        "base_m": 230.3,
+        "height_m": 146.6,
+        "first_span_m": 17.058066507503412,
+        "first_height_m": 10.8585,
+        "lane_m": 2.327563809996279,
+        "first_courses": 10,
+        "first_block_m": [
+          1.312158962115647,
+          1.0661291567189632,
+          1.48844
+        ],
+        "surveyed": 203,
+        "estimated": 14,
+        "infill_fraction": 0.6507190199678012
+      }
+    }
+  },
+  "summary": {
+    "haul": {
+      "count": 288,
+      "within": 205,
+      "outside": 83
+    },
+    "ramp": {
+      "count": 480,
+      "within": 228,
+      "outside": 252
+    },
+    "lift": {
+      "count": 72,
+      "within": 57,
+      "outside": 15
+    },
+    "tip": {
+      "count": 54,
+      "within": 6,
+      "outside": 48
+    },
+    "steps": {
+      "count": 72,
+      "within": 29,
+      "outside": 43
+    },
+    "carrier": {
+      "count": 180,
+      "minimum_peak_N": 15245.338596959426,
+      "maximum_peak_N": 140217.1795408414,
+      "minimum_clearance_m": 1.7054360251141434
+    }
+  },
+  "paired": [
+    {
+      "grade": 0,
+      "mu": 0.1,
+      "demand_N": 2599.65,
+      "direct_crew": 13,
+      "drum_crew": 4,
+      "direct_person_s": 97.5,
+      "drum_person_s": 1800,
+      "drum_to_direct_labor": 18.46153846153846,
+      "drum_effort_N": 14.442500000000003,
+      "within": true
+    },
+    {
+      "grade": 0,
+      "mu": 0.2,
+      "demand_N": 5199.3,
+      "direct_crew": 26,
+      "drum_crew": 4,
+      "direct_person_s": 195,
+      "drum_person_s": 1800,
+      "drum_to_direct_labor": 9.23076923076923,
+      "drum_effort_N": 28.885000000000005,
+      "within": true
+    },
+    {
+      "grade": 0,
+      "mu": 0.3,
+      "demand_N": 7798.95,
+      "direct_crew": 39,
+      "drum_crew": 4,
+      "direct_person_s": 292.5,
+      "drum_person_s": 1800,
+      "drum_to_direct_labor": 6.153846153846154,
+      "drum_effort_N": 43.3275,
+      "within": true
+    },
+    {
+      "grade": 0,
+      "mu": 0.4,
+      "demand_N": 10398.6,
+      "direct_crew": 52,
+      "drum_crew": 4,
+      "direct_person_s": 390,
+      "drum_person_s": 1800,
+      "drum_to_direct_labor": 4.615384615384615,
+      "drum_effort_N": 57.77000000000001,
+      "within": true
+    },
+    {
+      "grade": 7,
+      "mu": 0.1,
+      "demand_N": 5748.448988946279,
+      "direct_crew": 29,
+      "drum_crew": 4,
+      "direct_person_s": 217.5,
+      "drum_person_s": 1800,
+      "drum_to_direct_labor": 8.275862068965518,
+      "drum_effort_N": 31.93582771636822,
+      "within": true
+    },
+    {
+      "grade": 7,
+      "mu": 0.2,
+      "demand_N": 8328.721592060641,
+      "direct_crew": 42,
+      "drum_crew": 4,
+      "direct_person_s": 315,
+      "drum_person_s": 1800,
+      "drum_to_direct_labor": 5.714285714285714,
+      "drum_effort_N": 46.27067551144801,
+      "within": true
+    },
+    {
+      "grade": 7,
+      "mu": 0.3,
+      "demand_N": 10908.994195175004,
+      "direct_crew": 55,
+      "drum_crew": 4,
+      "direct_person_s": 412.5,
+      "drum_person_s": 1800,
+      "drum_to_direct_labor": 4.363636363636363,
+      "drum_effort_N": 60.60552330652781,
+      "within": true
+    },
+    {
+      "grade": 7,
+      "mu": 0.4,
+      "demand_N": 13489.266798289365,
+      "direct_crew": 68,
+      "drum_crew": 4,
+      "direct_person_s": 510,
+      "drum_person_s": 1800,
+      "drum_to_direct_labor": 3.5294117647058822,
+      "drum_effort_N": 74.94037110160758,
+      "within": true
+    }
+  ],
+  "drum_runs": [
+    {
+      "drums": 1,
+      "angle": 0,
+      "mu": 0.2,
+      "layered": false,
+      "need_N": 5199.3,
+      "peak_including_stall_N": 28.885000000000005,
+      "moved_m": 100,
+      "completed": true,
+      "turns": 318.3098861837892,
+      "walked_per_person_m": 6000.000000000004,
+      "motion_minutes": 250.00000000000014,
+      "worker_hours": 16.66666666666668
+    },
+    {
+      "drums": 1,
+      "angle": 0,
+      "mu": 0.2,
+      "layered": true,
+      "need_N": 5199.3,
+      "peak_including_stall_N": 204.5058,
+      "moved_m": 91.98583289710915,
+      "completed": false,
+      "turns": 80,
+      "walked_per_person_m": 1507.9644737231004,
+      "motion_minutes": 62.83185307179585,
+      "worker_hours": 4.18879020478639
+    },
+    {
+      "drums": 2,
+      "angle": 0,
+      "mu": 0.2,
+      "layered": false,
+      "need_N": 5199.3,
+      "peak_including_stall_N": 14.442500000000003,
+      "moved_m": 100,
+      "completed": true,
+      "turns": 318.3098861837892,
+      "walked_per_person_m": 6000.000000000004,
+      "motion_minutes": 250.00000000000014,
+      "worker_hours": 33.33333333333336
+    },
+    {
+      "drums": 2,
+      "angle": 0,
+      "mu": 0.2,
+      "layered": true,
+      "need_N": 5199.3,
+      "peak_including_stall_N": 102.2529,
+      "moved_m": 100,
+      "completed": true,
+      "turns": 83.60309126889699,
+      "walked_per_person_m": 1575.881144086582,
+      "motion_minutes": 65.66171433694092,
+      "worker_hours": 8.754895244925455
+    },
+    {
+      "drums": 1,
+      "angle": 7,
+      "mu": 0.2,
+      "layered": false,
+      "need_N": 8328.721592060641,
+      "peak_including_stall_N": 46.27067551144801,
+      "moved_m": 100,
+      "completed": true,
+      "turns": 318.3098861837892,
+      "walked_per_person_m": 6000.000000000004,
+      "motion_minutes": 250.00000000000014,
+      "worker_hours": 16.66666666666668
+    },
+    {
+      "drums": 1,
+      "angle": 7,
+      "mu": 0.2,
+      "layered": true,
+      "need_N": 8328.721592060641,
+      "peak_including_stall_N": 222.09924245495043,
+      "moved_m": 39.58406743523139,
+      "completed": false,
+      "turns": 50,
+      "walked_per_person_m": 942.477796076939,
+      "motion_minutes": 39.26990816987245,
+      "worker_hours": 2.6179938779914966
+    },
+    {
+      "drums": 2,
+      "angle": 7,
+      "mu": 0.2,
+      "layered": false,
+      "need_N": 8328.721592060641,
+      "peak_including_stall_N": 23.135337755724006,
+      "moved_m": 100,
+      "completed": true,
+      "turns": 318.3098861837892,
+      "walked_per_person_m": 6000.000000000004,
+      "motion_minutes": 250.00000000000014,
+      "worker_hours": 33.33333333333336
+    },
+    {
+      "drums": 2,
+      "angle": 7,
+      "mu": 0.2,
+      "layered": true,
+      "need_N": 8328.721592060641,
+      "peak_including_stall_N": 163.79819131052594,
+      "moved_m": 100,
+      "completed": true,
+      "turns": 83.60309126889699,
+      "walked_per_person_m": 1575.881144086582,
+      "motion_minutes": 65.66171433694092,
+      "worker_hours": 8.754895244925455
+    }
+  ],
+  "holds": [
+    {
+      "strokes": 113,
+      "call_delay_s": 0,
+      "reset_s": 0,
+      "serial_hours": 17.820366442551297,
+      "operator_hours": 142.56293154041037
+    },
+    {
+      "strokes": 113,
+      "call_delay_s": 0,
+      "reset_s": 120,
+      "serial_hours": 21.55369977588463,
+      "operator_hours": 172.42959820707705
+    },
+    {
+      "strokes": 113,
+      "call_delay_s": 0,
+      "reset_s": 600,
+      "serial_hours": 36.48703310921796,
+      "operator_hours": 291.8962648737437
+    },
+    {
+      "strokes": 113,
+      "call_delay_s": 10,
+      "reset_s": 0,
+      "serial_hours": 18.448144220329073,
+      "operator_hours": 147.5851537626326
+    },
+    {
+      "strokes": 113,
+      "call_delay_s": 10,
+      "reset_s": 120,
+      "serial_hours": 22.181477553662408,
+      "operator_hours": 177.45182042929926
+    },
+    {
+      "strokes": 113,
+      "call_delay_s": 10,
+      "reset_s": 600,
+      "serial_hours": 37.11481088699574,
+      "operator_hours": 296.91848709596593
+    },
+    {
+      "strokes": 113,
+      "call_delay_s": 30,
+      "reset_s": 0,
+      "serial_hours": 19.70369977588463,
+      "operator_hours": 157.62959820707704
+    },
+    {
+      "strokes": 113,
+      "call_delay_s": 30,
+      "reset_s": 120,
+      "serial_hours": 23.437033109217964,
+      "operator_hours": 187.4962648737437
+    },
+    {
+      "strokes": 113,
+      "call_delay_s": 30,
+      "reset_s": 600,
+      "serial_hours": 38.370366442551294,
+      "operator_hours": 306.96293154041035
+    }
+  ],
+  "survey": [
+    {
+      "stroke_m": 0.6,
+      "one_stroke": 80,
+      "strokes_with_reset_each_course": 330
+    },
+    {
+      "stroke_m": 0.65,
+      "one_stroke": 104,
+      "strokes_with_reset_each_course": 303
+    },
+    {
+      "stroke_m": 0.7,
+      "one_stroke": 133,
+      "strokes_with_reset_each_course": 274
+    }
+  ]
+}

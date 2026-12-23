@@ -1,0 +1,51 @@
+{
+  "id": "HYP-GC",
+  "team": "GC",
+  "name": "Gabriel Correa Soares",
+  "mechanism": "Small pyramids joined in terraces at Khufu’s scale, winding drums, paired timber lifts and a four-sling granite carrier",
+  "versions": [
+    "V001",
+    "V002",
+    "V003"
+  ],
+  "evidence": [
+    "EVD-004",
+    "EVD-005",
+    "EVD-010",
+    "EVD-026"
+  ],
+  "experiments": [
+    "EXP-GC-01",
+    "EXP-GC-02",
+    "EXP-GC-03",
+    "EXP-GC-04"
+  ],
+  "status": "Open · independent replication pending. Outside the sealed tournament.",
+  "next_test": "Test lane access during infill. Identify a source of force for the eight levers and the method of advancing and resetting the compact frame.",
+  "assumptions": [
+    "Equal sharing and effective anchorage",
+    "Prescribed friction and efficiency",
+    "Load held between strokes is unresolved"
+  ],
+  "sequence": [
+    "Separate quarry block",
+    "Haul on a sled",
+    "Lift to one course",
+    "Secure, reset and transfer",
+    "Form adjacent small limestone pyramids",
+    "Fill the lanes and level the terrace",
+    "Build a smaller array above it and repeat to the apex"
+  ],
+  "resources": "experiments/gc/README.md",
+  "predicted_traces": [
+    "Repeated anchor sockets or wear associated with drum stations",
+    "Bearing, lashing and support wear at transfer positions",
+    "Recurring joints between initial stacks and later infill"
+  ],
+  "falsifiers": [
+    "Measured torque demand exceeds crew torque under the stated geometry",
+    "No admissible support positions or hold through reset",
+    "A matched direct pull equals or beats the drum in both crew and labor on the declared route",
+    "A required fill position cannot be reached in the proposed order without dismantling a stack"
+  ]
+}

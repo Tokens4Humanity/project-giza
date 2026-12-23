@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GC · Gabriel’s workshop · Project Giza</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1d302d;--teal:#165f53;--sub:#596c67;--line:#dce4df;--paper:#fcfdfb}
+body{margin:0 auto;background:var(--paper);color:var(--ink);font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,a,select,input{font:inherit;color:inherit;accent-color:var(--teal)}
+a{color:var(--teal);text-underline-offset:3px}
+button{border:0;background:none;cursor:pointer;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:500;transition:background .15s,color .15s}
+button:hover,a:hover{color:#8e481b}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #009e81;outline-offset:3px}
+header,nav,.brand,.controls,.mini,.name,footer,label,.row{display:flex;align-items:center}
+header{height:74px;justify-content:space-between;gap:14px;padding:0 3.5%;background:#fff;border-bottom:1px solid var(--line)}
+.brand{gap:11px;font-weight:650;font-size:19px;letter-spacing:-.6px}
+.brand svg{width:44px}
+.name{gap:18px}
+.credit{border-left:1px solid #d5ded8;padding-left:18px;color:var(--sub)}
+.credit b{color:var(--ink);margin-right:6px}
+.mini{gap:23px}
+#download{background:var(--teal);color:white;border-radius:7px;padding:10px 16px}
+#download:hover,#play:hover{background:#10483d}
+nav{padding:0 3.5%;gap:clamp(18px,2.1vw,39px);white-space:nowrap;overflow-x:auto;border-bottom:1px solid var(--line);background:#fff;scrollbar-width:thin}
+nav button{font-size:15px;padding:17px 0;color:var(--sub);position:relative}
+nav [aria-pressed=true]{color:var(--teal);box-shadow:inset 0 -3px var(--teal);font-weight:650}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,28vw,440px);min-height:calc(100dvh - 131px)}
+#viewer{min-width:0;position:relative;display:flex;flex-direction:column;background:#f4f6f3}
+#canvas{position:relative;flex:1;min-height:405px;background:linear-gradient(180deg,#f9faf8,#f1f4ef)}
+canvas{width:100%;height:100%;display:block;position:absolute;inset:0;cursor:grab}
+canvas:active{cursor:grabbing}
+#view{position:absolute;left:22px;top:20px;gap:0;display:flex;border:1px solid #d9e1d9;border-radius:8px;padding:3px;background:#ffffffeb}
+#view button{border-radius:5px;font-size:14px;padding:6px 12px;color:var(--sub)}
+#view [aria-pressed=true]{background:#e2eee8;color:var(--teal)}
+#home{position:absolute;right:22px;top:20px;width:40px;height:40px;background:white;border-radius:8px;border:1px solid var(--line)}
+#hint{position:absolute;bottom:15px;left:0;right:0;font-size:13px;text-align:center;color:#587069;pointer-events:none}
+footer{padding:17px clamp(16px,2.2vw,40px);gap:17px;background:#fff;border-top:1px solid var(--line)}
+footer input{min-width:55px;flex:1}
+#play{width:43px;height:43px;flex:none;border-radius:50%;background:var(--teal);color:#fff}
+select{border:0;background:transparent;cursor:pointer}
+aside{background:white;border-left:1px solid var(--line);padding:clamp(22px,2.2vw,39px)}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.13;letter-spacing:-.039em;margin:0}
+h1{font-size:clamp(34px,3.15vw,50px)}
+p{color:var(--sub);margin:11px 0 0}
+#intro{max-width:48ch}
+#metrics{margin:22px 0 20px}
+.row{justify-content:space-between;border-top:1px solid var(--line);gap:6px;padding:9px 0}
+.row b,output{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+#verdict{font-weight:600;color:var(--teal);font-size:17px;line-height:1.3}
+#verdict.warn{color:#9e4a1f}
+#why{font-size:14px;margin-top:6px}
+#fields{margin-top:19px;border-top:1px solid var(--line);padding-top:2px;display:grid;gap:13px}
+label{justify-content:space-between;margin-bottom:3px}
+input[type=range]{display:block;width:100%;cursor:pointer;margin:0;height:18px}
+#reset{color:var(--teal);font-size:14px;margin-top:13px;text-decoration:underline;text-underline-offset:4px}
+dialog{max-width:min(660px,94vw);max-height:87dvh;overflow:auto;border:1px solid var(--line);padding:32px 38px;border-radius:16px;color:inherit;background:#fff}
+dialog::backdrop{background:#15272155}
+dialog h2{font-size:33px;max-width:85%}
+dialog h3{margin-top:24px;font-size:23px}
+dialog p{line-height:1.6}
+#close{float:right;font-size:24px}
+#failed{position:absolute;left:12%;top:40%;max-width:75%}
+@media(min-width:861px) and (max-height:820px){
+ header{height:59px}nav button{padding:12px 0}main{min-height:calc(100dvh - 106px)}
+ aside{padding:20px 24px}#metrics{margin:14px 0}#fields{margin-top:14px;gap:7px}
+ #intro{font-size:14px;margin-top:7px}.row{padding:6px 0}h1{font-size:35px}
+ #viewer{height:calc(100dvh - 106px);position:sticky;top:0;min-height:485px}}
+@media(max-width:860px){
+ header{padding:0 16px;height:66px}.brand{font-size:16px;gap:7px}.brand svg{width:32px}.credit{border:0;padding:0;font-size:12px}
+ .name{display:block}.mini{gap:12px;font-size:14px}#download{padding:9px 11px}nav{padding:0 16px;gap:21px}nav button{padding:12px 0;font-size:14px}
+ main{display:block}#canvas{flex:none;height:clamp(310px,49vh,540px);min-height:0}footer{padding:11px 16px;gap:10px;font-size:13px}
+ #view{top:12px;left:12px}#home{top:12px;right:12px}#hint{font-size:12px;bottom:10px}
+ #view button{font-size:13px}aside{padding:21px;border:0;border-top:1px solid var(--line)}
+ #metrics{margin:16px 0}#play{width:36px;height:36px}dialog{padding:23px}#fields{gap:15px}
+}
+@media(max-width:520px){#hint{font-size:0}#hint:after{font-size:12px;content:"Drag to orbit · Pinch to zoom"}.extra{display:none}.credit{font-size:11px}#canvas{height:345px}.mini{gap:10px}#download{padding:8px}#intro{margin-top:6px}.row{padding:7px 0}header{gap:5px}}
+#sequence:not([hidden]){display:flex;align-items:center;gap:6px;margin:17px 0 0;color:var(--teal)}
+#sequence button{flex:none;border:1px solid #c5d6cd;width:34px;height:34px;border-radius:50%;font-size:20px}
+#sequence button:disabled{opacity:.35;cursor:auto}
+#stage{flex:1;font-weight:600;line-height:1.25}
+</style></head>
+<body>
+<header>
+<div class="name"><div class="brand"><svg aria-hidden="true" viewBox="0 0 52 33"><path fill="#33695c" d="M1 28 24 2l9 28Z"/><path fill="#98b9aa" d="M24 2 51 24l-18 6Z"/><path fill="none" stroke="#fff" d="m6 22 25 2 14-4M11 16l18 1 10-2M16 10l11 1 6-1"/></svg>Project Giza</div><div class="credit"><b>GC</b> Gabriel Correa Soares</div></div>
+<div class="mini"><button id="notes">Research<span class="extra">notes</span></button><button id="download" title="Save an animated model with these settings"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg><span class="extra">Save</span> GLB</button></div>
+</header>
+<nav aria-label="GC experiments"></nav>
+<main>
+<section id="viewer" aria-label="Interactive reconstruction">
+<div id="canvas"><canvas aria-label="3D model. Drag to orbit and scroll to zoom."></canvas>
+<div id="view"><button>Orbit</button><button>Side</button><button>Plan</button><button>Detail</button></div>
+<button id="home" aria-label="Reset camera" title="Reset camera"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M3 9V3h6M3 3l4 4a8 8 0 1 1-2 9"/></svg></button>
+<div id="hint">Drag to orbit · Scroll to zoom</div><div id="failed" hidden></div></div>
+<footer><button id="play" aria-label="Play motion"></button><span>Motion study</span><input id="scrub" aria-label="Pose" type="range" min="0" max="1000" value="430"><select id="speed" aria-label="Playback speed"><option value=".25">¼×</option><option value=".5">½×</option><option selected value="1">1×</option><option value="2">2×</option></select></footer>
+</section>
+<aside><h1></h1><p id="intro"></p><div id="sequence" hidden><span id="stage"></span><button id="back" aria-label="Previous stage">←</button><button id="next" aria-label="Next stage">→</button></div><div id="metrics"></div><div id="verdict" role="status"></div><p id="why"></p><div id="fields"></div><button id="reset">Reset assumptions</button></aside>
+</main>
+<dialog id="paper"><button id="close" aria-label="Close notes">×</button>
+<h2>Could simple tools do the work?</h2>
+<p>Gabriel Correa Soares proposed treating reusable tools as the starting point for investigating Khufu’s construction. The proposal comes from <a href="https://www.amazon.co.uk/dp/B0GF1WMPGM" target="_blank" rel="noopener">his book</a>. Igor proposed pairing the rotating drum with temporary ramps. The dimensions, loss estimates and motion studies are Project Giza reconstructions.</p>
+<h3 id="noteTitle"></h3><p id="note"></p>
+<h3>What a crew could communicate</h3>
+<p><a href="https://www.ucl.ac.uk/museums-static/digitalegypt/literature/language/development.html" target="_blank" rel="noopener">Old Egyptian</a> was spoken in the Old Kingdom. The <a href="https://www.orient-mediterranee.com/les-papyrus-de-la-mer-rouge-i-le-journal-de-merer-p-jarf-a-et-b/" target="_blank" rel="noopener">journal of Merer</a> records organized limestone transport during Khufu’s reign. Crews had language and scribal support. A local call to pull, hold or release is a useful test assumption. No original commands for these devices are known.</p>
+<h3>Counting turns and measuring rise</h3>
+<p>Imagine marking a cord at equal intervals and counting turns. A long arm six times the short arm travels six times as far for the same rotation. That is a practical comparison. The equations here are modern. <a href="https://www.ucl.ac.uk/museums-static/digitalegypt/weights/area.html" target="_blank" rel="noopener">Old Kingdom sources</a> record cubit-based measures. The surviving <a href="https://www.ucl.ac.uk/museums-static/digitalegypt/pyramids/angle.html" target="_blank" rel="noopener">slope exercises</a> come from much later.</p>
+<h3>Reading these tests</h3>
+<p>Play shows the proposed movement, including movements that fail a calculation. The clock in the results estimates work time separately. Static force margins omit anchoring, shocks, fatigue and lashing failure. These hypotheses remain unverified. Simulations only. No human lifting trials.</p>
+</dialog><script src="./gc.js"></script>
+</body></html>

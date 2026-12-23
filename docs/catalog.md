@@ -146,7 +146,7 @@ Northeast and southwest corner heights. The model extends the northeast measurem
 
 [Evidence register](../research/evidence.json) · EVD-005
 
-Related work · [docs/15-twin.md](../docs/15-twin.md) · [docs/21-shaft-blocks.md](../docs/21-shaft-blocks.md) · [research/evidence.json](../research/evidence.json) · [twin/model.js](../twin/model.js) · [twin/shaft-lab.js](../twin/shaft-lab.js)
+Related work · [docs/15-twin.md](../docs/15-twin.md) · [docs/21-shaft-blocks.md](../docs/21-shaft-blocks.md) · [experiments/gc/README.md](../experiments/gc/README.md) · [research/evidence.json](../research/evidence.json) · [twin/model.js](../twin/model.js) · [twin/shaft-lab.js](../twin/shaft-lab.js)
 
 ### Plate XIII · King’s Chamber walls
 
@@ -249,6 +249,26 @@ Inside the Great Pyramid mission. Compare the masonry and access evidence in the
 [Evidence register](../research/evidence.json) · EVD-019
 
 Related work · [cinema/README.md](../cinema/README.md) · [competition/register.py](../competition/register.py) · [docs/17-routes.md](../docs/17-routes.md) · [research/evidence.json](../research/evidence.json)
+
+### Masonry at Giza
+
+Rosemarie and Dietrich Klemm
+
+See page 84 and figure 86 for variation in masonry widths.
+
+[Open reference](<https://gizamedia.rc.fas.harvard.edu/documents/klemm-klemm_stones_gizeh.pdf#page=22>)
+
+Related work · [experiments/gc/README.md](../experiments/gc/README.md)
+
+### Core masonry at Khufu
+
+Mark Lehner
+
+Discussion of irregular core masonry and the limits of assuming uniform dimensions.
+
+[Open reference](<https://gizamedia.rc.fas.harvard.edu/documents/lehner_treasures_032-045.pdf#page=12>)
+
+Related work · [experiments/gc/README.md](../experiments/gc/README.md)
 
 ## Bedrock
 
@@ -464,6 +484,16 @@ Comparative reading on granite extraction. Treat the proposed method as a hypoth
 
 [Open paper](<https://www.nature.com/articles/s40494-026-02315-y>)
 
+### Gabriel Correa Soares’s book on pyramid construction
+
+Gabriel Correa Soares
+
+Source of the GC proposal to study construction through reusable tools. Project Giza supplies the simulations and numerical assumptions. ASIN B0GF1WMPGM.
+
+[Book on Amazon UK](<https://www.amazon.co.uk/dp/B0GF1WMPGM>)
+
+Related work · [web/gc.html](../web/gc.html) · [teams/GC/hypothesis.json](../teams/GC/hypothesis.json) · [experiments/gc/README.md](../experiments/gc/README.md) · [teams/GC/STATUS.md](../teams/GC/STATUS.md)
+
 ## Fieldwork
 
 ### Digital Giza library
@@ -514,6 +544,38 @@ Field report for the following excavation season. Compare the descriptions and p
 
 Related work · [research/Team-I-pulley-evidence.md](../research/Team-I-pulley-evidence.md)
 
+## Historical context
+
+### Development of the Egyptian language
+
+UCL · Digital Egypt for Universities
+
+Chronology of Old Egyptian and later phases of the language.
+
+[Open reference](<https://www.ucl.ac.uk/museums-static/digitalegypt/literature/language/development.html>)
+
+Related work · [experiments/gc/README.md](../experiments/gc/README.md)
+
+### Measuring area in Egypt
+
+UCL · Digital Egypt for Universities
+
+Area measurement and cubits in Egyptian records.
+
+[Open reference](<https://www.ucl.ac.uk/museums-static/digitalegypt/weights/area.html>)
+
+Related work · [experiments/gc/README.md](../experiments/gc/README.md)
+
+### Measuring a pyramid’s slope
+
+UCL · Digital Egypt for Universities
+
+Later slope problems provide a comparison for the workshop geometry. They do not establish Khufu’s methods.
+
+[Open reference](<https://www.ucl.ac.uk/museums-static/digitalegypt/pyramids/angle.html>)
+
+Related work · [experiments/gc/README.md](../experiments/gc/README.md)
+
 ## Transport
 
 ### Le Journal de Merer
@@ -524,7 +586,7 @@ Les papyrus de la mer Rouge I, MIFAO 136. Logbooks Jarf A and B document deliver
 
 [Open publication record](<https://www.orient-mediterranee.com/les-papyrus-de-la-mer-rouge-i-le-journal-de-merer-p-jarf-a-et-b/>)
 
-Related work · [docs/sources.md](../docs/sources.md) · [docs/06-materials.md](../docs/06-materials.md)
+Related work · [docs/sources.md](../docs/sources.md) · [docs/06-materials.md](../docs/06-materials.md) · [experiments/gc/README.md](../experiments/gc/README.md)
 
 ### Building the Great Pyramid at Giza
 

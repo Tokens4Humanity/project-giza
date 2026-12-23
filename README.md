@@ -18,6 +18,8 @@
 
 ## Explore the model
 
+[Gabriel’s workshop](experiments/gc/README.md) explores how small pyramids could join into terraces at Khufu’s scale. Try the eight-lever carrier and compare the effort of a direct haul with a winding drum. Open `web/gc.html` in a local copy of the repository.
+
 [Explore the model](docs/15-twin.md) · [Nine-beam engineering lab](docs/16-beams.md) · [Research notebook](docs/README.md) · [Local guide](docs/running.md)
 
 - **Scrub the construction preview.** Follow 203 provisional course levels, reverse the beam order and export a 214-transition sequence. These are event steps, not historical dates.

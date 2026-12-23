@@ -93,3 +93,12 @@ Director's hybrid alternative B/J/I, not a replacement for their separate contro
 ## Bedrock hill vs makespan (issue #21)
 
 Conditional experiment: traced bedrock profile (`bedrock.py`) coupled to the sprint model (`sprint/schedule.py`). Trace-linear S = 10.65% of model makespan; adversarial interval [3.46%, 15.92%] (trace-linear profile; empirical profile-varying envelope [4.60%, 21.57%] at dress ≤96 h, not a bound) over declared ranges; negative sign under non-local obstruction is an artefact (local physics stays positive); dressing native rock moves S by 3.25 pp over 0–160 h/block (breakeven ≈362.6 h; obstruction breakeven ≈0.499), interface shell 2.87% of traced blocks. Mass-balance tension (implied yield 0.661–0.826 vs channel-grid ≤0.654) is not decisive: 2 of 30 stress cycles fail on unrealistic casing/volume ranges, geometry makes those small terms (Δyield 0.030/0.014), joint yield interval [0.575, 0.937] is quarry/mortar-driven. VOI: profile+datum jointly 64.1% of envelope width. Run `python3 experiments/bedrock-makespan/bedrock_makespan.py` (numpy, scipy; ~40 s). Provisional, replication pending; no historical claim. See `experiments/bedrock-makespan/README.md`.
+
+## HYP-GC · Gabriel Correa Soares
+
+Open experiments outside the blind rounds. [Methods, inputs, controls, resource costs and limits](gc/README.md) · [credit and status](../teams/GC/STATUS.md). Deterministic, no seed. Run `cd twin && npm run test:gc`. Source in `twin/gc`, outputs in `experiments/gc`.
+
+- EXP-GC-01 compares direct haul with a drum, surface friction, slope and rope buildup.
+- EXP-GC-02 tests the paired lift and communication delays. Tipping and fixed-frame checks against 203 northeast rises are separate comparisons.
+- EXP-GC-03 calculates effort and sling demand for eight levers on the compact granite frame. No horizontal movement is credited.
+- EXP-GC-04 tests small piles and repeated terraces at the full 230.3 × 146.6 m scale using 203 northeast rises and a separately estimated summit. It also counts quarry interfaces. Fracture and access remain untested.

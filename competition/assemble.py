@@ -30,6 +30,8 @@ def run():
         hypotheses.append(dict(id='HYP-'+t,team=t,name=name,mechanism=method,versions=['V001','V002'],evidence=links,experiments=experiments,status='Open · no construction method validated',next_test=required))
         (d/'STATUS.md').write_text(f'# {name} · {method}\n\n{question}\n\n[Original](V001/proposal.json) · [Objection](V001/review.json) · [Revised](V002/proposal.json) · [Second review](V002/review.json) · [Calculated grid](V002/screen.json)\n\n## Decision history\n\n- V001: {first}\n- V002: {second}\n\n## Open test\n\n{required}\n\nRelated evidence (post-submission index, not independent endorsements): '+', '.join(links)+'\n\nRelevant work: '+', '.join(experiments)+'\n')
         report['teams'].append(row)
+    # GC is an open experiment outside the blind rounds. Keep the sealed scores unchanged.
+    hypotheses.append(read(ROOT/'teams'/'GC'/'hypothesis.json'))
     write(ROOT/'research'/'hypotheses.json',hypotheses);write(ROOT/'research'/'evidence.json',ev);write(C/'experiments.json',ex)
     (ROOT/'web'/'rounds.js').write_text('window.GizaRounds='+json.dumps(report,ensure_ascii=False,separators=(',',':'),allow_nan=False).replace('<','\\u003c')+';\n')
     print('Sealed and recomputed:',len(meta),'responses;',len(ev),'claims;',len(ex),'links;',sum(len(v['results']) for row in report['teams'] for v in row['versions']),'T002 cases')

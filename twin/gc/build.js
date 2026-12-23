@@ -1,0 +1,11 @@
+import {build} from 'esbuild';
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+const here=fileURLToPath(new URL('.',import.meta.url));
+const root=here+'../../';
+const license=readFileSync(root+'twin/THREE-LICENSE.txt','utf8');
+await build({entryPoints:[here+'app.js'],bundle:true,minify:true,legalComments:'inline',outfile:root+'web/gc.js',banner:{js:'/*! '+license+' */'}});
+const js=readFileSync(root+'web/gc.js','utf8').replace(/<\/script/gi,'<\\/script');
+const html=readFileSync(root+'web/gc.html','utf8');
+mkdirSync(root+'.local/work/gc/',{recursive:true});
+writeFileSync(root+'.local/work/gc/GC-Workshop.html',html.replace('<script src="./gc.js"></script>',()=>'<script>'+js+'</script>'));

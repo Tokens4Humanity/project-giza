@@ -986,5 +986,87 @@
     "files": [
       "cu31924086199514"
     ]
+  },
+  {
+    "id": "klemm-core",
+    "topic": "Architecture",
+    "kind": "Book",
+    "title": "Masonry at Giza",
+    "by": "Rosemarie and Dietrich Klemm",
+    "description": "See page 84 and figure 86 for variation in masonry widths.",
+    "links": {
+      "Open reference": "https://gizamedia.rc.fas.harvard.edu/documents/klemm-klemm_stones_gizeh.pdf#page=22"
+    },
+    "keywords": "Gabriel GC workshop",
+    "files": [
+      "klemm-klemm_stones_gizeh.pdf"
+    ]
+  },
+  {
+    "id": "lehner-core",
+    "topic": "Architecture",
+    "kind": "Book chapter",
+    "title": "Core masonry at Khufu",
+    "by": "Mark Lehner",
+    "description": "Discussion of irregular core masonry and the limits of assuming uniform dimensions.",
+    "links": {
+      "Open reference": "https://gizamedia.rc.fas.harvard.edu/documents/lehner_treasures_032-045.pdf#page=12"
+    },
+    "keywords": "Gabriel GC workshop",
+    "files": [
+      "lehner_treasures_032-045.pdf"
+    ]
+  },
+  {
+    "id": "ucl-language",
+    "topic": "Historical context",
+    "kind": "University resource",
+    "title": "Development of the Egyptian language",
+    "by": "UCL · Digital Egypt for Universities",
+    "description": "Chronology of Old Egyptian and later phases of the language.",
+    "links": {
+      "Open reference": "https://www.ucl.ac.uk/museums-static/digitalegypt/literature/language/development.html"
+    },
+    "keywords": "Gabriel GC workshop"
+  },
+  {
+    "id": "ucl-area",
+    "topic": "Historical context",
+    "kind": "University resource",
+    "title": "Measuring area in Egypt",
+    "by": "UCL · Digital Egypt for Universities",
+    "description": "Area measurement and cubits in Egyptian records.",
+    "links": {
+      "Open reference": "https://www.ucl.ac.uk/museums-static/digitalegypt/weights/area.html"
+    },
+    "keywords": "Gabriel GC workshop"
+  },
+  {
+    "id": "ucl-slope",
+    "topic": "Historical context",
+    "kind": "University resource",
+    "title": "Measuring a pyramid’s slope",
+    "by": "UCL · Digital Egypt for Universities",
+    "description": "Later slope problems provide a comparison for the workshop geometry. They do not establish Khufu’s methods.",
+    "links": {
+      "Open reference": "https://www.ucl.ac.uk/museums-static/digitalegypt/pyramids/angle.html"
+    },
+    "keywords": "Gabriel GC workshop"
+  },
+  {
+    "id": "gc-soares-b0gf1wmpgm",
+    "topic": "Engineering",
+    "kind": "Book",
+    "title": "Gabriel Correa Soares’s book on pyramid construction",
+    "by": "Gabriel Correa Soares",
+    "description": "Source of the GC proposal to study construction through reusable tools. Project Giza supplies the simulations and numerical assumptions. ASIN B0GF1WMPGM.",
+    "links": {
+      "Book on Amazon UK": "https://www.amazon.co.uk/dp/B0GF1WMPGM"
+    },
+    "keywords": "GC workshop Gabriel Corrêa Soares small pyramids winding drum levers carrier masonry B0GF1WMPGM",
+    "see": [
+      "web/gc.html",
+      "teams/GC/hypothesis.json"
+    ]
   }
 ]
