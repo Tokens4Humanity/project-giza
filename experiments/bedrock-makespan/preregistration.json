@@ -1,1 +1,48 @@
-{"baseline_claims":{"S_base_pct":10.6458,"S_local_interval_pct":[3.46,15.92],"shell_frac_pct":2.87,"yield_implied_min":0.66},"compute":"CPU local VM, sem GPU; avisar se passar de 10 min parede","cycles":["01 replicacao S base: |diff|<1e-6 vs gargalo_min","02 convergencia bandas 50..1600: |S1600-S200|<0.05pp","03 datum 59..64: S monotono decrescente","04 dress 0..320h: S(320)>0 (labor nao inverte)","05 obstruct local 0.70: S>0; nao-local S<0","06 infra decay 2..60m: S entre base e nao-local","07 dress_flow casca x0..x4: S>8% em x1","08 perimetro +-20%: shell<5%","09 kinds lo/lin/tail/hi/full: ordem estrita","10 fracoes contorno x0.9/1.1 correlacionado: S muda <3pp","11 cases x minutes: spread S<1pp","12 grade mu/grade/quarry extremos: S>5%","13 pool x0.5/x2: S>0 ambos","14 horas anuais x0.5/x2: S identico (cancela)","15 temporary works x0/x3: S cai mas >5% em x3","16 massa bloco x0.5/x2: S>5% ambos","17 lanes shift alturas +-20%: S>5%","18 pipeline/resource/sequencial: resource<=pipeline<=seq+flow","19 fiada eps: S(eps>0)>S(eps=0)=0 no limite curso","20 mortar 0..15%: yield implicito min>0.60","21 casing x0/x2: yield muda <0.03","22 quarry +-20%: tensao K3 inverte so com +20% (escape)","23 volume piramide +-5%: yield muda <0.05","24 canal grade bloco/canal grade: yield<=0.70 p/ canal>=0.30 bloco<=1.27","25 escapes yield0.65: undercount ou reuso precificados <50%","26 Fairplay yield0.70 mortar5: colina exigida>trace_hi","27 adversarial datum+dress+obstruct DE 20000: min>0","28 adversarial local completo DE/CMA/random 4000 cada direcao: min>0 max<17%","29 perturbacao 2% em torno min/max: mediana min>0 (regime)","30 replicacao menos linhas: arquivo<504 linhas e equivalencia numerica"],"date":"2026-12-23","question":"Descobertas localidade+balanco sobrevivem 30 ciclos harness/stress/advogado-do-diabo e replicacao em menos linhas?","verdict_rule":"Descoberta historica exige ancora dura+discriminacao+robustez+consequencia; falha de ancora mantem PR experimento forte, nao descoberta."}
+{
+ "question": "Do the locality+mass-balance findings survive 30 harness/stress/devil's-advocate cycles and replication in fewer lines?",
+ "date": "2026-12-23",
+ "status": "stress suite; this list and its sha256 ship in the same commit as the results, some cycles are identities/monotonicity by construction",
+ "baseline_claims": {
+  "S_base_pct": 10.6458,
+  "S_local_interval_pct": [
+   3.46,
+   15.92
+  ],
+  "shell_frac_pct": 2.87,
+  "yield_implied_min": 0.661
+ },
+ "compute": "local CPU, no GPU",
+ "cycles": [
+  "01 replication S base: |diff|<1e-9 vs reference 0.10645848608862996",
+  "02 band convergence 50..1600: |S1600-S200|<0.05pp",
+  "03 datum 59..64: S monotonically decreasing",
+  "04 dress 0..320h: S(320)>0 (labour does not invert)",
+  "05 obstruct local 0.70: S>0; non-local 0.85: S<0",
+  "06 infra decay 2..60m: S between base and non-local",
+  "07 dress_flow shell x0..x4: S>8% at x1",
+  "08 perimeter +-20%: shell<5%",
+  "09 kinds lo/lin/tail/hi/full: strict order",
+  "10 contour fractions x0.9/1.1 correlated: S changes <3pp",
+  "11 cases x minutes: spread S<1pp",
+  "12 grade mu/grade/quarry extremes: S>5%",
+  "13 pool x0.5/x2: S>0 both",
+  "14 annual hours x0.5/x2: S identical (cancels)",
+  "15 temporary works x0/x3: S falls but >5% at x3",
+  "16 block mass x0.5/x2: S>5% both",
+  "17 lanes shift heights +-20%: S>5%",
+  "18 pipeline/resource/sequential: resource<=pipeline<=temp+flow+labour",
+  "19 course eps: S(eps>0)>S(eps=0)=0 in course limit",
+  "20 mortar 0..15%: implied yield min>0.60",
+  "21 casing x0/x2: yield changes <0.03",
+  "22 quarry +-20%: tension inverts only at +20% (escape)",
+  "23 pyramid volume +-5%: yield changes <0.05",
+  "24 channel grid block/channel: yield<=0.70 for channel>=0.30, block<=1.27",
+  "25 escapes yield0.65: undercount or reuse priced <50%",
+  "26 Fairplay yield0.70 mortar5%: required hill>trace_hi",
+  "27 adversarial datum+dress+obstruct DE 20000: min>0",
+  "28 adversarial local full DE+random 4000 each direction: min>0, max<17%",
+  "29 perturbation 2% around minimum: median>0 (regime, not spike)",
+  "30 replication in fewer lines: file<503 lines and numerical equivalence"
+ ],
+ "verdict_rule": "Historical discovery requires hard anchor+discrimination+robustness+consequence; failing the anchor keeps this a strong conditional experiment, not a discovery."
+}

@@ -60,13 +60,13 @@ band by band, and prices the unknowns that decide it.
 
 ## Second ledger: quarry ↔ pyramid mass balance
 
-The traced hill implies a quarry yield of **0.660–0.826**
+The traced hill implies a quarry yield of **0.661–0.826**
 (mortar/void 0–10%). A channel-grid extraction model
 (1.27 m block, ≥0.30 m channel) yields at most 0.654.
 Fairplay's ≥30% channel-waste estimate (yield ≤ 0.70) would
-require a hill of ≥461,110 m³, above trace_hi (442,187 m³).
+require a hill of ≥462,815 m³, above trace_hi (442,187 m³).
 The trace closes only with a priced escape: quarry volume
-undercounted by 15.6% (buried southern extension) or 28.9% of
+undercounted by 15.6% (buried southern extension) or 29.1% of
 channel waste reused as fill. Two of the 30 stress cycles **failed** here on unrealistic
 ranges and are reported as findings: casing volume ×0–×2 moves
 implied yield by 0.049 and pyramid volume ±5% by 0.089, both
@@ -89,7 +89,10 @@ driver at a time, locality, interface shell, mass balance,
 adversarial search (DE 20,000 evals on 3 genes; DE + random
 4,000 evals/arm/direction on 9 genes, budgets counted exactly),
 perturbation of the minimum (median 3.67% — a regime, not a
-spike). **28/30 pass; cycles 21 (casing) and 23 (pyramid
+spike). Harness searches run at nb=100 bands, base/envelope
+corners at nb=200 (band cycle: S identical to 0.001 pp). The
+adversarial dress_flow gene ranges to 0.05, 1.7× the geometric
+shell bound 0.0287 above — declared, not hidden. **28/30 pass; cycles 21 (casing) and 23 (pyramid
 volume) fail** their kill bars, as reported above. Hill-only
 parameters are never applied to the no-hill baseline.
 Full per-cycle facts in `results.json`.
@@ -127,9 +130,10 @@ Full per-cycle facts in `results.json`.
   64.1% (measured jointly; reductions are not summed). The
   decisive measurement is a survey tying contours to pavement
   (profile + datum at once), then a quarry anchor.
-- Fixed seeds everywhere (never `hash()`-derived); reruns are
-  bit-identical. Equivalence checks for the corrected numbers:
-  9/9 asserted in code.
+- Fixed seeds everywhere (never `hash()`-derived); rerun numbers
+  are identical (only `wall_secs`/`lines` metadata in
+  `results.json` vary). Equivalence checks for the corrected
+  numbers: 9/9 asserted in code.
 
 ## Assumptions and unknowns
 
@@ -157,7 +161,7 @@ pip install numpy scipy
 python3 experiments/bedrock-makespan/bedrock_makespan.py
 ```
 
-~39 s local CPU, no GPU. Rewrites `results.json`; asserts the
+~40 s local CPU, no GPU. Rewrites `results.json`; asserts the
 preregistration hash and exact evaluation budgets.
 Code Apache-2.0, prose CC BY 4.0, per
 [LICENSING.md](../../LICENSING.md).

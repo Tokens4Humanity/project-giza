@@ -1,13 +1,13 @@
 {
- "prereg_sha": "37ee18915b6af99a331e73f265f9b468fdf123b53a2dd592c693bf2aa5eed17a",
+ "prereg_sha": "eda0a90487e477433c85a45f4c0e1abbd592aeff2e69a79e10f468dfe2ea40ad",
  "cycles": [
   {
    "cycle": 1,
    "name": "replicacao",
-   "kill_bar": "|diff|<1e-6",
+   "kill_bar": "|diff|<1e-9",
    "fact": "S=10.646% ref=10.6458",
    "passed": true,
-   "change": "base replicada sem gargalo_min"
+   "change": "base replicada"
   },
   {
    "cycle": 2,
@@ -53,7 +53,7 @@
    "cycle": 7,
    "name": "dress_flow",
    "kill_bar": "S(casca)>8%",
-   "fact": "casca=2.867% 10.646 10.341 10.035 9.425",
+   "fact": "10.646 10.341 10.035 9.425",
    "passed": true,
    "change": "flow de interface nao mata desconto"
   },
@@ -157,7 +157,7 @@
    "cycle": 20,
    "name": "mortar",
    "kill_bar": "yield>0.60",
-   "fact": "0.754 0.707 0.660 0.613",
+   "fact": "0.754 0.707 0.661 0.614",
    "passed": true,
    "change": "mortar nao dissolve tensao"
   },
@@ -165,15 +165,15 @@
    "cycle": 21,
    "name": "casing",
    "kill_bar": "mudanca<0.03",
-   "fact": "0.776 0.751 0.727",
+   "fact": "0.776 0.752 0.727",
    "passed": false,
-   "change": "FAIL no range x0-x2; geometria (correcoes) da termo pequeno"
+   "change": "FAIL no range x0-x2; geometria da termo pequeno"
   },
   {
    "cycle": 22,
    "name": "quarry",
    "kill_bar": "K3 inverte so +20%",
-   "fact": "0.825 0.660 0.550",
+   "fact": "0.826 0.661 0.550",
    "passed": true,
    "change": "escape=quarry subcontada precificado"
   },
@@ -181,9 +181,9 @@
    "cycle": 23,
    "name": "volume piramide",
    "kill_bar": "mudanca<0.05",
-   "fact": "0.707 0.751 0.796",
+   "fact": "0.707 0.752 0.796",
    "passed": false,
-   "change": "FAIL no range +-5%; geometria (correcoes) da termo pequeno"
+   "change": "FAIL no range +-5%; geometria da termo pequeno"
   },
   {
    "cycle": 24,
@@ -197,7 +197,7 @@
    "cycle": 25,
    "name": "escapes",
    "kill_bar": "<50%",
-   "fact": "undercount=15.554% reuso=28.885%",
+   "fact": "undercount=15.649% reuso=29.062%",
    "passed": true,
    "change": "escapes plausiveis, nomeados"
   },
@@ -205,7 +205,7 @@
    "cycle": 26,
    "name": "Fairplay",
    "kill_bar": "exigida>trace_hi",
-   "fact": "exigida=461,110 trace_hi=442,187",
+   "fact": "exigida=462,815 trace_hi=442,187",
    "passed": true,
    "change": "tres fontes moles nao fecham juntas"
   },
@@ -236,14 +236,14 @@
   {
    "cycle": 30,
    "name": "menos linhas",
-   "kill_bar": "<504 + equivalencia",
-   "fact": "arquivo=503 linhas vs 504; S=10.646 shell=2.867 yield_min=0.660",
+   "kill_bar": "<503 + equivalencia",
+   "fact": "arquivo=468 linhas vs 503 PR; S=10.646 shell=2.867 yield_min=0.661",
    "passed": true,
    "change": "replicacao enxuta provada"
   }
  ],
  "passed": 28,
- "wall_secs": 23.3,
+ "wall_secs": 16.2,
  "S_base": 0.10645848608862996,
  "interval_local": [
   0.03456845211919246,
@@ -257,7 +257,7 @@
   "trace_lin_tail": 370323.06159836636,
   "full": 608053.4603562009
  },
- "lines": 503,
+ "lines": 468,
  "corrections": {
   "repo_equivalence_years": 19.763794074074067,
   "geometry": {
