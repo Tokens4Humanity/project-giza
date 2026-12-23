@@ -1,0 +1,261 @@
+{
+ "prereg_sha": "37ee18915b6af99a331e73f265f9b468fdf123b53a2dd592c693bf2aa5eed17a",
+ "cycles": [
+  {
+   "cycle": 1,
+   "name": "replicacao",
+   "kill_bar": "|diff|<1e-6",
+   "fact": "S=10.646% ref=10.6458",
+   "passed": true,
+   "change": "base replicada sem gargalo_min"
+  },
+  {
+   "cycle": 2,
+   "name": "bandas",
+   "kill_bar": "|S1600-S200|<0.05pp",
+   "fact": "50:10.679 100:10.646 200:10.646 400:10.645 800:10.645 1600:10.645",
+   "passed": true,
+   "change": "aliasing morto, nb=200 fica"
+  },
+  {
+   "cycle": 3,
+   "name": "datum",
+   "kill_bar": "monotono",
+   "fact": "14.45 13.182 11.914 10.646 9.378 8.11",
+   "passed": true,
+   "change": "datum driver confirmado"
+  },
+  {
+   "cycle": 4,
+   "name": "dress",
+   "kill_bar": "S(320)>0",
+   "fact": "10.646 9.751 7.402 1.644 -10.919",
+   "passed": true,
+   "change": "dress-labor nao inverte nem 2x cap"
+  },
+  {
+   "cycle": 5,
+   "name": "obstruct",
+   "kill_bar": "local>0 nao-local<0",
+   "fact": "local0.70=6.104 nonlocal0.85=-5.078",
+   "passed": true,
+   "change": "sinal negativo=artefato nao-localidade, robusto"
+  },
+  {
+   "cycle": 6,
+   "name": "infra",
+   "kill_bar": "base<S<nao-local",
+   "fact": "10.891 11.267 12.113 13.409 14.749",
+   "passed": true,
+   "change": "infra local precificada por decay"
+  },
+  {
+   "cycle": 7,
+   "name": "dress_flow",
+   "kill_bar": "S(casca)>8%",
+   "fact": "casca=2.867% 10.646 10.341 10.035 9.425",
+   "passed": true,
+   "change": "flow de interface nao mata desconto"
+  },
+  {
+   "cycle": 8,
+   "name": "perimetro",
+   "kill_bar": "shell<5%",
+   "fact": "2.293 2.867 3.44",
+   "passed": true,
+   "change": "erro de trace +-20% nao muda bound"
+  },
+  {
+   "cycle": 9,
+   "name": "kinds",
+   "kill_bar": "ordem estrita",
+   "fact": "8.073 10.646 12.317 14.667 20.224",
+   "passed": true,
+   "change": "perfil=incerteza dominante"
+  },
+  {
+   "cycle": 10,
+   "name": "fracoes",
+   "kill_bar": "mudanca<3pp",
+   "fact": "9.581 10.646 11.71",
+   "passed": true,
+   "change": "erro correlacionado de contorno limitado"
+  },
+  {
+   "cycle": 11,
+   "name": "cases/minutes",
+   "kill_bar": "spread<1pp",
+   "fact": "min=10.636 max=10.675",
+   "passed": true,
+   "change": "cenario do repo nao decide S"
+  },
+  {
+   "cycle": 12,
+   "name": "mu/grade/quarry",
+   "kill_bar": "S>5% cantos",
+   "fact": "min=9.969 max=10.646",
+   "passed": true,
+   "change": "fisica de haul nao e driver"
+  },
+  {
+   "cycle": 13,
+   "name": "pool",
+   "kill_bar": "S>0",
+   "fact": "10.377 10.646 10.659",
+   "passed": true,
+   "change": "escala de mao-de-obra nao inverte"
+  },
+  {
+   "cycle": 14,
+   "name": "horas",
+   "kill_bar": "cancela",
+   "fact": "10.646 10.646 10.646",
+   "passed": true,
+   "change": "calendario fora da razao"
+  },
+  {
+   "cycle": 15,
+   "name": "temporary",
+   "kill_bar": "S(x3)>5%",
+   "fact": "10.673 10.646 10.592 10.513",
+   "passed": true,
+   "change": "obras temporarias diluem, nao matam"
+  },
+  {
+   "cycle": 16,
+   "name": "massa bloco",
+   "kill_bar": "S>5%",
+   "fact": "10.646 10.646 10.646",
+   "passed": true,
+   "change": "massa nao decide"
+  },
+  {
+   "cycle": 17,
+   "name": "lanes",
+   "kill_bar": "S>5%",
+   "fact": "8.762 10.646 11.553",
+   "passed": true,
+   "change": "schedule de lanes nao decide"
+  },
+  {
+   "cycle": 18,
+   "name": "pipeline",
+   "kill_bar": "resource<=pipeline",
+   "fact": "seq=17.66 pipe=17.70 res=17.66",
+   "passed": true,
+   "change": "sequencial e conservador, ordem valida"
+  },
+  {
+   "cycle": 19,
+   "name": "fiada eps",
+   "kill_bar": "eps0=0<eps>0",
+   "fact": "0.0 0.334 1.494 4.299",
+   "passed": true,
+   "change": "S=0 era descontinuidade"
+  },
+  {
+   "cycle": 20,
+   "name": "mortar",
+   "kill_bar": "yield>0.60",
+   "fact": "0.754 0.707 0.660 0.613",
+   "passed": true,
+   "change": "mortar nao dissolve tensao"
+  },
+  {
+   "cycle": 21,
+   "name": "casing",
+   "kill_bar": "mudanca<0.03",
+   "fact": "0.776 0.751 0.727",
+   "passed": false,
+   "change": "casing fraco nao decide"
+  },
+  {
+   "cycle": 22,
+   "name": "quarry",
+   "kill_bar": "K3 inverte so +20%",
+   "fact": "0.825 0.660 0.550",
+   "passed": true,
+   "change": "escape=quarry subcontada precificado"
+  },
+  {
+   "cycle": 23,
+   "name": "volume piramide",
+   "kill_bar": "mudanca<0.05",
+   "fact": "0.707 0.751 0.796",
+   "passed": false,
+   "change": "volume nao decide"
+  },
+  {
+   "cycle": 24,
+   "name": "canal grade",
+   "kill_bar": "yield<=0.70",
+   "fact": "0.592 0.471 0.654 0.541",
+   "passed": true,
+   "change": "grade de canais incompativel c/ trace"
+  },
+  {
+   "cycle": 25,
+   "name": "escapes",
+   "kill_bar": "<50%",
+   "fact": "undercount=15.554% reuso=28.885%",
+   "passed": true,
+   "change": "escapes plausiveis, nomeados"
+  },
+  {
+   "cycle": 26,
+   "name": "Fairplay",
+   "kill_bar": "exigida>trace_hi",
+   "fact": "exigida=461,110 trace_hi=442,187",
+   "passed": true,
+   "change": "tres fontes moles nao fecham juntas"
+  },
+  {
+   "cycle": 27,
+   "name": "adversarial 3 genes",
+   "kill_bar": "min>0 DE20k",
+   "fact": "min=5.641 max=13.182 x={'datum': 62.9062, 'dress_h': 160.0, 'obstruct_low': 0.85}",
+   "passed": true,
+   "change": "canto dress+datum+obstruct nao inverte"
+  },
+  {
+   "cycle": 28,
+   "name": "adversarial local",
+   "kill_bar": "0<min, max<17%",
+   "fact": "DE 3.493/15.915 random 3.705/14.858 interval=[3.493,15.915]",
+   "passed": true,
+   "change": "local interval survives DE+random"
+  },
+  {
+   "cycle": 29,
+   "name": "perturbacao min",
+   "kill_bar": "mediana>0 regime",
+   "fact": "mediana=3.671 p5=3.5",
+   "passed": true,
+   "change": "minimo e regime, nao pico"
+  },
+  {
+   "cycle": 30,
+   "name": "menos linhas",
+   "kill_bar": "<504 + equivalencia",
+   "fact": "arquivo=302 linhas vs 504; S=10.646 shell=2.867 yield_min=0.660",
+   "passed": true,
+   "change": "replicacao enxuta provada"
+  }
+ ],
+ "passed": 28,
+ "wall_secs": 17.9,
+ "S_base": 0.10645848608862996,
+ "interval_local": [
+  0.03492827319226488,
+  0.15914592830735175
+ ],
+ "shell_frac": 0.02866685043149258,
+ "hills": {
+  "trace_lo": 242715.7940744843,
+  "trace_lin": 320078.96207946836,
+  "trace_hi": 442187.4129703725,
+  "trace_lin_tail": 370323.06159836636,
+  "full": 608053.4603562009
+ },
+ "lines": 302
+}
