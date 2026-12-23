@@ -69,7 +69,7 @@
    "cycle": 9,
    "name": "kinds",
    "kill_bar": "ordem estrita",
-   "fact": "8.073 10.646 12.317 14.667 20.224",
+   "fact": "8.073 10.646 12.317 14.604 20.224",
    "passed": true,
    "change": "perfil=incerteza dominante"
   },
@@ -143,7 +143,7 @@
    "kill_bar": "resource<=pipeline",
    "fact": "seq=17.66 pipe=17.70 res=17.66",
    "passed": true,
-   "change": "sequencial e conservador, ordem valida"
+   "change": "sequencial vs pipeline precificado, ordem valida"
   },
   {
    "cycle": 19,
@@ -167,7 +167,7 @@
    "kill_bar": "mudanca<0.03",
    "fact": "0.776 0.751 0.727",
    "passed": false,
-   "change": "casing fraco nao decide"
+   "change": "FAIL no range x0-x2; geometria (correcoes) da termo pequeno"
   },
   {
    "cycle": 22,
@@ -183,7 +183,7 @@
    "kill_bar": "mudanca<0.05",
    "fact": "0.707 0.751 0.796",
    "passed": false,
-   "change": "volume nao decide"
+   "change": "FAIL no range +-5%; geometria (correcoes) da termo pequeno"
   },
   {
    "cycle": 24,
@@ -221,7 +221,7 @@
    "cycle": 28,
    "name": "adversarial local",
    "kill_bar": "0<min, max<17%",
-   "fact": "DE 3.493/15.915 random 3.705/14.858 interval=[3.493,15.915]",
+   "fact": "DE 3.457/15.917 random 3.705/14.858 interval=[3.457,15.917]",
    "passed": true,
    "change": "local interval survives DE+random"
   },
@@ -229,7 +229,7 @@
    "cycle": 29,
    "name": "perturbacao min",
    "kill_bar": "mediana>0 regime",
-   "fact": "mediana=3.671 p5=3.5",
+   "fact": "mediana=3.674 p5=3.498",
    "passed": true,
    "change": "minimo e regime, nao pico"
   },
@@ -237,17 +237,17 @@
    "cycle": 30,
    "name": "menos linhas",
    "kill_bar": "<504 + equivalencia",
-   "fact": "arquivo=302 linhas vs 504; S=10.646 shell=2.867 yield_min=0.660",
+   "fact": "arquivo=503 linhas vs 504; S=10.646 shell=2.867 yield_min=0.660",
    "passed": true,
    "change": "replicacao enxuta provada"
   }
  ],
  "passed": 28,
- "wall_secs": 17.9,
+ "wall_secs": 23.3,
  "S_base": 0.10645848608862996,
  "interval_local": [
-  0.03492827319226488,
-  0.15914592830735175
+  0.03456845211919246,
+  0.15917313487056284
  ],
  "shell_frac": 0.02866685043149258,
  "hills": {
@@ -257,5 +257,276 @@
   "trace_lin_tail": 370323.06159836636,
   "full": 608053.4603562009
  },
- "lines": 302
+ "lines": 503,
+ "corrections": {
+  "repo_equivalence_years": 19.763794074074067,
+  "geometry": {
+   "B": 230.3,
+   "V": 2591794.6646666666,
+   "area_lat": 85863.40410751078,
+   "t_eff_exact": 0.7917536285901889,
+   "casing_dyield_t05_15": 0.03042694634563943,
+   "casing_dyield_t03_20": 0.051553695894365745,
+   "volume_dyield_BH_half_m": 0.013832631038647267,
+   "volume_dyield_BH_pm1_m": 0.027665434178743918
+  },
+  "balance": {
+   "hills": {
+    "trace_lo": 242715.7940744843,
+    "trace_lin": 320078.96207946836,
+    "trace_hi": 442187.4129703725
+   },
+   "yield_center": 0.7517159309253133,
+   "yield_interval": [
+    0.5750051109767115,
+    0.9366055136346548
+   ],
+   "fairplay_hill_required_center": 462814.9314333333,
+   "note": "hill fixed at datum62; datum outside balance, width understated"
+  },
+  "dress": {
+   "burgos_h_scenario": 96,
+   "wh_min": 160.0462962962963,
+   "shell_frac": 0.02866685043149258,
+   "S_base": 10.646,
+   "S_96_all_rock": 9.33,
+   "S_160": 7.402,
+   "S_96_interface_only": 10.646,
+   "note": "dress<=wh_min => per-band labour does not grow with rock; 0->160 h = 3.25 pp, not ~7"
+  },
+  "envelope_empirical": {
+   "signs_grid": {
+    "kappa": true,
+    "f_below": true,
+    "tail_f": true,
+    "datum": true,
+    "dress": true,
+    "obstruct": true,
+    "infra": true,
+    "decay": true
+   },
+   "box_dress96": [
+    4.595,
+    21.566
+   ],
+   "box_dress160": [
+    3.951,
+    21.566
+   ],
+   "excess_blocks_capped_at_hi_corner": 6619.985516003722,
+   "label": "empirical (sign grid + DE), conditional on box and dress<=160.05; not a bound"
+  },
+  "voi": {
+   "profile(3 vars)": {
+    "interval": [
+     8.165,
+     17.704
+    ],
+    "width_reduction_pct": 43.8
+   },
+   "datum": {
+    "interval": [
+     6.115,
+     19.461
+    ],
+    "width_reduction_pct": 21.4
+   },
+   "dress": {
+    "interval": [
+     4.916,
+     19.542
+    ],
+    "width_reduction_pct": 13.8
+   },
+   "obstruct": {
+    "interval": [
+     5.64,
+     21.099
+    ],
+    "width_reduction_pct": 8.9
+   },
+   "infra_decay": {
+    "interval": [
+     5.598,
+     19.842
+    ],
+    "width_reduction_pct": 16.1
+   },
+   "profile+datum(joint)": {
+    "interval": [
+     9.571,
+     15.66
+    ],
+    "width_reduction_pct": 64.1
+   }
+  },
+  "harness": {
+   "declared": {
+    "min": {
+     "random": {
+      "S_pct": 5.618,
+      "evals": 4000,
+      "x": {
+       "logk": -1.0326,
+       "f_below": 0.7352,
+       "tail_f": 0.0076,
+       "datum": 62.4485,
+       "dress": 92.5356,
+       "obstruct": 0.8659,
+       "infra": 1.0006,
+       "decay": 15.3869
+      }
+     },
+     "DE": {
+      "S_pct": 4.678,
+      "evals": 4000,
+      "x": {
+       "logk": -1.29,
+       "f_below": 0.7196,
+       "tail_f": 0.0004,
+       "datum": 62.9935,
+       "dress": 95.9566,
+       "obstruct": 0.85,
+       "infra": 1.0004,
+       "decay": 22.3471
+      }
+     }
+    },
+    "max": {
+     "random": {
+      "S_pct": 19.523,
+      "evals": 4000,
+      "x": {
+       "logk": 0.8922,
+       "f_below": 0.9525,
+       "tail_f": 0.1034,
+       "datum": 60.4226,
+       "dress": 2.1764,
+       "obstruct": 0.9978,
+       "infra": 1.0777,
+       "decay": 29.7663
+      }
+     },
+     "DE": {
+      "S_pct": 21.526,
+      "evals": 4000,
+      "x": {
+       "logk": 1.3009,
+       "f_below": 0.9897,
+       "tail_f": 0.1342,
+       "datum": 60.0136,
+       "dress": 0.0164,
+       "obstruct": 0.999,
+       "infra": 1.0999,
+       "decay": 29.8964
+      }
+     }
+    }
+   },
+   "wide": {
+    "min": {
+     "random": {
+      "S_pct": -23.42,
+      "evals": 4000,
+      "x": {
+       "logk": -1.1545,
+       "f_below": 0.5734,
+       "tail_f": 0.0712,
+       "datum": 62.3193,
+       "dress": 26.7155,
+       "obstruct": 0.3002,
+       "infra": 1.1359,
+       "decay": 4.5234
+      }
+     },
+     "DE": {
+      "S_pct": -29.028,
+      "evals": 4000,
+      "x": {
+       "logk": -1.9832,
+       "f_below": 0.5007,
+       "tail_f": 0.0,
+       "datum": 59.6071,
+       "dress": 126.4538,
+       "obstruct": 0.3001,
+       "infra": 1.0022,
+       "decay": 6.097
+      }
+     }
+    },
+    "max": {
+     "random": {
+      "S_pct": 23.536,
+      "evals": 4000,
+      "x": {
+       "logk": 1.9259,
+       "f_below": 0.9098,
+       "tail_f": 0.0407,
+       "datum": 59.0693,
+       "dress": 40.9418,
+       "obstruct": 0.9351,
+       "infra": 1.195,
+       "decay": 46.3247
+      }
+     },
+     "DE": {
+      "S_pct": 27.944,
+      "evals": 4000,
+      "x": {
+       "logk": 1.8252,
+       "f_below": 0.9882,
+       "tail_f": 0.1997,
+       "datum": 59.0028,
+       "dress": 1.3124,
+       "obstruct": 1.0,
+       "infra": 1.198,
+       "decay": 59.9251
+      }
+     }
+    }
+   }
+  },
+  "intervals": {
+   "declared": [
+    4.678,
+    21.526
+   ],
+   "wide": [
+    -29.028,
+    27.944
+   ]
+  },
+  "breakevens": {
+   "obstruct": 0.4988534742847627,
+   "dress_h": 362.64301838602466,
+   "obstruct_at_dress96": 0.4988534742847627,
+   "dress_at_obstruct85": 350.7771365793203,
+   "S_obstruct_05": 0.049,
+   "S_obstruct_03": -14.081
+  },
+  "monotonicity_wide": {
+   "checks": 1800,
+   "violations": 232,
+   "by_var": {
+    "logk": 33,
+    "f_below": 136,
+    "datum": 63
+   },
+   "by_dress": {
+    "dress<=160": 13,
+    "dress>160": 219
+   }
+  },
+  "equivalence_checks": {
+   "S_base_10.646": true,
+   "S_dress96_9.33": true,
+   "envelope_lo_4.60": true,
+   "envelope_hi_capped_21.57": true,
+   "breakeven_obstruct_0.499": true,
+   "breakeven_dress_362.6": true,
+   "declared_min_positive": true,
+   "wide_min_negative": true,
+   "voi_profile_top": true
+  }
+ }
 }

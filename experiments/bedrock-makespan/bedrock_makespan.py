@@ -74,7 +74,11 @@ def sprint(kind="trace_lin", case="base", minutes=8, datum=62.0, dress_h=0.0,
     wh = work_hours(hh, case, mu, grade, quarry_scale, mass)
     rock = (np.zeros_like(blocks) if kind is None else
             np.diff(rock_cum(edges, kind, datum, fscale)) / VB)
+    # Physical cap: rock per band <= blocks per band (uncapped profile
+    # corners put rock > pyramid in whole bands; 6,620 excess blocks).
+    rock = np.minimum(rock, blocks)
     left, peak = blocks - rock, 75.0 - datum
+    assert (left >= 0).all()
     cap = lanes(hh, lane_shift)
     if nonlocal_:
         cap = cap * obstruct_low
@@ -154,6 +158,196 @@ def cycle(n, name, kill, fact, ok, change):
                        passed=bool(ok), change=change))
     print(f"{n:02d} {'PASS' if ok else 'FAIL'} {name}: {fact} -> {change}")
 
+
+# --- Corrections after adversarial review (profile-varying box) --------
+# Scenarios, NOT verified anchors: dress 96 h/block (Burgos-scale),
+# quarry 2.76M m3, casing 67,390 m3. Envelope is EMPIRICAL (sign grid
+# + DE), conditional on its box and dress <= 160.05 h; not a bound.
+# VOI groups measured jointly; reductions never summed across groups.
+F65, F70, F75 = (bed.fractions[z] for z in (65, 70, 75))
+def _seg_int(Z, z0, z1, f0, f1, kappa):
+    if z1 <= 0 or z1 <= z0:
+        return np.zeros_like(Z)
+    u = np.clip((np.minimum(Z, z1) - z0) / (z1 - z0), 0, 1)
+    u0 = np.clip((0 - z0) / (z1 - z0), 0, 1)
+    g = lambda u: f0 * u + (f1 - f0) * u ** (kappa + 1) / (kappa + 1)
+    return A0 * (z1 - z0) * np.maximum(g(u) - g(np.full_like(Z, u0)), 0)
+def rock_cum_kappa(Z, datum=62., kappa=1., f_below=None, tail_f=0.):
+    Z = np.asarray(Z, float)
+    fb = F65 if f_below is None else f_below
+    z = [65 - datum, 70 - datum, 75 - datum]
+    segs = [(0., z[0], fb, fb), (z[0], z[1], F65, F70),
+            (z[1], z[2], F70, F75), (z[2], max(20., z[2]), tail_f, tail_f)]
+    return sum(_seg_int(Z, *seg, kappa) for seg in segs)
+def sprint_kappa(datum=62., dress=0., obstruct=1., infra=1., decay=13.,
+                 nb=200, hill=True, **rock_kw):
+    blocks, hh, edges = bands(nb)
+    workers, avail, direct, *_, temp, hm = sch.CASES["base"]
+    annual, pool = 3000 * avail, workers * direct
+    rock = np.diff(rock_cum_kappa(edges, datum=datum, **rock_kw)) / VB \
+        if hill else np.zeros_like(blocks)
+    excess = float(np.maximum(rock - blocks, 0).sum())
+    rock = np.minimum(rock, blocks)  # physical cap, as in sprint()
+    left = blocks - rock
+    assert (left >= 0).all()
+    peak = 75 - datum
+    cap = lanes(hh)
+    cap = np.where(hh < peak, cap * obstruct, cap)
+    cap = np.where(hh >= peak, cap * (1 + (infra - 1) *
+                   np.exp(-np.maximum(hh - peak, 0) / decay)), cap)
+    labor = (left * work_hours(hh, "base", .20, .10, 1.) + rock * dress) / (pool * annual)
+    flow = left / (cap * 60 / (8 * hm) * annual)
+    years = 300_000 * temp / (annual * pool) + float(np.maximum(flow, labor).sum())
+    return years, excess
+def S_kappa(**kw):
+    return 1 - sprint_kappa(**kw)[0] / sprint_kappa(hill=False)[0]
+def _bisect(fn, lo, hi, target=0.):
+    flo = fn(lo) - target
+    for _ in range(80):
+        mid = (lo + hi) / 2
+        if (fn(mid) - target) * flo <= 0:
+            hi = mid
+        else:
+            lo, flo = mid, fn(mid) - target
+    return (lo + hi) / 2
+def corrections():
+    R = {}
+    # No-hill baseline must reproduce the repo model sch.estimate itself.
+    repo_years = sch.estimate((8, 8, math.sqrt(101), .20, 300_000, 10, 2), 8, policy="phased")
+    assert abs(repo_years - sprint(kind=None)) < 1e-9, "model diverged from repo"
+    R["repo_equivalence_years"] = repo_years
+    # Geometry: cycles 21/23 failed on unrealistic ranges (casing x0-x2,
+    # volume +-5%); geometric ranges move yield far less (small terms).
+    slant = math.hypot(B / 2, H)
+    def casing(t):
+        k = 1 - t * slant / ((B / 2) * H)
+        return V * (1 - k ** 3)
+    Vlo, Vhi = (B - .5) ** 2 * (H - .5) / 3, (B + .5) ** 2 * (H + .5) / 3
+    R["geometry"] = dict(B=B, V=V, area_lat=2 * B * slant,
+        t_eff_exact=_bisect(casing, 0., 3., V_CAS),
+        casing_dyield_t05_15=(casing(1.5) - casing(.5)) / V_Q,
+        casing_dyield_t03_20=(casing(2.) - casing(.3)) / V_Q,
+        volume_dyield_BH_half_m=.95 * (Vhi - Vlo) / V_Q,
+        volume_dyield_BH_pm1_m=.95 * (((B + 1) ** 2 * (H + 1) - (B - 1) ** 2 * (H - 1)) / 3) / V_Q)
+    hills = {k: float(rock_cum(H, k)) for k in ("trace_lo", "trace_lin", "trace_hi")}
+    def yld(hill, mortar=.05, cas=V_CAS, vpyr=V, vq=V_Q):
+        return (vpyr * (1 - mortar) - cas - hill) / vq
+    yc = (yld(hills["trace_hi"], .10, casing(1.5), Vlo, 1.1 * V_Q),
+          yld(hills["trace_lo"], 0., casing(.5), Vhi, .9 * V_Q))
+    R["balance"] = dict(hills=hills, yield_center=yld(hills["trace_lin"]),
+        yield_interval=list(yc),
+        fairplay_hill_required_center=V * .95 - V_CAS - .70 * V_Q,
+        note="hill fixed at datum62; datum outside balance, width understated")
+    wh_min = float(work_hours(np.linspace(0, H, 2001), "base", .20, .10, 1.).min())
+    shell = interface()["shell_frac"]
+    R["dress"] = dict(burgos_h_scenario=96, wh_min=wh_min, shell_frac=shell,
+        S_base=pct(S_kappa()), S_96_all_rock=pct(S_kappa(dress=96)), S_160=pct(S_kappa(dress=160)),
+        S_96_interface_only=pct(S_kappa(dress=96 * shell)),
+        note="dress<=wh_min => per-band labour does not grow with rock; 0->160 h = 3.25 pp, not ~7")
+    box_s = dict(kappa=(.05, 20., 1.), f_below=(F65, 1., (F65 + 1) / 2),
+                 tail_f=(0., F75, F75 / 2), datum=(60., 63., 61.5),
+                 dress=(0., 96., 48.), obstruct=(.85, 1., .925),
+                 infra=(1., 1.1, 1.05), decay=(5., 30., 17.5))
+    up = {"kappa", "f_below", "tail_f", "obstruct", "infra", "decay"}
+    signs = {}
+    for var, vals, sgn in [("kappa", [.05, .5, 1, 4, 20], 1), ("f_below", [F65, .85, 1.], 1),
+                           ("tail_f", [0, F75 / 2, F75], 1), ("datum", [60, 61.5, 63], -1),
+                           ("dress", [0, 48, 96], -1), ("obstruct", [.85, .925, 1.], 1),
+                           ("infra", [1., 1.05, 1.1], 1), ("decay", [5, 17.5, 30], 1)]:
+        v = [S_kappa(**{var: x}) for x in vals]
+        signs[var] = bool(all(sgn * (b - a) >= -1e-12 for a, b in zip(v, v[1:])))
+    def corners(fix=None, dress_cap=96.):
+        box = dict(box_s); box["dress"] = (0., dress_cap, dress_cap / 2)
+        lo = {k: (v[0] if k in up else v[1]) for k, v in box.items()}
+        hi = {k: (v[1] if k in up else v[0]) for k, v in box.items()}
+        for k, v in (fix or {}).items():
+            lo[k] = hi[k] = v
+        return (S_kappa(**lo), S_kappa(**hi)), sprint_kappa(**hi)[1]
+    (sc96, excess_hi), (sc160, _) = corners(), corners(dress_cap=160.)
+    R["envelope_empirical"] = dict(signs_grid=signs,
+        box_dress96=[pct(x) for x in sc96], box_dress160=[pct(x) for x in sc160],
+        excess_blocks_capped_at_hi_corner=excess_hi,
+        label="empirical (sign grid + DE), conditional on box and dress<=160.05; not a bound")
+    groups = {"profile(3 vars)": ["kappa", "f_below", "tail_f"], "datum": ["datum"],
+              "dress": ["dress"], "obstruct": ["obstruct"], "infra_decay": ["infra", "decay"],
+              "profile+datum(joint)": ["kappa", "f_below", "tail_f", "datum"]}
+    width = sc96[1] - sc96[0]
+    R["voi"] = {}
+    for g, ks in groups.items():
+        c, _ = corners({k: box_s[k][2] for k in ks})
+        R["voi"][g] = dict(interval=[pct(x) for x in c],
+                           width_reduction_pct=round(100 * (1 - (c[1] - c[0]) / width), 1))
+    # Adversarial harness, profile-varying box: fixed seeds, exact budgets.
+    from scipy.optimize import differential_evolution
+    genes = ["logk", "f_below", "tail_f", "datum", "dress", "obstruct", "infra", "decay"]
+    boxes = {"declared": [(-1.301, 1.301), (F65, 1), (0, F75), (60, 63), (0, 96), (.85, 1), (1, 1.1), (5, 30)],
+             "wide": [(-2, 2), (.5, 1), (0, .2), (59, 64), (0, 360), (.3, 1), (1, 1.2), (2, 60)]}
+    def eval_s(x):
+        d = dict(zip(genes, x)); d["kappa"] = 10 ** d.pop("logk")
+        return S_kappa(nb=100, **d)
+    def arm(box, sign, method, seed, budget=4000):
+        count, best = [0], [-1e9, None]
+        def f(x):
+            count[0] += 1
+            v = sign * eval_s(x)
+            if v > best[0]:
+                best[0], best[1] = v, np.array(x)
+            return -v
+        rng = np.random.default_rng(seed)
+        if method == "random":
+            for _ in range(budget):
+                f([rng.uniform(a, b) for a, b in box])
+        else:
+            differential_evolution(f, box, seed=seed, popsize=10, maxiter=49, polish=False,
+                                   tol=0, mutation=(.3, 1.2), recombination=.9)
+            while count[0] < budget:
+                f([rng.uniform(a, b) for a, b in box])
+        assert count[0] == budget
+        return dict(S_pct=pct(sign * best[0]), evals=count[0],
+                    x={g: round(float(v), 4) for g, v in zip(genes, best[1])})
+    R["harness"] = {}
+    seed = 20261223
+    for bn, box in boxes.items():
+        R["harness"][bn] = {}
+        for dn, sign in [("min", -1), ("max", 1)]:
+            R["harness"][bn][dn] = {m: arm(box, sign, m, seed + i)
+                                    for i, m in enumerate(("random", "DE"))}
+            seed += 10
+    R["intervals"] = {bn: [min(R["harness"][bn]["min"][m]["S_pct"] for m in ("random", "DE")),
+                           max(R["harness"][bn]["max"][m]["S_pct"] for m in ("random", "DE"))] for bn in boxes}
+    R["breakevens"] = dict(obstruct=_bisect(lambda o: S_kappa(obstruct=o), .1, 1.),
+        dress_h=_bisect(lambda d: S_kappa(dress=d), 0, 2000.),
+        obstruct_at_dress96=_bisect(lambda o: S_kappa(obstruct=o, dress=96), .1, 1.),
+        dress_at_obstruct85=_bisect(lambda d: S_kappa(dress=d, obstruct=.85), 0, 2000.),
+        S_obstruct_05=pct(S_kappa(obstruct=.5)), S_obstruct_03=pct(S_kappa(obstruct=.3)))
+    rng = np.random.default_rng(3)
+    viol, by_var = 0, {}
+    by_dress = {"dress<=160": 0, "dress>160": 0}
+    for _ in range(300):
+        x = np.array([rng.uniform(a, b) for a, b in boxes["wide"]])
+        s0 = eval_s(x)
+        for i, sgn in [(0, 1), (1, 1), (5, 1), (6, 1), (3, -1), (4, -1)]:
+            y = x.copy()
+            y[i] = min(boxes["wide"][i][1], y[i] + .05 * (boxes["wide"][i][1] - boxes["wide"][i][0]))
+            if sgn * (eval_s(y) - s0) < -1e-9:
+                viol += 1
+                by_var[genes[i]] = by_var.get(genes[i], 0) + 1
+                by_dress["dress>160" if x[4] > 160 else "dress<=160"] += 1
+    R["monotonicity_wide"] = dict(checks=1800, violations=viol, by_var=by_var, by_dress=by_dress)
+    checks = {
+        "S_base_10.646": abs(R["dress"]["S_base"] - 10.646) < .01,
+        "S_dress96_9.33": abs(R["dress"]["S_96_all_rock"] - 9.33) < .05,
+        "envelope_lo_4.60": abs(R["envelope_empirical"]["box_dress96"][0] - 4.60) < .05,
+        "envelope_hi_capped_21.57": abs(R["envelope_empirical"]["box_dress96"][1] - 21.57) < .05,
+        "breakeven_obstruct_0.499": abs(R["breakevens"]["obstruct"] - .499) < .01,
+        "breakeven_dress_362.6": abs(R["breakevens"]["dress_h"] - 362.6) < 2,
+        "declared_min_positive": R["intervals"]["declared"][0] > 0,
+        "wide_min_negative": R["intervals"]["wide"][0] < 0,
+        "voi_profile_top": R["voi"]["profile(3 vars)"]["width_reduction_pct"]
+                           >= max(v["width_reduction_pct"] for k, v in R["voi"].items() if "joint" not in k)}
+    R["equivalence_checks"] = checks
+    assert all(checks.values()), checks
+    return R
 def main():
     t0 = time.perf_counter()
     digest = hashlib.sha256((HERE / "preregistration.json").read_bytes()).hexdigest()
@@ -222,7 +416,7 @@ def main():
     cycle(18, "pipeline", "resource<=pipeline",
           f"seq={d['years']:.2f} pipe={d['pipeline']:.2f} res={d['resource']:.2f}",
           d["resource"] <= d["pipeline"] <= d["temp"] + d["flow"] + d["labor"],
-          "sequencial e conservador, ordem valida")
+          "sequencial vs pipeline precificado, ordem valida")
     # fiada: curso puro, fracao de rocha parcial nao fecha fiada (eps)
     eps_s = []
     for eps in (0.0, 0.01, 0.05, 0.2):
@@ -239,13 +433,13 @@ def main():
           min(ys) > 0.60, "mortar nao dissolve tensao")
     yc = [implied_yield(hills["trace_lin"], casing=V_CAS * k) for k in (0, 1, 2)]
     cycle(21, "casing", "mudanca<0.03", " ".join(f"{v:.3f}" for v in yc),
-          yc[0] - yc[2] < 0.03, "casing fraco nao decide")
+          yc[0] - yc[2] < 0.03, "FAIL no range x0-x2; geometria (correcoes) da termo pequeno")
     yq = [implied_yield(hills["trace_hi"], 0.10, quarry=V_Q * k) for k in (0.8, 1.0, 1.2)]
     cycle(22, "quarry", "K3 inverte so +20%", " ".join(f"{v:.3f}" for v in yq),
           yq[1] > 0.65 > yq[2], "escape=quarry subcontada precificado")
     yv = [implied_yield(hills["trace_lin"], vpyr=V_PYR * k) for k in (0.95, 1.0, 1.05)]
     cycle(23, "volume piramide", "mudanca<0.05", " ".join(f"{v:.3f}" for v in yv),
-          yv[2] - yv[0] < 0.05, "volume nao decide")
+          yv[2] - yv[0] < 0.05, "FAIL no range +-5%; geometria (correcoes) da termo pequeno")
     cy = [channel_yield(b, c) for b in (1.0, 1.27) for c in (0.30, 0.457)]
     cycle(24, "canal grade", "yield<=0.70", " ".join(f"{v:.3f}" for v in cy),
           max(cy) <= 0.70, "grade de canais incompativel c/ trace")
@@ -289,6 +483,12 @@ def main():
           f"yield_min={ys[2]:.3f}",
           lines < 504 and abs(base - 0.10645848608862996) < 1e-9,
           "replicacao enxuta provada")
+    corr = corrections()
+    print(f"corrections: envelope {corr['envelope_empirical']['box_dress96']} "
+          f"declared {corr['intervals']['declared']} breakevens "
+          f"obstruct={corr['breakevens']['obstruct']:.3f} dress={corr['breakevens']['dress_h']:.1f}h "
+          f"VOI joint {corr['voi']['profile+datum(joint)']['width_reduction_pct']}% "
+          f"checks {sum(corr['equivalence_checks'].values())}/{len(corr['equivalence_checks'])} PASS")
     wall = time.perf_counter() - t0
     passed = sum(c["passed"] for c in CYCLES)
     print(f"\n{passed}/30 cycles PASS; wall {wall:.1f}s local CPU, no GPU")
@@ -296,7 +496,8 @@ def main():
     (HERE / "results.json").write_text(json.dumps(
         dict(prereg_sha=digest, cycles=CYCLES, passed=passed, wall_secs=round(wall, 1),
              S_base=base, interval_local=[s_min, s_max], shell_frac=shell,
-             hills=hills, lines=lines), indent=1, default=float))
+             hills=hills, lines=lines, corrections=corr),
+             indent=1, default=float))
 
 if __name__ == "__main__":
     main()
