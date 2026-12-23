@@ -36,9 +36,11 @@ assumed silently. Human-traction benchmark in the same currency:
 
 ## Result (conditional, cliffs below)
 
-![Where it wins, where it dies](figure.png)
+![Where it wins, where it dies](https://raw.githubusercontent.com/santleme/project-giza/vibration-stick-slip-assets/experiments/vibration-stick-slip/figure.png)
 
-![Performance per round and per generation](performance.png)
+![Performance per round and per generation](https://raw.githubusercontent.com/santleme/project-giza/vibration-stick-slip-assets/experiments/vibration-stick-slip/performance.png)
+
+Vector versions, hosted outside this diff: [figure.svg](https://github.com/santleme/project-giza/blob/vibration-stick-slip-assets/experiments/vibration-stick-slip/figure.svg) · [performance.svg](https://github.com/santleme/project-giza/blob/vibration-stick-slip-assets/experiments/vibration-stick-slip/performance.svg). Figure images are not committed here; `make_figure.py` and `make_performance_figure.py` regenerate the PNGs locally.
 
 Candidate found by differential evolution (seed 99, 598 candidates x
 18 rows = 10,764 evaluations at `T = 8 s`) against a pre-declared kill

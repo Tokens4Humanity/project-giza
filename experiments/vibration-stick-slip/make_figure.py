@@ -59,6 +59,5 @@ fig.text(0.02, 0.015,
          "2,500 kg stone, 10% grade, coupled substrate, closed balance. No historical inference.",
          fontsize=8.5, color="#555555")
 fig.tight_layout(rect=[0, 0.05, 1, 0.92])
-for ext in ("png", "svg"):
-    fig.savefig(HERE / f"figure.{ext}", facecolor="white")
-print("wrote figure.png / figure.svg")
+fig.savefig(HERE / "figure.png", facecolor="white")
+print("wrote figure.png")

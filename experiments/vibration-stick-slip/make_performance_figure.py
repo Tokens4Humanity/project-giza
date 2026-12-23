@@ -66,6 +66,5 @@ fig.text(0.02, 0.015,
          "Simulated only, conditional on declared premises (see README). Rounds used progressively harder objectives; nominal eta across rounds is not one fixed metric.\n"
          "2,500 kg stone, 10% grade, mu = 0.20, r = 0.8. No historical inference.", fontsize=8.5, color="#555555")
 fig.tight_layout(rect=[0, 0.05, 1, 0.92])
-for ext in ("png", "svg"):
-    fig.savefig(HERE / f"performance.{ext}", facecolor="white")
-print("wrote performance.png / performance.svg")
+fig.savefig(HERE / "performance.png", facecolor="white")
+print("wrote performance.png")
