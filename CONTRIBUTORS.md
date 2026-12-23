@@ -4,6 +4,7 @@
 |---|---|
 | [@igmarinelli](https://github.com/igmarinelli) | Founder, project director and maintainer |
 | [@santleme](https://github.com/santleme) | [Return-traffic queue test](experiments/return-traffic/README.md), issue #14 |
+| [@gfantonitrac](https://github.com/gfantonitrac) | [Acoustic beam lift and ramp traction](experiments/acoustic-beam/README.md), PR #26; AI-assisted |
 
 [Commit contributors](https://github.com/igmarinelli/project-giza/graphs/contributors) are only part of this community. Sources, measurement corrections, drawings, practical insights, translations, independent checks and failed experiments all count.
 
