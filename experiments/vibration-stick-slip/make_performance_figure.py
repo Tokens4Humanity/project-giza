@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Performance figure. Round/generation values embedded from the search logs."""
+"""Performance figure. Search-log summary, NOT reproduced by this package:
+round/generation etas are the T=8 s search-window values embedded from the
+logs; the PR candidate bar/annotation show the corrected whole-cycle eta."""
 import numpy as np, matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -10,8 +12,8 @@ TRACTION = 1 / 3
 # Nominal eta / v per round (r=0.8, T=8)
 rounds = ["incumbent\n(first basin)", "round 2", "round 3", "round 4",
           "rejected\n6/8 fresh", "PR candidate\n7/8 + 39/40"]
-eta = [0.346, 0.525, 0.588, 0.572, 0.514, 0.494]
-vel = [0.123, 0.241, 0.273, 0.269, 0.248, 0.242]
+eta = [0.346, 0.525, 0.588, 0.572, 0.514, 0.479]  # last bar: corrected whole-cycle eta
+vel = [0.123, 0.241, 0.273, 0.269, 0.248, 0.243]
 
 # Final combined re-evolution: (eta_nom, worst margin) per generation, seed 99.
 gens = [(0.447, -0.002), (0.425, -0.017), (0.349, -0.087), (0.397, -0.038),
@@ -29,7 +31,7 @@ ax1.axhline(TRACTION, color="#444444", ls="--", lw=1.5, label="human traction  e
 for b, e, v in zip(bars, eta, vel):
     ax1.text(b.get_x() + b.get_width()/2, e+0.015, f"{e:.3f}\nv={v:.3f} m/s", ha="center", fontsize=9.5)
 ax1.annotate("eta falls on purpose: harder objective,\nthen fresh-perturbation honesty tax",
-             (5, 0.494), (2.2, 0.66), fontsize=9.5, arrowprops=dict(arrowstyle="->", color="#005a32"))
+             (5, 0.479), (2.2, 0.66), fontsize=9.5, arrowprops=dict(arrowstyle="->", color="#005a32"))
 ax1.set_ylabel("nominal efficiency  eta  (r = 0.8)"); ax1.set_title("A. Improvement per round, then honesty tax", fontsize=12, loc="left")
 ax1.set_ylim(0, 0.78); ax1.grid(axis="y", alpha=0.25); ax1.legend(fontsize=9, loc="upper left")
 plt.setp(ax1.get_xticklabels(), fontsize=9)
@@ -40,7 +42,7 @@ ax2.plot(g, eta_g, "o-", color="#005a32", lw=2, ms=5, label="nominal eta (per ge
 ax2.plot(g, np.maximum.accumulate(eta_g), color="#005a32", lw=1, ls=":", label="best-so-far eta")
 ax2.axhline(TRACTION, color="#444444", ls="--", lw=1.5, label="human traction  0.333")
 ax2.axhline(0, color="#444444", lw=0.8)
-ax2.annotate("selected (gen 21): eta 0.494\nworst margin +0.060", (21, 0.494), (14.0, 0.38),
+ax2.annotate("selected (gen 21, composite score):\ncorrected eta 0.479, worst margin +0.044", (21, 0.494), (10.0, 0.36),
              fontsize=10, arrowprops=dict(arrowstyle="->", color="#005a32"))
 ax2.annotate("early generations die under\ncombined scenarios (margin < 0)", (2, -0.087), (3.2, 0.10),
              fontsize=9.5, arrowprops=dict(arrowstyle="->", color="#d73027"))
@@ -51,7 +53,7 @@ fig.suptitle("Stick-slip feeder performance: faster, more efficient, then robust
              fontweight="bold", x=0.02, ha="left")
 fig.text(0.02, 0.015,
          "Simulated only, conditional on declared premises (see README). Rounds used progressively harder objectives; nominal eta across rounds is not one fixed metric.\n"
-         "2,500 kg stone, 10% grade, mu = 0.20, r = 0.8. No historical inference.", fontsize=8.5, color="#555555")
+         "Generation etas are search-log (T=8 s window) values, not reproduced here; corrected whole-cycle eta of the selected candidate is 0.479. 2,500 kg, 10% grade, mu = 0.20, r = 0.8.", fontsize=8.5, color="#555555")
 fig.tight_layout(rect=[0, 0.05, 1, 0.92])
-fig.savefig(HERE / "performance.png", facecolor="white")
-print("wrote performance.png")
+fig.savefig(HERE / "performance.png", facecolor="white"); fig.savefig(HERE / "performance.svg", facecolor="white")
+print("wrote performance.png/.svg (images hosted outside the PR diff)")

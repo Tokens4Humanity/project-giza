@@ -23,11 +23,11 @@ BOUNDS = [(0.3, 1.3), (0, 0.01), (0, 0.01), (-math.pi, math.pi),
           (math.log10(0.03), math.log10(0.10)),
           (math.log10(0.7), math.log10(2.0)), (math.log10(3), 2.0)]
 LO = np.array([b[0] for b in BOUNDS]); HI = np.array([b[1] for b in BOUNDS])
-KEYS = ['v','eta','eta_h','Ppot','Pin','Ppos','Pneg','Pfric','Pdamp','contact','Fa_all_kN','resid']
+KEYS = ['v','eta','eta_h','Ppot','Pin','Ppos','Pneg','Pfric','Pdamp','contact','Fa_all_kN','resid','Nmin_kN','penmin_um']
 
 def load_core():
     so = os.path.join(HERE, 'core.so')
-    if not os.path.exists(so):
+    if not os.path.exists(so) or os.path.getmtime(so) < os.path.getmtime(os.path.join(HERE, 'core.c')):
         src = os.path.join(HERE, 'core.c')
         for extra in (['-fopenmp'], []):
             cmd = ['cc','-O3','-shared','-fPIC'] + extra + [src,'-o',so,'-lm']
@@ -45,17 +45,22 @@ def sim(X, scen=None, T=8.0, dt=5e-5, r=0.8):
     """Coupled stone+substrate, RK4. Scenario defaults are the declared
     nominal premises; kc and zeta are invented (README.md)."""
     X = np.atleast_2d(np.asarray(X, float)); n = len(X)
+    if X.shape[1] != 13: raise ValueError('genes must have 13 columns')
+    if not 0.0 <= r <= 1.0: raise ValueError('recovery r must be in [0, 1]')
     s = dict(zeta=0.08, mu=0.20, grade=0.10, mass=2500., kc=8.9e5,
              cap=5.0, ramp=0.5, v0=0.005, alpha_abs=np.nan, Ka_abs=np.nan,
              vx0=0.0, phase0=0.0)
-    if scen: s.update(scen)
+    if scen:
+        unknown = set(scen) - set(s)
+        if unknown: raise ValueError(f'unknown scenario keys: {sorted(unknown)}')
+        s.update(scen)
     order = ['zeta','mu','grade','mass','kc','cap','ramp','v0',
              'alpha_abs','Ka_abs','vx0','phase0']
     S = np.empty((n, 12))
     for i, k in enumerate(order):
         v = np.asarray(s[k], float)
         S[:, i] = float(v) if v.ndim == 0 else v
-    out = np.empty((n, 12))
+    out = np.empty((n, len(KEYS)))
     LIB.sim_batch(X.ctypes.data, S.ctypes.data, n, T, dt, r, out.ctypes.data)
     return {k: out[:, i] for i, k in enumerate(KEYS)}
 
@@ -65,7 +70,9 @@ def row(scen=None, **kw):
 
 # The 12 combined kill-bar scenarios: (name, zeta, kc multiplier, mu,
 # substrate kg override, Ka override, friction smoothing v0).
-# FRONT = substrate/actuator frontier alpha=0.10 (250 kg), ka=0.7.
+# Ka is ABSOLUTE (ka x M x nominal kc) and does not scale with scenario
+# kc; the search fitness co-varied Ka with kc, this revalidation does not.
+# FRONT = substrate/actuator frontier alpha=0.10 (250 kg), Ka = 0.7 x M x nominal kc.
 FRONT = (250., 0.7 * 2500 * 8.9e5)
 COMBINED = [('nominal', .08, 1., .20, np.nan, np.nan, .005),
             ('killer zeta.04/kc.3/mu.16', .04, .3, .16, np.nan, np.nan, .005),
@@ -92,11 +99,14 @@ def main():
           % (10**CANDIDATE[0], CANDIDATE[1]*1000, CANDIDATE[2]*1000,
              10**CANDIDATE[10], 10**CANDIDATE[11], 10**CANDIDATE[12]))
     nom = row(); add('nominal r=0.8', nom)
+    print(f"nominal contact margin: Nmin={nom['Nmin_kN']:.2f} kN "
+          f"({100*nom['Nmin_kN']/(2500*9.81/1000):.0f}% of weight), "
+          f"penmin={nom['penmin_um']:.2f} um -- permanent but marginal")
     for r in (0.0, 0.5, 1.0):
         add(f'recovery r={r}', row(r=r))
     r_star = (nom['Ppos'] - 3*nom['Ppot']) / abs(nom['Pneg'])
     print(f'recovery needed to tie traction: r* = {r_star:.3f}')
-    add('window T=16', row(T=16.0))
+    add('window T=16 (integer cycles)', row(T=16.0))  # measurement window is whole cycles; eta must not move
     add('dt=1.25e-5', row(dt=1.25e-5))
     print('-- combined kill-bar scenarios (12) --')
     worst = 9; vmin = 9; famax = 0
@@ -135,11 +145,23 @@ def main():
                          eta=round(float(np.median(d['eta'])),4), eta_h=round(1/3,4),
                          Pin='', Ppos='', Pneg='', contact='', Fa_all_kN='', resid=''))
     print('-- cliffs (failures included) --')
-    for mu in (0.10, 0.12, 0.14):
+    for mu in (0.10, 0.12, 0.125, 0.13, 0.135, 0.14):
         add(f'mu={mu}', row(dict(mu=mu)))
-    for name, scen in [('kc x0.03 (invented premise)', dict(kc=0.03*8.9e5)),
-                       ('kc x0.05', dict(kc=0.05*8.9e5)), ('kc x10', dict(kc=10*8.9e5)),
+    ka_nom = 10**CANDIDATE[11] * 2500 * 8.9e5  # absolute actuator stiffness, N/m
+    print(f'actuator stiffness Ka = {ka_nom:.3g} N/m absolute (ka is only a ratio '
+          f'against nominal invented kc; Ka does not scale with scenario kc)')
+    for name, scen in [('kc x0.01, Ka fixed', dict(kc=0.01*8.9e5)),
+                       ('kc x0.03, Ka fixed', dict(kc=0.03*8.9e5)),
+                       ('kc x0.05, Ka fixed', dict(kc=0.05*8.9e5)),
+                       ('kc x10, Ka fixed', dict(kc=10*8.9e5)),
+                       ('kc x100, Ka fixed', dict(kc=100*8.9e5)),
+                       ('Ka x0.01 (cliff)', dict(Ka_abs=0.01*ka_nom)),
+                       ('Ka x0.02', dict(Ka_abs=0.02*ka_nom)),
+                       ('Ka x0.03', dict(Ka_abs=0.03*ka_nom)),
+                       ('Ka x0.1', dict(Ka_abs=0.1*ka_nom)),
                        ('no start ramp', dict(ramp=0.0)), ('start ramp 0.05 s', dict(ramp=0.05)),
+                       ('start ramp 0.10 s', dict(ramp=0.10)),
+                       ('start ramp 0.15 s', dict(ramp=0.15)),
                        ('start ramp 0.25 s', dict(ramp=0.25)),
                        ('force cap 1.5x weight/axis', dict(cap=1.5)),
                        ('force cap 2x weight/axis', dict(cap=2.0))]:
