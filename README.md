@@ -12,6 +12,10 @@
 
 [How to contribute](CONTRIBUTING.md) · [Research standards](RESEARCH_CHARTER.md) · [Roadmap](ROADMAP.md) · [Credit](CONTRIBUTORS.md) · [Licenses](LICENSING.md)
 
+## [Document center](docs/catalog.md)
+
+[Download the searchable library](https://github.com/Tokens4Humanity/project-giza/raw/refs/heads/main/web/sources.html) and open it in a browser. Find a paper, look inside the four air shafts, or trace an evidence ID to its source. You can also [browse the catalog on GitHub](docs/catalog.md) or [add a source](research/README.md).
+
 ## Explore the model
 
 [Explore the model](docs/15-twin.md) · [Nine-beam engineering lab](docs/16-beams.md) · [Research notebook](docs/README.md) · [Local guide](docs/running.md)

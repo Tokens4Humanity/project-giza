@@ -38,7 +38,7 @@ This is a living, edited history of the investigation, beginning with the foundi
 - **Hypothesis**: a possible explanation, with a proposed test or limitation.
 - **Decision**: a project choice, not an assertion about the builders.
 
-[Source guide](sources.md) · [Scientific charter](CHARTER.md) · [Experiment registry](../experiments/registry.md) · [Project home](../README.md)
+[Document center](catalog.md) · [Source guide](sources.md) · [Scientific charter](CHARTER.md) · [Experiment registry](../experiments/registry.md) · [Project home](../README.md)
 
 ## Editorial practice
 
