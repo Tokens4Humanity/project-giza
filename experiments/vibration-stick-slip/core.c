@@ -6,8 +6,10 @@
 typedef struct{double x[13];double s[12];double M,Ms,Ka,Ca,cc,gs,gc,w,At,An,Fcap;double trig[8];} P;
 static void desired(const P*p,double t,double*o){
  double ph=p->w*t+p->s[11];
- double sc=p->s[6]>0?fmin(1.0,t/p->s[6]):1.0;
- double dsc=(p->s[6]>0&&t<p->s[6])?1.0/p->s[6]:0.0; /* d(sc)/dt */
+ double u=p->s[6]>0?fmin(1.0,t/p->s[6]):1.0;
+ double sc=u*u*(3-2*u); /* smoothstep (C1) start ramp: linear ramp's derivative
+   kink spiked capture force; smooth ramp cuts nominal Fa and ramp threshold */
+ double dsc=(p->s[6]>0&&t<p->s[6])?6*u*(1-u)/p->s[6]:0.0; /* d(sc)/dt */
  double sn,cs; sincos(ph,&sn,&cs);
  double s2=2*sn*cs, c2=cs*cs-sn*sn;
  double s3=sn*(3-4*sn*sn), c3=cs*(4*cs*cs-3);

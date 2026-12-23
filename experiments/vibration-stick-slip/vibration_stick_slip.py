@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Vibration stick-slip feeder: conditional basin + decisive measurement.
 Question, not a proven mechanism (see README.md for currency, premises,
-cliffs and bench protocol). Reproduces the seed-99 candidate, the 12
+cliffs and bench protocol). Reproduces the corrected-evaluator candidate, the 12
 combined kill-bar scenarios, fresh perturbation and cliffs; the search
 is not re-run. Deterministic; needs numpy and a C compiler."""
 import ctypes, csv, math, os, subprocess, sys
@@ -10,11 +10,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 # genes: log10 f[Hz], At[m], An[m], phase_n, h2t, phase_2t, h3t, phase_3t,
 #        h2n, phase_2n, log10 alpha, log10 ka, log10 Q
-CANDIDATE = np.array([0.9089470912959746, 0.009403008668346154,
-    0.003114475187416763, -1.4999963507443752, 0.3275716564695419,
-    -3.065285400436171, 0.07450306526674144, 0.23285226424291552,
-    0.03515766246015417, 1.083795282334251, -1.3336740828475646,
-    0.18597948392926628, 0.8599537568157631])
+CANDIDATE = np.array([0.9495382743309789, 0.00956022353603775, 0.0031496477012044445, -1.6424651885096202, 0.31962894134488357, -3.0676772216435477, 0.07784399425837715, 0.06886446676708202, -0.027590106287466727, 1.138672250603051, -1.377630379274663, 0.2380961108910341, 1.0349596300025288])
 # Declared plausibility bounds (premises, not discoveries); also the
 # ranges the 1% perturbation is a fraction of.
 BOUNDS = [(0.3, 1.3), (0, 0.01), (0, 0.01), (-math.pi, math.pi),
@@ -164,7 +160,9 @@ def main():
                        ('start ramp 0.15 s', dict(ramp=0.15)),
                        ('start ramp 0.25 s', dict(ramp=0.25)),
                        ('force cap 1.5x weight/axis', dict(cap=1.5)),
-                       ('force cap 2x weight/axis', dict(cap=2.0))]:
+                       ('force cap 2x weight/axis', dict(cap=2.0)),
+                       ('grade 15%', dict(grade=0.15)),
+                       ('v0=0.10', dict(v0=0.10))]:
         add(name, row(scen))
     y = CANDIDATE.copy(); y[[4,6,8]] = 0
     d = sim(y); add('no harmonics', {k: float(d[k][0]) for k in KEYS})
