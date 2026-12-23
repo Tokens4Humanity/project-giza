@@ -584,7 +584,7 @@ Compares the logbook date with dated marks in the western boat pit.
 
 [AERA](<https://aeraweb.org/khufus-30-year-jubilee/>)
 
-Related work · [experiments/merer-logbook/board/mural-dados.js](../experiments/merer-logbook/board/mural-dados.js)
+Related work · [experiments/merer-logbook/board/board-data.js](../experiments/merer-logbook/board/board-data.js)
 
 ### Brief Report of the Project of the Second Boat of King Khufu
 
@@ -594,7 +594,7 @@ Excavators’ report with cartouche counts on the cover stones.
 
 [JAEI](<https://journals.librarypublishing.arizona.edu/jaei/article/1046/galley/1041/download/>)
 
-Related work · [experiments/merer-logbook/board/mural-dados.js](../experiments/merer-logbook/board/mural-dados.js)
+Related work · [experiments/merer-logbook/board/board-data.js](../experiments/merer-logbook/board/board-data.js)
 
 ### Diary of Merer
 
@@ -604,7 +604,7 @@ Encyclopedia article used to find other sources.
 
 [Wikipedia](<https://en.wikipedia.org/wiki/Diary_of_Merer>)
 
-Related work · [experiments/merer-logbook/board/mural-dados.js](../experiments/merer-logbook/board/mural-dados.js)
+Related work · [experiments/merer-logbook/board/board-data.js](../experiments/merer-logbook/board/board-data.js)
 
 ### Khufu
 
@@ -614,7 +614,7 @@ Encyclopedia article; its source for the western pit dates was not checked.
 
 [Wikipedia](<https://en.wikipedia.org/wiki/Khufu>)
 
-Related work · [experiments/merer-logbook/board/mural-dados.js](../experiments/merer-logbook/board/mural-dados.js)
+Related work · [experiments/merer-logbook/board/board-data.js](../experiments/merer-logbook/board/board-data.js)
 
 ### Great Pyramid of Giza
 
@@ -624,7 +624,7 @@ Encyclopedia article used for the relieving chamber gang names.
 
 [Wikipedia](<https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza>)
 
-Related work · [experiments/merer-logbook/board/mural-dados.js](../experiments/merer-logbook/board/mural-dados.js)
+Related work · [experiments/merer-logbook/board/board-data.js](../experiments/merer-logbook/board/board-data.js)
 
 ### Bust of Ankhhaf, photograph
 
@@ -634,7 +634,7 @@ Photograph shown on the Merer board.
 
 [Image page](<https://commons.wikimedia.org/wiki/File:Ankhhaf_Bust.jpg>) · [Image file](<https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Ankhhaf_Bust.jpg/1280px-Ankhhaf_Bust.jpg>)
 
-Related work · [experiments/merer-logbook/board/dados.js](../experiments/merer-logbook/board/dados.js)
+Related work · [experiments/merer-logbook/board/photos/CREDITS.md](../experiments/merer-logbook/board/photos/CREDITS.md)
 
 ### The first boat of Khufu, photograph
 
@@ -644,7 +644,7 @@ Photograph shown on the Merer board.
 
 [Image file](<https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Grand_Egyptian_Museum_-_Khufu_ship.jpg/960px-Grand_Egyptian_Museum_-_Khufu_ship.jpg>)
 
-Related work · [experiments/merer-logbook/board/mural-dados.js](../experiments/merer-logbook/board/mural-dados.js)
+Related work · [experiments/merer-logbook/board/photos/CREDITS.md](../experiments/merer-logbook/board/photos/CREDITS.md)
 
 ### Head of Djedefre, Louvre E 12626, photograph
 
@@ -654,7 +654,7 @@ Photograph shown on the Merer board.
 
 [Image file](<https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/T%C3%AAte_de_Djedefr%C3%AA_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_%C3%A9gyptiennes_E_12626.jpg/960px-T%C3%AAte_de_Djedefr%C3%AA_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_%C3%A9gyptiennes_E_12626.jpg>)
 
-Related work · [experiments/merer-logbook/board/mural-dados.js](../experiments/merer-logbook/board/mural-dados.js)
+Related work · [experiments/merer-logbook/board/photos/CREDITS.md](../experiments/merer-logbook/board/photos/CREDITS.md)
 
 ## Transport
 
@@ -792,7 +792,7 @@ English and Arabic translations of the connected sections of papyri A and B.
 
 [Open PDF](<https://www.orient-mediterranee.com/wp-content/uploads/2022/04/1705_tallet.pdf>)
 
-Related work · [experiments/merer-logbook/README.md](../experiments/merer-logbook/README.md) · [experiments/merer-logbook/board/mural-dados.js](../experiments/merer-logbook/board/mural-dados.js)
+Related work · [experiments/merer-logbook/README.md](../experiments/merer-logbook/README.md) · [experiments/merer-logbook/board/board-data.js](../experiments/merer-logbook/board/board-data.js)
 
 ### Les papyrus de la mer Rouge (ouadi el-Jarf, golfe de Suez)
 
@@ -802,7 +802,7 @@ Preliminary report with the transliteration of four days of the logbook.
 
 [Persée](<https://www.persee.fr/doc/crai_0065-0536_2013_num_157_2_95268>)
 
-Related work · [experiments/merer-logbook/README.md](../experiments/merer-logbook/README.md) · [experiments/merer-logbook/board/mural-dados.js](../experiments/merer-logbook/board/mural-dados.js)
+Related work · [experiments/merer-logbook/README.md](../experiments/merer-logbook/README.md) · [experiments/merer-logbook/board/board-data.js](../experiments/merer-logbook/board/board-data.js)
 
 ### Des papyrus du temps de Chéops au ouadi el-Jarf
 
@@ -812,7 +812,7 @@ Preliminary account of the site, the team names and the papyri.
 
 [Persée](<https://www.persee.fr/doc/bsfe_0037-9379_2014_num_188_1_1208>)
 
-Related work · [experiments/merer-logbook/README.md](../experiments/merer-logbook/README.md) · [experiments/merer-logbook/board/mural-dados.js](../experiments/merer-logbook/board/mural-dados.js)
+Related work · [experiments/merer-logbook/README.md](../experiments/merer-logbook/README.md) · [experiments/merer-logbook/board/board-data.js](../experiments/merer-logbook/board/board-data.js)
 
 ### Les journaux de bord du règne de Chéops au ouadi el-Jarf (P. Jarf A-F)
 
@@ -822,7 +822,7 @@ Overview of the six logbooks and their proposed sequence.
 
 [Persée](<https://www.persee.fr/doc/bsfe_0037-9379_2017_num_198_1_1260>)
 
-Related work · [experiments/merer-logbook/README.md](../experiments/merer-logbook/README.md) · [experiments/merer-logbook/board/mural-dados.js](../experiments/merer-logbook/board/mural-dados.js)
+Related work · [experiments/merer-logbook/README.md](../experiments/merer-logbook/README.md) · [experiments/merer-logbook/board/board-data.js](../experiments/merer-logbook/board/board-data.js)
 
 ### Journeys of the Pyramid Builders
 
@@ -832,7 +832,7 @@ Magazine report on Wadi al-Jarf and the papyri.
 
 [Article](<https://archaeology.org/issues/july-august-2022/features/egypt-wadi-el-jarf-port-papyri/>)
 
-Related work · [experiments/merer-logbook/board/mural-dados.js](../experiments/merer-logbook/board/mural-dados.js)
+Related work · [experiments/merer-logbook/board/board-data.js](../experiments/merer-logbook/board/board-data.js)
 
 ### Graffiti on the cover stones of the second boat pit of Khufu
 
@@ -842,7 +842,7 @@ Japanese article on marks and dates on the cover stones.
 
 [J-STAGE](<https://www.jstage.jst.go.jp/article/jorient/59/1/59_2/_article/-char/en>)
 
-Related work · [experiments/merer-logbook/board/mural-dados.js](../experiments/merer-logbook/board/mural-dados.js)
+Related work · [experiments/merer-logbook/board/board-data.js](../experiments/merer-logbook/board/board-data.js)
 
 ### Research summary on the second boat pit cover stones
 
@@ -852,7 +852,7 @@ Japanese grant report with stone dimensions and weight.
 
 [PDF](<https://www.jss.or.jp/ikusei/sasakawa/shoureishou/data/2602.pdf>)
 
-Related work · [experiments/merer-logbook/board/mural-dados.js](../experiments/merer-logbook/board/mural-dados.js)
+Related work · [experiments/merer-logbook/board/board-data.js](../experiments/merer-logbook/board/board-data.js)
 
 ### Transport model for the casing, preprint version 2
 
@@ -862,7 +862,7 @@ Preprint, not peer reviewed.
 
 [DOI](<https://doi.org/10.20944/preprints202609.1287.v2>)
 
-Related work · [experiments/merer-logbook/board/mural-dados.js](../experiments/merer-logbook/board/mural-dados.js)
+Related work · [experiments/merer-logbook/board/board-data.js](../experiments/merer-logbook/board/board-data.js)
 
 ### Timekeeping at Akhet Khufu, as shown by the Diary of Merer
 
@@ -872,4 +872,4 @@ Preprint. Opening parts read, not used for any claim.
 
 [arXiv](<https://arxiv.org/pdf/2411.08061>)
 
-Related work · [experiments/merer-logbook/board/mural-dados.js](../experiments/merer-logbook/board/mural-dados.js)
+Related work · [experiments/merer-logbook/board/board-data.js](../experiments/merer-logbook/board/board-data.js)

@@ -10,10 +10,10 @@ const GEO = (() => {
   const xy = (lat, lon) => [+(rad(lon - lon0) * k).toFixed(1), +((merc(lat1) - merc(lat)) * k).toFixed(1)];
 
   function relief(canvas) {
-    return new Promise((ok, no) => {
+    return new Promise((resolve, reject) => {
       const img = new Image();
-      img.onload = () => { canvas.width = img.width; canvas.height = img.height; canvas.getContext("2d").drawImage(img, 0, 0); ok(); };
-      img.onerror = no; img.src = "map.jpg";
+      img.onload = () => { canvas.width = img.width; canvas.height = img.height; canvas.getContext("2d").drawImage(img, 0, 0); resolve(); };
+      img.onerror = reject; img.src = "map.jpg";
     });
   }
 

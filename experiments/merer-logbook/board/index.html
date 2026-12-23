@@ -4,26 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Merer · investigation board</title>
-<link rel="stylesheet" href="mural.css">
+<link rel="stylesheet" href="board.css">
 </head>
 <body>
-<main id="palco"><div id="mundo"><svg id="ligas"></svg></div></main>
-<nav id="indice" aria-label="Zones"></nav>
-<div class="barra">
-  <button type="button" id="tudo">Whole board</button>
-  <button type="button" id="fontes">Sources</button>
+<main id="stage"><div id="world"><svg id="links"></svg></div></main>
+<nav id="zoneIndex" aria-label="Zones"></nav>
+<div class="toolbar">
+  <button type="button" id="showAll">Whole board</button>
+  <button type="button" id="sources">Sources</button>
   <button type="button" data-z="0.8" aria-label="Zoom out">−</button>
   <button type="button" data-z="1.25" aria-label="Zoom in">+</button>
 </div>
-<div class="legenda"><span class="supports">supports</span><span class="against">contradicts</span><span class="maybe">may relate</span></div>
-<aside id="painel" aria-live="polite"><button type="button" id="fechar" aria-label="Close">×</button><div id="ficha"></div></aside>
-<dialog id="lupa" title="Click to close"><div class="folhas"></div></dialog>
-<script src="dados.js"></script>
-<script src="mapa.js"></script>
-<script src="mural-dados.js"></script>
-<script src="mural-dias.js"></script>
-<script>window.PUBLICO = 1;</script>
-<script src="mural.js"></script>
-<script src="mural-teclado.js"></script>
+<div class="legend"><span class="supports">supports</span><span class="against">contradicts</span><span class="maybe">may relate</span></div>
+<aside id="panel" aria-live="polite"><button type="button" id="closePanel" aria-label="Close">×</button><div id="sheet"></div></aside>
+<script src="data.js"></script>
+<script src="map.js"></script>
+<script src="board-data.js"></script>
+<script src="board-days.js"></script>
+<script src="board.js"></script>
+<script src="board-keyboard.js"></script>
 </body>
 </html>

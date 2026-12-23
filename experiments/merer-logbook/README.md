@@ -2,7 +2,7 @@
 
 ![The research board: seven zones of evidence, hypotheses and open questions](img/board.png)
 
-A single board for what the logbook of inspector Merer records about the transport of stone to Giza, what scholars infer from it, and what remains open. It is meant to be added to: each piece is one object in `board/mural-dados.js`, with its sources.
+A single board for what the logbook of inspector Merer records about the transport of stone to Giza, what scholars infer from it, and what remains open. It is meant to be added to: each piece is one object in `board/board-data.js`, with its sources.
 
 Status: provisional. Not reviewed by an Egyptologist.
 
@@ -31,7 +31,7 @@ Every piece is marked as evidence, hypothesis or open question, and carries a la
 
 Keyboard: `Tab` moves between zones, arrows or `WASD` move inside a zone, `Enter` opens a piece, `Esc` closes it, `Home` shows the whole board.
 
-The map is stored with the board (`board/map.jpg`). The typeface and three photographs load from public web services.
+The map, typeface and photographs are stored with the board, so it opens without a network connection. Links to publications need one.
 
 ## Question
 
@@ -61,7 +61,7 @@ Translation (Tallet 2017, Annex I, p. 150, English by Colin Clement):
 | Night of day 27 spent there | Unloading, and who did it |
 | | Place where the stone was set |
 
-Tallet considers the pyramid casing the most probable but not exclusive use of this limestone (p. 151). That is an interpretation, not part of the entry. He notes that unloading is mentioned only exceptionally and cites Fragment B 22 (p. 152), which was not read for this work.
+Tallet considers the pyramid casing the most probable but not exclusive use of this limestone (p. 151). That is an interpretation, not part of the entry. He notes that unloading is mentioned only exceptionally and cites Fragment B 22 (p. 152), which was not read for this work. On the same page he cites Mark Lehner’s identification of the present site of Khafre’s valley temple and the Sphinx as the most logical unloading spot. That is a proposal: the connected entries do not record the place.
 
 ## Other observations
 
@@ -98,8 +98,9 @@ Code is offered under Apache 2.0 and the original prose under CC BY 4.0, followi
 
 - the quoted translation and transliteration belong to their authors and publisher;
 - `ledger.csv` and the day summaries are derived from Tallet's edition;
+- typeface: Manrope, SIL Open Font License 1.1 (`board/fonts/OFL.license`);
 - map data: Terrain Tiles (SRTM, USGS) and OpenStreetMap contributors (ODbL);
-- linked photographs keep the licences shown beside them, and appear in the screenshots: the bust of Ankhhaf (Implacable18, CC0), the first boat of Khufu (Alena Belova, CC BY-SA 4.0) and the head of Djedefre (Shonagon, CC0).
+- photographs keep their own licences (`board/photos/CREDITS.md`) and appear in the screenshots: the bust of Ankhhaf (Implacable18, CC0), the first boat of Khufu (Alena Belova, CC BY-SA 4.0) and the head of Djedefre (Shonagon, CC0).
 
 No PDF, page image or papyrus photograph is included.
 

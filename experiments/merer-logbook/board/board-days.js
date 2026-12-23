@@ -1,8 +1,8 @@
 /* The logbook entry by entry. Summaries are our paraphrases of the English translation in Tallet 2017,
    Annex I. Each entry points to the page of the open PDF that contains it.
    certainty: clear / restored / lost (as classified in research/ledger.csv) */
-const PAGINAS = { 149: 5, 150: 6, 151: 7 };   // printed page -> page of the PDF file
-const SECOES = [   // [section, papyrus, printed page, [day, summary, certainty, printed page if different]]
+const PDF_PAGES = { 149: 5, 150: 6, 151: 7 };   // printed page -> page of the PDF file
+const SECTIONS = [   // [section, papyrus, printed page, [day, summary, certainty, printed page if different]]
 ["AI","A",149,[
  ["1","A day spent; the place is lost.","lost"],["2","A day spent; the place is lost.","lost"],
  ["3","Departure, perhaps from the royal palace, upriver to Tura. Night at Tura.","restored"],
@@ -57,12 +57,12 @@ const SECOES = [   // [section, papyrus, printed page, [day, summary, certainty,
  ["x+4","A night; the place is lost.","lost"],["x+5","Loading a boat.","restored"],["x+6","A voyage; Ro-She Khufu(?).","lost"],
  ["x+7","A voyage. Night at Ro-She Khufu.","restored"],["x+8","Lost.","lost"]]],
 ];
-const DIARIO = SECOES.flatMap(([sec, papiro, pag, dias]) => dias.map(([d, texto, certeza, p]) => {
-  const pagina = p || pag;
-  return { id: sec + "-" + d, sec, papiro, dia: d, texto, certeza, pagina, pdf: PAGINAS[parseInt(pagina)] };
+const LOGBOOK = SECTIONS.flatMap(([sec, papyrus, sectionPage, days]) => days.map(([d, text, certainty, p]) => {
+  const page = p || sectionPage;
+  return { id: sec + "-" + d, sec, papyrus, day: d, text, certainty, page, pdf: PDF_PAGES[parseInt(page)] };
 }));
 /* which entries each piece of the board rests on */
-const DIAS_DA_PECA = {
+const PIECE_ENTRIES = {
   "m-ankh": ["BIV-24"], "p-b": ["BI-26","BII-3"], "s-log": ["BI-26","BI-27","BII-3"],
   "n-int": ["BI-26","BII-3","BII-6","BIII-16","BIV-21"],
   "p-a": ["AI-4","AI-8","AII-11","AII-17"],
