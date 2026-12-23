@@ -1,0 +1,990 @@
+[
+  {
+    "id": "upuaut",
+    "topic": "Air shafts",
+    "kind": "Field report",
+    "title": "Inside the Great Pyramid’s air shafts",
+    "by": "Rudolf Gantenbrink · 1999",
+    "description": "Gantenbrink describes a grooved block forming the roof and walls, a separate floor and two wedges. See General Remarks for the cross-sections and exceptions.",
+    "links": {
+      "Open field report": "https://web.archive.org/web/20100221010849/http://www.cheops.org/startpage/thefindings/thefindings.htm",
+      "General remarks": "https://web.archive.org/web/20100221010849/http://www.cheops.org/startpage/thefindings/thefindings.htm#General",
+      "Grooved cover and floor": "https://web.archive.org/web/20100221010849im_/http://www.cheops.org/startpage/thefindings/shaftblock.JPG",
+      "Masonry cross-section": "https://web.archive.org/web/20100221010849im_/http://www.cheops.org/startpage/thefindings/schacht1.JPG",
+      "Wedge and floor joints": "https://web.archive.org/web/20100221010849im_/http://www.cheops.org/startpage/thefindings/schacht2.JPG"
+    },
+    "keywords": "U-shaped masonry construction robot Upuaut Upuaut-1 Cheops ventilation four piece Gantebrink airshaft air shafts airshafts",
+    "see": [
+      "docs/21-shaft-blocks.md",
+      "docs/22-shaft-installation.md"
+    ],
+    "files": [
+      "general2"
+    ]
+  },
+  {
+    "id": "raynaud",
+    "topic": "Bedrock",
+    "kind": "Paper",
+    "title": "The original hill beneath Khufu’s pyramid",
+    "by": "Suzanne Raynaud, Henri de La Boisse, Farid Mahmoud Makroum & Joël Bertho · 2008",
+    "description": "Geological and geomorphological study of the original hill at the base of Fourth Dynasty Egyptian monuments. Figure 17 shows exposed rock. Figure 19 reconstructs the contours. The 23% estimate depends on an assumed profile.",
+    "links": {
+      "Open PDF": "https://hal.science/hal-00319586/document",
+      "Exposed rock · PDF p. 19": "https://hal.science/hal-00319586/document#page=19",
+      "Contour map · PDF p. 20": "https://hal.science/hal-00319586/document#page=20",
+      "Volume estimate · PDF p. 21": "https://hal.science/hal-00319586/document#page=21",
+      "HAL record": "https://hal.science/hal-00319586v1"
+    },
+    "keywords": "Kheops natural bedrock 600000 native rock foundation 1.8 million fig19.png fig20.png 12.5 m bed rock bedrock hill 1.8M 1,811,565 foundation",
+    "see": [
+      "docs/11-bedrock.md",
+      "experiments/bedrock-makespan/README.md"
+    ],
+    "files": [
+      "hill.pdf"
+    ]
+  },
+  {
+    "id": "petrie-inside",
+    "topic": "Architecture",
+    "kind": "Survey",
+    "title": "Inside the Great Pyramid",
+    "by": "W. M. Flinders Petrie · 1883",
+    "description": "The Pyramids and Temples of Gizeh, chapter VII. Measurements of chambers, galleries, passage floors and the four air channels. Sections 44 and 56 describe the channels from the two chambers.",
+    "links": {
+      "Read chapter VII": "https://www.ronaldbirdsall.com/gizeh/petrie/c7.html",
+      "Queen’s shafts · §44": "https://www.ronaldbirdsall.com/gizeh/petrie/c7.html#44",
+      "King’s shafts · §56": "https://www.ronaldbirdsall.com/gizeh/petrie/c7.html#56",
+      "Grand Gallery · §46": "https://www.ronaldbirdsall.com/gizeh/petrie/c7.html#46"
+    },
+    "keywords": "Flinders air shafts north south opening survey architecture",
+    "files": [
+      "c7.html"
+    ]
+  },
+  {
+    "id": "part-iv",
+    "topic": "Architecture",
+    "kind": "Survey",
+    "title": "The Great Pyramid of Cheops, Part IV",
+    "by": "Vito Maragioglio & Celeste Rinaldi · 1965",
+    "description": "L’architettura delle piramidi menfite. The survey describes the gallery junction, the masonry left across the Queen’s Chamber shaft openings and the outlets of the King’s Chamber shafts.",
+    "links": {
+      "Open survey PDF": "https://d1g9lvwdq3dcse.cloudfront.net/images/MFA-images/Giza/GizaImage/full/library/maragioglio_piramidi.pdf",
+      "Junction · PDF p. 41": "https://d1g9lvwdq3dcse.cloudfront.net/images/MFA-images/Giza/GizaImage/full/library/maragioglio_piramidi.pdf#page=41",
+      "Wall closures · PDF p. 43": "https://d1g9lvwdq3dcse.cloudfront.net/images/MFA-images/Giza/GizaImage/full/library/maragioglio_piramidi.pdf#page=43",
+      "Air channels · PDF p. 51": "https://d1g9lvwdq3dcse.cloudfront.net/images/MFA-images/Giza/GizaImage/full/library/maragioglio_piramidi.pdf#page=51",
+      "Gallery recesses · PDF p. 123": "https://d1g9lvwdq3dcse.cloudfront.net/images/MFA-images/Giza/GizaImage/full/library/maragioglio_piramidi.pdf#page=123",
+      "Lower shafts · PDF p. 131": "https://d1g9lvwdq3dcse.cloudfront.net/images/MFA-images/Giza/GizaImage/full/library/maragioglio_piramidi.pdf#page=131"
+    },
+    "keywords": "Italian English la grande piramide di Cheope air shaft masonry north south Harvard airshaft airshafts",
+    "files": [
+      "maragioglio_piramidi.pdf"
+    ]
+  },
+  {
+    "id": "upuaut-uppernorth",
+    "topic": "Air shafts",
+    "kind": "Field report",
+    "title": "Upper northern shaft",
+    "by": "Rudolf Gantenbrink · 1999",
+    "description": "Follow the King’s Chamber shaft through its bends. Compare the block joints with the numbered stations in the CAD drawing.",
+    "links": {
+      "Open shaft report": "https://web.archive.org/web/20090809151256/http://www.cheops.org/startpage/thefindings/theuppernorthshaft/uppernorth.htm",
+      "Bend detail 1": "https://web.archive.org/web/20090809151256im_/http://www.cheops.org/startpage/thefindings/theuppernorthshaft/bendblock1.JPG",
+      "Bend detail 2": "https://web.archive.org/web/20090809151256im_/http://www.cheops.org/startpage/thefindings/theuppernorthshaft/bendblock2.JPG"
+    },
+    "keywords": "Upuaut robot airshaft Gantebrink photo inside masonry King Caviglia block 23 air shafts airshafts",
+    "see": [
+      "docs/20-shafts.md",
+      "docs/22-shaft-installation.md"
+    ],
+    "files": [
+      "uppernorth"
+    ]
+  },
+  {
+    "id": "upuaut-uppersouth",
+    "topic": "Air shafts",
+    "kind": "Field report",
+    "title": "Upper southern shaft",
+    "by": "Rudolf Gantenbrink · 1999",
+    "description": "The King’s Chamber channel includes an unusual vertical joint. The interior photograph also shows the robot’s laser rod.",
+    "links": {
+      "Open shaft report": "https://web.archive.org/web/20100825034819/http://www.cheops.org/startpage/thefindings/theuppersouthshaft/uppersouth.htm",
+      "Vertical joint": "https://web.archive.org/web/20100825034819im_/http://www.cheops.org/startpage/thefindings/theuppersouthshaft/vertijoint.JPG",
+      "Niches": "https://web.archive.org/web/20100825034819im_/http://www.cheops.org/startpage/thefindings/theuppersouthshaft/niches.JPG"
+    },
+    "keywords": "Upuaut robot airshaft Gantebrink photo inside masonry King laser air shafts airshafts",
+    "see": [
+      "docs/20-shafts.md",
+      "docs/22-shaft-installation.md"
+    ],
+    "files": [
+      "uppersouth"
+    ]
+  },
+  {
+    "id": "upuaut-lowernorth",
+    "topic": "Air shafts",
+    "kind": "Field report",
+    "title": "Lower northern shaft",
+    "by": "Rudolf Gantenbrink · 1999",
+    "description": "Look inside the Queen’s Chamber shaft at the westward bend and the square rod on the floor.",
+    "links": {
+      "Open shaft report": "https://web.archive.org/web/20100729165649/http://www.cheops.org/startpage/thefindings/thelowernorthshaft/lowernorth.htm",
+      "View inside the bend": "https://web.archive.org/web/20100729165649im_/http://www.cheops.org/startpage/thefindings/thelowernorthshaft/squarerod.JPG",
+      "Hook": "https://web.archive.org/web/20100729165649im_/http://www.cheops.org/startpage/thefindings/thelowernorthshaft/hook.JPG"
+    },
+    "keywords": "Upuaut robot airshaft Gantebrink photo inside masonry Queen rod air shafts airshafts",
+    "see": [
+      "docs/20-shafts.md",
+      "docs/22-shaft-installation.md"
+    ],
+    "files": [
+      "lowernorth"
+    ]
+  },
+  {
+    "id": "upuaut-lowersouth",
+    "topic": "Air shafts",
+    "kind": "Field report",
+    "title": "Lower southern shaft",
+    "by": "Rudolf Gantenbrink · 1999",
+    "description": "Interior photographs show the rough surface of block 8, a displaced joint, red marking lines and the copper fittings.",
+    "links": {
+      "Open shaft report": "https://web.archive.org/web/20100701025017/http://www.cheops.org/startpage/thefindings/thelowersouthshaft/lowersouth.htm",
+      "Block 8": "https://web.archive.org/web/20100701025017im_/http://www.cheops.org/startpage/thefindings/thelowersouthshaft/rawblock.JPG",
+      "Red marking line": "https://web.archive.org/web/20100701025017im_/http://www.cheops.org/startpage/thefindings/thelowersouthshaft/shift.JPG",
+      "Copper fittings": "https://web.archive.org/web/20100701025017im_/http://www.cheops.org/startpage/thefindings/thelowersouthshaft/fittings.JPG"
+    },
+    "keywords": "Upuaut robot airshaft Gantebrink photo inside masonry Queen door saw marks air shafts airshafts",
+    "see": [
+      "docs/20-shafts.md",
+      "docs/22-shaft-installation.md"
+    ],
+    "files": [
+      "lowersouth"
+    ]
+  },
+  {
+    "id": "cheops-cad",
+    "topic": "Air shafts",
+    "kind": "Drawing",
+    "title": "Cheops shafts · CAD profiles",
+    "by": "Rudolf Gantenbrink · 1999",
+    "description": "The 2D side drawing used for 62 selected shaft profiles. Upper north covers 6–23 have 19 endpoint stations. Floor joints are estimated. The DWF requires a compatible viewer.",
+    "links": {
+      "Open CAD catalog": "https://web.archive.org/web/20100726032942/http://www.cheops.org/startpage/cyberdrawings/cyberdrawing.htm",
+      "Download DWF": "https://web.archive.org/web/20090703074512id_/http://www.cheops.org/startpage/cyberdrawings/cheopsshafts.dwf",
+      "Archived viewer page": "https://web.archive.org/web/20100611155837/http://www.cheops.org/startpage/cyberdrawings/cheopsshafts.html"
+    },
+    "keywords": "Upuaut AutoCAD 00.36 cheopsshafts.dwf airshaft Gantebrink Rudolf Gantenbrink air shafts airshafts",
+    "see": [
+      "docs/21-shaft-blocks.md",
+      "docs/22-shaft-installation.md",
+      "twin/shaft-stations.json"
+    ],
+    "files": [
+      "shafts.dwf",
+      "drawing",
+      "cyber"
+    ]
+  },
+  {
+    "id": "petrie-xi",
+    "topic": "Air shafts",
+    "kind": "Drawing",
+    "title": "Plate XI · Air channels, casing and entrance",
+    "by": "W. M. Flinders Petrie · 1883",
+    "description": "Sections through the outer mouths of the north and south shafts. Petrie restored the missing casing in the drawing.",
+    "links": {
+      "Open plate XI": "https://www.ronaldbirdsall.com/gizeh/petrie/photo/plate11.html",
+      "Harvard scan · PDF p. 116": "https://gizamedia.rc.fas.harvard.edu/images/MFA-images/Giza/GizaImage/full/library/petrie_gizeh.pdf#page=116"
+    },
+    "keywords": "Flinders Petrie plate 11 masonry airshaft",
+    "files": [
+      "plate11"
+    ]
+  },
+  {
+    "id": "petrie-outside",
+    "topic": "Architecture",
+    "kind": "Survey",
+    "title": "Outside the Great Pyramid",
+    "by": "W. M. Flinders Petrie · 1883",
+    "description": "Chapter VI of The Pyramids and Temples of Gizeh. Base dimensions, foundation sockets, casing and shaft outlets.",
+    "links": {
+      "Read chapter VI": "https://www.ronaldbirdsall.com/gizeh/petrie/c6.html",
+      "Air channels · §33": "https://www.ronaldbirdsall.com/gizeh/petrie/c6.html#33"
+    },
+    "keywords": "Flinders bedrock pavement",
+    "files": [
+      "c6.html"
+    ]
+  },
+  {
+    "id": "petrie-viii",
+    "topic": "Architecture",
+    "kind": "Drawing",
+    "title": "Plate VIII · Heights of the masonry courses",
+    "by": "W. M. Flinders Petrie · 1883",
+    "description": "Northeast and southwest corner heights. The model extends the northeast measurements around the pyramid as a simplifying assumption.",
+    "links": {
+      "Open plate VIII": "https://www.ronaldbirdsall.com/gizeh/petrie/photo/plate8.html"
+    },
+    "keywords": "Flinders plate 8 NE 203 levels digital twin Gizeh",
+    "files": [
+      "courses.gif",
+      "plate8"
+    ]
+  },
+  {
+    "id": "petrie-xiii",
+    "topic": "Architecture",
+    "kind": "Drawing",
+    "title": "Plate XIII · King’s Chamber walls",
+    "by": "W. M. Flinders Petrie · 1883",
+    "description": "Wall courses, corner elevations and the survey datum for the granite chamber.",
+    "links": {
+      "Open plate XIII": "https://www.ronaldbirdsall.com/gizeh/petrie/photo/plate13.html"
+    },
+    "keywords": "Flinders plate 13 granite beams",
+    "files": [
+      "img13.gif",
+      "plate13"
+    ]
+  },
+  {
+    "id": "petrie",
+    "topic": "Architecture",
+    "kind": "Book",
+    "title": "The Pyramids and Temples of Gizeh",
+    "by": "W. M. Flinders Petrie · 1883",
+    "description": "Contents and plates for the original survey. Follow the chapter links for the individual measurements.",
+    "links": {
+      "Open contents": "https://www.ronaldbirdsall.com/gizeh/petrie/",
+      "Harvard PDF": "https://gizamedia.rc.fas.harvard.edu/images/MFA-images/Giza/GizaImage/full/library/petrie_gizeh.pdf"
+    },
+    "keywords": "Flinders Giza",
+    "files": [
+      "index"
+    ]
+  },
+  {
+    "id": "plates",
+    "topic": "Architecture",
+    "kind": "Drawing",
+    "title": "Architectural drawings of Khufu’s pyramid",
+    "by": "Vito Maragioglio & Celeste Rinaldi · 1965",
+    "description": "L’architettura delle piramidi menfite, Part IV. Plate 6 shows the junction of the Grand Gallery with the route to the Queen’s Chamber. The complete local scan is plates.pdf. The other download is incomplete.",
+    "links": {
+      "Open plate 6": "https://d1g9lvwdq3dcse.cloudfront.net/images/MFA-images/Giza/GizaImage/full/library/maragioglio_piramidi_4tav.pdf#page=7",
+      "Full volume of plates": "https://d1g9lvwdq3dcse.cloudfront.net/images/MFA-images/Giza/GizaImage/full/library/maragioglio_piramidi_4tav.pdf"
+    },
+    "keywords": "tavole Great Pyramid passages cross section",
+    "files": [
+      "plates.pdf",
+      "maragioglio_piramidi_4tav.pdf"
+    ]
+  },
+  {
+    "id": "goyon",
+    "topic": "Architecture",
+    "kind": "Paper",
+    "title": "Les rangs d’assises de la Grande Pyramide",
+    "by": "Georges Goyon · 1978",
+    "description": "A comparison of course counts and elevations in the Bulletin de l’Institut français d’archéologie orientale 78. The article starts on PDF page 4.",
+    "links": {
+      "Open PDF": "https://gizamedia.rc.fas.harvard.edu/documents/goyon_bifao_78_1978.pdf#page=4"
+    },
+    "keywords": "BIFAO Khéops French layers",
+    "files": [
+      "goyon_bifao_78_1978.pdf"
+    ]
+  },
+  {
+    "id": "robot",
+    "topic": "Air shafts",
+    "kind": "Paper",
+    "title": "Djedi robot exploration of the southern shaft",
+    "by": "Robert C. Richardson et al. · 2013",
+    "description": "Robot observations from the Queen’s Chamber southern shaft. Compare the journal paper with the expedition report and contemporary coverage.",
+    "links": {
+      "Open paper": "https://doi.org/10.1002/rob.21451",
+      "University of Leeds": "https://robotics.leeds.ac.uk/case-studies/djedi-robot-archaeological-expedition/",
+      "Archaeology magazine": "https://archive.archaeology.org/1109/trenches/djedi_project_robot_pyramid_khufu_palenque.html",
+      "New Scientist": "https://www.newscientist.com/article/1960436-first-images-from-great-pyramids-chamber-of-secrets/"
+    },
+    "keywords": "Djedi airshaft door camera blocking slab copper robot",
+    "files": [
+      "djcase",
+      "djarch",
+      "newsc",
+      "robref",
+      "robmeta"
+    ]
+  },
+  {
+    "id": "rover",
+    "topic": "Air shafts",
+    "kind": "Field report",
+    "title": "A third door in the Great Pyramid",
+    "by": "National Geographic · 2002",
+    "description": "Report from the Pyramid Rover exploration of the lower northern shaft. The position of a blocking stone does not establish where the channel ends.",
+    "links": {
+      "Open archived article": "https://web.archive.org/web/20080727013900/http://news.nationalgeographic.com/news/2002/09/0923_020923_egypt.html"
+    },
+    "keywords": "Queen airshaft robot",
+    "files": [
+      "natgeo"
+    ]
+  },
+  {
+    "id": "muons",
+    "topic": "Architecture",
+    "kind": "Paper",
+    "title": "Muon detection of the Big Void",
+    "by": "Morishima et al. · 2017",
+    "description": "ScanPyramids observations above the Grand Gallery. The model’s outline is indicative. The measurements do not identify a use for the space.",
+    "links": {
+      "Open paper": "https://doi.org/10.1038/nature24647",
+      "Preprint PDF": "https://arxiv.org/pdf/1711.01576"
+    },
+    "keywords": "scan muography",
+    "files": [
+      "nature24647.html",
+      "muon"
+    ]
+  },
+  {
+    "id": "north-face",
+    "topic": "Architecture",
+    "kind": "Paper",
+    "title": "The North Face Corridor",
+    "by": "Procureur et al. · 2023",
+    "description": "Muon imaging of a corridor behind the entrance chevrons, including a fitted volume and density assumptions.",
+    "links": {
+      "Open paper": "https://doi.org/10.1038/s41467-023-36351-0"
+    },
+    "keywords": "NFC muography ScanPyramids",
+    "files": [
+      "s41467-023-36351-0.html"
+    ]
+  },
+  {
+    "id": "fusion",
+    "topic": "Architecture",
+    "kind": "Paper",
+    "title": "Imaging beneath the north face chevrons",
+    "by": "Scientific Reports · 2025",
+    "description": "Combined radar, ultrasound and electrical resistivity measurements of the North Face Corridor.",
+    "links": {
+      "Open paper": "https://doi.org/10.1038/s41598-025-91115-8",
+      "Journal article": "https://www.nature.com/articles/s41598-025-91115-8"
+    },
+    "keywords": "GPR survey image fusion",
+    "files": [
+      "fusion.html",
+      "fusion"
+    ]
+  },
+  {
+    "id": "mission",
+    "topic": "Architecture",
+    "kind": "Field report",
+    "title": "Inside the Great Pyramid · 2024 mission",
+    "by": "Aurore Ciavatti et al.",
+    "description": "Architectural and epigraphic survey of the relieving chambers. Section 3 describes the georeferenced survey.",
+    "links": {
+      "Open report": "https://journals.openedition.org/baefe/13556",
+      "DOI record": "https://doi.org/10.4000/14fx6"
+    },
+    "keywords": "laser scan 3D Chéops Laroze Monnier",
+    "files": [
+      "survey24"
+    ]
+  },
+  {
+    "id": "reused",
+    "topic": "Architecture",
+    "kind": "Paper",
+    "title": "Reused stone blocks and temporary access passages",
+    "by": "Franck Monnier, Emmanuel Laroze & Aurore Ciavatti · 2026",
+    "description": "Inside the Great Pyramid mission. Compare the masonry and access evidence in the relieving chambers on pages 103 and 112.",
+    "links": {
+      "Open PDF": "https://dspace.cuni.cz/bitstream/20.500.11956/216626/1/Franck%20Monnier_-_Emmanuel_Laroze_-_Aurore_Ciavatti_93-115.pdf",
+      "University record": "https://dspace.cuni.cz/handle/20.500.11956/216626"
+    },
+    "keywords": "beams laser scan roof",
+    "files": [
+      "mission.pdf"
+    ]
+  },
+  {
+    "id": "quarry",
+    "topic": "Bedrock",
+    "kind": "Field report",
+    "title": "The Great Pyramid quarry",
+    "by": "Ancient Egypt Research Associates",
+    "description": "Look for quarry channels, sockets and extraction waste south of the pyramid. Quarry depth alone cannot fix the elevation of every haul.",
+    "links": {
+      "Open report": "https://aeraweb.org/great-pyramid-quarry/",
+      "Quarry map": "https://aeraweb.org/wp-content/uploads/2009/10/GKQ5.jpg"
+    },
+    "keywords": "AERA limestone Giza plateau",
+    "files": [
+      "quarry",
+      "map.jpg"
+    ]
+  },
+  {
+    "id": "geology",
+    "topic": "Bedrock",
+    "kind": "Paper",
+    "title": "Sustainability problems of the Giza pyramids",
+    "by": "Hemeda & Sonbol · 2020",
+    "description": "Tables 11–12 record material properties. Check the sample and stone type before applying them to a particular beam.",
+    "links": {
+      "Open paper": "https://doi.org/10.1186/s40494-020-0356-9"
+    },
+    "keywords": "granite limestone strength rock geology",
+    "files": [
+      "geo"
+    ]
+  },
+  {
+    "id": "giza-project",
+    "topic": "Fieldwork",
+    "kind": "Collection",
+    "title": "Digital Giza library",
+    "by": "The Giza Project at Harvard University",
+    "description": "Search the library for architectural surveys and excavation records or inspect the Khufu exterior in the 3D tour.",
+    "links": {
+      "Browse library": "https://giza.fas.harvard.edu/library/",
+      "Khufu tour": "https://giza.fas.harvard.edu/giza3d/?itemID=bwZfJsv1_",
+      "About the project": "https://giza.fas.harvard.edu/about/",
+      "Contact": "https://giza.fas.harvard.edu/contact/"
+    },
+    "keywords": "Giza3D Harvard",
+    "files": [
+      "library",
+      "harvard",
+      "about",
+      "faq",
+      "videos",
+      "collections"
+    ]
+  },
+  {
+    "id": "aera",
+    "topic": "Fieldwork",
+    "kind": "Collection",
+    "title": "Heit el-Ghurab excavations",
+    "by": "Ancient Egypt Research Associates",
+    "description": "Field reports on settlements, food and labor. Check dates before assigning evidence to the reign of Khufu.",
+    "links": {
+      "Visit AERA": "https://aeraweb.org/"
+    },
+    "keywords": "workers settlement"
+  },
+  {
+    "id": "merer",
+    "topic": "Transport",
+    "kind": "Book",
+    "title": "Le Journal de Merer",
+    "by": "Pierre Tallet · 2017",
+    "description": "Les papyrus de la mer Rouge I, MIFAO 136. Logbooks Jarf A and B document deliveries. They do not specify the final placement of each stone.",
+    "links": {
+      "Open publication record": "https://www.orient-mediterranee.com/les-papyrus-de-la-mer-rouge-i-le-journal-de-merer-p-jarf-a-et-b/"
+    },
+    "keywords": "Diary Tura shipping Wadi al-Jarf papyri",
+    "see": [
+      "docs/sources.md",
+      "docs/06-materials.md"
+    ]
+  },
+  {
+    "id": "rigby",
+    "topic": "Transport",
+    "kind": "Paper",
+    "title": "Building the Great Pyramid at Giza",
+    "by": "Jennifer (Kali) Rigby",
+    "description": "Investigating Ramp Models compares straight and spiral ramps, corner handling and bearing stones. Check the grade and angle on page 4.",
+    "links": {
+      "Open PDF": "https://archaeology.brown.edu/sites/default/files/papers/Rigby2016.pdf"
+    },
+    "keywords": "Brown crane pulley ramp",
+    "files": [
+      "Rigby.pdf"
+    ]
+  },
+  {
+    "id": "arnold",
+    "topic": "Engineering",
+    "kind": "Book",
+    "title": "Building in Egypt",
+    "by": "Dieter Arnold · 1991",
+    "description": "Pharaonic Stone Masonry. Page 282 is a lead for a bearing stone. Check the original illustration, find location and date.",
+    "links": {
+      "Book record · p. 282": "https://books.google.com/books?id=0JFRWFI5gHMC&pg=PA282",
+      "Book details": "https://books.google.com/books/about/Building_in_Egypt.html?id=0JFRWFI5gHMC"
+    },
+    "keywords": "tool pulley rigging",
+    "see": [
+      "docs/sources.md"
+    ],
+    "files": [
+      "google282",
+      "googlebook"
+    ]
+  },
+  {
+    "id": "petrie-tools",
+    "topic": "Engineering",
+    "kind": "Book",
+    "title": "Tools and Weapons",
+    "by": "W. M. Flinders Petrie · 1917",
+    "description": "Page 60, §179 and plate LXXV, objects 143–144. Check the dating and context of the Kahun pulleys.",
+    "links": {
+      "Read page 60": "https://archive.org/details/toolsweaponsillu00petr/page/60/mode/2up"
+    },
+    "keywords": "wooden wheels technology",
+    "files": [
+      "tools"
+    ]
+  },
+  {
+    "id": "hatnub19",
+    "topic": "Transport",
+    "kind": "Field report",
+    "title": "Hatnoub quarry · 2019 campaign",
+    "by": "Yannis Gourdon & Roland Enmarch",
+    "description": "Quarry P, section 1.1, figure 1. Compare ramp and post locations with the later report.",
+    "links": {
+      "Open field report": "https://doi.org/10.4000/baefe.1028"
+    },
+    "keywords": "Hatnub quarry alabaster ropes ramp",
+    "files": [
+      "hat19",
+      "hpdf"
+    ]
+  },
+  {
+    "id": "hatnub21",
+    "topic": "Transport",
+    "kind": "Field report",
+    "title": "Hatnoub quarry · 2021 campaign",
+    "by": "Yannis Gourdon and colleagues",
+    "description": "The ramp and postholes provide a comparative case for hauling. See paragraphs 4–8 and 55.",
+    "links": {
+      "Open field report": "https://doi.org/10.4000/baefe.6305"
+    },
+    "keywords": "Hatnub quarry alabaster ropes",
+    "files": [
+      "hat21"
+    ]
+  },
+  {
+    "id": "rudder",
+    "topic": "Engineering",
+    "kind": "Field report",
+    "title": "This Old Boat",
+    "by": "Schuster · Archaeology · 2000",
+    "description": "Abydos boat graves and sewn planking. Evidence for early woodworking and rope technology.",
+    "links": {
+      "Open archived article": "https://archive.archaeology.org/online/news/abydos.html"
+    },
+    "keywords": "boat timber wood",
+    "files": [
+      "abydos"
+    ]
+  },
+  {
+    "id": "met-pulley",
+    "topic": "Engineering",
+    "kind": "Object",
+    "title": "Wooden pulley · 22.1.707",
+    "by": "Metropolitan Museum of Art",
+    "description": "Lisht North cemetery debris. Check the museum dating before comparing the device with Fourth Dynasty tools.",
+    "links": {
+      "Open object": "https://www.metmuseum.org/art/collection/search/568565",
+      "Museum data": "https://collectionapi.metmuseum.org/public/collection/v1/objects/568565"
+    },
+    "keywords": "Met wheel",
+    "files": [
+      "568565.json"
+    ]
+  },
+  {
+    "id": "met-possible",
+    "topic": "Engineering",
+    "kind": "Object",
+    "title": "Possible pulley · 15.3.1118",
+    "by": "Metropolitan Museum of Art",
+    "description": "Lisht North. Both the object identification and its relevance to lifting are uncertain.",
+    "links": {
+      "Open object": "https://www.metmuseum.org/art/collection/search/568556",
+      "Museum data": "https://collectionapi.metmuseum.org/public/collection/v1/objects/568556"
+    },
+    "keywords": "Met wheel",
+    "files": [
+      "568556.json"
+    ]
+  },
+  {
+    "id": "scheuring",
+    "topic": "Engineering",
+    "kind": "Paper",
+    "title": "Pulley-like systems and counterweights",
+    "by": "Scheuring · 2025",
+    "description": "Review figure 2 and the proposed interpretation of grooves in the Antechamber. The mechanism is a reconstruction.",
+    "links": {
+      "Open paper": "https://doi.org/10.1038/s40494-025-02018-w"
+    },
+    "keywords": "counter weights granite",
+    "files": [
+      "scheur"
+    ]
+  },
+  {
+    "id": "herodotus",
+    "topic": "Engineering",
+    "kind": "Book",
+    "title": "Histories II.125",
+    "by": "Herodotus",
+    "description": "A much later account of lifting in stages with short timbers. Compare the accounts of lifting and finishing.",
+    "links": {
+      "Read passage": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Herodotus/2b*.html#125",
+      "Perseus edition": "https://www.perseus.tufts.edu/hopper/text?doc=Hdt.+2.125"
+    },
+    "keywords": "crane lifting timber",
+    "files": [
+      "herod"
+    ]
+  },
+  {
+    "id": "timber",
+    "topic": "Engineering",
+    "kind": "Paper",
+    "title": "The production method of the Khufu-1 sheer planks",
+    "by": "Bram & Me-Bar · 2024",
+    "description": "Carving or bending? The cedar planks provide a comparison for timber workmanship and available lengths.",
+    "links": {
+      "Open paper": "https://doi.org/10.1080/17480272.2023.2291816"
+    },
+    "keywords": "ship wood crane",
+    "files": [
+      "shipdata"
+    ]
+  },
+  {
+    "id": "spring",
+    "topic": "Engineering",
+    "kind": "Paper",
+    "title": "Spring-back of a Khufu-1 ship plank",
+    "by": "Bram and colleagues",
+    "description": "A related study of the behavior of bent ship timber. The local archive includes the citation metadata.",
+    "links": {
+      "Open paper": "https://doi.org/10.1080/17480272.2024.2411548"
+    },
+    "keywords": "wood cedar",
+    "files": [
+      "timber2"
+    ]
+  },
+  {
+    "id": "cedar",
+    "topic": "Engineering",
+    "kind": "Paper",
+    "title": "Water immersion and bending cedar beams",
+    "by": "Bram and colleagues",
+    "description": "An experimental study of timber softening. The local archive includes the citation metadata.",
+    "links": {
+      "Open paper": "https://doi.org/10.1080/17480272.2025.2527187"
+    },
+    "keywords": "ship wood",
+    "files": [
+      "timber3"
+    ]
+  },
+  {
+    "id": "rich",
+    "topic": "Engineering",
+    "kind": "Book",
+    "title": "Ship Timber as Symbol?",
+    "by": "Sara A. Rich · 2013",
+    "description": "KU Leuven doctoral thesis on the origins and uses of cedar ship remains across the Eastern Mediterranean and Near East.",
+    "links": {
+      "University record": "https://research.kuleuven.be/doctoraldefences/en/3H120585"
+    },
+    "keywords": "wood maritime",
+    "files": [
+      "timber.pdf"
+    ]
+  },
+  {
+    "id": "ghoneim",
+    "topic": "Transport",
+    "kind": "Paper",
+    "title": "The Ahramat Nile branch",
+    "by": "Ghoneim et al. · 2024",
+    "description": "Reconstruction of a former river channel along the pyramid chain. The regional result leaves the precise location of berths open.",
+    "links": {
+      "Open paper": "https://doi.org/10.1038/s43247-024-01379-7"
+    },
+    "keywords": "waterways river"
+  },
+  {
+    "id": "sheisha",
+    "topic": "Transport",
+    "kind": "Paper",
+    "title": "Nile waterscapes and the Giza pyramids",
+    "by": "Sheisha et al. · 2022",
+    "description": "A reconstruction of ancient waterways and access to the site. Navigation conditions would vary over time.",
+    "links": {
+      "Open paper": "https://doi.org/10.1073/pnas.2202530119"
+    },
+    "keywords": "water river harbor"
+  },
+  {
+    "id": "friction",
+    "topic": "Transport",
+    "kind": "Paper",
+    "title": "Sliding friction on wet and dry sand",
+    "by": "Fall et al. · 2014",
+    "description": "A laboratory comparison of sliding resistance. Moisture, grain size and loading matter when selecting a friction coefficient.",
+    "links": {
+      "Open paper": "https://doi.org/10.1103/PhysRevLett.112.175502"
+    },
+    "keywords": "sledge sled haul"
+  },
+  {
+    "id": "rossel",
+    "topic": "Transport",
+    "kind": "Paper",
+    "title": "Domestication of the donkey",
+    "by": "Rossel et al. · 2008",
+    "description": "Pack animals at Abydos. Compare chronology and tasks before assigning a role to animals at Giza.",
+    "links": {
+      "Open paper": "https://doi.org/10.1073/pnas.0709692105"
+    },
+    "keywords": "traction labor oxen"
+  },
+  {
+    "id": "edge",
+    "topic": "Transport",
+    "kind": "Paper",
+    "title": "Integrated edge ramps at Giza",
+    "by": "Rosell Roig · 2026",
+    "description": "A computational framework for evaluating a multi-ramp proposal. Compare dispatch times, friction, ascent and corner transfers.",
+    "links": {
+      "Open paper": "https://doi.org/10.1038/s40494-026-02405-x",
+      "Publisher page": "https://www.nature.com/articles/s40494-026-02405-x"
+    },
+    "keywords": "turn spiral ramp 4 lanes traffic simulation",
+    "files": [
+      "spiral"
+    ]
+  },
+  {
+    "id": "press",
+    "topic": "Transport",
+    "kind": "Article",
+    "title": "How the pyramids were built",
+    "by": "BBC Science Focus",
+    "description": "A popular account of the ramp proposal. Follow the underlying study for its numerical assumptions.",
+    "links": {
+      "Read article": "https://www.sciencefocus.com/news/how-pyramids-were-built"
+    },
+    "keywords": "Rosell Roig",
+    "files": [
+      "article"
+    ]
+  },
+  {
+    "id": "djoser",
+    "topic": "Engineering",
+    "kind": "Paper",
+    "title": "Hydraulic lifting at the Step Pyramid",
+    "by": "PLOS ONE",
+    "description": "Proposal for Saqqara. Keep the site and proposed mechanism distinct from the water lift in the Khufu model.",
+    "links": {
+      "Open paper": "https://doi.org/10.1371/journal.pone.0306690"
+    },
+    "keywords": "Djoser water shaft",
+    "files": [
+      "hydraulic"
+    ]
+  },
+  {
+    "id": "human-ballast",
+    "topic": "Engineering",
+    "kind": "Video",
+    "title": "A 3D-printed counterweight model",
+    "by": "YouTube · design reference",
+    "description": "The Internet Said This Pyramid Theory Was Impossible. So I 3D-Printed It. A miniature demonstration used as a lead for the human ballast carriage.",
+    "links": {
+      "Watch demonstration": "https://www.youtube.com/watch?v=iqQ8Q9_rliI"
+    },
+    "keywords": "Team J human counterweight rider",
+    "files": [
+      "video"
+    ]
+  },
+  {
+    "id": "capacity",
+    "topic": "Transport",
+    "kind": "Paper",
+    "title": "Train passing optimization on a single track",
+    "by": "Cosulich, Galaverna & Sciutto · 1994",
+    "description": "Equation 2 describes capacity between passing stations. Project Giza uses this analogy to study return traffic.",
+    "links": {
+      "Open PDF": "https://www.witpress.com/Secure/elibrary/papers/CR94/CR94037FU2.pdf",
+      "DOI record": "https://doi.org/10.2495/CR940372"
+    },
+    "keywords": "bay spacing"
+  },
+  {
+    "id": "petersen",
+    "topic": "Transport",
+    "kind": "Paper",
+    "title": "Over-the-road transit time for a single track railway",
+    "by": "Petersen · 1974",
+    "description": "A model of waiting and running times at passing points, used as an analogy for returning crews.",
+    "links": {
+      "Open paper": "https://doi.org/10.1287/trsc.8.1.65"
+    },
+    "keywords": "return traffic",
+    "see": [
+      "experiments/return-traffic/README.md"
+    ]
+  },
+  {
+    "id": "pressure",
+    "topic": "Engineering",
+    "kind": "Paper",
+    "title": "Ultrasonic power and pulsed radiation pressure",
+    "by": "Fick & Breckenridge · 1996",
+    "description": "Equation 1 supplies a reference for the acoustic beam study.",
+    "links": {
+      "Open paper": "https://doi.org/10.6028/jres.101.064"
+    },
+    "keywords": "sound"
+  },
+  {
+    "id": "attenuation",
+    "topic": "Engineering",
+    "kind": "Paper",
+    "title": "Attenuation in radiation force measurements",
+    "by": "Fick & Ruggles · 2006",
+    "description": "Equations 1 and 2 address ultrasound in water. The application to air in the model is an extrapolation.",
+    "links": {
+      "Open paper": "https://doi.org/10.6028/jres.111.034"
+    },
+    "keywords": "acoustic beam"
+  },
+  {
+    "id": "slip",
+    "topic": "Engineering",
+    "kind": "Drawing",
+    "title": "Vibration and stick-slip experiment",
+    "by": "Project Giza · santleme",
+    "description": "Figures from the contribution testing vibration and friction. The source calculations are in the experiment directory.",
+    "links": {
+      "View figure": "https://raw.githubusercontent.com/santleme/project-giza/vibration-stick-slip-assets/experiments/vibration-stick-slip/figure.png",
+      "Performance plot": "https://raw.githubusercontent.com/santleme/project-giza/vibration-stick-slip-assets/experiments/vibration-stick-slip/performance.png",
+      "Figure SVG": "https://github.com/santleme/project-giza/blob/vibration-stick-slip-assets/experiments/vibration-stick-slip/figure.svg",
+      "Performance SVG": "https://github.com/santleme/project-giza/blob/vibration-stick-slip-assets/experiments/vibration-stick-slip/performance.svg"
+    },
+    "keywords": "sled friction"
+  },
+  {
+    "id": "granite",
+    "topic": "Engineering",
+    "kind": "Paper",
+    "title": "Cracking granite with molten sodium carbonate",
+    "by": "npj Heritage Science",
+    "description": "Comparative reading on granite extraction. Treat the proposed method as a hypothesis.",
+    "links": {
+      "Open paper": "https://www.nature.com/articles/s40494-026-02315-y"
+    },
+    "keywords": "quarry",
+    "files": [
+      "gran3"
+    ]
+  },
+  {
+    "id": "contours",
+    "topic": "Bedrock",
+    "kind": "Analysis",
+    "title": "Tracing the hill under Khufu",
+    "by": "Project Giza · Chapter 11",
+    "description": "Check the estimated bedrock volume against the area enclosed by each contour. Includes the 12.5 m scenario and the effect of the pavement datum.",
+    "links": {
+      "Read the analysis": "https://github.com/Tokens4Humanity/project-giza/blob/main/docs/11-bedrock.md",
+      "Calculation": "https://github.com/Tokens4Humanity/project-giza/blob/main/bedrock.py"
+    },
+    "keywords": "Figure 19 23% native rock",
+    "see": [
+      "docs/11-bedrock.md"
+    ]
+  },
+  {
+    "id": "thebes",
+    "topic": "Fieldwork",
+    "kind": "Paper",
+    "title": "Excavations at Thebes",
+    "by": "H. E. Winlock",
+    "description": "A comparative reference from the Metropolitan Museum expedition. Use the complete scan for the original pages. The jstor fragment is incomplete.",
+    "links": {
+      "Read paper": "https://doi.org/10.2307/3254486",
+      "Full PDF": "https://archive.org/download/jstor-3254486/3254486.pdf"
+    },
+    "files": [
+      "winlock.pdf",
+      "jstor",
+      "jstor2"
+    ],
+    "keywords": "Egypt pulley chains"
+  },
+  {
+    "id": "kahun",
+    "topic": "Fieldwork",
+    "kind": "Book",
+    "title": "Kahun, Gurob, and Hawara",
+    "by": "W. M. Flinders Petrie · 1890",
+    "description": "Excavation report with twenty-eight plates. A starting point for checking the find context of tools from Kahun. The site date alone cannot establish the date of a pulley.",
+    "links": {
+      "Cornell scan": "https://archive.org/details/cu31924028675399",
+      "Toronto scan": "https://archive.org/details/kahungurobhawara00petr"
+    },
+    "keywords": "pulley wooden wheel Lahun",
+    "see": [
+      "research/Team-I-pulley-evidence.md"
+    ],
+    "files": [
+      "cu31924028675399",
+      "kahuntxt"
+    ]
+  },
+  {
+    "id": "illahun",
+    "topic": "Fieldwork",
+    "kind": "Book",
+    "title": "Illahun, Kahun and Gurob, 1889–90",
+    "by": "W. M. Flinders Petrie · 1891",
+    "description": "Field report for the following excavation season. Compare the descriptions and plates with the earlier Kahun volume and the later Tools and Weapons catalog.",
+    "links": {
+      "Cornell scan": "https://archive.org/details/cu31924086199514"
+    },
+    "keywords": "pulley wooden wheel Lahun",
+    "see": [
+      "research/Team-I-pulley-evidence.md"
+    ],
+    "files": [
+      "cu31924086199514"
+    ]
+  }
+]

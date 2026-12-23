@@ -1,5 +1,9 @@
 # Source guide
 
+**[Document center](catalog.md)** · [Air shaft reports and photographs](catalog.md#air-shafts) · [Bedrock surveys](catalog.md#bedrock) · [How to search](../research/README.md)
+
+For the shaft masonry, start with [Gantenbrink’s field report](https://web.archive.org/web/20100221010849/http://www.cheops.org/startpage/thefindings/thefindings.htm). The [block study](21-shaft-blocks.md) explains how we used the drawing.
+
 [Notebook](README.md) · This is a reading guide, not a completed evidence audit. We checked the AERA quarry account, Raynaud preprint, selected Petrie sections and the published scan summaries linked below. Other entries are bibliographic leads for checking individual passages, measurements and chronology before calibration.
 
 ## Stone and site

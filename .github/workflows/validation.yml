@@ -19,9 +19,20 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22.22.0'
+      - name: Verify the document center and preserve earlier sources
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          python3 -m unittest research.test_catalog
+          if [[ -n "$BASE" && ! "$BASE" =~ ^0+$ ]] && git cat-file -e "$BASE:research/sources.json" 2>/dev/null; then
+            python3 research/catalog.py --check --base "$BASE"
+          else
+            python3 research/catalog.py --check
+          fi
       - name: Check sealed submissions and numerical controls
         run: |
           python3 -m unittest competition.test_screen
