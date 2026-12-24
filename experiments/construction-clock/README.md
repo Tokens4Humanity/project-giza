@@ -41,6 +41,32 @@ Changing the comparison to `<=` in a scratch copy removed every overlap. **All 4
 
 The three one-crew differences above have another cause. At 15 minutes and 73.3 m, the first returning crew clears the 600 m mark, where the next loaded crew is due, with under 3 s to spare after the margin, which a 5 s time step cannot resolve. A turnaround of 5.05 minutes instead of 5 gives 28 returns in this model too.
 
+## The math
+
+Inputs: height 73.3 m, 10% grade, loaded speed 0.30 m/s, return speed 1.0 m/s, dispatch interval Δ = 480 s, summit turnaround 5 min, safety margin m = 5 s.
+
+**Lane length**
+
+$$L = 73.3\sqrt{101} \approx 736.7\ \text{m}$$
+
+**Maximum bay spacing.** A loaded crew holds a segment of length $s$ for $s/v_{up}$. A returning crew must clear it before the next loaded crew arrives:
+
+$$\frac{s}{v_{up}} + \frac{s}{v_{down}} + m < \Delta \quad\Rightarrow\quad s < \frac{\Delta - m}{1/v_{up} + 1/v_{down}} = \frac{475}{4.333} \approx 109.62\ \text{m}$$
+
+Without the margin the limit is 110.77 m. The simulation gives 109.61 m.
+
+**Minimum crews.** One round trip takes 40.9 min up, 5 min at the summit and 12.3 min down:
+
+$$N \ge \left\lceil \frac{40.9 + 5 + 12.3}{8} \right\rceil = \lceil 7.3 \rceil = 8$$
+
+This is a lower bound, because it ignores waiting. With 5 more minutes at the base it still gives 8, but the simulation needs 9.
+
+**Most loads that can arrive in a 480-minute shift**
+
+$$\left\lfloor \frac{480 - 40.9}{8} \right\rfloor + 1 = 55$$
+
+The formulas do not cover waiting, a crew shortage or a closed segment. The simulation does.
+
 ## Method
 
 Time jumps from one event to the next and is stored in whole milliseconds. The lane is a chain of segments joined by bays, and only one direction may use a segment at a time. There is no randomness.
