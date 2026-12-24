@@ -17,8 +17,10 @@ export function prepare(log) {
     departures = [],
     delivered = [],
     unloaded = [],
+    blocks = new Map(),
     returned = [];
-  let last = 0;
+  let last = 0,
+    seats = 0;
   for (const e of log.events) {
     if (!Number.isFinite(e.t) || e.t < last) throw Error("Events out of order");
     last = e.t;
@@ -27,6 +29,15 @@ export function prepare(log) {
     if (e.event === "dispatch") dispatches.push(e.t);
     if (e.event === "deliver") delivered.push(e.t);
     if (e.event === "return") unloaded.push(e.t);
+    // Blocks take their seats in the order that setting starts.
+    if (e.event === "return" && log.config.set_teams)
+      blocks.set(e.load, { load: e.load, down: e.t, start: Infinity, end: Infinity });
+    if (e.event === "set-start" || e.event === "set") {
+      const block = blocks.get(e.load);
+      if (!block) throw Error("A block was set before it was unloaded");
+      if (e.event === "set") block.end = e.t;
+      else Object.assign(block, { start: e.t, team: e.team, seat: seats++ });
+    }
     if (e.event === "home") returned.push(e.t);
     if (e.event === "close" || e.event === "open") closures.push(e);
     if (e.crew === undefined) {
@@ -40,7 +51,7 @@ export function prepare(log) {
       base.push(e);
     }
   }
-  return { log, crews, base, closures, dispatches, departures, delivered, unloaded, returned };
+  return { log, crews, base, closures, dispatches, departures, delivered, unloaded, blocks, returned };
 }
 
 // Number of rows at or before time t.
@@ -87,11 +98,20 @@ export function stateAt(data, t) {
   const closed = new Map();
   for (const e of data.closures)
     if (e.t <= t) closed.set(e.seg, (closed.get(e.seg) ?? 0) + (e.event === "close" ? 1 : -1));
+  const blocks = [];
+  for (const b of data.blocks.values())
+    if (b.down <= t)
+      blocks.push({
+        ...b,
+        at: t >= b.end ? "set" : t >= b.start ? "setting" : "stock",
+        done: t >= b.start ? Math.min(1, (t - b.start) / (log.config.set_min * 60000)) : 0,
+      });
   const waiting = upto(data.dispatches, t) - upto(data.departures, t),
     head = data.base[upto(data.base, t, (r) => r.t) - 1];
   return {
     t,
     crews,
+    blocks,
     closed: [...closed].filter(([, v]) => v > 0).map(([k]) => k),
     waiting,
     baseReason: waiting && head?.event === "wait" ? head.reason : null,

@@ -28,6 +28,14 @@ REPLAYS = {
     "summit-1-place": ("Summit · 1 unloading place · 12 crews",
                        dict(crews=12, top_min=10, top_slots=1,
                             top_room=0, **FINITE)),
+    "setting-4-teams": ("Setting · 30 min per block · 4 teams",
+                        dict(crews=12, top_min=10, top_slots=2, top_room=0,
+                             set_min=30, set_teams=4, stock_max=6,
+                             **FINITE)),
+    "setting-2-teams": ("Setting · 30 min per block · 2 teams",
+                        dict(crews=12, top_min=10, top_slots=2, top_room=0,
+                             set_min=30, set_teams=2, stock_max=6,
+                             **FINITE)),
 }
 
 
@@ -104,8 +112,9 @@ def extensions():
     return rows
 
 
-def replay_text(name):
-    title, config = REPLAYS[name]
+def replay_text(name, title=None, config=None):
+    if config is None:
+        title, config = REPLAYS[name]
     _, log = simulate(**config)
     events = log.pop("events")
     head = json.dumps({"id": name, "title": title, **log},

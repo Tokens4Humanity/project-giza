@@ -28,7 +28,33 @@ def audit_summit(log):
             busy[crew] = e["t"]
             assert len(busy) <= c["top_slots"], "too many crews unloading"
         elif e["event"] == "return":
-            assert e["t"] - busy.pop(crew) == round(c["top_min"] * 60000)
+            spent = e["t"] - busy.pop(crew) - round(c["top_min"] * 60000)
+            assert spent == 0 or (spent > 0 and c["stock_max"] is not None)
+
+
+def audit_setting(log):
+    """Follow every block from the sled to its seat, from the log alone."""
+    c = log["config"]
+    stock, teams, done = [], {}, 0
+    if c["set_teams"] is None:
+        return
+    for e in log["events"]:
+        if e["event"] == "return":
+            stock.append(e["load"])
+        elif e["event"] == "set-start":
+            assert stock.pop(0) == e["load"], "blocks out of order"
+            assert e["team"] not in teams, "team in two places"
+            teams[e["team"]] = (e["load"], e["t"])
+            assert len(teams) <= c["set_teams"]
+        elif e["event"] == "set":
+            load, start = teams.pop(e["team"])
+            assert load == e["load"]
+            assert e["t"] - start == round(c["set_min"] * 60000)
+            done += 1
+        # A block handed straight to a free team passes through the stock.
+        if c["stock_max"] is not None:
+            assert len(stock) <= c["stock_max"] + (e["event"] == "return")
+    assert done == log["summary"]["set"]
 
 
 def audit(log):
@@ -73,6 +99,7 @@ def audit(log):
     assert count["home"] == s["returned"]
     assert count["return"] == s["unloaded"]
     audit_summit(log)
+    audit_setting(log)
     assert count["dispatch"] == s["dispatched"]
 
 
@@ -154,6 +181,36 @@ class ClockTest(unittest.TestCase):
             s, _ = simulate(crews=16, bay_up=2, top_min=minutes, top_slots=1)
             self.assertEqual(s["unloaded"], int((480 - first) // minutes))
 
+    def test_setting_limits(self):
+        for policy in ("loaded-priority", "alternating"):
+            for teams in (1, 3):
+                for stock in (0, 4, None):
+                    for slots, room in ((None, None), (1, 0), (2, 1)):
+                        for minutes in (7, 30):
+                            with self.subTest(policy=policy, teams=teams,
+                                              stock=stock, slots=slots,
+                                              minutes=minutes):
+                                audit(simulate(
+                                    policy=policy, crews=12, bay_up=2,
+                                    top_min=10, top_slots=slots,
+                                    top_room=room, set_teams=teams,
+                                    set_min=minutes, stock_max=stock)[1])
+
+    def test_setting_rate_by_hand(self):
+        # Two teams never idle once blocks pile up: each sets one per cycle.
+        lane = 73.3 * 101 ** .5 / .3 / 60
+        s, _ = simulate(crews=12, bay_up=2, top_min=10, set_teams=2,
+                        set_min=30)
+        hand = sum(int((480 - lane - 10 - late) // 30) for late in (0, 8))
+        self.assertEqual(s["set"], hand)
+
+    def test_ample_setting_changes_nothing_on_the_lane(self):
+        free = simulate(crews=12, bay_up=2)[0]
+        ample = simulate(crews=12, bay_up=2, set_teams=12, set_min=20,
+                         stock_max=0)[0]
+        for key in ("delivered", "unloaded", "returned", "sustains"):
+            self.assertEqual(free[key], ample[key])
+
     def test_ample_summit_changes_nothing(self):
         for policy in ("loaded-priority", "alternating"):
             free = simulate(policy=policy, crews=12, bay_up=2)[0]
@@ -196,7 +253,8 @@ class ClockTest(unittest.TestCase):
 
     def test_bad_inputs(self):
         for bad in ({"crews": 0}, {"spacing_m": 10}, {"policy": "none"},
-                    {"v_up": 0}, {"top_slots": 0}, {"top_room": 1}, {"closures": ((99, 1, 1),)}):
+                    {"v_up": 0}, {"top_slots": 0}, {"top_room": 1},
+                    {"set_teams": 0}, {"stock_max": 3}, {"closures": ((99, 1, 1),)}):
             with self.assertRaises(ValueError):
                 simulate(**bad)
 

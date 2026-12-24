@@ -514,6 +514,26 @@ Background on how lateral soil resistance depends on shaft displacement. A rotat
 
 Related work · [experiments/gc/capstan.md](../experiments/gc/capstan.md)
 
+### This Old Pyramid, transcript
+
+NOVA · WGBH
+
+A small pyramid built at Giza by Mark Lehner and Roger Hopkins. Includes a first attempt to lever a one-ton block up one step, which took about two hours.
+
+[Read transcript](<https://www.pbs.org/wgbh/nova/transcripts/1915mpyramid.html>)
+
+Related work · [experiments/construction-clock/README.md](../experiments/construction-clock/README.md)
+
+### Who Built the Pyramids?
+
+NOVA · interview with Mark Lehner and Zahi Hawass
+
+Lehner explains his workforce estimate and says four to six people at most can work on one block.
+
+[Read interview](<https://www.pbs.org/wgbh/nova/article/who-built-the-pyramids/>)
+
+Related work · [experiments/construction-clock/README.md](../experiments/construction-clock/README.md)
+
 ## Fieldwork
 
 ### Digital Giza library
@@ -770,9 +790,9 @@ Rosell Roig · 2026
 
 A computational framework for evaluating a multi-ramp proposal. Compare dispatch times, friction, ascent and corner transfers.
 
-[Open paper](<https://doi.org/10.1038/s40494-026-02405-x>) · [Publisher page](<https://www.nature.com/articles/s40494-026-02405-x>)
+[Open paper](<https://doi.org/10.1038/s40494-026-02405-x>) · [Publisher page](<https://www.nature.com/articles/s40494-026-02405-x>) · [Preprint and supplement](<https://arxiv.org/pdf/2511.06112>)
 
-Related work · [cinema/README.md](../cinema/README.md) · [expedition/brief.html](../expedition/brief.html) · [expedition/brief.py](../expedition/brief.py) · [experiments/registry.md](../experiments/registry.md) · [experiments/return-traffic/README.md](../experiments/return-traffic/README.md) · [twin/variants.js](../twin/variants.js)
+Related work · [cinema/README.md](../cinema/README.md) · [expedition/brief.html](../expedition/brief.html) · [expedition/brief.py](../expedition/brief.py) · [experiments/construction-clock/README.md](../experiments/construction-clock/README.md) · [experiments/registry.md](../experiments/registry.md) · [experiments/return-traffic/README.md](../experiments/return-traffic/README.md) · [twin/variants.js](../twin/variants.js)
 
 ### How the pyramids were built
 
@@ -893,3 +913,13 @@ Preprint. Opening parts read, not used for any claim.
 [arXiv](<https://arxiv.org/pdf/2411.08061>)
 
 Related work · [experiments/merer-logbook/board/board-data.js](../experiments/merer-logbook/board/board-data.js)
+
+### Building the Great Pyramid by Levering
+
+De Haan · PalArch’s Journal · 2009
+
+A mathematical model of quarrying, hauling and levering. Reports Hodges’s timed lift of a 2.5 t load and assumes 20 minutes to load and unload a sledge.
+
+[Open paper](<https://www.leatherandshoes.nl/wp-content/uploads/2020/12/De_Haan_2009_6_2.pdf>)
+
+Related work · [experiments/construction-clock/README.md](../experiments/construction-clock/README.md)

@@ -68,6 +68,35 @@ With one 15-minute closure they can matter. Twelve crews under loaded priority s
 
 Crews that have unloaded wait to descend without using a place. That is favorable, and the space they need is not counted.
 
+## Setting the blocks
+
+After unloading, a block can now go to a setting team. If every team is busy it waits on the working level, and when that space is full the crew keeps its unloading place. `setting.py` varies the time per block, the number of teams and the waiting space.
+
+**No measured time for setting an ordinary core block was found.** The search was short and mostly online; Hodges's book was not consulted directly. The nearest figures cover other tasks:
+
+| Source | Figure | What it is |
+|---|---|---|
+| Hodges, reported by [De Haan 2009](https://www.leatherandshoes.nl/wp-content/uploads/2020/12/De_Haan_2009_6_2.pdf), p. 6 | 2.5 t raised 813 mm in 200 s and moved 190 mm sideways in 20 s, by six people | Measured, secondhand. One lift, not a full setting |
+| [NOVA, *This Old Pyramid*](https://www.pbs.org/wgbh/nova/transcripts/1915mpyramid.html) | One-ton block levered up one step in about two hours | Filmed first attempt at raising, not setting |
+| De Haan 2009, p. 7 | 20 min to load and unload a sledge, fastening included | Assumption, called safe by its author |
+| [Rosell Roig](https://arxiv.org/pdf/2511.06112), supplement | 10 min (5–15) for seating and wedging | Assumption for granite megaliths, not ordinary blocks |
+| [Lehner, NOVA interview](https://www.pbs.org/wgbh/nova/article/who-built-the-pyramids/) | Four to six people can work on one block | Observation from the NOVA build. Limits speeding up by adding people |
+
+The runs therefore cover 5 to 120 minutes. With 12 hauling crews, 10 minutes to unload, two places, room for six waiting blocks and loaded priority:
+
+| Time to set one block | Teams needed to keep up | Blocks set with those teams | With half the teams |
+|---|---:|---:|---:|
+| 10 min | 2 | 53 | 42 |
+| 30 min | 4 | 50 | 28 |
+| 60 min | 8 | 47 | 26 |
+| 120 min | 16 | 39 | 24 |
+
+- **The teams needed are the setting time divided by the dispatch interval, rounded up.** At 120 minutes that is 15; 16 is the nearest count tested.
+- **Space to wait hides the problem but does not solve it.** With two teams at 30 minutes, 28 blocks are set whether there is room for none, six or any number.
+- **Without enough teams the queue reaches the lane.** In that case only 37 loads reach the summit, against 55 with four teams.
+
+Moving a block from the unloading place to its seat, trimming, mortar and leveling are all inside the single setting time. Any number of teams can work side by side.
+
 ## A boundary case in the earlier script
 
 In 9 of the 42 published cases, `return_traffic.py` lets a returning crew enter a segment at the instant a loaded crew stands exactly on its lower edge. The check for approaching crews uses `u.x < bottom`, so a crew at `bottom` counts as neither inside nor approaching. The two then share a segment.
@@ -123,14 +152,14 @@ With a 5-minute base turnaround, eight crews deliver only 39 loads under either 
 
 ## Event log
 
-Each file in `logs/` holds the inputs, bay positions, totals and every event in order: `dispatch`, `enter`, `wait` with its reason, `deliver` (reached the summit), `unload` (took a place, only when places are limited), `return` (finished unloading), `home`, `close` and `open`. Times are milliseconds from the start of the shift.
+Each file in `logs/` holds the inputs, bay positions, totals and every event in order: `dispatch`, `enter`, `wait` with its reason, `deliver` (reached the summit), `unload` (took a place, only when places are limited), `return` (finished unloading), `home`, `close` and `open`. With setting teams, `set-start` and `set` follow each block. Times are milliseconds from the start of the shift.
 
-[`web/replay.html`](../../web/replay.html) reads the position of every crew from the log alone, so it can run forward or backward. The lane is the 10% ramp from `twin/analysis.js`, in the twin's coordinates. Markers are larger than scale.
+[`web/replay.html`](../../web/replay.html) reads the position of every crew from the log alone, so it can run forward or backward. The lane is the 10% ramp from `twin/analysis.js`, in the twin's coordinates. Markers are larger than scale, and set blocks take schematic positions.
 
 ## Limits
 
 - One lane, one height and one shift, starting empty. Crews still on the lane at the end are not brought home.
-- No quarry supply, setting at the work face, fatigue, crew size, corners, speed variation or cost of bays.
+- No quarry supply, fatigue, crew size, corners, speed variation or cost of bays.
 - Stopping and restarting a loaded sled costs nothing here. That favors alternating priority and needs a source or a test.
 - Closures are single and hypothetical, not based on a measured failure rate.
 
@@ -144,7 +173,14 @@ Python 3.12 or later, standard library only. From this directory:
 python3 study.py --check
 python3 sensitivity.py --check
 python3 summit.py --check
+python3 setting.py --check
 python3 -m unittest test_clock
+```
+
+To watch any other case, write a log and open it with "Open a log" in `web/replay.html`. `python3 make_log.py --help` lists the inputs:
+
+```sh
+python3 make_log.py my-case.json --set 60 --teams 5
 ```
 
 Without `--check`, `study.py` rewrites `comparison.csv`, `extensions.csv` and `logs/`. One test audits the logs without using simulator state: no opposing crews in a segment, no jumps, no entry to a closed segment, no more crews at the summit than allowed, and totals that match.
