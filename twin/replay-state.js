@@ -16,6 +16,7 @@ export function prepare(log) {
     dispatches = [],
     departures = [],
     delivered = [],
+    unloaded = [],
     returned = [];
   let last = 0;
   for (const e of log.events) {
@@ -25,6 +26,7 @@ export function prepare(log) {
       throw Error("Event outside the lane");
     if (e.event === "dispatch") dispatches.push(e.t);
     if (e.event === "deliver") delivered.push(e.t);
+    if (e.event === "return") unloaded.push(e.t);
     if (e.event === "home") returned.push(e.t);
     if (e.event === "close" || e.event === "open") closures.push(e);
     if (e.crew === undefined) {
@@ -38,7 +40,7 @@ export function prepare(log) {
       base.push(e);
     }
   }
-  return { log, crews, base, closures, dispatches, departures, delivered, returned };
+  return { log, crews, base, closures, dispatches, departures, delivered, unloaded, returned };
 }
 
 // Number of rows at or before time t.
@@ -94,6 +96,7 @@ export function stateAt(data, t) {
     waiting,
     baseReason: waiting && head?.event === "wait" ? head.reason : null,
     delivered: upto(data.delivered, t),
+    unloaded: upto(data.unloaded, t),
     returned: upto(data.returned, t),
   };
 }

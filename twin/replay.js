@@ -7,9 +7,11 @@ import a from "../experiments/construction-clock/logs/priority-100m.json";
 import b from "../experiments/construction-clock/logs/priority-150m.json";
 import c from "../experiments/construction-clock/logs/alternating-150m.json";
 import d from "../experiments/construction-clock/logs/priority-closure.json";
+import e2 from "../experiments/construction-clock/logs/summit-2-places.json";
+import e1 from "../experiments/construction-clock/logs/summit-1-place.json";
 
 const $ = (id) => document.getElementById(id),
-  logs = [a, b, c, d],
+  logs = [a, b, c, d, e2, e1],
   UP = "#f2a65a",
   DOWN = "#5cc9c0",
   SHUT = "#ff6b5e",
@@ -273,6 +275,7 @@ function go(v) {
   $("time").value = t;
   $("now").textContent = clock(t);
   $("delivered").textContent = s.delivered;
+  $("unloaded").textContent = s.unloaded;
   $("returned").textContent = s.returned;
   $("waiting").textContent = s.waiting;
   $("base").textContent = s.baseReason ? `Next load held: ${s.baseReason}` : "No load held at the base";
@@ -328,7 +331,7 @@ function load(log, at = 0) {
   drawChart();
   const s = log.summary;
   $("result").textContent =
-    `${s.delivered} of ${s.dispatched} dispatched loads delivered in the shift. ` +
+    `${s.delivered} of ${s.dispatched} dispatched loads reached the summit in the shift, and ${s.unloaded} were unloaded. ` +
     (s.sustains
       ? `The ${log.config.interval_min}-minute interval holds.`
       : `The ${log.config.interval_min}-minute interval does not hold.`);

@@ -7,6 +7,30 @@ from clock import SHIFT, bound_m, simulate
 from study import HERE, comparison, outputs
 
 
+def audit_summit(log):
+    """Check unloading places, queue room and turnaround from the log."""
+    c, n = log["config"], len(log["edges_m"]) - 1
+    if c["top_slots"] is None:
+        return
+    busy, waiting, coming = {}, set(), set()
+    for e in log["events"]:
+        crew = e.get("crew")
+        if e["event"] == "enter" and e["dir"] == "up" and e["seg"] == n - 1:
+            coming.add(crew)
+            if c["top_room"] is not None:
+                assert len(coming) + len(waiting) + len(busy) <= \
+                    c["top_slots"] + c["top_room"], "summit overfull"
+        elif e["event"] == "deliver":
+            coming.remove(crew)
+            waiting.add(crew)
+        elif e["event"] == "unload":
+            waiting.remove(crew)
+            busy[crew] = e["t"]
+            assert len(busy) <= c["top_slots"], "too many crews unloading"
+        elif e["event"] == "return":
+            assert e["t"] - busy.pop(crew) == round(c["top_min"] * 60000)
+
+
 def audit(log):
     """Re-derive safety and totals from the event log alone."""
     c, n = log["config"], len(log["edges_m"]) - 1
@@ -47,6 +71,8 @@ def audit(log):
     s = log["summary"]
     assert count["deliver"] == s["delivered"]
     assert count["home"] == s["returned"]
+    assert count["return"] == s["unloaded"]
+    audit_summit(log)
     assert count["dispatch"] == s["dispatched"]
 
 
@@ -89,6 +115,52 @@ class ClockTest(unittest.TestCase):
                                     crews=crews, bay_up=bay_up,
                                     closures=closures)[1])
 
+    def test_summit_limits(self):
+        for policy in ("loaded-priority", "alternating"):
+            for spacing in (100, 150, None):
+                for slots in (1, 2):
+                    for room in (0, 1, None):
+                        for crews in (8, 16, None):
+                            with self.subTest(policy=policy, slots=slots,
+                                              spacing=spacing, room=room,
+                                              crews=crews):
+                                s, log = simulate(
+                                    policy=policy, spacing_m=spacing,
+                                    crews=crews, bay_up=2, top_min=10,
+                                    top_slots=slots, top_room=room)
+                                audit(log)
+                                late = [e for e in log["events"]
+                                        if e["event"] == "return"
+                                        and e["t"] > SHIFT * .75]
+                                self.assertTrue(late, "stopped unloading")
+
+    def test_returning_crews_use_the_gap_before_a_full_summit(self):
+        # A loaded crew that cannot enter must not hold crews at the summit.
+        _, log = simulate(crews=12, bay_up=2, top_min=10, top_slots=1,
+                          top_room=0)
+        n, busy = len(log["edges_m"]) - 1, None
+        for e in log["events"]:
+            if e["event"] == "unload":
+                busy = e["t"] + 600000
+            if e["event"] == "wait" and e["node"] == n and \
+                    e["dir"] == "down" and e["reason"] == "loaded crew due":
+                clear = (log["edges_m"][n] - log["edges_m"][n - 1]) * 1000
+                self.assertFalse(busy and busy - e["t"] > clear + 5000, e)
+
+    def test_one_unloading_place_by_hand(self):
+        # With room to queue, one place works nonstop after the first load.
+        first = 73.3 * 101 ** .5 / .3 / 60
+        for minutes in (10, 15, 20, 30):
+            s, _ = simulate(crews=16, bay_up=2, top_min=minutes, top_slots=1)
+            self.assertEqual(s["unloaded"], int((480 - first) // minutes))
+
+    def test_ample_summit_changes_nothing(self):
+        for policy in ("loaded-priority", "alternating"):
+            free = simulate(policy=policy, crews=12, bay_up=2)[0]
+            ample = simulate(policy=policy, crews=12, bay_up=2,
+                             top_slots=12, top_room=0)[0]
+            self.assertEqual(free, ample)
+
     def test_audit_catches_a_collision(self):
         _, log = simulate(dedicated=True)
         audit(log)
@@ -124,7 +196,7 @@ class ClockTest(unittest.TestCase):
 
     def test_bad_inputs(self):
         for bad in ({"crews": 0}, {"spacing_m": 10}, {"policy": "none"},
-                    {"v_up": 0}, {"closures": ((99, 1, 1),)}):
+                    {"v_up": 0}, {"top_slots": 0}, {"top_room": 1}, {"closures": ((99, 1, 1),)}):
             with self.assertRaises(ValueError):
                 simulate(**bad)
 

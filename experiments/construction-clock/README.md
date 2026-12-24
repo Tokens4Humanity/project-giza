@@ -45,9 +45,28 @@ Loads delivered with 8 crews, bays at 100 m and one closed segment. Each range c
 | Returning crews per bay | 1–4 | 8 throughout |
 | Loaded crews per bay | 1–4 | 8 throughout |
 
-The two turnarounds set how many crews are needed. They never lower the ceiling of 55, because the model lets any number of crews unload or load at once. The other three have no effect at 100 m while the lane runs undisturbed.
+The two turnarounds set how many crews are needed. They never lower the ceiling of 55, because these runs let any number of crews unload or load at once. The next section limits unloading. The other three have no effect at 100 m while the lane runs undisturbed.
 
 With one 15-minute closure they can matter. Twelve crews under loaded priority still deliver 55 in all 48 placements at the base values, but the minimum falls to 43 with room for one loaded crew per bay, and to 44 with an 80 m gap. With bays at 150 m, several inputs change the totals and more crews do not always help, so those rows should not be read as trends. Inputs were not varied together.
+
+## Limited space at the summit
+
+`summit.py` limits how many crews can unload at once, with bays at 100 m and 6 to 24 crews. The figures count loads **unloaded** by the end of the shift, not loads that reached the summit. This table is for 12 crews under loaded priority with no room to queue at the summit, so a loaded crew waits in the last bay until a place is reserved for it.
+
+| Summit turnaround | 1 place | 2 | 3 | 4 | No limit |
+|---|---:|---:|---:|---:|---:|
+| 5 min | 55 | 55 | 55 | 55 | 55 |
+| 8 min | 39 | 54 | 54 | 54 | 54 |
+| 10 min | 34 | 54 | 54 | 54 | 54 |
+| 15 min | 25 | 44 | 54 | 54 | 54 |
+| 20 min | 20 | 36 | 53 | 53 | 53 |
+| 30 min | 13 | 26 | 35 | 52 | 52 |
+
+- **Too few places set a ceiling that extra crews cannot lift.** At 10 minutes, one place unloads at most 43 loads even with 24 crews and unlimited room to queue.
+- **Room to queue helps.** For that same place, 12 crews unload 43 loads with unlimited room and 34 with none, because the queue then backs up onto the lane.
+- **Rule of thumb:** with room to queue, the places needed are the turnaround divided by the dispatch interval, rounded up. Without room, an exact fit is not enough: at 8 minutes one place fails and two suffice.
+
+Crews that have unloaded wait to descend without using a place. That is favorable, and the space they need is not counted.
 
 ## A boundary case in the earlier script
 
@@ -87,8 +106,9 @@ The formulas do not cover waiting, a crew shortage or a closed segment. The simu
 
 Time jumps from one event to the next and is stored in whole milliseconds. The lane is a chain of segments joined by bays, and only one direction may use a segment at a time. There is no randomness.
 
-- **Loaded priority:** a returning crew enters only if it can clear the segment before the next loaded crew is due, plus 5 s.
+- **Loaded priority:** a returning crew enters only if it can clear the segment before the next loaded crew is due, plus 5 s. A loaded crew held by a full summit is not due until a place frees.
 - **Alternating:** when both directions wait, the segment goes to the direction that did not use it last. A crew yields only if the other has a free bay ahead. Loaded crews may therefore stop in bays.
+- **Summit limits (optional):** a fixed number of crews unload at once, first come, first served. Queue room is unlimited or fixed. Crews on the last segment hold a reserved place.
 - **Closure:** no crew may enter the segment. Crews already inside finish it.
 
 | Input | Value | Basis |
@@ -103,7 +123,7 @@ With a 5-minute base turnaround, eight crews deliver only 39 loads under either 
 
 ## Event log
 
-Each file in `logs/` holds the inputs, bay positions, totals and every event in order: `dispatch`, `enter`, `wait` with its reason, `deliver`, `return`, `home`, `close` and `open`. Times are milliseconds from the start of the shift.
+Each file in `logs/` holds the inputs, bay positions, totals and every event in order: `dispatch`, `enter`, `wait` with its reason, `deliver` (reached the summit), `unload` (took a place, only when places are limited), `return` (finished unloading), `home`, `close` and `open`. Times are milliseconds from the start of the shift.
 
 [`web/replay.html`](../../web/replay.html) reads the position of every crew from the log alone, so it can run forward or backward. The lane is the 10% ramp from `twin/analysis.js`, in the twin's coordinates. Markers are larger than scale.
 
@@ -123,9 +143,10 @@ Python 3.12 or later, standard library only. From this directory:
 ```sh
 python3 study.py --check
 python3 sensitivity.py --check
+python3 summit.py --check
 python3 -m unittest test_clock
 ```
 
-Without `--check`, `study.py` rewrites `comparison.csv`, `extensions.csv` and `logs/`. One test audits the logs without using simulator state: no opposing crews in a segment, no jumps, no entry to a closed segment, and totals that match.
+Without `--check`, `study.py` rewrites `comparison.csv`, `extensions.csv` and `logs/`. One test audits the logs without using simulator state: no opposing crews in a segment, no jumps, no entry to a closed segment, no more crews at the summit than allowed, and totals that match.
 
 **Disclosure.** Claude, an AI model by Anthropic, wrote the code and this report and ran the checks. It had read the earlier script first, so this is a separate implementation but not a blind or human replication under the [research charter](../../RESEARCH_CHARTER.md). Code Apache-2.0; prose and data CC BY 4.0, per [LICENSING.md](../../LICENSING.md).

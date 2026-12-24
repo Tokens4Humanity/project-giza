@@ -22,6 +22,12 @@ REPLAYS = {
     "priority-closure": ("Loaded priority · bays 100 m · 15 min closure",
                          dict(spacing_m=100, crews=8,
                               closures=((3, 120, 15),), **FINITE)),
+    "summit-2-places": ("Summit · 2 unloading places · 12 crews",
+                        dict(crews=12, top_min=10, top_slots=2,
+                             top_room=0, **FINITE)),
+    "summit-1-place": ("Summit · 1 unloading place · 12 crews",
+                       dict(crews=12, top_min=10, top_slots=1,
+                            top_room=0, **FINITE)),
 }
 
 

@@ -5,7 +5,7 @@ import { ramp } from "./analysis.js";
 import { radius } from "./model.js";
 const root = new URL("../experiments/construction-clock/logs/", import.meta.url);
 const names = readdirSync(root).filter((n) => n.endsWith(".json"));
-assert.equal(names.length, 4);
+assert.equal(names.length, 6);
 for (const name of names) {
   const log = JSON.parse(readFileSync(new URL(name, root))),
     data = prepare(log),
@@ -13,6 +13,7 @@ for (const name of names) {
     s = log.summary;
   assert.equal(end.delivered, s.delivered);
   assert.equal(end.returned, s.returned);
+  assert.equal(end.unloaded, s.unloaded);
   assert.equal(end.waiting, s.base_queue_at_end);
   // The simulated lane must be the ramp drawn by the twin.
   const length = log.edges_m.at(-1),
@@ -51,4 +52,4 @@ assert.throws(
   () => prepare({ ...closure.log, events: [{ t: 5, event: "open", seg: 0 }, { t: 1 }] }),
   /order/,
 );
-console.log("Replay: 4 logs, reversible, totals and ramp geometry match");
+console.log("Replay: 6 logs, reversible, totals and ramp geometry match");

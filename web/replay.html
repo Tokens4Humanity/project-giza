@@ -22,7 +22,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;margin-top:
 #time{width:100%;margin:12px 0 6px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 #now{font-variant-numeric:tabular-nums;font-size:20px;margin-left:auto}
-dl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 10px}
+dl{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0 0 10px}
 dt{color:#a9bbb8;font-size:13px}
 dd{margin:0;font-size:24px;font-variant-numeric:tabular-nums}
 ul{list-style:none;padding:0;margin:10px 0;max-height:470px;overflow:auto}
@@ -47,7 +47,7 @@ li[data-state=down]{border-color:#5cc9c0}
 <canvas id="chart" role="img" aria-label="Time against distance along the lane. Horizontal lines are passing bays."></canvas>
 <p>Each line is a crew: distance up the lane against time. Horizontal lines are passing bays. Drag to move through the shift.</p>
 </section><aside>
-<dl><div><dt>Delivered</dt><dd id="delivered"></dd></div><div><dt>Returned</dt><dd id="returned"></dd></div><div><dt>Loads waiting</dt><dd id="waiting"></dd></div></dl>
+<dl><div><dt>Reached summit</dt><dd id="delivered"></dd></div><div><dt>Unloaded</dt><dd id="unloaded"></dd></div><div><dt>Returned</dt><dd id="returned"></dd></div><div><dt>Loads waiting</dt><dd id="waiting"></dd></div></dl>
 <p id="base"></p><ul id="crews"></ul>
 </aside></main>
 <script src="replay.js"></script></body></html>
