@@ -33,6 +33,22 @@ Loads delivered with 8 crews, bays at 100 m and one closed segment. Each range c
 | 30 min | 36–45 | 53–54 |
 | 60 min | 34–43 | 49–51 |
 
+## Which assumptions matter
+
+`sensitivity.py` changes one of five assumed inputs at a time and tries 1 to 24 crews. With bays at 100 m and loaded priority, the fewest crews that deliver all 55 loads are:
+
+| Input | Values tried | Fewest crews |
+|---|---|---|
+| Summit turnaround | 0–5, 6–10, 15–20, 30 min | 8, 9, 10, 12 |
+| Base turnaround | 0, 1–5, 10–15, 20, 30 min | 8, 9, 10, 11, 12 |
+| Crew gap | 5–80 m | 8 throughout |
+| Returning crews per bay | 1–4 | 8 throughout |
+| Loaded crews per bay | 1–4 | 8 throughout |
+
+The two turnarounds set how many crews are needed. They never lower the ceiling of 55, because the model lets any number of crews unload or load at once. The other three have no effect at 100 m while the lane runs undisturbed.
+
+With one 15-minute closure they can matter. Twelve crews under loaded priority still deliver 55 in all 48 placements at the base values, but the minimum falls to 43 with room for one loaded crew per bay, and to 44 with an 80 m gap. With bays at 150 m, several inputs change the totals and more crews do not always help, so those rows should not be read as trends. Inputs were not varied together.
+
 ## A boundary case in the earlier script
 
 In 9 of the 42 published cases, `return_traffic.py` lets a returning crew enter a segment at the instant a loaded crew stands exactly on its lower edge. The check for approaching crews uses `u.x < bottom`, so a crew at `bottom` counts as neither inside nor approaching. The two then share a segment.
@@ -106,6 +122,7 @@ Python 3.12 or later, standard library only. From this directory:
 
 ```sh
 python3 study.py --check
+python3 sensitivity.py --check
 python3 -m unittest test_clock
 ```
 
