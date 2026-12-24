@@ -8,7 +8,7 @@
 
 **Join the investigation. No coding required.** We welcome archaeologists, engineers, builders, researchers and curious newcomers. Bring a primary source, sketch a mechanism, check a calculation or show where a model fails. A working simulation can show what is possible; it cannot tell us on its own what happened at Giza.
 
-**[Start here](https://github.com/igmarinelli/project-giza/discussions/8) · [Join a team](teams/README.md) · [Take a first task](https://github.com/igmarinelli/project-giza/issues/15) · [Submit research](https://github.com/igmarinelli/project-giza/issues/new/choose)**
+**[Start here](https://github.com/Tokens4Humanity/project-giza/discussions/8) · [Join a team](teams/README.md) · [Take a first task](https://github.com/Tokens4Humanity/project-giza/issues/15) · [Submit research](https://github.com/Tokens4Humanity/project-giza/issues/new/choose)**
 
 [How to contribute](CONTRIBUTING.md) · [Research standards](RESEARCH_CHARTER.md) · [Roadmap](ROADMAP.md) · [Credit](CONTRIBUTORS.md) · [Licenses](LICENSING.md)
 
