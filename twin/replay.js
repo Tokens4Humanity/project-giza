@@ -1,0 +1,352 @@
+import * as T from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { H, R, radius } from "./model.js";
+import { ramp } from "./analysis.js";
+import { prepare, stateAt, place, upto } from "./replay-state.js";
+import a from "../experiments/construction-clock/logs/priority-100m.json";
+import b from "../experiments/construction-clock/logs/priority-150m.json";
+import c from "../experiments/construction-clock/logs/alternating-150m.json";
+import d from "../experiments/construction-clock/logs/priority-closure.json";
+
+const $ = (id) => document.getElementById(id),
+  logs = [a, b, c, d],
+  UP = "#f2a65a",
+  DOWN = "#5cc9c0",
+  SHUT = "#ff6b5e",
+  V = ([s, e, h]) => new T.Vector3(s, h, -e);
+let data,
+  t = 0,
+  playing = false,
+  stamp = 0,
+  chart;
+
+// ---- 3D view, in the twin's coordinates
+let view;
+try {
+  view = world();
+} catch {
+  $("failed").hidden = false;
+}
+function world() {
+  const host = $("viewport"),
+    scene = new T.Scene(),
+    cam = new T.PerspectiveCamera(36, 1, 1, 6000),
+    renderer = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+  host.prepend(renderer.domElement);
+  const controls = new OrbitControls(cam, renderer.domElement);
+  controls.maxPolarAngle = 1.54;
+  controls.minDistance = 60;
+  controls.maxDistance = 2400;
+  scene.add(new T.HemisphereLight(0xfff3dd, 0x41585c, 2.1));
+  const sun = new T.DirectionalLight(0xffe7bd, 2.2);
+  sun.position.set(300, 500, 420);
+  scene.add(sun);
+  const ground = new T.Mesh(
+    new T.CircleGeometry(1500, 64),
+    new T.MeshStandardMaterial({ color: 0x24373a, roughness: 1 }),
+  );
+  ground.rotation.x = -Math.PI / 2;
+  ground.position.y = -0.4;
+  scene.add(ground);
+  const box = new T.BoxGeometry(1, 1, 1);
+  let lane = new T.Group(),
+    strips = [],
+    markers = new Map();
+  scene.add(lane);
+  const paint = () => renderer.render(scene, cam);
+  controls.addEventListener("change", paint);
+  function size() {
+    const w = host.clientWidth,
+      h = host.clientHeight;
+    renderer.setSize(w, h);
+    cam.aspect = w / h;
+    cam.updateProjectionMatrix();
+    paint();
+  }
+  new ResizeObserver(size).observe(host);
+  function mesh(points, faces, color) {
+    const g = new T.BufferGeometry();
+    g.setAttribute(
+      "position",
+      new T.Float32BufferAttribute(faces.flatMap((f) => f.flatMap((i) => V(points[i]).toArray())), 3),
+    );
+    g.computeVertexNormals();
+    const o = new T.Mesh(
+      g,
+      new T.MeshStandardMaterial({ color, roughness: 1, side: T.DoubleSide, flatShading: true }),
+    );
+    lane.add(o);
+    return o;
+  }
+  function setup() {
+    lane.traverse((o) => {
+      if (o.geometry && o.geometry !== box) o.geometry.dispose();
+      o.material?.dispose();
+    });
+    scene.remove(lane);
+    lane = new T.Group();
+    scene.add(lane);
+    strips = [];
+    markers = new Map();
+    const { log } = data,
+      z = log.config.height_m,
+      r = radius(z),
+      road = ramp(10, z);
+    const corner = (q, h) => [[q, -q, h], [q, q, h], [-q, q, h], [-q, -q, h]];
+    mesh(
+      [...corner(R, 0), ...corner(r, z)],
+      [[0, 1, 5], [0, 5, 4], [1, 2, 6], [1, 6, 5], [2, 3, 7], [2, 7, 6], [3, 0, 4], [3, 4, 7], [4, 5, 6], [4, 6, 7]],
+      0xb79a6b,
+    );
+    const edge = [];
+    for (const p of corner(R, 0)) edge.push(V(p), V([0, 0, H]));
+    lane.add(
+      new T.LineSegments(
+        new T.BufferGeometry().setFromPoints(edge),
+        new T.LineBasicMaterial({ color: 0x9fb7b3, transparent: true, opacity: 0.45 }),
+      ),
+    );
+    const side = (e) => [[R, e, 0], [road.foot, e, 0], [r, e, z]];
+    mesh(
+      [...side(-6), ...side(6)],
+      [[0, 1, 2], [5, 4, 3], [1, 4, 5], [1, 5, 2]],
+      0x7f7058,
+    );
+    log.edges_m.slice(1).forEach((x, i) => {
+      const from = V(place(log, log.edges_m[i])),
+        to = V(place(log, x)),
+        strip = new T.Mesh(box, new T.MeshBasicMaterial({ color: 0x4a5b5b }));
+      strip.scale.set(from.distanceTo(to) - 3, 0.6, 5);
+      strip.position.copy(from).lerp(to, 0.5).add(new T.Vector3(0, 0.6, 0));
+      strip.rotation.z = -Math.atan2(to.y - from.y, from.x - to.x);
+      lane.add(strip);
+      strips.push(strip);
+      if (i < log.edges_m.length - 2) {
+        const bay = new T.Mesh(box, new T.MeshStandardMaterial({ color: 0xd8c08f, roughness: 1 }));
+        bay.scale.set(16, 1.2, 36);
+        bay.position.copy(to);
+        lane.add(bay);
+      }
+    });
+  }
+  function marker(id) {
+    if (!markers.has(id)) {
+      const o = new T.Mesh(box, new T.MeshStandardMaterial({ roughness: 0.7 }));
+      lane.add(o);
+      markers.set(id, o);
+    }
+    return markers.get(id);
+  }
+  function update(state) {
+    const busy = new Map(state.crews.filter((k) => k.at === "segment").map((k) => [k.seg, k.dir]));
+    strips.forEach((o, i) =>
+      o.material.color.set(
+        state.closed.includes(i) ? SHUT : busy.has(i) ? (busy.get(i) === "up" ? UP : DOWN) : "#4a5b5b",
+      ),
+    );
+    for (const o of markers.values()) o.visible = false;
+    const queue = new Map();
+    for (const k of state.crews) {
+      const o = marker(k.id),
+        up = k.dir === "up" && k.at !== "base";
+      const spot = k.at === "segment" ? "" : k.at === "bay" ? k.at + k.node + k.dir : k.at,
+        n = queue.get(spot) ?? 0;
+      if (spot) queue.set(spot, n + 1);
+      let p;
+      if (k.at === "segment") p = place(data.log, k.x);
+      else if (k.at === "bay") p = place(data.log, k.x, (up ? -1 : 1) * (11 + n * 9));
+      else if (k.at === "summit") {
+        p = place(data.log, k.x, 14 + (n % 4) * 10);
+        p[0] -= 12 + Math.floor(n / 4) * 11;
+      } else {
+        p = place(data.log, 0, 14 + (n % 4) * 10);
+        p[0] += 8 + Math.floor(n / 4) * 11;
+      }
+      const h = up ? 8 : 4;
+      o.visible = true;
+      o.scale.set(up ? 10 : 7, h, up ? 8 : 6);
+      o.position.copy(V(p)).add(new T.Vector3(0, h / 2 + 1, 0));
+      o.material.color.set(k.at === "base" ? "#93a5a3" : up ? UP : DOWN);
+    }
+    paint();
+  }
+  function aim() {
+    controls.target.set(365, 5, 0);
+    cam.position.set(610, 300, 690);
+    controls.update();
+    paint();
+  }
+  aim();
+  return { setup, update, aim };
+}
+
+// ---- Time-distance diagram: every crossing should happen at a bay line
+const canvas = $("chart"),
+  pad = { l: 46, r: 12, t: 12, b: 26 };
+function drawChart() {
+  const w = canvas.clientWidth,
+    h = canvas.clientHeight,
+    k = Math.min(2, devicePixelRatio);
+  if (!w) return;
+  chart = document.createElement("canvas");
+  chart.width = canvas.width = w * k;
+  chart.height = canvas.height = h * k;
+  const g = chart.getContext("2d"),
+    { log } = data,
+    length = log.edges_m.at(-1),
+    X = (v) => pad.l + (v / log.end) * (w - pad.l - pad.r),
+    Y = (v) => h - pad.b - (v / length) * (h - pad.t - pad.b);
+  g.scale(k, k);
+  g.font = "12px system-ui";
+  g.fillStyle = "#a9bbb8";
+  g.strokeStyle = "#31474a";
+  for (const x of log.edges_m) {
+    g.beginPath();
+    g.moveTo(pad.l, Y(x));
+    g.lineTo(w - pad.r, Y(x));
+    g.stroke();
+  }
+  g.textAlign = "right";
+  g.fillText("0 m", pad.l - 6, Y(0) + 4);
+  g.fillText(Math.round(length) + " m", pad.l - 6, Y(length) + 6);
+  g.textAlign = "center";
+  for (let i = 0; i <= 8; i++) g.fillText(i + " h", X(i * 3600000) - (i === 8 ? 8 : 0), h - 8);
+  const open = new Map();
+  g.fillStyle = "rgba(255,107,94,.35)";
+  for (const e of data.closures)
+    if (e.event === "close") open.set(e.seg, e.t);
+    else {
+      const top = Y(log.edges_m[e.seg + 1]);
+      g.fillRect(X(open.get(e.seg)), top, X(e.t) - X(open.get(e.seg)), Y(log.edges_m[e.seg]) - top);
+    }
+  g.lineWidth = 1.3;
+  for (const e of log.events) {
+    if (e.event !== "enter") continue;
+    const up = e.dir === "up",
+      from = log.edges_m[up ? e.seg : e.seg + 1],
+      to = log.edges_m[up ? e.seg + 1 : e.seg],
+      end = Math.min(e.until, log.end),
+      f = (end - e.t) / (e.until - e.t);
+    g.strokeStyle = up ? UP : DOWN;
+    g.beginPath();
+    g.moveTo(X(e.t), Y(from));
+    g.lineTo(X(end), Y(from + (to - from) * f));
+    g.stroke();
+  }
+}
+function drawHead() {
+  if (!chart) return;
+  const g = canvas.getContext("2d"),
+    k = canvas.width / canvas.clientWidth,
+    x = pad.l + (t / data.log.end) * (canvas.clientWidth - pad.l - pad.r);
+  g.clearRect(0, 0, canvas.width, canvas.height);
+  g.drawImage(chart, 0, 0);
+  g.fillStyle = "#fff";
+  g.fillRect(x * k - 1, pad.t * k, 2, canvas.height - (pad.t + pad.b) * k);
+}
+function scrub(e) {
+  const box = canvas.getBoundingClientRect();
+  stop();
+  go(((e.clientX - box.left - pad.l) / (box.width - pad.l - pad.r)) * data.log.end);
+}
+canvas.onpointerdown = (e) => {
+  canvas.setPointerCapture(e.pointerId);
+  scrub(e);
+};
+canvas.onpointermove = (e) => canvas.hasPointerCapture(e.pointerId) && scrub(e);
+
+// ---- Controls and readouts
+const clock = (ms) =>
+  [3600000, 60000, 1000].map((v, i) => String(Math.floor(ms / v) % (i ? 60 : 99)).padStart(2, "0")).join(":");
+function describe(k) {
+  if (k.at === "base") return "At base";
+  if (k.at === "segment") return `${k.dir === "up" ? "Hauling" : "Returning"} · ${Math.round(k.x)} m`;
+  const spot = k.at === "summit" ? "Summit" : `Bay ${k.node}`;
+  return k.reason ? `${spot} · ${k.reason} · ${Math.round((t - k.since) / 60000)} min` : `${spot} · unloading`;
+}
+function go(v) {
+  t = Math.max(0, Math.min(data.log.end, Math.round(v)));
+  const s = stateAt(data, t);
+  view?.update(s);
+  drawHead();
+  $("time").value = t;
+  $("now").textContent = clock(t);
+  $("delivered").textContent = s.delivered;
+  $("returned").textContent = s.returned;
+  $("waiting").textContent = s.waiting;
+  $("base").textContent = s.baseReason ? `Next load held: ${s.baseReason}` : "No load held at the base";
+  $("crews").replaceChildren(
+    ...s.crews.map((k) => {
+      const li = document.createElement("li"),
+        name = document.createElement("b");
+      name.textContent = `Crew ${k.id + 1}`;
+      li.dataset.state = k.at === "base" ? "base" : k.dir;
+      li.append(name, " " + describe(k));
+      return li;
+    }),
+  );
+}
+function stop() {
+  playing = false;
+  $("play").textContent = "▶ Play";
+}
+function tick(now) {
+  if (!playing) return;
+  go(t + (now - stamp) * Number($("speed").value));
+  stamp = now;
+  if (t >= data.log.end) stop();
+  else requestAnimationFrame(tick);
+}
+$("play").onclick = () => {
+  if (playing) return stop();
+  if (t >= data.log.end) go(0);
+  playing = true;
+  $("play").textContent = "Ⅱ Pause";
+  stamp = performance.now();
+  requestAnimationFrame(tick);
+};
+function step(way) {
+  stop();
+  const rows = data.log.events,
+    i = upto(rows, way > 0 ? t : t - 1, (e) => e.t) - (way > 0 ? 0 : 1);
+  go(rows[i]?.t ?? (way > 0 ? data.log.end : 0));
+}
+$("back").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+$("time").oninput = (e) => {
+  stop();
+  go(e.target.valueAsNumber);
+};
+$("fit").onclick = () => view?.aim();
+function load(log, at = 0) {
+  const next = prepare(log);
+  data = next;
+  stop();
+  $("time").max = log.end;
+  view?.setup();
+  drawChart();
+  const s = log.summary;
+  $("result").textContent =
+    `${s.delivered} of ${s.dispatched} dispatched loads delivered in the shift. ` +
+    (s.sustains
+      ? `The ${log.config.interval_min}-minute interval holds.`
+      : `The ${log.config.interval_min}-minute interval does not hold.`);
+  go(at);
+}
+logs.forEach((log, i) => $("scenario").add(new Option(log.title, i)));
+$("scenario").onchange = (e) => load(logs[e.target.value], t);
+$("file").onchange = async (e) => {
+  try {
+    $("error").textContent = "";
+    load(JSON.parse(await e.target.files[0].text()));
+    $("scenario").selectedIndex = -1;
+  } catch (error) {
+    $("error").textContent = "Could not open this log: " + error.message;
+  }
+};
+new ResizeObserver(() => {
+  drawChart();
+  drawHead();
+}).observe(canvas);
+load(logs[0]);

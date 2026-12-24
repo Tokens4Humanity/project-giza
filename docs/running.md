@@ -29,6 +29,9 @@ npm run build
 
 The hill JSON contains the grid counts and a single least-flagged example for each height, preferring larger volume on ties. The haul JSON includes extrema and the fixed baseline slice, not every combination. The export button captures the current model inputs, display anchors, preview event order, view, probes and selected load calculation. Save/restore retains a single view locally; JSON is for analysis, not a video or an import format.
 
+## Construction clock
+Open `web/replay.html` or use `/replay.html` on the local server. It replays event logs from [one simulated hauling lane](../experiments/construction-clock/README.md) and can move backward. Run `npm run replay` in `twin/` after changing the logs or the viewer.
+
 ## Shaft assembly
 Open `web/modules.html` or use `/modules.html#ks15` on the local server. The bundle is self-contained apart from its neighboring HTML file. Run `node twin/module-test.js` to recompute distances and band counts and check both end-plane variants from the published numerical inputs. `npm run build` in `twin/` builds both browser bundles. Inspection of the original drawing is a separate step; source artwork and private research ledgers are not bundled.
 

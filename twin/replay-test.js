@@ -1,0 +1,54 @@
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
+import { prepare, stateAt, place } from "./replay-state.js";
+import { ramp } from "./analysis.js";
+import { radius } from "./model.js";
+const root = new URL("../experiments/construction-clock/logs/", import.meta.url);
+const names = readdirSync(root).filter((n) => n.endsWith(".json"));
+assert.equal(names.length, 4);
+for (const name of names) {
+  const log = JSON.parse(readFileSync(new URL(name, root))),
+    data = prepare(log),
+    end = stateAt(data, log.end),
+    s = log.summary;
+  assert.equal(end.delivered, s.delivered);
+  assert.equal(end.returned, s.returned);
+  assert.equal(end.waiting, s.base_queue_at_end);
+  // The simulated lane must be the ramp drawn by the twin.
+  const length = log.edges_m.at(-1),
+    z = log.config.height_m;
+  assert.ok(Math.abs(length - ramp(10, z).travel) < 1e-6);
+  assert.ok(Math.abs(place(log, length)[0] - radius(z)) < 1e-9);
+  assert.equal(place(log, length)[2], z);
+  const times = [];
+  for (let t = 0; t <= log.end; t += 7000) times.push(t);
+  const forward = times.map((t) => stateAt(data, t));
+  const backward = [...times].reverse().map((t) => stateAt(data, t)).reverse();
+  assert.deepEqual(forward, backward);
+  let previous = new Map();
+  for (const f of forward) {
+    assert.ok(f.crews.length <= log.config.crews);
+    const directions = new Map();
+    for (const c of f.crews) {
+      assert.ok(c.x >= 0 && c.x <= length);
+      // No crew may move faster than the return speed between samples.
+      if (previous.has(c.id))
+        assert.ok(Math.abs(c.x - previous.get(c.id)) <= 7 * log.config.v_down + 0.01);
+      if (c.at === "segment" && c.x % log.config.spacing_m > 0.01) {
+        assert.equal(directions.get(c.seg) ?? c.dir, c.dir, "opposing crews");
+        directions.set(c.seg, c.dir);
+      }
+    }
+    previous = new Map(f.crews.map((c) => [c.id, c.x]));
+  }
+}
+const closure = prepare(JSON.parse(readFileSync(new URL("priority-closure.json", root))));
+assert.deepEqual(stateAt(closure, 119 * 60000).closed, []);
+assert.deepEqual(stateAt(closure, 120 * 60000).closed, [3]);
+assert.deepEqual(stateAt(closure, 135 * 60000).closed, []);
+assert.throws(() => prepare({ schema: "other" }), /Expected/);
+assert.throws(
+  () => prepare({ ...closure.log, events: [{ t: 5, event: "open", seg: 0 }, { t: 1 }] }),
+  /order/,
+);
+console.log("Replay: 4 logs, reversible, totals and ramp geometry match");

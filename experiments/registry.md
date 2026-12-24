@@ -106,3 +106,7 @@ Open experiments outside the blind rounds. [Methods, inputs, controls, resource 
 ## Merer logbook: destination and installation point (issue #11)
 
 Documentary analysis of Papyrus Jarf B, days 26–27, with an investigation board, a movement ledger and a transport estimate over assumed ranges. The entries name Akhet-Khufu as destination and record no unloading or installation point. Run `python3 ledger.py` in `experiments/merer-logbook/research/`. No new reading is claimed. Provisional, needs review by a reader of hieratic; maintainer to assign registry ID. See [report](merer-logbook/README.md).
+
+## Construction clock: one lane, replayable log (issue #14)
+
+[Report](construction-clock/README.md) · `python3 experiments/construction-clock/study.py --check` (stdlib, deterministic). A separate event-driven implementation agrees with all 42 published return-traffic verdicts and with the ~110 m bay limit at 8 min. Adds finite crews, alternating priority and lane closures, records why each crew waited, and replays the log in `web/replay.html`. One lane and one shift only; no duration for the whole build. Provisional, needs human review; maintainer to assign registry ID.
