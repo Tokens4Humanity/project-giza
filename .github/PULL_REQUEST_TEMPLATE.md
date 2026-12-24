@@ -13,5 +13,7 @@ Link the issue, team and experiment version. Name the claim being tested, if any
 ## Before review
 
 - [ ] I preserved prior submissions and removed private, sensitive or restricted data.
-- [ ] I have the right to contribute this work under the applicable [project licenses](https://github.com/igmarinelli/project-giza/blob/main/LICENSING.md) and identified exceptions.
-- [ ] I distinguished engineering feasibility from historical evidence and followed the [research charter](https://github.com/igmarinelli/project-giza/blob/main/RESEARCH_CHARTER.md).
+- [ ] I have the right to contribute this work under the applicable [project licenses](https://github.com/Tokens4Humanity/project-giza/blob/main/LICENSING.md) and identified exceptions.
+- [ ] I distinguished engineering feasibility from historical evidence and followed the [research charter](https://github.com/Tokens4Humanity/project-giza/blob/main/RESEARCH_CHARTER.md).
+
+- [ ] Keep me off the Tokens4Humanity homepage.
