@@ -1,0 +1,249 @@
+test,case,policy,bay_spacing_m,crews,measure,runs,median,p10,p90
+speed,0.14 m/s,loaded-priority,100,8,delivered,1,19,19,19
+speed,0.14 m/s,loaded-priority,100,12,delivered,1,23,23,23
+speed,0.14 m/s,loaded-priority,100,16,delivered,1,26,26,26
+speed,0.14 m/s,loaded-priority,100,24,delivered,1,31,31,31
+speed,0.2 m/s,loaded-priority,100,8,delivered,1,26,26,26
+speed,0.2 m/s,loaded-priority,100,12,delivered,1,30,30,30
+speed,0.2 m/s,loaded-priority,100,16,delivered,1,32,32,32
+speed,0.2 m/s,loaded-priority,100,24,delivered,1,36,36,36
+speed,0.27 m/s,loaded-priority,100,8,delivered,1,55,55,55
+speed,0.27 m/s,loaded-priority,100,12,delivered,1,55,55,55
+speed,0.27 m/s,loaded-priority,100,16,delivered,1,55,55,55
+speed,0.27 m/s,loaded-priority,100,24,delivered,1,55,55,55
+speed,0.3 m/s,loaded-priority,100,8,delivered,1,55,55,55
+speed,0.3 m/s,loaded-priority,100,12,delivered,1,55,55,55
+speed,0.3 m/s,loaded-priority,100,16,delivered,1,55,55,55
+speed,0.3 m/s,loaded-priority,100,24,delivered,1,55,55,55
+speed,0.34 m/s,loaded-priority,100,8,delivered,1,56,56,56
+speed,0.34 m/s,loaded-priority,100,12,delivered,1,56,56,56
+speed,0.34 m/s,loaded-priority,100,16,delivered,1,56,56,56
+speed,0.34 m/s,loaded-priority,100,24,delivered,1,56,56,56
+speed,0.14 m/s,loaded-priority,50,8,delivered,1,24,24,24
+speed,0.14 m/s,loaded-priority,50,12,delivered,1,31,31,31
+speed,0.14 m/s,loaded-priority,50,16,delivered,1,50,50,50
+speed,0.14 m/s,loaded-priority,50,24,delivered,1,50,50,50
+speed,0.2 m/s,loaded-priority,50,8,delivered,1,32,32,32
+speed,0.2 m/s,loaded-priority,50,12,delivered,1,41,41,41
+speed,0.2 m/s,loaded-priority,50,16,delivered,1,53,53,53
+speed,0.2 m/s,loaded-priority,50,24,delivered,1,53,53,53
+speed,0.27 m/s,loaded-priority,50,8,delivered,1,55,55,55
+speed,0.27 m/s,loaded-priority,50,12,delivered,1,55,55,55
+speed,0.27 m/s,loaded-priority,50,16,delivered,1,55,55,55
+speed,0.27 m/s,loaded-priority,50,24,delivered,1,55,55,55
+speed,0.3 m/s,loaded-priority,50,8,delivered,1,55,55,55
+speed,0.3 m/s,loaded-priority,50,12,delivered,1,55,55,55
+speed,0.3 m/s,loaded-priority,50,16,delivered,1,55,55,55
+speed,0.3 m/s,loaded-priority,50,24,delivered,1,55,55,55
+speed,0.34 m/s,loaded-priority,50,8,delivered,1,56,56,56
+speed,0.34 m/s,loaded-priority,50,12,delivered,1,56,56,56
+speed,0.34 m/s,loaded-priority,50,16,delivered,1,56,56,56
+speed,0.34 m/s,loaded-priority,50,24,delivered,1,56,56,56
+fatigue,cool,loaded-priority,100,8,delivered,1,43,43,43
+fatigue,cool,loaded-priority,100,12,delivered,1,45,45,45
+fatigue,cool,loaded-priority,100,16,delivered,1,47,47,47
+fatigue,cool,loaded-priority,100,24,delivered,1,51,51,51
+fatigue,WBGT 25 C,loaded-priority,100,8,delivered,1,28,28,28
+fatigue,WBGT 25 C,loaded-priority,100,12,delivered,1,32,32,32
+fatigue,WBGT 25 C,loaded-priority,100,16,delivered,1,34,34,34
+fatigue,WBGT 25 C,loaded-priority,100,24,delivered,1,37,37,37
+fatigue,WBGT 30 C,loaded-priority,100,8,delivered,1,23,23,23
+fatigue,WBGT 30 C,loaded-priority,100,12,delivered,1,27,27,27
+fatigue,WBGT 30 C,loaded-priority,100,16,delivered,1,29,29,29
+fatigue,WBGT 30 C,loaded-priority,100,24,delivered,1,33,33,33
+trip variation,0%,loaded-priority,100,8,delivered,1,55,55,55
+trip variation,0%,loaded-priority,100,12,delivered,1,55,55,55
+trip variation,0%,loaded-priority,100,16,delivered,1,55,55,55
+trip variation,0%,loaded-priority,100,24,delivered,1,55,55,55
+trip variation,5%,loaded-priority,100,8,delivered,100,41.5,40,43
+trip variation,5%,loaded-priority,100,12,delivered,100,50,48,54
+trip variation,5%,loaded-priority,100,16,delivered,100,55,55,56
+trip variation,5%,loaded-priority,100,24,delivered,100,55,55,56
+trip variation,10%,loaded-priority,100,8,delivered,100,42,40,44
+trip variation,10%,loaded-priority,100,12,delivered,100,50,48,52
+trip variation,10%,loaded-priority,100,16,delivered,100,55,52,56
+trip variation,10%,loaded-priority,100,24,delivered,100,55,55,56
+trip variation,20%,loaded-priority,100,8,delivered,100,41,39,43
+trip variation,20%,loaded-priority,100,12,delivered,100,49,47,52
+trip variation,20%,loaded-priority,100,16,delivered,100,52,49,55
+trip variation,20%,loaded-priority,100,24,delivered,100,55,54,56
+trip variation,30%,loaded-priority,100,8,delivered,100,39,37,43
+trip variation,30%,loaded-priority,100,12,delivered,100,47,43,51
+trip variation,30%,loaded-priority,100,16,delivered,100,50,46,54
+trip variation,30%,loaded-priority,100,24,delivered,100,54,51,56
+trip variation,10%,loaded-priority,50,12,delivered,100,55,55,56
+trip variation,10%,loaded-priority,75,12,delivered,100,55,54,56
+trip variation,10%,loaded-priority,109,12,delivered,100,47,45,49
+"restart, 10% variation",0 s,loaded-priority,100,8,delivered,100,42,40,44
+"restart, 10% variation",30 s,loaded-priority,100,8,delivered,100,42,40,44
+"restart, 10% variation",60 s,loaded-priority,100,8,delivered,100,42,40,43
+"restart, 10% variation",120 s,loaded-priority,100,8,delivered,100,41,40,43
+"restart, 10% variation",240 s,loaded-priority,100,8,delivered,100,41,40,42
+"restart, 10% variation",0 s,loaded-priority,100,12,delivered,100,50,48,52
+"restart, 10% variation",30 s,loaded-priority,100,12,delivered,100,50,48,51
+"restart, 10% variation",60 s,loaded-priority,100,12,delivered,100,49,48,52
+"restart, 10% variation",120 s,loaded-priority,100,12,delivered,100,49,47,51
+"restart, 10% variation",240 s,loaded-priority,100,12,delivered,100,49,47,51
+speed,0.14 m/s,alternating,100,8,delivered,1,27,27,27
+speed,0.14 m/s,alternating,100,12,delivered,1,31,31,31
+speed,0.14 m/s,alternating,100,16,delivered,1,31,31,31
+speed,0.14 m/s,alternating,100,24,delivered,1,31,31,31
+speed,0.2 m/s,alternating,100,8,delivered,1,40,40,40
+speed,0.2 m/s,alternating,100,12,delivered,1,43,43,43
+speed,0.2 m/s,alternating,100,16,delivered,1,43,43,43
+speed,0.2 m/s,alternating,100,24,delivered,1,43,43,43
+speed,0.27 m/s,alternating,100,8,delivered,1,55,55,55
+speed,0.27 m/s,alternating,100,12,delivered,1,55,55,55
+speed,0.27 m/s,alternating,100,16,delivered,1,55,55,55
+speed,0.27 m/s,alternating,100,24,delivered,1,55,55,55
+speed,0.3 m/s,alternating,100,8,delivered,1,55,55,55
+speed,0.3 m/s,alternating,100,12,delivered,1,55,55,55
+speed,0.3 m/s,alternating,100,16,delivered,1,55,55,55
+speed,0.3 m/s,alternating,100,24,delivered,1,55,55,55
+speed,0.34 m/s,alternating,100,8,delivered,1,56,56,56
+speed,0.34 m/s,alternating,100,12,delivered,1,56,56,56
+speed,0.34 m/s,alternating,100,16,delivered,1,56,56,56
+speed,0.34 m/s,alternating,100,24,delivered,1,56,56,56
+speed,0.14 m/s,alternating,50,8,delivered,1,32,32,32
+speed,0.14 m/s,alternating,50,12,delivered,1,44,44,44
+speed,0.14 m/s,alternating,50,16,delivered,1,50,50,50
+speed,0.14 m/s,alternating,50,24,delivered,1,50,50,50
+speed,0.2 m/s,alternating,50,8,delivered,1,41,41,41
+speed,0.2 m/s,alternating,50,12,delivered,1,53,53,53
+speed,0.2 m/s,alternating,50,16,delivered,1,53,53,53
+speed,0.2 m/s,alternating,50,24,delivered,1,53,53,53
+speed,0.27 m/s,alternating,50,8,delivered,1,55,55,55
+speed,0.27 m/s,alternating,50,12,delivered,1,55,55,55
+speed,0.27 m/s,alternating,50,16,delivered,1,55,55,55
+speed,0.27 m/s,alternating,50,24,delivered,1,55,55,55
+speed,0.3 m/s,alternating,50,8,delivered,1,55,55,55
+speed,0.3 m/s,alternating,50,12,delivered,1,55,55,55
+speed,0.3 m/s,alternating,50,16,delivered,1,55,55,55
+speed,0.3 m/s,alternating,50,24,delivered,1,55,55,55
+speed,0.34 m/s,alternating,50,8,delivered,1,56,56,56
+speed,0.34 m/s,alternating,50,12,delivered,1,56,56,56
+speed,0.34 m/s,alternating,50,16,delivered,1,56,56,56
+speed,0.34 m/s,alternating,50,24,delivered,1,56,56,56
+fatigue,cool,alternating,100,8,delivered,1,53,53,53
+fatigue,cool,alternating,100,12,delivered,1,53,53,53
+fatigue,cool,alternating,100,16,delivered,1,53,53,53
+fatigue,cool,alternating,100,24,delivered,1,53,53,53
+fatigue,WBGT 25 C,alternating,100,8,delivered,1,46,46,46
+fatigue,WBGT 25 C,alternating,100,12,delivered,1,48,48,48
+fatigue,WBGT 25 C,alternating,100,16,delivered,1,48,48,48
+fatigue,WBGT 25 C,alternating,100,24,delivered,1,48,48,48
+fatigue,WBGT 30 C,alternating,100,8,delivered,1,33,33,33
+fatigue,WBGT 30 C,alternating,100,12,delivered,1,36,36,36
+fatigue,WBGT 30 C,alternating,100,16,delivered,1,36,36,36
+fatigue,WBGT 30 C,alternating,100,24,delivered,1,36,36,36
+trip variation,0%,alternating,100,8,delivered,1,55,55,55
+trip variation,0%,alternating,100,12,delivered,1,55,55,55
+trip variation,0%,alternating,100,16,delivered,1,55,55,55
+trip variation,0%,alternating,100,24,delivered,1,55,55,55
+trip variation,5%,alternating,100,8,delivered,100,53,52,55
+trip variation,5%,alternating,100,12,delivered,100,55,55,55
+trip variation,5%,alternating,100,16,delivered,100,55,55,55
+trip variation,5%,alternating,100,24,delivered,100,55,55,55
+trip variation,10%,alternating,100,8,delivered,100,50,49,52
+trip variation,10%,alternating,100,12,delivered,100,55,55,56
+trip variation,10%,alternating,100,16,delivered,100,55,55,56
+trip variation,10%,alternating,100,24,delivered,100,55,55,56
+trip variation,20%,alternating,100,8,delivered,100,46.5,45,49
+trip variation,20%,alternating,100,12,delivered,100,54,54,56
+trip variation,20%,alternating,100,16,delivered,100,54,54,56
+trip variation,20%,alternating,100,24,delivered,100,54,54,56
+trip variation,30%,alternating,100,8,delivered,100,43.5,41,47
+trip variation,30%,alternating,100,12,delivered,100,53,50,55
+trip variation,30%,alternating,100,16,delivered,100,54,52,55
+trip variation,30%,alternating,100,24,delivered,100,54,52,55
+trip variation,10%,alternating,50,12,delivered,100,55,55,56
+trip variation,10%,alternating,75,12,delivered,100,55,55,56
+trip variation,10%,alternating,109,12,delivered,100,55,54,55
+"restart, 10% variation",0 s,alternating,100,8,delivered,100,50,49,52
+"restart, 10% variation",30 s,alternating,100,8,delivered,100,50,49,52
+"restart, 10% variation",60 s,alternating,100,8,delivered,100,50,48,51
+"restart, 10% variation",120 s,alternating,100,8,delivered,100,47,46,48
+"restart, 10% variation",240 s,alternating,100,8,delivered,100,41,40,43
+"restart, 10% variation",0 s,alternating,100,12,delivered,100,55,55,56
+"restart, 10% variation",30 s,alternating,100,12,delivered,100,55,54,55
+"restart, 10% variation",60 s,alternating,100,12,delivered,100,55,54,55
+"restart, 10% variation",120 s,alternating,100,12,delivered,100,50,49,53
+"restart, 10% variation",240 s,alternating,100,12,delivered,100,42,41,44
+quarry,"0.05 blocks per man-day, 231 men, 1 in stock",alternating,100,12,delivered,100,12,8,15
+quarry,"0.05 blocks per man-day, 231 men, 8 in stock",alternating,100,12,delivered,100,19,15,22
+quarry,"0.05 blocks per man-day, 600 men, 1 in stock",alternating,100,12,delivered,100,28,22,35
+quarry,"0.05 blocks per man-day, 600 men, 8 in stock",alternating,100,12,delivered,100,35,29,42
+quarry,"0.05 blocks per man-day, 845 men, 1 in stock",alternating,100,12,delivered,100,39,32,47
+quarry,"0.05 blocks per man-day, 845 men, 8 in stock",alternating,100,12,delivered,100,46,39,55
+quarry,"0.05 blocks per man-day, 1200 men, 1 in stock",alternating,100,12,delivered,100,55,46,55
+quarry,"0.05 blocks per man-day, 1200 men, 8 in stock",alternating,100,12,delivered,100,55,53,55
+quarry,"0.05 blocks per man-day, 1500 men, 1 in stock",alternating,100,12,delivered,100,55,55,55
+quarry,"0.05 blocks per man-day, 1500 men, 8 in stock",alternating,100,12,delivered,100,55,55,55
+quarry,"0.071 blocks per man-day, 231 men, 1 in stock",alternating,100,12,delivered,100,16,11,21
+quarry,"0.071 blocks per man-day, 231 men, 8 in stock",alternating,100,12,delivered,100,23,18,28
+quarry,"0.071 blocks per man-day, 600 men, 1 in stock",alternating,100,12,delivered,100,39,32,48
+quarry,"0.071 blocks per man-day, 600 men, 8 in stock",alternating,100,12,delivered,100,46,39,55
+quarry,"0.071 blocks per man-day, 845 men, 1 in stock",alternating,100,12,delivered,100,55,46,55
+quarry,"0.071 blocks per man-day, 845 men, 8 in stock",alternating,100,12,delivered,100,55,53,55
+quarry,"0.071 blocks per man-day, 1200 men, 1 in stock",alternating,100,12,delivered,100,55,55,55
+quarry,"0.071 blocks per man-day, 1200 men, 8 in stock",alternating,100,12,delivered,100,55,55,55
+quarry,"0.071 blocks per man-day, 1500 men, 1 in stock",alternating,100,12,delivered,100,55,55,55
+quarry,"0.071 blocks per man-day, 1500 men, 8 in stock",alternating,100,12,delivered,100,55,55,55
+quarry,"0.26 blocks per man-day, 231 men, 1 in stock",alternating,100,12,delivered,100,55,46,55
+quarry,"0.26 blocks per man-day, 231 men, 8 in stock",alternating,100,12,delivered,100,55,53,55
+quarry,"0.26 blocks per man-day, 600 men, 1 in stock",alternating,100,12,delivered,100,55,55,55
+quarry,"0.26 blocks per man-day, 600 men, 8 in stock",alternating,100,12,delivered,100,55,55,55
+quarry,"0.26 blocks per man-day, 845 men, 1 in stock",alternating,100,12,delivered,100,55,55,55
+quarry,"0.26 blocks per man-day, 845 men, 8 in stock",alternating,100,12,delivered,100,55,55,55
+quarry,"0.26 blocks per man-day, 1200 men, 1 in stock",alternating,100,12,delivered,100,55,55,55
+quarry,"0.26 blocks per man-day, 1200 men, 8 in stock",alternating,100,12,delivered,100,55,55,55
+quarry,"0.26 blocks per man-day, 1500 men, 1 in stock",alternating,100,12,delivered,100,55,55,55
+quarry,"0.26 blocks per man-day, 1500 men, 8 in stock",alternating,100,12,delivered,100,55,55,55
+combined,favorable,loaded-priority,100,8,set,100,42,41,44
+combined,favorable,loaded-priority,100,12,set,100,54,53,54
+combined,favorable,loaded-priority,100,16,set,100,54,54,54
+combined,favorable,loaded-priority,100,24,set,100,54,54,54
+combined,favorable,loaded-priority,50,8,set,100,50,49,51
+combined,favorable,loaded-priority,50,12,set,100,54,54,54
+combined,favorable,loaded-priority,50,16,set,100,54,54,54
+combined,favorable,loaded-priority,50,24,set,100,54,54,54
+combined,favorable,alternating,100,8,set,100,49,48,50
+combined,favorable,alternating,100,12,set,100,54,54,54
+combined,favorable,alternating,100,16,set,100,54,54,54
+combined,favorable,alternating,100,24,set,100,54,54,54
+combined,favorable,alternating,50,8,set,100,53,52,54
+combined,favorable,alternating,50,12,set,100,54,54,54
+combined,favorable,alternating,50,16,set,100,54,54,54
+combined,favorable,alternating,50,24,set,100,54,54,54
+combined,middle,loaded-priority,100,8,set,100,32,31,33
+combined,middle,loaded-priority,100,12,set,100,40,39,42
+combined,middle,loaded-priority,100,16,set,100,45,43,48
+combined,middle,loaded-priority,100,24,set,100,47,45,49
+combined,middle,loaded-priority,50,8,set,100,35,34,37
+combined,middle,loaded-priority,50,12,set,100,46,44,48
+combined,middle,loaded-priority,50,16,set,100,48,47,50
+combined,middle,loaded-priority,50,24,set,100,48,47,50
+combined,middle,alternating,100,8,set,100,33,32,35
+combined,middle,alternating,100,12,set,100,43,41,45
+combined,middle,alternating,100,16,set,100,45,43,47
+combined,middle,alternating,100,24,set,100,45,43,47
+combined,middle,alternating,50,8,set,100,38,36,39
+combined,middle,alternating,50,12,set,100,47.5,46,49
+combined,middle,alternating,50,16,set,100,48,47,49
+combined,middle,alternating,50,24,set,100,48,47,49
+combined,hard,loaded-priority,100,8,set,100,17,16,20
+combined,hard,loaded-priority,100,12,set,100,22,20,25
+combined,hard,loaded-priority,100,16,set,100,23.5,21,26
+combined,hard,loaded-priority,100,24,set,100,27,24,30
+combined,hard,loaded-priority,50,8,set,100,19,17,21
+combined,hard,loaded-priority,50,12,set,100,25,23,27
+combined,hard,loaded-priority,50,16,set,100,28,24,31
+combined,hard,loaded-priority,50,24,set,100,30,25,34
+combined,hard,alternating,100,8,set,100,19,17,20
+combined,hard,alternating,100,12,set,100,23.5,21,26
+combined,hard,alternating,100,16,set,100,25,22,27
+combined,hard,alternating,100,24,set,100,25,22,27
+combined,hard,alternating,50,8,set,100,20,18,22
+combined,hard,alternating,50,12,set,100,26,23,28
+combined,hard,alternating,50,16,set,100,30,25,33
+combined,hard,alternating,50,24,set,100,31,25,35

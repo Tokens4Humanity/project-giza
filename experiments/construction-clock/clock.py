@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import heapq
 import math
+import random
 from collections import defaultdict
 from dataclasses import asdict, dataclass
 
@@ -40,6 +41,14 @@ class Config:
     set_min: float = 30                # time to set one block
     stock_max: int | None = None       # unloaded blocks not yet being set
     closures: tuple = ()               # (segment, start_min, duration_min)
+    vary_move: float = 0               # coefficient of variation, each trip
+    vary_work: float = 0               # same, unloading and setting times
+    seed: int = 0
+    supply_min: float | None = None    # mean minutes per block, None: no limit
+    vary_supply: float = 0             # same, time between blocks
+    supply_start: int = 1              # blocks ready when the shift starts
+    pace: tuple = ()                   # loaded speed multiplier, each hour
+    restart_s: float = 0               # lost when a stopped sled moves again
 
 
 class Sim:
@@ -64,6 +73,17 @@ class Sim:
         if c.stock_max is not None and (c.stock_max < 0 or
                                         c.set_teams is None):
             raise ValueError("a stock limit needs setting teams")
+        if min(c.vary_move, c.vary_work, c.vary_supply) < 0:
+            raise ValueError("variation cannot be negative")
+        if c.supply_min is not None and (c.supply_min <= 0 or
+                                         c.supply_start < 0):
+            raise ValueError("supply needs a positive interval")
+        if c.supply_min is None and c.vary_supply:
+            raise ValueError("supply variation needs an interval")
+        if c.pace and (len(c.pace) != 8 or min(c.pace) <= 0):
+            raise ValueError("pace needs eight positive multipliers")
+        if c.restart_s < 0:
+            raise ValueError("restart time cannot be negative")
         self.c, self.length = c, PATH_RATIO * c.height_m
         s = self.length if c.spacing_m is None or c.dedicated else c.spacing_m
         n = max(1, math.ceil(self.length / s - 1e-9))
@@ -103,6 +123,38 @@ class Sim:
         self.idle = list(range(c.set_teams or 0))
         self.setting = {}                        # team -> time it finishes
         self.peak = defaultdict(int)
+        self.due = {}                            # planned end of each task
+        self.last_end = {}                       # (seg, dir) -> exit time
+        self.blocks, self.next_block = c.supply_start, INF
+        self.arrived = 0
+
+    def factor(self, cv, kind, load):
+        """Lognormal multiplier, mean 1, fixed by seed, task and load."""
+        if not cv:
+            return 1.0
+        var = math.log(1 + cv * cv)
+        rng = random.Random(f"{self.c.seed}/{kind}/{load}")
+        return math.exp(rng.gauss(-var / 2, math.sqrt(var)))
+
+    def climb(self, a, b=None):
+        """Planned time over segments a to b at the pace of this hour."""
+        total = sum(self.up_ms[a:b])
+        if not self.c.pace:
+            return total
+        return round(total / self.c.pace[min(7, self.t // 3600000)])
+
+    def planned(self, key):
+        # Crews act on the plan. An overrun task may end at any moment.
+        return max(self.t, self.due[key])
+
+    def has_block(self):
+        return self.c.supply_min is None or self.blocks > 0
+
+    def next_supply(self):
+        gap = self.c.supply_min * 60000 * self.factor(
+            self.c.vary_supply, "supply", self.arrived)
+        self.next_block = self.t + round(self.c.supply_min * 60000)
+        self.push(self.t + round(gap), "block")
 
     def push(self, t, kind, arg=None):
         self.seq += 1
@@ -133,27 +185,29 @@ class Sim:
     def base_eta(self):
         """Earliest time the next loaded crew could leave the base."""
         load = self.t if self.backlog else self.next_dispatch
+        if not self.has_block():
+            load = max(load, self.next_block)
         if self.c.crews is None or self.base:
             return load
         ready = list(self.loading.values()) + [
             t + round(self.c.base_min * 60000)
-            for t in self.down_in[0].values()]
+            for t in map(self.planned, self.down_in[0])]
         return max(load, min(ready, default=INF))
 
     def loaded_eta(self, seg):
         """Earliest unobstructed loaded entry into a segment."""
-        best = self.base_eta() + sum(self.up_ms[:seg])
+        best = self.base_eta() + self.climb(0, seg)
         for j in range(seg):
-            for end in self.up_in[j].values():
-                best = min(best, end + sum(self.up_ms[j + 1:seg]))
+            for end in map(self.planned, self.up_in[j]):
+                best = min(best, end + self.climb(j + 1, seg))
         for j in range(1, seg + 1):
             if self.up_wait[j]:
-                best = min(best, self.t + sum(self.up_ms[j:seg]))
+                best = min(best, self.t + self.climb(j, seg))
         if seg + 1 == self.n and self.up_bay_full(seg):
             # A full summit admits nobody until a crew finishes unloading.
-            ends = list(self.unloading.values())
+            ends = [self.planned(k) for k in self.unloading]
             if self.stuck:
-                ends += self.setting.values()
+                ends += [self.planned(("team", k)) for k in self.setting]
             best = max(best, min(ends, default=self.t))
         return best
 
@@ -174,7 +228,7 @@ class Sim:
     def up_waiting(self, seg):
         if seg:
             return bool(self.up_wait[seg])
-        return bool(self.backlog and (self.c.crews is None or self.base))
+        return bool(self.backlog and self.has_block() and (self.c.crews is None or self.base))
 
     def block_up(self, seg):
         if self.closed[seg]:
@@ -216,9 +270,21 @@ class Sim:
         return None
 
     def enter(self, crew, seg, direction):
-        self.release(crew)
         up = direction == "up"
-        end = self.t + (self.up_ms if up else self.down_ms)[seg]
+        stopped = up and seg and crew in self.why
+        self.release(crew)
+        plan = self.climb(seg, seg + 1) if up else self.down_ms[seg]
+        self.due[crew] = self.t + plan
+        end = self.t + round(plan * self.factor(
+            self.c.vary_move, direction, self.load_of[crew]))
+        if stopped:
+            self.due[crew] += round(self.c.restart_s * 1000)
+            end += round(self.c.restart_s * 1000)
+        # A faster crew cannot pass: it follows the one ahead at the gap.
+        if self.c.vary_move or self.c.pace or self.c.restart_s:
+            gap = self.gap_up if up else self.gap_down
+            end = max(end, self.last_end.get((seg, up), -INF) + gap)
+            self.last_end[seg, up] = end
         (self.up_in if up else self.down_in)[seg][crew] = end
         (self.last_up if up else self.last_down)[seg] = self.t
         self.last_dir[seg] = direction
@@ -244,12 +310,14 @@ class Sim:
                         moved = True
             if self.backlog:
                 reason = "no crew at base" if self.c.crews is not None \
-                    and not self.base else self.block_up(0)
+                    and not self.base else "no block at base" \
+                    if not self.has_block() else self.block_up(0)
                 if reason:
                     self.hold("base", "up", 0, reason)
                 else:
                     self.release("base")
                     load, scheduled = self.backlog.pop(0)
+                    self.blocks -= 1
                     if self.c.crews is None:
                         crew, self.new_crew = self.new_crew, self.new_crew + 1
                     else:
@@ -279,7 +347,10 @@ class Sim:
             self.release(crew)
             if slots is not None:
                 self.emit("unload", crew, load=self.load_of[crew])
-            self.unloading[crew] = self.t + round(self.c.top_min * 60000)
+            plan = self.c.top_min * 60000
+            self.due[crew] = self.t + round(plan)
+            self.unloading[crew] = self.t + round(plan * self.factor(
+                self.c.vary_work, "unload", self.load_of[crew]))
             self.push(self.unloading[crew], "return", crew)
         for crew in self.top_queue:
             self.hold(crew, "up", self.n, "no unloading place")
@@ -300,7 +371,10 @@ class Sim:
     def start_setting(self):
         while self.idle and self.stock:
             team, load = self.idle.pop(0), self.stock.pop(0)
-            self.setting[team] = self.t + round(self.c.set_min * 60000)
+            plan = self.c.set_min * 60000
+            self.due["team", team] = self.t + round(plan)
+            self.setting[team] = self.t + round(plan * self.factor(
+                self.c.vary_work, "set", load))
             self.emit("set-start", team=team, load=load)
             self.push(self.setting[team], "set", (team, load))
 
@@ -315,6 +389,11 @@ class Sim:
             self.load += 1
             self.next_dispatch = self.t + round(self.c.interval_min * 60000)
             self.push(self.next_dispatch, "dispatch")
+        elif kind == "block":
+            self.arrived += 1
+            self.blocks += 1
+            self.emit("block")
+            self.next_supply()
         elif kind == "leave":
             crew, seg, direction = arg
             load = self.load_of[crew]
@@ -377,6 +456,8 @@ class Sim:
 
     def run(self):
         self.push(0, "dispatch")
+        if self.c.supply_min is not None:
+            self.next_supply()
         for seg, start, minutes in self.c.closures:
             self.push(round(start * 60000), "close", seg)
             self.push(round((start + minutes) * 60000), "open", seg)

@@ -6,6 +6,8 @@
 
 ## Results
 
+**Read the counts of 55 loads and eight crews as a best case.** They need exact times, a steady 0.30 m/s, no fatigue and a block always ready. [Under stress](#under-stress) shows how quickly they fall.
+
 1. **The published verdicts hold.** All 42 cases agree on whether the interval is sustained. Departures, deliveries and returns match exactly in 39. The other three differ by one returned crew.
 2. **The bay limit holds.** The simulated threshold is 109.61 m at 8 minutes and 206.54 m at 15 minutes. The formula with a 5 s margin gives 109.62 m and 206.54 m.
 3. **With a fixed number of crews, wide bay spacing slows the lane but does not stop it.** At 150 m the published case, with unlimited crews, returns nobody. With 8 crews, 29 loads arrive instead of 55: once no crew is left at the base, the lane clears and crews can descend.
@@ -97,6 +99,68 @@ The runs therefore cover 5 to 120 minutes. With 12 hauling crews, 10 minutes to 
 
 Moving a block from the unloading place to its seat, trimming, mortar and leveling are all inside the single setting time. Any number of teams can work side by side.
 
+## Under stress
+
+`stress.py` adds slower sleds, fatigue, a quarry that must supply the lane, and times that vary. Cases with random times are run with 100 seeds and give the median. Bays are at 100 m unless stated. All rows, with the 10th and 90th percentiles, are in `stress.csv`.
+
+| Input | Values | Basis |
+|---|---|---|
+| Loaded speed | 0.14–0.34 m/s | Calculated by [Ayrinhac 2016](https://www.jstage.jst.go.jp/article/trol/11/3/11_466/_article) for the Djehutihotep statue. [De Haan 2009](https://www.leatherandshoes.nl/wp-content/uploads/2020/12/De_Haan_2009_6_2.pdf), p. 7, calculates about 980 m/hour (0.27 m/s) for blocks. Neither is a timed haul |
+| Fatigue and heat | Output about 20% lower after lunch and 17% lower in hour six, even when cool; further loss with heat | Measured by [Smallcombe et al. 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9684271/): nine young men on a treadmill for six one-hour cycles |
+| Quarry output | 0.05 or 0.071 blocks of 1 m³ per man-day | Estimated by [Burgos and Laroze 2020](https://web.ujaen.es/investiga/egiptologia/journalarchitecture/downloads/JAEA4/JAEA4_Burgos_Laroze.pdf), p. 92, from an extraction with copper chisels: a first block, and an open face |
+| Quarry output, high | 0.26 blocks per man-day | Lehner's reduction of the NOVA result with steel tools, reported on the same page |
+| Spread of trip times | 0–30% | **No measured value found.** Assumption |
+| Time lost restarting a sled | 0–240 s | **No measured value found.** Used only to find a limit |
+
+**Speed matters most.** Under loaded priority the lane keeps up at 0.267 m/s and fails at 0.265 m/s, where a segment no longer clears between departures. Loads delivered by 12 crews:
+
+| Loaded speed | Loaded priority | Alternating | Loaded priority, bays 50 m | Alternating, bays 50 m |
+|---|---:|---:|---:|---:|
+| 0.14 m/s | 23 | 31 | 31 | 44 |
+| 0.20 m/s | 30 | 43 | 41 | 53 |
+| 0.27 m/s | 55 | 55 | 55 | 55 |
+| 0.34 m/s | 56 | 56 | 56 | 56 |
+
+**Eight crews need perfect timing.** Loads delivered when each trip is a little faster or slower than average:
+
+| Spread | 8 crews, loaded priority | 12 crews, loaded priority | 8 crews, alternating | 12 crews, alternating |
+|---|---:|---:|---:|---:|
+| None | 55 | 55 | 55 | 55 |
+| 5% | 41.5 | 50 | 53 | 55 |
+| 10% | 42 | 50 | 50 | 55 |
+| 20% | 41 | 49 | 46.5 | 54 |
+
+The bay limit has no margin either. At 10% spread, 12 crews under loaded priority deliver 47 loads with bays at 109 m and 55 with bays at 75 m.
+
+**Fatigue costs loads even in cool weather.** Loads delivered by 12 crews, by wet-bulb globe temperature (WBGT):
+
+| Conditions | Loaded priority | Alternating |
+|---|---:|---:|
+| Cool | 45 | 53 |
+| WBGT 25 °C | 32 | 48 |
+| WBGT 30 °C | 27 | 36 |
+
+**One lane needs about 845 to 1,200 quarry workers**, at 0.071 and 0.05 blocks per man-day. With blocks finished at random intervals and only one in stock, the median is still 55 loads but one run in ten delivers 46 or fewer. Eight blocks in stock raise that to 53. A stock delays a shortage; it does not cure one.
+
+**Restarting a sled decides the priority rule.** At 10% spread, 12 crews that alternate deliver 55 loads if each restart loses up to a minute, 50 at two minutes and 42 at four. Loaded priority then delivers 49.
+
+**Everything together.** Median blocks **set** in one shift, alternating:
+
+| Case | 8 crews | 12 | 16 | 24 | 12, bays 50 m |
+|---|---:|---:|---:|---:|---:|
+| Favorable | 49 | 54 | 54 | 54 | 54 |
+| Middle | 33 | 43 | 45 | 45 | 47.5 |
+| Hard | 19 | 23.5 | 25 | 25 | 26 |
+
+The favorable case uses 0.34 m/s, a block every 7 minutes and 10 minutes to set each. The middle case uses 0.27 m/s, cool-weather fatigue, a block every 8 minutes and 30 minutes to set. The hard case uses 0.20 m/s, fatigue at 25 °C, a block every 10 minutes and 60 minutes to set. The mixes are choices made here, not estimates of what happened; `MIXES` in `stress.py` lists every input.
+
+How to read this section:
+
+- Crews act on planned times and do not foresee delays. A faster crew cannot pass a slower one.
+- Trip, unloading and setting times are lognormal with the stated mean. One draw covers a whole trip.
+- Fatigue slows loaded hauling only. Hours seven and eight repeat hour six, and output is assumed to scale speed directly. No typical WBGT for Giza was found, so 25 and 30 °C are scenarios.
+- Gaps between quarry blocks are exponential-like (standard deviation equal to the mean), as expected when many teams finish independently. This is an inference, not a measurement.
+
 ## A boundary case in the earlier script
 
 In 9 of the 42 published cases, `return_traffic.py` lets a returning crew enter a segment at the instant a loaded crew stands exactly on its lower edge. The check for approaching crews uses `u.x < bottom`, so a crew at `bottom` counts as neither inside nor approaching. The two then share a segment.
@@ -152,18 +216,18 @@ With a 5-minute base turnaround, eight crews deliver only 39 loads under either 
 
 ## Event log
 
-Each file in `logs/` holds the inputs, bay positions, totals and every event in order: `dispatch`, `enter`, `wait` with its reason, `deliver` (reached the summit), `unload` (took a place, only when places are limited), `return` (finished unloading), `home`, `close` and `open`. With setting teams, `set-start` and `set` follow each block. Times are milliseconds from the start of the shift.
+Each file in `logs/` holds the inputs, bay positions, totals and every event in order: `dispatch`, `enter`, `wait` with its reason, `deliver` (reached the summit), `unload` (took a place, only when places are limited), `return` (finished unloading), `home`, `close` and `open`. With setting teams, `set-start` and `set` follow each block. With a limited quarry, `block` marks a block ready at the base. Times are milliseconds from the start of the shift.
 
 [`web/replay.html`](../../web/replay.html) reads the position of every crew from the log alone, so it can run forward or backward. The lane is the 10% ramp from `twin/analysis.js`, in the twin's coordinates. Markers are larger than scale, and set blocks take schematic positions.
 
 ## Limits
 
 - One lane, one height and one shift, starting empty. Crews still on the lane at the end are not brought home.
-- No quarry supply, fatigue, crew size, corners, speed variation or cost of bays.
-- Stopping and restarting a loaded sled costs nothing here. That favors alternating priority and needs a source or a test.
+- No crew size, corners or cost of bays. Quarry supply, fatigue and varying times appear only in the stress runs.
+- Outside the stress runs, stopping and restarting a loaded sled costs nothing. That favors alternating priority and needs a source or a test.
 - Closures are single and hypothetical, not based on a measured failure rate.
 
-What would change these results: evidence that crews could pass anywhere on the lane, a measured cost for restarting a sled, or a failed rerun.
+What would change these results: evidence that crews could pass anywhere on the lane, a timed haul on a comparable slope, a measured spread of trip times, a measured cost for restarting a sled, or a failed rerun.
 
 ## Reproduce
 
@@ -174,6 +238,7 @@ python3 study.py --check
 python3 sensitivity.py --check
 python3 summit.py --check
 python3 setting.py --check
+python3 stress.py --check
 python3 -m unittest test_clock
 ```
 

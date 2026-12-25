@@ -1,9 +1,11 @@
 # SPDX-License-Identifier: Apache-2.0
 """Checks on the clock. The log audit does not use simulator state."""
+import statistics
 import unittest
 from collections import defaultdict
 
-from clock import SHIFT, bound_m, simulate
+from clock import SHIFT, Config, Sim, bound_m, simulate
+from stress import capacity, pace
 from study import HERE, comparison, outputs
 
 
@@ -29,7 +31,7 @@ def audit_summit(log):
             assert len(busy) <= c["top_slots"], "too many crews unloading"
         elif e["event"] == "return":
             spent = e["t"] - busy.pop(crew) - round(c["top_min"] * 60000)
-            assert spent == 0 or (spent > 0 and c["stock_max"] is not None)
+            assert c["vary_work"] or spent == 0 or (spent > 0 and c["stock_max"] is not None)
 
 
 def audit_setting(log):
@@ -49,7 +51,8 @@ def audit_setting(log):
         elif e["event"] == "set":
             load, start = teams.pop(e["team"])
             assert load == e["load"]
-            assert e["t"] - start == round(c["set_min"] * 60000)
+            if not c["vary_work"]:
+                assert e["t"] - start == round(c["set_min"] * 60000)
             done += 1
         # A block handed straight to a free team passes through the stock.
         if c["stock_max"] is not None:
@@ -62,6 +65,7 @@ def audit(log):
     c, n = log["config"], len(log["edges_m"]) - 1
     legs, where, count = defaultdict(list), {}, defaultdict(int)
     shut, last = {}, 0
+    steady = not (c["vary_move"] or c["pace"] or c["restart_s"])
     for e in log["events"]:
         assert e["t"] >= last, "log out of order"
         last = e["t"]
@@ -78,7 +82,11 @@ def audit(log):
         assert e["t"] >= free, "crew in two places"
         speed = c["v_up"] if up else c["v_down"]
         span = log["edges_m"][seg + 1] - log["edges_m"][seg]
-        assert abs((e["until"] - e["t"]) / 1000 * speed - span) < 0.01
+        if steady:
+            assert abs((e["until"] - e["t"]) / 1000 * speed - span) < 0.01
+        if up and seg == 0 and c["supply_min"]:
+            count["taken"] += 1
+            assert count["taken"] <= c["supply_start"] + count["block"]
         where[crew] = (seg + 1 if up else seg, e["until"])
         legs[seg].append((e["t"], e["until"], up))
     for seg, items in legs.items():
@@ -91,6 +99,8 @@ def audit(log):
                 else:
                     speed = c["v_up"] if up else c["v_down"]
                     assert (x - a) / 1000 * speed >= c["gap_m"] - 0.01
+                    assert (y - b) / 1000 * speed >= c["gap_m"] - 0.01, \
+                        "overtaking"
     if c["crews"]:
         assert len(where) <= c["crews"]
     assert all(0 <= node <= n for node, _ in where.values())
@@ -248,13 +258,63 @@ class ClockTest(unittest.TestCase):
                         self.assertIsNotNone(after)
                         self.assertEqual(after["t"], e["until"])
 
+    def test_varied_logs_are_safe(self):
+        for policy in ("loaded-priority", "alternating"):
+            for spacing in (50, 100, 150):
+                for crews in (8, 20):
+                    for seed in range(4):
+                        with self.subTest(policy=policy, spacing=spacing,
+                                          crews=crews, seed=seed):
+                            _, log = simulate(
+                                policy=policy, spacing_m=spacing,
+                                crews=crews, bay_up=2, top_min=10,
+                                top_slots=2, top_room=0, set_teams=4,
+                                stock_max=6, vary_move=.3, vary_work=.5,
+                                supply_min=8, vary_supply=1, seed=seed,
+                                pace=pace(25) if seed % 2 else (),
+                                restart_s=60 if seed > 1 else 0)
+                            audit(log)
+                            self.assertTrue(any(
+                                e["event"] == "deliver" and
+                                e["t"] > SHIFT * .75
+                                for e in log["events"]), "stopped")
+
+    def test_variation_keeps_the_mean(self):
+        sim = Sim(Config(vary_move=.2))
+        got = [sim.factor(.2, "up", load) for load in range(20000)]
+        self.assertAlmostEqual(statistics.mean(got), 1, delta=.01)
+        self.assertAlmostEqual(statistics.pstdev(got), .2, delta=.01)
+
+    def test_steady_supply_by_hand(self):
+        # One block every 12 minutes, the first in stock, hauled at once.
+        lane = 73.3 * 101 ** .5 / .3 / 60
+        s, _ = simulate(crews=12, bay_up=2, supply_min=12)
+        self.assertEqual(s["delivered"], int((480 - lane) // 12) + 1)
+
+    def test_matching_supply_changes_nothing(self):
+        free = simulate(crews=12, bay_up=2)[0]
+        fed = simulate(crews=12, bay_up=2, supply_min=8)[0]
+        for key in ("delivered", "returned", "sustains"):
+            self.assertEqual(free[key], fed[key])
+
+    def test_steady_pace_equals_a_slower_speed(self):
+        slow = simulate(crews=12, bay_up=2, v_up=.15)[0]
+        paced = simulate(crews=12, bay_up=2, pace=(.5,) * 8, gap_m=20)[0]
+        for key in ("delivered", "returned"):
+            self.assertAlmostEqual(slow[key], paced[key], delta=1)
+
+    def test_heat_equation_matches_the_worked_example(self):
+        self.assertAlmostEqual(capacity(32), .51, delta=.005)
+
     def test_repeatable(self):
         self.assertEqual(simulate(crews=9), simulate(crews=9))
 
     def test_bad_inputs(self):
         for bad in ({"crews": 0}, {"spacing_m": 10}, {"policy": "none"},
                     {"v_up": 0}, {"top_slots": 0}, {"top_room": 1},
-                    {"set_teams": 0}, {"stock_max": 3}, {"closures": ((99, 1, 1),)}):
+                    {"set_teams": 0}, {"stock_max": 3}, {"vary_move": -1},
+                    {"supply_min": 0}, {"vary_supply": 1}, {"pace": (1, 1)},
+                    {"restart_s": -1}, {"closures": ((99, 1, 1),)}):
             with self.assertRaises(ValueError):
                 simulate(**bad)
 

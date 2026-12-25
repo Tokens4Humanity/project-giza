@@ -534,6 +534,16 @@ Lehner explains his workforce estimate and says four to six people at most can w
 
 Related work · [experiments/construction-clock/README.md](../experiments/construction-clock/README.md)
 
+### Quantifying the impact of heat on human physical work capacity; part IV
+
+Smallcombe et al. · 2022
+
+Work output of nine men over six one-hour cycles in cool and hot conditions, with equations for the loss.
+
+[Open paper](<https://pmc.ncbi.nlm.nih.gov/articles/PMC9684271/>)
+
+Related work · [experiments/construction-clock/README.md](../experiments/construction-clock/README.md)
+
 ## Fieldwork
 
 ### Digital Giza library
@@ -921,5 +931,25 @@ De Haan · PalArch’s Journal · 2009
 A mathematical model of quarrying, hauling and levering. Reports Hodges’s timed lift of a 2.5 t load and assumes 20 minutes to load and unload a sledge.
 
 [Open paper](<https://www.leatherandshoes.nl/wp-content/uploads/2020/12/De_Haan_2009_6_2.pdf>)
+
+Related work · [experiments/construction-clock/README.md](../experiments/construction-clock/README.md)
+
+### Extracting limestone blocks in the Old Kingdom: an experiment at Wadi el-Jarf
+
+Franck Burgos & Emmanuel Laroze · JAEA 4 · 2020
+
+Extraction of a 1 m³ limestone block with replica copper chisels. Page 92 estimates 0.05 to 0.071 blocks per man-day. Article in French; title translated here.
+
+[Open paper](<https://web.ujaen.es/investiga/egiptologia/journalarchitecture/downloads/JAEA4/JAEA4_Burgos_Laroze.pdf>) · [HAL record](<https://hal.science/hal-02555867>)
+
+Related work · [experiments/construction-clock/README.md](../experiments/construction-clock/README.md)
+
+### The transportation of the Djehutihotep statue revisited
+
+Simon Ayrinhac · Tribology Online · 2016
+
+Friction and human power for a statue on a sledge. The appendix calculates an average speed of 0.14 to 0.34 m/s.
+
+[Open paper](<https://www.jstage.jst.go.jp/article/trol/11/3/11_466/_article>)
 
 Related work · [experiments/construction-clock/README.md](../experiments/construction-clock/README.md)
