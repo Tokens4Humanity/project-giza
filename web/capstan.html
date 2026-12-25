@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>
+    The buried capstan · Project Giza
+  </title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #223a35;
+      font:
+        16px/1.53 -apple-system,
+        BlinkMacSystemFont,
+        Arial,
+        sans-serif;
+      background: #fafbf9;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 1fr minmax(340px, 31%);
+      min-height: 100dvh;
+    }
+    section {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    figure {
+      position: relative;
+      margin: 0;
+      flex: 1;
+      min-height: 395px;
+    }
+    canvas {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+    aside {
+      padding: clamp(22px, 3vw, 58px);
+      background: white;
+      align-self: stretch;
+      border-left: 1px solid #dfe5df;
+    }
+    h1 {
+      font: normal clamp(33px, 3.4vw, 47px) / 1.07 Georgia;
+      letter-spacing: -0.04em;
+      margin: 0 0 16px;
+    }
+    p {
+      color: #51645f;
+      margin: 0 0 22px;
+    }
+    button {
+      border: 0;
+      font: inherit;
+      font-size: 14px;
+      background: white;
+      color: #1f4940;
+      border-radius: 6px;
+      padding: 7px 13px;
+      cursor: pointer;
+    }
+    button[aria-pressed='true'] {
+      background: #e2eee8;
+    }
+    nav {
+      display: flex;
+      position: absolute;
+      top: 20px;
+      left: 22px;
+      border: 1px solid #dce5df;
+      background: white;
+      padding: 3px;
+      border-radius: 8px;
+    }
+    label,
+    .reading,
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .reading {
+      border-top: 1px solid #dce5df;
+      padding: 11px 0;
+      font-size: 15px;
+    }
+    b,
+    output {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+    input {
+      width: 100%;
+      accent-color: #216b5d;
+      cursor: pointer;
+      margin: 8px 0 21px;
+    }
+    footer {
+      padding: 16px 5%;
+      font-size: 14px;
+      white-space: nowrap;
+      background: #fff;
+      border-top: 1px solid #dce5df;
+    }
+    footer input {
+      margin: 0;
+      min-width: 60px;
+    }
+    figcaption {
+      text-align: center;
+      padding: 15px;
+      font-size: 14px;
+      color: #51645f;
+    }
+    strong {
+      color: #a7471d;
+    }
+    em {
+      font-style: normal;
+      color: #186c65;
+      font-weight: 600;
+    }
+    aside a {
+      display: inline-block;
+      margin-top: 14px;
+      color: #16604d;
+      font-size: 14px;
+      text-underline-offset: 3px;
+    }
+    details {
+      font-size: 14px;
+    }
+    summary {
+      cursor: pointer;
+      color: #16604d;
+    }
+    details p {
+      margin: 12px 0;
+    }
+    .readings {
+      margin: 8px 0 16px;
+    }
+    @media (min-width: 931px) {
+      section {
+        position: sticky;
+        top: 0;
+        align-self: start;
+        height: 100dvh;
+      }
+      aside {
+        padding: clamp(20px, 2.4vw, 48px);
+      }
+      h1 {
+        font-size: clamp(30px, 2.82vw, 46px);
+      }
+    }
+    @media (min-width: 931px) and (max-height: 800px) {
+      .reading {
+        padding: 8px 0;
+      }
+      p {
+        margin-bottom: 15px;
+      }
+      input {
+        margin-bottom: 15px;
+      }
+    }
+    @media (max-width: 930px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+      figure {
+        min-height: clamp(300px, 52vw, 460px);
+      }
+      aside {
+        border: 0;
+        padding: 24px;
+      }
+      nav {
+        top: 12px;
+        left: 12px;
+      }
+      figcaption {
+        padding: 8px;
+      }
+      footer {
+        padding: 14px 22px;
+      }
+    }
+  </style>
+  <main>
+    <section>
+      <figure>
+        <canvas
+          aria-label="Rotating crossbar on a round post with the front half of the sand removed"
+        ></canvas>
+        <nav>
+          <button id="section" aria-pressed="true">Cutaway</button
+          ><button id="angle" aria-pressed="false">From above</button>
+        </nav>
+      </figure>
+      <figcaption>
+        <strong>Rope pull</strong> &nbsp;·&nbsp; <em>Required support</em> &nbsp;·&nbsp; Drag to orbit
+      </figcaption>
+      <footer>
+        <label for="turn">Turn the bar</label
+        ><input id="turn" type="range" min="0" max="360" value="0" />
+      </footer>
+    </section>
+    <aside>
+      <h1>The buried capstan</h1>
+      <p>Could sand hold a spinning post upright? Lower the rope and see what changes.</p>
+      <label for="h">Rope height <output id="dh"></output></label
+      ><input type="range" id="h" min="10" max="80" step="5" value="30" />
+      <label for="d">Buried length <output id="dd"></output></label
+      ><input type="range" id="d" min="50" max="200" step="10" value="100" />
+      <div class="readings">
+        <div class="reading">Sideways pull <b id="force"></b></div>
+        <div class="reading">Winding torque <b id="ropeTorque"></b></div>
+        <div class="reading">Tipping moment <b id="moment"></b></div>
+        <div class="reading">Upper reaction <b id="upper"></b></div>
+        <div class="reading">Lower reaction <b id="lower"></b></div>
+      </div>
+      <p>
+        The arrows show the support needed at two ideal points. Sand strength, drag and wear remain
+        unmeasured.
+      </p>
+      <details>
+        <summary>What the calculation assumes</summary>
+        <p>
+          Igor Marinelli’s buried-post variation on Gabriel Correa Soares’s capstan. The 3 t stone alone
+          on level ground with friction 0.25 gives a pull of 7.35 kN. The horizontal bar is 8 m long.
+          The post is 30 cm across. For 2 cm rope, the first layer winds at a radius of 16 cm. Winding
+          torque equals pull × radius, before drag.
+        </p>
+        <p>
+          The front half of the sand is cut away. Reactions are shown at the surface and tip, the
+          largest possible separation. Actual sand pressure is distributed. The bar rotates by hand in
+          this view, with a fixed rope tangent and no winding simulation.
+        </p>
+        <p>
+          The tipping moment is pull × rope height. The lower reaction is that moment divided by buried
+          length. The upper reaction balances both the rope and the lower reaction. Balanced crew pushes
+          are assumed. No safe depth or working load has been established.
+        </p>
+      </details>
+      <a href="./gc.html#haul">← Back to the sled</a>
+    </aside>
+  </main>
+  <script src="./capstan.js"></script>
+</html>
