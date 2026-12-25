@@ -1,8 +1,13 @@
 # SPDX-License-Identifier: Apache-2.0
 """Checks on the clock. The log audit does not use simulator state."""
+import json
 import statistics
+import subprocess
+import sys
+import tempfile
 import unittest
 from collections import defaultdict
+from pathlib import Path
 
 from clock import SHIFT, Config, Sim, bound_m, simulate
 from stress import capacity, pace
@@ -305,6 +310,24 @@ class ClockTest(unittest.TestCase):
 
     def test_heat_equation_matches_the_worked_example(self):
         self.assertAlmostEqual(capacity(32), .51, delta=.005)
+
+    def test_make_log_passes_the_stress_inputs(self):
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder) / "case.json"
+            run = [sys.executable, str(HERE / "make_log.py"), str(out)]
+            subprocess.run([*run, "--speed", ".27", "--heat", "25",
+                            "--vary", ".1", "--vary-work", ".3",
+                            "--restart", "30", "--supply", "9",
+                            "--vary-supply", "1", "--ready", "4",
+                            "--seed", "7"], check=True, capture_output=True)
+            log = json.loads(out.read_text(encoding="utf-8"))
+            bad = subprocess.run([*run, "--heat", "50"], capture_output=True)
+        audit(log)
+        want = dict(v_up=.27, pace=list(pace(25)), vary_move=.1,
+                    vary_work=.3, restart_s=30, supply_min=9, vary_supply=1,
+                    supply_start=4, seed=7)
+        self.assertEqual({k: log["config"][k] for k in want}, want)
+        self.assertEqual(bad.returncode, 2)
 
     def test_repeatable(self):
         self.assertEqual(simulate(crews=9), simulate(crews=9))

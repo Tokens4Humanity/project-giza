@@ -246,6 +246,7 @@ To watch any other case, write a log and open it with "Open a log" in `web/repla
 
 ```sh
 python3 make_log.py my-case.json --set 60 --teams 5
+python3 make_log.py hot-day.json --speed 0.27 --heat 25 --vary 0.1 --supply 8 --vary-supply 1
 ```
 
 Without `--check`, `study.py` rewrites `comparison.csv`, `extensions.csv` and `logs/`. One test audits the logs without using simulator state: no opposing crews in a segment, no jumps, no entry to a closed segment, no more crews at the summit than allowed, and totals that match.
