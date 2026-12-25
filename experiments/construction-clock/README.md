@@ -1,0 +1,114 @@
+# Construction clock: one hauling lane, one shift (issue #14)
+
+**Status: provisional, needs human review.** Claim label: Demonstrated (simulated, within the stated bounds). This is a computational test. It is not evidence of how the pyramid was built, and it gives no duration for the whole build.
+
+[The twin notes](../../docs/15-twin.md) say the construction clock is still missing, and ask for one that allows simultaneous tasks and records why each waited. This experiment supplies that for the smallest useful case: one lane to 73.3 m, over one 8-hour shift. It also cross-checks the [return-traffic test](../return-traffic/README.md).
+
+## Results
+
+1. **The published verdicts hold.** All 42 cases agree on whether the interval is sustained. Departures, deliveries and returns match exactly in 39. The other three differ by one returned crew.
+2. **The bay limit holds.** The simulated threshold is 109.61 m at 8 minutes and 206.54 m at 15 minutes. The formula with a 5 s margin gives 109.62 m and 206.54 m.
+3. **With a fixed number of crews, wide bay spacing slows the lane but does not stop it.** At 150 m the published case, with unlimited crews, returns nobody. With 8 crews, 29 loads arrive instead of 55: once no crew is left at the base, the lane clears and crews can descend.
+4. **Eight crews is a minimum with no slack.** Under loaded priority, bays at 100 m, seven crews deliver 34 loads and eight deliver 55. A 15-minute closure cuts eight crews to 38–46 loads, depending on where and when it falls. Twelve crews absorb the same closure in all 48 placements.
+5. **The priority rule matters as much as the crew count.** If crews alternate instead, eight crews deliver 54–55 loads with that same closure.
+
+Loads delivered in one shift, out of 60 dispatched. At most 55 can arrive before the shift ends.
+
+| Bay spacing | Rule | 6 crews | 7 | 8 | 12 | 16 |
+|---|---|---:|---:|---:|---:|---:|
+| 100 m | Loaded priority | 31 | 34 | 55 | 55 | 55 |
+| 100 m | Alternating | 44 | 51 | 55 | 55 | 55 |
+| 150 m | Loaded priority | 27 | 29 | 29 | 31 | 33 |
+| 150 m | Alternating | 40 | 46 | 46 | 42 | 42 |
+| No bays | Loaded priority | 13 | 14 | 15 | 18 | 21 |
+| No bays | Alternating | 42 | 13 | 13 | 13 | 13 |
+
+The last row is not an error. Six crews are few enough that all go up before the first comes down, so they travel as a convoy. With seven, a crew is still waiting at the base and the rule switches to one up, one down. Convoys need room at the summit for the whole group, which is not costed here.
+
+Loads delivered with 8 crews, bays at 100 m and one closed segment. Each range covers 48 placements: 8 segments and 6 start times.
+
+| Closure | Loaded priority | Alternating |
+|---|---:|---:|
+| 15 min | 38–46 | 54–55 |
+| 30 min | 36–45 | 53–54 |
+| 60 min | 34–43 | 49–51 |
+
+## A boundary case in the earlier script
+
+In 9 of the 42 published cases, `return_traffic.py` lets a returning crew enter a segment at the instant a loaded crew stands exactly on its lower edge. The check for approaching crews uses `u.x < bottom`, so a crew at `bottom` counts as neither inside nor approaching. The two then share a segment.
+
+Changing the comparison to `<=` in a scratch copy removed every overlap. **All 42 verdicts stayed the same**, and one returned count changed from 28 to 27 (73.3 m, 15 min, bays 150 m). The original file is not modified here.
+
+The three one-crew differences above have another cause. At 15 minutes and 73.3 m, the first returning crew clears the 600 m mark, where the next loaded crew is due, with under 3 s to spare after the margin, which a 5 s time step cannot resolve. A turnaround of 5.05 minutes instead of 5 gives 28 returns in this model too.
+
+## The math
+
+Inputs: height 73.3 m, 10% grade, loaded speed 0.30 m/s, return speed 1.0 m/s, dispatch interval Δ = 480 s, summit turnaround 5 min, safety margin m = 5 s.
+
+**Lane length**
+
+$$L = 73.3\sqrt{101} \approx 736.7\ \text{m}$$
+
+**Maximum bay spacing.** A loaded crew holds a segment of length $s$ for $s/v_{up}$. A returning crew must clear it before the next loaded crew arrives:
+
+$$\frac{s}{v_{up}} + \frac{s}{v_{down}} + m < \Delta \quad\Rightarrow\quad s < \frac{\Delta - m}{1/v_{up} + 1/v_{down}} = \frac{475}{4.333} \approx 109.62\ \text{m}$$
+
+Without the margin the limit is 110.77 m. The simulation gives 109.61 m.
+
+**Minimum crews.** One round trip takes 40.9 min up, 5 min at the summit and 12.3 min down:
+
+$$N \ge \left\lceil \frac{40.9 + 5 + 12.3}{8} \right\rceil = \lceil 7.3 \rceil = 8$$
+
+This is a lower bound, because it ignores waiting. With 5 more minutes at the base it still gives 8, but the simulation needs 9.
+
+**Most loads that can arrive in a 480-minute shift**
+
+$$\left\lfloor \frac{480 - 40.9}{8} \right\rfloor + 1 = 55$$
+
+The formulas do not cover waiting, a crew shortage or a closed segment. The simulation does.
+
+## Method
+
+Time jumps from one event to the next and is stored in whole milliseconds. The lane is a chain of segments joined by bays, and only one direction may use a segment at a time. There is no randomness.
+
+- **Loaded priority:** a returning crew enters only if it can clear the segment before the next loaded crew is due, plus 5 s.
+- **Alternating:** when both directions wait, the segment goes to the direction that did not use it last. A crew yields only if the other has a free bay ahead. Loaded crews may therefore stop in bays.
+- **Closure:** no crew may enter the segment. Crews already inside finish it.
+
+| Input | Value | Basis |
+|---|---|---|
+| Grade, speeds, intervals | 10%, 0.30 m/s up, 1.0 m/s down, 8 or 15 min | `sprint/report.py`, `sprint/schedule.py` |
+| Summit turnaround, crew gap, entry margin | 5 min, 20 m, 5 s | Assumptions kept from the return-traffic test |
+| Returning crews per bay | 2 | Assumption kept from the return-traffic test |
+| Loaded crews per bay | 2 | New assumption; unlimited in the comparison |
+| Base turnaround | 0 min | New assumption; favorable |
+
+With a 5-minute base turnaround, eight crews deliver only 39 loads under either rule and nine deliver 55. Unlimited loaded bays do not change the 150 m totals for 8, 9, 10, 12 or 16 crews.
+
+## Event log
+
+Each file in `logs/` holds the inputs, bay positions, totals and every event in order: `dispatch`, `enter`, `wait` with its reason, `deliver`, `return`, `home`, `close` and `open`. Times are milliseconds from the start of the shift.
+
+[`web/replay.html`](../../web/replay.html) reads the position of every crew from the log alone, so it can run forward or backward. The lane is the 10% ramp from `twin/analysis.js`, in the twin's coordinates. Markers are larger than scale.
+
+## Limits
+
+- One lane, one height and one shift, starting empty. Crews still on the lane at the end are not brought home.
+- No quarry supply, setting at the work face, fatigue, crew size, corners, speed variation or cost of bays.
+- Stopping and restarting a loaded sled costs nothing here. That favors alternating priority and needs a source or a test.
+- Closures are single and hypothetical, not based on a measured failure rate.
+
+What would change these results: evidence that crews could pass anywhere on the lane, a measured cost for restarting a sled, or a failed rerun.
+
+## Reproduce
+
+Python 3.12 or later, standard library only. From this directory:
+
+```sh
+python3 study.py --check
+python3 -m unittest test_clock
+```
+
+Without `--check`, `study.py` rewrites `comparison.csv`, `extensions.csv` and `logs/`. One test audits the logs without using simulator state: no opposing crews in a segment, no jumps, no entry to a closed segment, and totals that match.
+
+**Disclosure.** Claude, an AI model by Anthropic, wrote the code and this report and ran the checks. It had read the earlier script first, so this is a separate implementation but not a blind or human replication under the [research charter](../../RESEARCH_CHARTER.md). Code Apache-2.0; prose and data CC BY 4.0, per [LICENSING.md](../../LICENSING.md).

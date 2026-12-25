@@ -1,0 +1,354 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Event-driven clock for one hauling lane, with a replayable log.
+
+The lane is a chain of single-direction segments joined by passing bays.
+Time is held in integer milliseconds, so equal times are exactly equal and
+a configuration always produces the same log. Only the standard library is
+used. See README.md for assumptions and limits.
+"""
+from __future__ import annotations
+
+import heapq
+import math
+from collections import defaultdict
+from dataclasses import asdict, dataclass
+
+PATH_RATIO = math.sqrt(101)  # 10% grade, sprint/report.py
+SHIFT = 8 * 3600 * 1000
+INF = float("inf")
+
+
+@dataclass(frozen=True)
+class Config:
+    height_m: float = 73.3
+    interval_min: float = 8
+    spacing_m: float | None = 100      # None: no intermediate bay
+    dedicated: bool = False            # returning crews use another path
+    policy: str = "loaded-priority"    # or "alternating"
+    crews: int | None = None           # None: a new crew for every load
+    v_up: float = 0.30
+    v_down: float = 1.0
+    top_min: float = 5                 # summit turnaround
+    base_min: float = 0                # base turnaround before reuse
+    gap_m: float = 20
+    margin_s: float = 5
+    bay_down: int = 2                  # returning crews per bay
+    bay_up: int | None = None          # loaded crews per bay, None: no limit
+    closures: tuple = ()               # (segment, start_min, duration_min)
+
+
+class Sim:
+    def __init__(self, c: Config):
+        if c.policy not in ("loaded-priority", "alternating"):
+            raise ValueError("unknown policy")
+        if min(c.height_m, c.interval_min, c.v_up, c.v_down) <= 0:
+            raise ValueError("height, interval and speeds must be positive")
+        if c.spacing_m is not None and c.spacing_m <= c.gap_m:
+            raise ValueError("bay spacing must exceed the crew gap")
+        if c.crews is not None and c.crews < 1:
+            raise ValueError("at least one crew is required")
+        if c.bay_down < 1 or (c.bay_up is not None and c.bay_up < 1):
+            raise ValueError("bay capacity must be at least one")
+        self.c, self.length = c, PATH_RATIO * c.height_m
+        s = self.length if c.spacing_m is None or c.dedicated else c.spacing_m
+        n = max(1, math.ceil(self.length / s - 1e-9))
+        self.n = n
+        self.edges = [i * s for i in range(n)] + [self.length]
+        for seg, start, minutes in c.closures:
+            if not 0 <= seg < n or start < 0 or minutes <= 0:
+                raise ValueError("closure outside the lane or shift")
+        spans = [b - a for a, b in zip(self.edges, self.edges[1:])]
+        self.up_ms = [round(x / c.v_up * 1000) for x in spans]
+        self.down_ms = [round(x / c.v_down * 1000) for x in spans]
+        self.gap_up = round(c.gap_m / c.v_up * 1000)
+        self.gap_down = round(c.gap_m / c.v_down * 1000)
+        self.t = self.seq = self.new_crew = 0
+        self.heap, self.log = [], []
+        self.up_in = [{} for _ in range(n)]      # crew -> time it leaves
+        self.down_in = [{} for _ in range(n)]
+        self.up_wait = [[] for _ in range(n)]    # crews held at a lower bay
+        self.down_wait = [[] for _ in range(n + 1)]
+        self.last_up = [-INF] * n
+        self.last_down = [-INF] * n
+        self.last_dir = [None] * n
+        self.closed = [0] * n
+        self.backlog = []                        # (load, scheduled time)
+        self.base = list(range(c.crews or 0))    # crews ready at the base
+        self.loading = {}                        # crew -> ready time
+        self.top = set()
+        self.load_of, self.why = {}, {}
+        self.waits = defaultdict(int)
+        self.delays, self.tops, self.returns = [], [], []
+        self.return_start = {}
+        self.next_dispatch, self.load = 0, 0
+        self.peak = defaultdict(int)
+
+    def push(self, t, kind, arg=None):
+        self.seq += 1
+        heapq.heappush(self.heap, (t, self.seq, kind, arg))
+
+    def emit(self, event, crew=None, **extra):
+        row = {"t": self.t, "event": event}
+        if crew is not None:
+            row["crew"] = crew
+        self.log.append({**row, **extra})
+
+    # A wait is keyed by crew, or by "base" for the load heading the queue.
+    def hold(self, key, direction, node, reason):
+        old = self.why.get(key)
+        if old and old[1] == reason:
+            return
+        self.release(key)
+        self.why[key] = (self.t, reason, direction)
+        who = {"load": self.backlog[0][0]} if key == "base" else \
+            {"crew": key, "load": self.load_of[key]}
+        self.emit("wait", dir=direction, node=node, reason=reason, **who)
+
+    def release(self, key):
+        if key in self.why:
+            start, reason, direction = self.why.pop(key)
+            self.waits[direction, reason] += self.t - start
+
+    def base_eta(self):
+        """Earliest time the next loaded crew could leave the base."""
+        load = self.t if self.backlog else self.next_dispatch
+        if self.c.crews is None or self.base:
+            return load
+        ready = list(self.loading.values()) + [
+            t + round(self.c.base_min * 60000)
+            for t in self.down_in[0].values()]
+        return max(load, min(ready, default=INF))
+
+    def loaded_eta(self, seg):
+        """Earliest unobstructed loaded entry into a segment."""
+        best = self.base_eta() + sum(self.up_ms[:seg])
+        for j in range(seg):
+            for end in self.up_in[j].values():
+                best = min(best, end + sum(self.up_ms[j + 1:seg]))
+        for j in range(1, seg + 1):
+            if self.up_wait[j]:
+                best = min(best, self.t + sum(self.up_ms[j:seg]))
+        return best
+
+    def up_bay_full(self, seg):
+        cap, node = self.c.bay_up, seg + 1
+        return cap is not None and node < self.n and \
+            len(self.up_in[seg]) + len(self.up_wait[node]) >= cap
+
+    def down_bay_full(self, seg):
+        return seg > 0 and len(self.down_in[seg]) + \
+            len(self.down_wait[seg]) >= self.c.bay_down
+
+    def up_waiting(self, seg):
+        if seg:
+            return bool(self.up_wait[seg])
+        return bool(self.backlog and (self.c.crews is None or self.base))
+
+    def block_up(self, seg):
+        if self.closed[seg]:
+            return "segment closed"
+        if not self.c.dedicated:
+            if self.down_in[seg]:
+                return "returning crew in segment"
+            # Yield only to a crew that has somewhere to go. Without this
+            # condition two full bays can hold each other forever.
+            if self.c.policy == "alternating" and \
+                    self.last_dir[seg] == "up" and \
+                    self.down_wait[seg + 1] and not self.down_bay_full(seg):
+                return "return crew's turn"
+        if self.up_bay_full(seg):
+            return "next bay full"
+        if self.t - self.last_up[seg] < self.gap_up:
+            self.push(self.last_up[seg] + self.gap_up, "wake")
+            return "crew gap"
+        return None
+
+    def block_down(self, seg):
+        if self.closed[seg]:
+            return "segment closed"
+        if not self.c.dedicated:
+            if self.up_in[seg]:
+                return "loaded crew in segment"
+            if self.c.policy == "alternating":
+                if self.last_dir[seg] == "down" and self.up_waiting(seg) \
+                        and not self.up_bay_full(seg):
+                    return "loaded crew's turn"
+            elif self.down_ms[seg] + self.c.margin_s * 1000 >= \
+                    self.loaded_eta(seg) - self.t:
+                return "loaded crew due"
+        if self.down_bay_full(seg):
+            return "next bay full"
+        if self.t - self.last_down[seg] < self.gap_down:
+            self.push(self.last_down[seg] + self.gap_down, "wake")
+            return "crew gap"
+        return None
+
+    def enter(self, crew, seg, direction):
+        self.release(crew)
+        up = direction == "up"
+        end = self.t + (self.up_ms if up else self.down_ms)[seg]
+        (self.up_in if up else self.down_in)[seg][crew] = end
+        (self.last_up if up else self.last_down)[seg] = self.t
+        self.last_dir[seg] = direction
+        self.emit("enter", crew, load=self.load_of[crew], dir=direction,
+                  seg=seg, until=end)
+        self.push(end, "leave", (crew, seg, direction))
+
+    def settle(self):
+        """Start every move that the present state allows."""
+        moved = True
+        while moved:
+            moved = False
+            for seg in reversed(range(1, self.n)):
+                if self.up_wait[seg]:
+                    crew = self.up_wait[seg][0]
+                    reason = self.block_up(seg)
+                    if reason:
+                        for held in self.up_wait[seg]:
+                            self.hold(held, "up", seg, reason)
+                    else:
+                        self.up_wait[seg].pop(0)
+                        self.enter(crew, seg, "up")
+                        moved = True
+            if self.backlog:
+                reason = "no crew at base" if self.c.crews is not None \
+                    and not self.base else self.block_up(0)
+                if reason:
+                    self.hold("base", "up", 0, reason)
+                else:
+                    self.release("base")
+                    load, scheduled = self.backlog.pop(0)
+                    if self.c.crews is None:
+                        crew, self.new_crew = self.new_crew, self.new_crew + 1
+                    else:
+                        crew = self.base.pop(0)
+                    self.load_of[crew] = load
+                    self.delays.append(self.t - scheduled)
+                    self.enter(crew, 0, "up")
+                    moved = True
+            for node in range(1, self.n + 1):
+                if self.down_wait[node]:
+                    crew = self.down_wait[node][0]
+                    reason = self.block_down(node - 1)
+                    if reason:
+                        for held in self.down_wait[node]:
+                            self.hold(held, "down", node, reason)
+                    else:
+                        self.down_wait[node].pop(0)
+                        self.enter(crew, node - 1, "down")
+                        moved = True
+
+    def apply(self, kind, arg):
+        if kind == "dispatch":
+            self.backlog.append((self.load, self.t))
+            self.emit("dispatch", load=self.load)
+            self.load += 1
+            self.next_dispatch = self.t + round(self.c.interval_min * 60000)
+            self.push(self.next_dispatch, "dispatch")
+        elif kind == "leave":
+            crew, seg, direction = arg
+            load = self.load_of[crew]
+            if direction == "up":
+                del self.up_in[seg][crew]
+                if seg + 1 < self.n:
+                    self.up_wait[seg + 1].append(crew)
+                else:
+                    self.tops.append(self.t)
+                    self.top.add(crew)
+                    self.emit("deliver", crew, load=load)
+                    self.push(self.t + round(self.c.top_min * 60000),
+                              "return", crew)
+            else:
+                del self.down_in[seg][crew]
+                if seg:
+                    self.down_wait[seg].append(crew)
+                else:
+                    self.returns.append(self.t - self.return_start[crew])
+                    self.emit("home", crew, load=load)
+                    if self.c.crews is not None:
+                        ready = self.t + round(self.c.base_min * 60000)
+                        self.loading[crew] = ready
+                        self.push(ready, "ready", crew)
+        elif kind == "return":
+            self.top.remove(arg)
+            self.return_start[arg] = self.t
+            self.down_wait[self.n].append(arg)
+            self.emit("return", arg, load=self.load_of[arg])
+        elif kind == "ready":
+            del self.loading[arg]
+            self.base.append(arg)
+        elif kind in ("close", "open"):
+            self.closed[arg] += 1 if kind == "close" else -1
+            self.emit(kind, seg=arg)
+
+    def observe(self):
+        up = sum(map(len, self.up_in)) + sum(map(len, self.up_wait))
+        down = sum(map(len, self.down_in)) + \
+            sum(map(len, self.down_wait[:-1]))
+        for key, value in (("lane", up + down), ("up", up), ("down", down),
+                           ("base_queue", len(self.backlog)),
+                           ("summit_queue", len(self.down_wait[-1])),
+                           ("loaded_in_bay",
+                            max(map(len, self.up_wait)))):
+            self.peak[key] = max(self.peak[key], value)
+
+    def run(self):
+        self.push(0, "dispatch")
+        for seg, start, minutes in self.c.closures:
+            self.push(round(start * 60000), "close", seg)
+            self.push(round((start + minutes) * 60000), "open", seg)
+        while self.heap and self.heap[0][0] < SHIFT:
+            self.t = self.heap[0][0]
+            while self.heap and self.heap[0][0] == self.t:
+                _, _, kind, arg = heapq.heappop(self.heap)
+                self.apply(kind, arg)
+            self.settle()
+            self.observe()
+        self.t = SHIFT
+        for key in list(self.why):
+            self.release(key)
+        return self.summary()
+
+    def summary(self):
+        c, half = self.c, SHIFT // 2
+        # A load still at the base has already accumulated a real delay.
+        delays = self.delays + [SHIFT - t for _, t in self.backlog]
+        cycle = self.length * (1 / c.v_up + 1 / c.v_down) / 60 + \
+            c.top_min + c.base_min
+        pool = math.ceil(cycle / c.interval_min)
+        away = len(self.top) + sum(map(len, self.down_wait)) + \
+            sum(map(len, self.down_in))
+        late = sum(t >= half for t in self.tops)
+        starved = away > pool + 2
+        slow = max(delays, default=0) > c.interval_min * 60000
+        return {
+            "dispatched": self.load, "departures": len(self.delays),
+            "delivered": len(self.tops), "returned": len(self.returns),
+            "returning_at_end": away, "base_queue_at_end": len(self.backlog),
+            "max_departure_delay_min": round(
+                max(delays, default=0) / 60000, 2),
+            "mean_return_min": round(sum(self.returns) / 60000 /
+                                     len(self.returns), 2)
+            if self.returns else None,
+            "delivered_per_hour_second_half": late / 4,
+            "crew_lower_bound": pool, "peak": dict(self.peak),
+            "wait_crew_min": {
+                f"{d}: {r}": round(v / 60000, 1)
+                for (d, r), v in sorted(self.waits.items()) if v},
+            "sustains": not (starved or slow),
+        }
+
+
+def bound_m(interval_min, v_up=0.30, v_down=1.0, margin_s=0):
+    return (interval_min * 60 - margin_s) / (1 / v_up + 1 / v_down)
+
+
+def simulate(config=Config(), **changes):
+    """Return the summary and a complete log document."""
+    c = Config(**{**asdict(config), **changes})
+    sim = Sim(c)
+    summary = sim.run()
+    return summary, {
+        "schema": "giza-lane-log/1", "time_unit": "ms", "end": SHIFT,
+        "config": asdict(c), "edges_m": sim.edges,
+        "summary": summary, "events": sim.log}

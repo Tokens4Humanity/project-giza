@@ -1,0 +1,138 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Checks on the clock. The log audit does not use simulator state."""
+import unittest
+from collections import defaultdict
+
+from clock import SHIFT, bound_m, simulate
+from study import HERE, comparison, outputs
+
+
+def audit(log):
+    """Re-derive safety and totals from the event log alone."""
+    c, n = log["config"], len(log["edges_m"]) - 1
+    legs, where, count = defaultdict(list), {}, defaultdict(int)
+    shut, last = {}, 0
+    for e in log["events"]:
+        assert e["t"] >= last, "log out of order"
+        last = e["t"]
+        count[e["event"]] += 1
+        if e["event"] in ("close", "open"):
+            shut[e["seg"]] = e["event"] == "close"
+        if e["event"] != "enter":
+            continue
+        seg, up, crew = e["seg"], e["dir"] == "up", e["crew"]
+        assert not shut.get(seg), "entered a closed segment"
+        node = seg if up else seg + 1
+        old, free = where.get(crew, (0, 0))
+        assert old == node, "crew jumped"
+        assert e["t"] >= free, "crew in two places"
+        speed = c["v_up"] if up else c["v_down"]
+        span = log["edges_m"][seg + 1] - log["edges_m"][seg]
+        assert abs((e["until"] - e["t"]) / 1000 * speed - span) < 0.01
+        where[crew] = (seg + 1 if up else seg, e["until"])
+        legs[seg].append((e["t"], e["until"], up))
+    for seg, items in legs.items():
+        for i, (a, b, up) in enumerate(items):
+            for x, y, other in items[i + 1:]:
+                if x >= b:
+                    continue
+                if up != other:
+                    assert c["dedicated"], "opposing crews in one segment"
+                else:
+                    speed = c["v_up"] if up else c["v_down"]
+                    assert (x - a) / 1000 * speed >= c["gap_m"] - 0.01
+    if c["crews"]:
+        assert len(where) <= c["crews"]
+    assert all(0 <= node <= n for node, _ in where.values())
+    s = log["summary"]
+    assert count["deliver"] == s["delivered"]
+    assert count["home"] == s["returned"]
+    assert count["dispatch"] == s["dispatched"]
+
+
+class ClockTest(unittest.TestCase):
+    def test_published_verdicts(self):
+        rows = comparison()
+        self.assertEqual(len(rows), 42)
+        for r in rows:
+            self.assertEqual(r["sustains"], r["published_sustains"], r)
+            self.assertEqual(r["delivered"], r["published_delivered"], r)
+            self.assertLessEqual(
+                abs(r["returned"] - r["published_returned"]), 1, r)
+
+    def test_threshold_brackets_the_bound(self):
+        for dt in (8, 15):
+            edge = bound_m(dt, margin_s=5)
+            self.assertTrue(
+                simulate(interval_min=dt, spacing_m=edge - .1)[0]["sustains"])
+            self.assertFalse(
+                simulate(interval_min=dt, spacing_m=edge + .1)[0]["sustains"])
+
+    def test_one_crew_by_hand(self):
+        s, _ = simulate(crews=1, interval_min=1, spacing_m=None)
+        lane = 73.3 * 101 ** .5
+        cycle = lane / .3 + 300 + lane
+        n = int((28800 - lane / .3) // cycle) + 1
+        self.assertEqual(s["delivered"], n)
+
+    def test_logs_are_safe_in_every_mode(self):
+        for policy in ("loaded-priority", "alternating"):
+            for spacing in (50, 100, 150, 333, None):
+                for crews in (1, 5, 8, 13, None):
+                    for bay_up in (1, 2, None):
+                        for closures in ((), ((0, 60, 20), (0, 70, 30))):
+                            with self.subTest(policy=policy, spacing=spacing,
+                                              crews=crews, bay_up=bay_up,
+                                              closures=closures):
+                                audit(simulate(
+                                    policy=policy, spacing_m=spacing,
+                                    crews=crews, bay_up=bay_up,
+                                    closures=closures)[1])
+
+    def test_audit_catches_a_collision(self):
+        _, log = simulate(dedicated=True)
+        audit(log)
+        log["config"]["dedicated"] = False
+        with self.assertRaisesRegex(AssertionError, "opposing"):
+            audit(log)
+
+    def test_tight_bays_never_deadlock(self):
+        for spacing in (50, 100, 150, 200):
+            for crews in (8, 16, 40):
+                _, log = simulate(policy="alternating", spacing_m=spacing,
+                                  crews=crews, bay_up=1, bay_down=1)
+                late = [e for e in log["events"] if e["event"] == "deliver"
+                        and e["t"] > SHIFT * .75]
+                self.assertTrue(late, (spacing, crews))
+
+    def test_every_held_crew_logs_a_reason(self):
+        # A crew that finished a segment must move on, wait, or finish.
+        for policy in ("loaded-priority", "alternating"):
+            _, log = simulate(policy=policy, closures=((3, 120, 60),))
+            rows = defaultdict(list)
+            for e in log["events"]:
+                if "crew" in e:
+                    rows[e["crew"]].append(e)
+            for items in rows.values():
+                for e, after in zip(items, items[1:] + [None]):
+                    if e["event"] == "enter" and e["until"] < SHIFT:
+                        self.assertIsNotNone(after)
+                        self.assertEqual(after["t"], e["until"])
+
+    def test_repeatable(self):
+        self.assertEqual(simulate(crews=9), simulate(crews=9))
+
+    def test_bad_inputs(self):
+        for bad in ({"crews": 0}, {"spacing_m": 10}, {"policy": "none"},
+                    {"v_up": 0}, {"closures": ((99, 1, 1),)}):
+            with self.assertRaises(ValueError):
+                simulate(**bad)
+
+    def test_stored_outputs_are_current(self):
+        for name, text in outputs().items():
+            self.assertEqual((HERE / name).read_text(encoding="utf-8"),
+                             text, name)
+
+
+if __name__ == "__main__":
+    unittest.main()
