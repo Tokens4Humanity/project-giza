@@ -43,6 +43,8 @@ h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.13;letter-spaci
 h1{font-size:clamp(34px,3.15vw,50px)}
 p{color:var(--sub);margin:11px 0 0}
 #intro{max-width:48ch}
+#capstan{display:none}
+nav:has([data-id="haul"][aria-pressed="true"]) + main #capstan{display:inline-block;margin-top:8px;font-size:15px}
 #metrics{margin:22px 0 20px}
 .row{justify-content:space-between;border-top:1px solid var(--line);gap:6px;padding:9px 0}
 .row b,output{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
@@ -93,7 +95,7 @@ dialog p{line-height:1.6}
 <div id="hint">Drag to orbit · Scroll to zoom</div><div id="failed" hidden></div></div>
 <footer><button id="play" aria-label="Play motion"></button><span>Motion study</span><input id="scrub" aria-label="Pose" type="range" min="0" max="1000" value="430"><select id="speed" aria-label="Playback speed"><option value=".25">¼×</option><option value=".5">½×</option><option selected value="1">1×</option><option value="2">2×</option></select></footer>
 </section>
-<aside><h1></h1><p id="intro"></p><div id="sequence" hidden><span id="stage"></span><button id="back" aria-label="Previous stage">←</button><button id="next" aria-label="Next stage">→</button></div><div id="metrics"></div><div id="verdict" role="status"></div><p id="why"></p><div id="fields"></div><button id="reset">Reset assumptions</button></aside>
+<aside><h1></h1><p id="intro"></p><a id="capstan" href="./capstan.html">Try Igor’s buried capstan →</a><div id="sequence" hidden><span id="stage"></span><button id="back" aria-label="Previous stage">←</button><button id="next" aria-label="Next stage">→</button></div><div id="metrics"></div><div id="verdict" role="status"></div><p id="why"></p><div id="fields"></div><button id="reset">Reset assumptions</button></aside>
 </main>
 <dialog id="paper"><button id="close" aria-label="Close notes">×</button>
 <h2>Could simple tools do the work?</h2>

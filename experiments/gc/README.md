@@ -2,6 +2,8 @@
 
 In [his book](https://www.amazon.co.uk/dp/B0GF1WMPGM) (ASIN B0GF1WMPGM), **Gabriel Correa Soares** proposes starting with the builders’ tools. Could a small crew reuse a winding drum and a few lever assemblies from the quarry to the last lift? If those tools work on different surfaces, perhaps the choice of machinery explains more of the labor problem than the shape of the road. GC records his proposal and reported prototype work. Igor suggested the drum-and-ramp comparison. Project Giza supplied the dimensions where uncertain, the calculations and these reconstructions. The attribution describes the origin of this proposal in the project. Historical priority remains unexamined.
 
+[Igor Marinelli’s buried capstan](capstan.md) tests the loads on a rotating wooden post set directly in sand. Open **Sled** and choose **Try Igor’s buried capstan** to explore the cutaway.
+
 ## Small pyramids first
 
 Gabriel proposes that builders stacked bricks in small stepped piles and applied the same pattern to limestone at Khufu. In his proposed sequence, teams build neighboring piles, fill the lanes to a common level, then repeat on a smaller footprint above. Both the brick storage practice and its connection to Khufu remain hypotheses.

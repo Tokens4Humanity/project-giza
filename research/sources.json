@@ -1256,5 +1256,29 @@
     "links": {
       "Image file": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/T%C3%AAte_de_Djedefr%C3%AA_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_%C3%A9gyptiennes_E_12626.jpg/960px-T%C3%AAte_de_Djedefr%C3%AA_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_%C3%A9gyptiennes_E_12626.jpg"
     }
+  },
+  {
+    "id": "aera-giza-door-pivot",
+    "topic": "Architecture",
+    "kind": "Field report",
+    "title": "Door sockets at Giza, figure 7.4",
+    "by": "Ancient Egypt Research Associates",
+    "description": "A door pivot at Giza provides a comparison for a rotating timber in a socket. It gives no evidence that Khufu’s crews used capstans.",
+    "links": {
+      "Figure 7.4 (PDF)": "https://aeraweb.org/wp-content/uploads/2022/08/AERA_GOP5.pdf#page=50"
+    },
+    "keywords": "capstan buried post pivot stone sand GC"
+  },
+  {
+    "id": "fhwa-nhi-18-024",
+    "topic": "Engineering",
+    "kind": "Manual",
+    "title": "Drilled Shafts: Construction Procedures and Design Methods",
+    "by": "Federal Highway Administration · FHWA-NHI-18-024",
+    "description": "Background on how lateral soil resistance depends on shaft displacement. A rotating wooden capstan in sand would need separate measurements.",
+    "links": {
+      "Lateral response (PDF)": "https://www.fhwa.dot.gov/engineering/geotech/nhi18024.pdf#page=241"
+    },
+    "keywords": "capstan buried post soil pressure sand GC"
   }
 ]
