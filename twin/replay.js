@@ -7,12 +7,19 @@ import a from "../experiments/construction-clock/logs/priority-100m.json";
 import b from "../experiments/construction-clock/logs/priority-150m.json";
 import c from "../experiments/construction-clock/logs/alternating-150m.json";
 import d from "../experiments/construction-clock/logs/priority-closure.json";
+import e2 from "../experiments/construction-clock/logs/summit-2-places.json";
+import e1 from "../experiments/construction-clock/logs/summit-1-place.json";
+import s4 from "../experiments/construction-clock/logs/setting-4-teams.json";
+import s2 from "../experiments/construction-clock/logs/setting-2-teams.json";
 
 const $ = (id) => document.getElementById(id),
-  logs = [a, b, c, d],
+  logs = [a, b, c, d, e2, e1, s4, s2],
   UP = "#f2a65a",
   DOWN = "#5cc9c0",
   SHUT = "#ff6b5e",
+  STOCK = "#c58bd6",
+  SETTING = "#ffe27a",
+  SET = "#f4ead2",
   V = ([s, e, h]) => new T.Vector3(s, h, -e);
 let data,
   t = 0,
@@ -52,7 +59,8 @@ function world() {
   const box = new T.BoxGeometry(1, 1, 1);
   let lane = new T.Group(),
     strips = [],
-    markers = new Map();
+    markers = new Map(),
+    stones = new Map();
   scene.add(lane);
   const paint = () => renderer.render(scene, cam);
   controls.addEventListener("change", paint);
@@ -89,6 +97,7 @@ function world() {
     scene.add(lane);
     strips = [];
     markers = new Map();
+    stones = new Map();
     const { log } = data,
       z = log.config.height_m,
       r = radius(z),
@@ -130,7 +139,7 @@ function world() {
       }
     });
   }
-  function marker(id) {
+  function marker(id, markers) {
     if (!markers.has(id)) {
       const o = new T.Mesh(box, new T.MeshStandardMaterial({ roughness: 0.7 }));
       lane.add(o);
@@ -148,7 +157,7 @@ function world() {
     for (const o of markers.values()) o.visible = false;
     const queue = new Map();
     for (const k of state.crews) {
-      const o = marker(k.id),
+      const o = marker(k.id, markers),
         up = k.dir === "up" && k.at !== "base";
       const spot = k.at === "segment" ? "" : k.at === "bay" ? k.at + k.node + k.dir : k.at,
         n = queue.get(spot) ?? 0;
@@ -169,6 +178,26 @@ function world() {
       o.position.copy(V(p)).add(new T.Vector3(0, h / 2 + 1, 0));
       o.material.color.set(k.at === "base" ? "#93a5a3" : up ? UP : DOWN);
     }
+    // Schematic positions on the working level, away from the crews.
+    for (const o of stones.values()) o.visible = false;
+    const edge = place(data.log, data.log.edges_m.at(-1));
+    let pile = 0;
+    for (const k of state.blocks) {
+      const o = marker(k.load, stones);
+      let p, lift = 0;
+      if (k.at === "stock") {
+        p = [edge[0] - 8 - Math.floor(pile / 2) * 7, -10, edge[2]];
+        lift = (pile++ % 2) * 5;
+      } else {
+        p = [edge[0] - 8 - (k.seat % 8) * 9, -22 - Math.floor(k.seat / 8) * 9, edge[2]];
+        while (p[1] < -52) p = [p[0] - 4.5, p[1] + 31.5, p[2] + 5];
+        lift = (1 - k.done) * 6;
+      }
+      o.visible = true;
+      o.scale.set(6, 4.5, 6);
+      o.position.copy(V(p)).add(new T.Vector3(0, 2.4 + lift, 0));
+      o.material.color.set(k.at === "stock" ? STOCK : k.at === "setting" ? SETTING : SET);
+    }
     paint();
   }
   function aim() {
@@ -177,8 +206,15 @@ function world() {
     controls.update();
     paint();
   }
+  function summit() {
+    const [s, , h] = place(data.log, data.log.edges_m.at(-1));
+    controls.target.set(s - 32, h, 5);
+    cam.position.set(s + 95, h + 105, 120);
+    controls.update();
+    paint();
+  }
   aim();
-  return { setup, update, aim };
+  return { setup, update, aim, summit };
 }
 
 // ---- Time-distance diagram: every crossing should happen at a bay line
@@ -273,8 +309,17 @@ function go(v) {
   $("time").value = t;
   $("now").textContent = clock(t);
   $("delivered").textContent = s.delivered;
+  $("unloaded").textContent = s.unloaded;
   $("returned").textContent = s.returned;
   $("waiting").textContent = s.waiting;
+  const count = (at) => s.blocks.filter((k) => k.at === at).length,
+    { set_teams: teams, stock_max: room } = data.log.config;
+  $("setting").hidden = !teams;
+  if (teams) {
+    $("set").textContent = count("set");
+    $("stock").textContent = count("stock") + (room === null ? "" : ` / ${room}`);
+    $("teams").textContent = `${count("setting")} / ${teams}`;
+  }
   $("base").textContent = s.baseReason ? `Next load held: ${s.baseReason}` : "No load held at the base";
   $("crews").replaceChildren(
     ...s.crews.map((k) => {
@@ -318,6 +363,7 @@ $("time").oninput = (e) => {
   stop();
   go(e.target.valueAsNumber);
 };
+$("summit").onclick = () => view?.summit();
 $("fit").onclick = () => view?.aim();
 function load(log, at = 0) {
   const next = prepare(log);
@@ -328,7 +374,8 @@ function load(log, at = 0) {
   drawChart();
   const s = log.summary;
   $("result").textContent =
-    `${s.delivered} of ${s.dispatched} dispatched loads delivered in the shift. ` +
+    `${s.delivered} of ${s.dispatched} dispatched loads reached the summit in the shift, and ${s.unloaded} were unloaded. ` +
+    (log.config.set_teams ? `${s.set} blocks were set. ` : "") +
     (s.sustains
       ? `The ${log.config.interval_min}-minute interval holds.`
       : `The ${log.config.interval_min}-minute interval does not hold.`);

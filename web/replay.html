@@ -22,7 +22,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;margin-top:
 #time{width:100%;margin:12px 0 6px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 #now{font-variant-numeric:tabular-nums;font-size:20px;margin-left:auto}
-dl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 10px}
+dl{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0 0 10px}
+dl[hidden]{display:none}
 dt{color:#a9bbb8;font-size:13px}
 dd{margin:0;font-size:24px;font-variant-numeric:tabular-nums}
 ul{list-style:none;padding:0;margin:10px 0;max-height:470px;overflow:auto}
@@ -37,17 +38,18 @@ li[data-state=down]{border-color:#5cc9c0}
 <header><a href="./twin.html">Research model</a> · <a href="./index.html">Guided labs</a> · <a href="./sources.html">Document center</a></header>
 <h1>One hauling lane, one shift</h1>
 <p id="result"></p>
-<p>Simulated under stated assumptions, not a record of how Khufu’s builders worked. Crews and bays are drawn larger than life.</p>
+<p>Simulated under stated assumptions, not a record of how Khufu’s builders worked. Crews, bays and blocks are drawn larger than life, and blocks take schematic positions.</p>
 <div class="row" style="margin-top:12px"><select id="scenario" aria-label="Scenario"></select><label style="max-width:100%">Open a log <input type="file" id="file" accept=".json,application/json"></label><span id="error" role="alert"></span></div>
 <main><section>
 <div id="viewport"><p id="failed" hidden>The 3D view needs WebGL. The diagram and crew list still work.</p></div>
-<p class="key"><i style="background:#f2a65a;margin-left:0"></i>Loaded, going up<i style="background:#5cc9c0"></i>Returning<i style="background:#ff6b5e"></i>Closed segment</p>
+<p class="key"><i style="background:#f2a65a;margin-left:0"></i>Loaded, going up<i style="background:#5cc9c0"></i>Returning<i style="background:#ff6b5e"></i>Closed segment<i style="background:#c58bd6"></i>Block waiting<i style="background:#ffe27a"></i>Being set<i style="background:#f4ead2"></i>Set</p>
 <input type="range" id="time" min="0" step="1000" value="0" aria-label="Time in the shift">
-<div class="row"><button id="play">▶ Play</button><button id="back" aria-label="Previous event">−1 event</button><button id="next" aria-label="Next event">+1 event</button><select id="speed" aria-label="Playback speed"><option value="60">60×</option><option value="240" selected>240×</option><option value="960">960×</option></select><button id="fit">Reset view</button><span id="now"></span></div>
+<div class="row"><button id="play">▶ Play</button><button id="back" aria-label="Previous event">−1 event</button><button id="next" aria-label="Next event">+1 event</button><select id="speed" aria-label="Playback speed"><option value="60">60×</option><option value="240" selected>240×</option><option value="960">960×</option></select><button id="summit">Summit view</button><button id="fit">Reset view</button><span id="now"></span></div>
 <canvas id="chart" role="img" aria-label="Time against distance along the lane. Horizontal lines are passing bays."></canvas>
 <p>Each line is a crew: distance up the lane against time. Horizontal lines are passing bays. Drag to move through the shift.</p>
 </section><aside>
-<dl><div><dt>Delivered</dt><dd id="delivered"></dd></div><div><dt>Returned</dt><dd id="returned"></dd></div><div><dt>Loads waiting</dt><dd id="waiting"></dd></div></dl>
+<dl><div><dt>Reached summit</dt><dd id="delivered"></dd></div><div><dt>Unloaded</dt><dd id="unloaded"></dd></div><div><dt>Returned</dt><dd id="returned"></dd></div><div><dt>Loads waiting</dt><dd id="waiting"></dd></div></dl>
+<dl id="setting" hidden><div><dt>Blocks set</dt><dd id="set"></dd></div><div><dt>Blocks waiting</dt><dd id="stock"></dd></div><div><dt>Setting teams busy</dt><dd id="teams"></dd></div></dl>
 <p id="base"></p><ul id="crews"></ul>
 </aside></main>
 <script src="replay.js"></script></body></html>
