@@ -270,6 +270,16 @@ Discussion of irregular core masonry and the limits of assuming uniform dimensio
 
 Related work · [experiments/gc/README.md](../experiments/gc/README.md)
 
+### Door sockets at Giza, figure 7.4
+
+Ancient Egypt Research Associates
+
+A door pivot at Giza provides a comparison for a rotating timber in a socket. It gives no evidence that Khufu’s crews used capstans.
+
+[Figure 7.4 (PDF)](<https://aeraweb.org/wp-content/uploads/2022/08/AERA_GOP5.pdf#page=50>)
+
+Related work · [experiments/gc/capstan.md](../experiments/gc/capstan.md)
+
 ## Bedrock
 
 ### The original hill beneath Khufu’s pyramid
@@ -493,6 +503,16 @@ Source of the GC proposal to study construction through reusable tools. Project 
 [Book on Amazon UK](<https://www.amazon.co.uk/dp/B0GF1WMPGM>)
 
 Related work · [web/gc.html](../web/gc.html) · [teams/GC/hypothesis.json](../teams/GC/hypothesis.json) · [experiments/gc/README.md](../experiments/gc/README.md) · [teams/GC/STATUS.md](../teams/GC/STATUS.md)
+
+### Drilled Shafts: Construction Procedures and Design Methods
+
+Federal Highway Administration · FHWA-NHI-18-024
+
+Background on how lateral soil resistance depends on shaft displacement. A rotating wooden capstan in sand would need separate measurements.
+
+[Lateral response (PDF)](<https://www.fhwa.dot.gov/engineering/geotech/nhi18024.pdf#page=241>)
+
+Related work · [experiments/gc/capstan.md](../experiments/gc/capstan.md)
 
 ## Fieldwork
 
