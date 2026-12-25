@@ -34,6 +34,7 @@ See [the lab guide](docs/running.md) for rebuilding changed web sources. Include
 
 ## Before submitting
 
+- **If your change creates or changes a visual result, you must attach at least one image to the PR description.** Show the actual output, such as a simulation frame, chart, diagram or 3D view. Use a screenshot or exported image you can share publicly. Changes with no visual output need no image.
 - Follow the [research charter](RESEARCH_CHARTER.md), [conduct policy](CODE_OF_CONDUCT.md) and [review process](GOVERNANCE.md). Identify observations, assumptions and predictions separately. Include units, uncertainty, failure cases and locators.
 - Disclose material AI assistance and what you verified yourself. Never substitute generated references for inspected sources. Be explicit about hazards, permits and rights. Only propose safe, lawful tests.
 - Submit only material you can share under the [applicable licenses](LICENSING.md). See [contributor credit](CONTRIBUTORS.md) for the optional project directory.
