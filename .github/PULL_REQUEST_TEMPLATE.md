@@ -10,6 +10,8 @@ Link the issue, team and experiment version. Name the claim being tested, if any
 - Shared rule changes: before/after comparison and independent reviewer requested:
 - AI assistance, conflicts and attribution:
 
+**Image required for visual changes.** Attach at least one screenshot or exported image of the actual result here, such as a simulation frame, chart, diagram or 3D view. Skip this for changes with no visual output.
+
 ## Before review
 
 - [ ] I preserved prior submissions and removed private, sensitive or restricted data.
