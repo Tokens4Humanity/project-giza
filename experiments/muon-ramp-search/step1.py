@@ -19,12 +19,14 @@ def fit(data, tpl, w):
 
 if __name__ == "__main__":
     none = lambda x, y, z: np.zeros(np.broadcast(x, y, z).shape, bool)
+    from scatter import mixture
+    near = mixture(75, 28, 0.85)
     for d in detectors():
         if d.name not in DIV: continue
         keep = M.gallery, M.kings
         M.gallery = M.kings = none; solid = d._count(d._path()); M.gallery, M.kings = keep
         full = d._count(d._path())
-        sm = lambda q: gaussian_filter(q, d.smear / BIN)
+        sm = lambda q: sum(w * gaussian_filter(q, s / BIN) for w, s in near)
         rel = sm(full) / np.maximum(sm(solid), 1e-9) - 1
         img = binned(d.name, 1, d.t); w = weight(d)
         core = w > 0

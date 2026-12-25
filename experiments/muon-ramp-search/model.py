@@ -1,7 +1,7 @@
 """Muon visibility model of Khufu's pyramid. Axes: x east, y north, z up, metres, origin at the base centre.
 
 Straight rays through an ideal pyramid, Guan (2015) surface flux, mean energy loss in standard rock,
-Gaussian angular smearing for scattering. No detector noise.
+angular blur for scattering (scatter.py for the chamber detectors). No detector noise.
 """
 import numpy as np
 from scipy.ndimage import gaussian_filter
@@ -68,6 +68,8 @@ def inside(x, y, z):
 class Detector:
     """A detector with an axis. For flat films the axis is vertical."""
 
+    blur = None
+
     def __init__(self, name, pos, area, days, tracks, tmax, axis=(0, 0, 1), gap=None, side=None, smear=0.012):
         self.name, self.pos, self.days, self.tracks = name, np.array(pos, float), days, tracks
         w = np.array(axis, float); w /= np.linalg.norm(w)
@@ -113,7 +115,7 @@ class Detector:
         r2 = (q**2).sum(1); ok = q[:, 2] > 0
         u, v = q[ok, 0] / q[ok, 2], q[ok, 1] / q[ok, 2]
         m, _, _ = np.histogram2d(v, u, bins=(self.t.size,) * 2, range=[[-self.tmax, self.tmax]] * 2, weights=dv / r2[ok])
-        return gaussian_filter(m / self.omega, self.smear / BIN, mode="constant")
+        return sum(w * gaussian_filter(m / self.omega, s / BIN, mode="constant") for w, s in (self.blur or [(1, self.smear)]))
 
     def signal(self, voxels, dv, drop=1.0):
         if not hasattr(self, "_s"): self._s = self.slope()

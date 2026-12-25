@@ -72,12 +72,26 @@ if __name__ == "__main__":
         m = (z >= lo) & (z < hi)
         print(f"   {lo}-{hi} m:", " ".join(f"{d.name} {np.sqrt((W[d.name]*d.signal(p[m], dv)**2).sum()):.1f}" for d in D))
 
-    print("4. Stronger scattering")
-    keep = [d.smear for d in D]
-    for sm in (0.012, 0.02, 0.03):
-        for d in D: d.smear = sm
+    print("4. Other scattering models, 40 spirals")
+    keep = D[0].blur
+    for lab, blur in (("12 mrad", [(1, 0.012)]), ("20 mrad", [(1, 0.02)]), ("30 mrad", [(1, 0.03)]), ("default mixture", keep)):
+        for d in D: d.blur = blur
         a = []; c = []
         for z0, st, se in itertools.product((5, 15, 25, 35, 45), range(4), (1, -1)):
-            a.append(fit(*points(10, z0, st, se, 0.07, wh)[:2])[0]); c.append(fit(*points(10, z0, st, se, 0.07, wh, 30)[:2])[0])
-        print(f"   smear {sm}: A {min(a):.2f}..{max(a):.2f}, control spread {np.std(c):.2f}, worst upper limit {max(a) + 2 * np.std(c):.2f}")
-    for d, s in zip(D, keep): d.smear = s
+            a.append(fit(*points(10, z0, st, se, 0.07, wh)[:2])[0]); c += [fit(*points(10, z0, st, se, 0.07, wh, g)[:2])[0] for g in (15, 30, 60)]
+        print(f"   {lab}: A {min(a):.2f}..{max(a):.2f}, control spread {np.std(c):.2f}, worst upper limit {max(a) + 2 * np.std(c):.2f}")
+
+    print("5. Detectors moved, 40 spirals")
+    for mv in ((0.7, 0, 0), (-0.7, 0, 0), (0, 0.7, 0), (0, -0.7, 0), (0, 0, 0.7), (0, 0, -0.7)):
+        for d in D: d.pos = d.pos + np.array(mv)
+        a = [fit(*points(10, z0, st, se, 0.07, wh)[:2])[0] for z0, st, se in itertools.product((5, 15, 25, 35, 45), range(4), (1, -1))]
+        for d in D: d.pos = d.pos - np.array(mv)
+        print(f"   {mv}: A {min(a):.2f}..{max(a):.2f}")
+
+    print("6. Big Void in panels c, d as a share of a gallery-sized void")
+    from scatter import mixture
+    b, bdv = box((6.3, 8.3), (3, 33), (62, 70.5)); near = mixture(75, 42, 0.85)
+    from step1 import weight
+    for d in D:
+        d.blur = near; w = np.where(T.view(d) & (abs(d.t)[None] > 0.03) & (abs(d.t)[:, None] > 0.03), weight(d), 0); q = highpass(d.signal(b, bdv), w); d.blur = keep
+        print(f"   {d.name}: {(w * highpass(T.DATA[d.name], w) * q).sum() / (w * q * q).sum():.2f}")

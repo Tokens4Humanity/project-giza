@@ -16,7 +16,7 @@ def smooth(a): return np.where(w > 0, gaussian_filter(np.where(w > 0, a, 0) * w,
 p, dv, _ = points(10, 25, 0, 1, 0.07, S.SIZES["3 x 4 m"]); rel = d.signal(p, dv)
 from step1 import highpass
 fig, ax = plt.subplots(1, 3, figsize=(16.5, 6.1), gridspec_kw={"width_ratios": [1, 1, 1.05], "wspace": 0.24}, facecolor="#fcfcfb")
-for a, m, t in ((ax[0], T.HP["H2"], "What the detector recorded"), (ax[1], highpass(T.DATA["H2"] * (1 + rel), w), "Same data with a 3 × 4 m tunnel added")):
+for a, m, t in ((ax[0], T.HP["H2"], "Published image, detector H2, filtered"), (ax[1], highpass(T.DATA["H2"] * (1 + rel), w), "Same image with a 3 × 4 m spiral added")):
     im = a.imshow(100 * smooth(m), origin="lower", extent=[-d.tmax, d.tmax] * 2, cmap=div, vmin=-8, vmax=8); a.set(xlim=(-.92, .92), ylim=(-.92, .92), xlabel="west ← viewing direction (tangent) → east"); a.set_title(t, loc="left", fontsize=12, color=INK); a.set_facecolor("#e1e0d9")
 ax[0].set_ylabel("south ← tangent → north")
 cb = fig.colorbar(im, ax=ax[:2], orientation="horizontal", fraction=.045, pad=.13, aspect=45); cb.set_label("Muons above or below expected, %  ·  grey areas: known rooms, detector axes and rim, not used"); cb.outline.set_visible(False)
@@ -30,7 +30,7 @@ g.set_xticks(range(4), ["North", "East", "South", "West"]); g.set_yticks(range(l
 for i in range(1, 4): g.axvline(i - .5, color="#fcfcfb", lw=2)
 for i in range(1, M.shape[0]): g.axhline(i - .5, color="#fcfcfb", lw=2)
 for s in g.spines.values(): s.set_visible(False)
-g.set_title("Share of 2 × 2.5 m tunnels ruled out, %", loc="left", fontsize=12, color=INK); g.set_xlabel("face the tunnel runs along")
-fig.suptitle("Published scan data show no sign of an open ramp above about 75 m", x=.075, y=.985, ha="left", fontsize=16, fontweight="bold", color=INK)
+g.set_title("Single 2 × 2.5 m tunnel along a whole face: ruled out, %", loc="left", fontsize=12, color=INK); g.set_xlabel("face the tunnel runs along")
+fig.suptitle("Published scan images show no sign of a long open spiral reaching about 90 m or higher", x=.075, y=.985, ha="left", fontsize=16, fontweight="bold", color=INK)
 fig.savefig("img/result.png", dpi=110, bbox_inches="tight", facecolor=fig.get_facecolor())
 print(M.round(0))

@@ -1,4 +1,4 @@
-import json, itertools
+import json, itertools, os
 import numpy as np
 from multiprocessing import Pool
 import survey as S
@@ -6,10 +6,14 @@ from ramp import spiral
 from model import *
 from data import *
 from step1 import highpass, weight
+from scatter import mixture
 
 ROT = (15, 30, 45, 60, 75)
 D = [d for d in detectors() if d.name in DIV]
-for d in D: d.signal(np.array([[0, 0, 60.0]]), 1.0)
+FAR = mixture(80, 70, 0.85)
+for d in D:
+    d.blur = FAR
+    d.signal(np.array([[0, 0, 60.0]]), 1.0)
 
 
 def rooms(d):
@@ -23,7 +27,7 @@ def rooms(d):
 
 
 DATA = {d.name: binned(d.name, 2, d.t) for d in D}
-LIMIT = {"H1": 0.65, "H2": 0.9}
+LIMIT = {"H1": 9, "H2": 9} if os.environ.get("KEEP_RIM") else {"H1": 0.65, "H2": 0.9}
 
 
 def view(d):
