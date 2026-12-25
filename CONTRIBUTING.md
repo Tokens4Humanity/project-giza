@@ -36,7 +36,9 @@ See [the lab guide](docs/running.md) for rebuilding changed web sources. Include
 
 - Follow the [research charter](RESEARCH_CHARTER.md), [conduct policy](CODE_OF_CONDUCT.md) and [review process](GOVERNANCE.md). Identify observations, assumptions and predictions separately. Include units, uncertainty, failure cases and locators.
 - Disclose material AI assistance and what you verified yourself. Never substitute generated references for inspected sources. Be explicit about hazards, permits and rights. Only propose safe, lawful tests.
-- Submit only material you can share under the [applicable licenses](LICENSING.md). Include preferred public credit or request anonymity. See [contributor credit](CONTRIBUTORS.md).
+- Submit only material you can share under the [applicable licenses](LICENSING.md). See [contributor credit](CONTRIBUTORS.md) for the optional project directory.
+
+The [Tokens4Humanity homepage](https://tokens4humanity.com/#contributors) highlights your latest merged pull request by default. Leave `Public credit` as is. To opt out across all projects, add `- [x] Keep me off the Tokens4Humanity homepage.` on its own line in the pull request description. Your GitHub activity remains public.
 
 ## Community checks
 
