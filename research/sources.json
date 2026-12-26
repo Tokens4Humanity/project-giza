@@ -350,7 +350,9 @@
     "description": "ScanPyramids observations above the Grand Gallery. The model’s outline is indicative. The measurements do not identify a use for the space.",
     "links": {
       "Open paper": "https://doi.org/10.1038/nature24647",
-      "Preprint PDF": "https://arxiv.org/pdf/1711.01576"
+      "Preprint PDF": "https://arxiv.org/pdf/1711.01576",
+      "Preprint abstract": "https://arxiv.org/abs/1711.01576",
+      "Preprint source archive": "https://arxiv.org/e-print/1711.01576"
     },
     "keywords": "scan muography",
     "files": [
@@ -782,7 +784,8 @@
     "links": {
       "Open paper": "https://doi.org/10.1038/s40494-026-02405-x",
       "Publisher page": "https://www.nature.com/articles/s40494-026-02405-x",
-      "Preprint and supplement": "https://arxiv.org/pdf/2511.06112"
+      "Preprint and supplement": "https://arxiv.org/pdf/2511.06112",
+      "Abstract": "https://arxiv.org/abs/2511.06112"
     },
     "keywords": "turn spiral ramp 4 lanes traffic simulation",
     "files": [
@@ -1354,5 +1357,17 @@
       "Open paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9684271/"
     },
     "keywords": "fatigue heat WBGT labor shift"
+  },
+  {
+    "id": "guan-muon-flux",
+    "topic": "Engineering",
+    "kind": "Paper",
+    "title": "A parametrization of the cosmic-ray muon flux at sea-level",
+    "by": "Guan et al. · 2015",
+    "description": "Formula for the muon flux at sea level by energy and zenith angle. The muon ramp search uses it to predict how many muons cross the pyramid.",
+    "links": {
+      "Open paper": "https://arxiv.org/abs/1509.06176"
+    },
+    "keywords": "muography cosmic ray flux scan"
   }
 ]
