@@ -75,4 +75,6 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 Random cases use fixed seeds.
 
+**Rights:** the source paper's arXiv licence does not allow redistribution, so its figure is not stored here. The first two panels of `img/result.png` are new plots of values derived from it, after filtering. Credit for the measurement belongs to the ScanPyramids team, who have not reviewed or endorsed this.
+
 **AI assistance:** Claude, an AI model by Anthropic, had the idea, wrote the code and this report, and ran the checks. A separate AI review found the scattering too weak and the single-tunnel claim too strong in the first version; both were corrected. No physicist has reviewed it.
