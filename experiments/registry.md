@@ -111,3 +111,7 @@ Documentary analysis of Papyrus Jarf B, days 26–27, with an investigation boar
 ## Construction clock: one lane, replayable log (issue #14)
 
 [Report](construction-clock/README.md) · `python3 experiments/construction-clock/study.py --check` (stdlib, deterministic). A separate event-driven implementation agrees with all 42 published return-traffic verdicts and with the ~110 m bay limit at 8 min. Adds finite crews, alternating priority and lane closures, records why each crew waited, and replays the log in `web/replay.html`. Stress runs add sourced ranges for speed, fatigue and quarry output, and show that eight crews and 55 loads are a best case. One lane and one shift only; no duration for the whole build. Provisional, needs human review; maintainer to assign registry ID.
+
+## Muon ramp search: open internal spiral in published images (issue #22)
+
+[Report](muon-ramp-search/README.md) · in `experiments/muon-ramp-search`, run `fetch.py`, then `step2.py`, `scan.py` and `summary.py` (numpy, scipy, pymupdf). Reads the relative muon yield from Fig. 3 of Morishima et al. 2017 and fits open tunnels behind the faces. No significant excess. Within the model, an open spiral of 2.0 × 2.5 m or larger that climbs to about 90 m or higher is ruled out. Spirals that stop at 70 to 75 m, short tunnels and filled ramps are not. The known Big Void appears at 0.41 to 0.49 of a gallery-sized void, an unresolved check. Provisional, needs review by a physicist; maintainer to assign registry ID.

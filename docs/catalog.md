@@ -196,11 +196,11 @@ Morishima et al. · 2017
 
 ScanPyramids observations above the Grand Gallery. The model’s outline is indicative. The measurements do not identify a use for the space.
 
-[Open paper](<https://doi.org/10.1038/nature24647>) · [Preprint PDF](<https://arxiv.org/pdf/1711.01576>)
+[Open paper](<https://doi.org/10.1038/nature24647>) · [Preprint PDF](<https://arxiv.org/pdf/1711.01576>) · [Preprint abstract](<https://arxiv.org/abs/1711.01576>) · [Preprint source archive](<https://arxiv.org/e-print/1711.01576>)
 
 [Evidence register](../research/evidence.json) · EVD-015
 
-Related work · [cinema/README.md](../cinema/README.md) · [competition/register.py](../competition/register.py) · [docs/12-inside.md](../docs/12-inside.md) · [docs/15-twin.md](../docs/15-twin.md) · [docs/sources.md](../docs/sources.md) · [research/evidence.json](../research/evidence.json) · [twin/model.js](../twin/model.js)
+Related work · [cinema/README.md](../cinema/README.md) · [competition/register.py](../competition/register.py) · [docs/12-inside.md](../docs/12-inside.md) · [docs/15-twin.md](../docs/15-twin.md) · [docs/sources.md](../docs/sources.md) · [experiments/muon-ramp-search/README.md](../experiments/muon-ramp-search/README.md) · [experiments/muon-ramp-search/fetch.py](../experiments/muon-ramp-search/fetch.py) · [research/evidence.json](../research/evidence.json) · [twin/model.js](../twin/model.js)
 
 ### The North Face Corridor
 
@@ -544,6 +544,16 @@ Work output of nine men over six one-hour cycles in cool and hot conditions, wit
 
 Related work · [experiments/construction-clock/README.md](../experiments/construction-clock/README.md)
 
+### A parametrization of the cosmic-ray muon flux at sea-level
+
+Guan et al. · 2015
+
+Formula for the muon flux at sea level by energy and zenith angle. The muon ramp search uses it to predict how many muons cross the pyramid.
+
+[Open paper](<https://arxiv.org/abs/1509.06176>)
+
+Related work · [experiments/muon-ramp-search/README.md](../experiments/muon-ramp-search/README.md)
+
 ## Fieldwork
 
 ### Digital Giza library
@@ -800,9 +810,9 @@ Rosell Roig · 2026
 
 A computational framework for evaluating a multi-ramp proposal. Compare dispatch times, friction, ascent and corner transfers.
 
-[Open paper](<https://doi.org/10.1038/s40494-026-02405-x>) · [Publisher page](<https://www.nature.com/articles/s40494-026-02405-x>) · [Preprint and supplement](<https://arxiv.org/pdf/2511.06112>)
+[Open paper](<https://doi.org/10.1038/s40494-026-02405-x>) · [Publisher page](<https://www.nature.com/articles/s40494-026-02405-x>) · [Preprint and supplement](<https://arxiv.org/pdf/2511.06112>) · [Abstract](<https://arxiv.org/abs/2511.06112>)
 
-Related work · [cinema/README.md](../cinema/README.md) · [expedition/brief.html](../expedition/brief.html) · [expedition/brief.py](../expedition/brief.py) · [experiments/construction-clock/README.md](../experiments/construction-clock/README.md) · [experiments/registry.md](../experiments/registry.md) · [experiments/return-traffic/README.md](../experiments/return-traffic/README.md) · [twin/variants.js](../twin/variants.js)
+Related work · [cinema/README.md](../cinema/README.md) · [expedition/brief.html](../expedition/brief.html) · [expedition/brief.py](../expedition/brief.py) · [experiments/construction-clock/README.md](../experiments/construction-clock/README.md) · [experiments/muon-ramp-search/README.md](../experiments/muon-ramp-search/README.md) · [experiments/registry.md](../experiments/registry.md) · [experiments/return-traffic/README.md](../experiments/return-traffic/README.md) · [twin/variants.js](../twin/variants.js)
 
 ### How the pyramids were built
 
