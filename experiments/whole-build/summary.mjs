@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Turns the raw runs into results.json, runs.csv and web/build.json.
+// Turns the raw runs into results.json, runs.csv, variants.csv, web/build.json and the tables in web/build.html.
 // Usage: node experiments/whole-build/summary.mjs [folder with the raw runs]
 import fs from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -48,13 +48,24 @@ for (const k of PROPOSALS) {
   const control = Array.from({ length: 200 }, () => explain(mix(y), ids.map((d) => P[d].people)));
   sensitivity[k] = { shuffled95: r1(q(control, 0.95), 3), top: Object.fromEntries(list.slice(0, 6)) };
 }
+// Best designs, run after the first results, and the audited ledgers.
+const extra = fs.existsSync(`${raw}/extra.jsonl`) ? fs.readFileSync(`${raw}/extra.jsonl`, "utf8").trim().split("\n").map(JSON.parse) : [];
+const bestDesign = {};
+for (const k of PROPOSALS) for (const crew of ["drawn", 40000]) for (const closeUp of [false, true]) {
+  const l = extra.filter((r) => r.what === "choices" && r.kind === k && r.crew === crew && r.closeUp === closeUp);
+  if (!l.length) continue;
+  const y = l.map((r) => inf(r.years)), used = {};
+  for (const r of l) { const d = JSON.stringify(r.design); used[d] = (used[d] ?? 0) + 1; }
+  (bestDesign[k] ??= []).push({ people: crew, nextTeamClosesUp: closeUp, draws: l.length, within20: share(y, (v) => v <= 20), median: r1(q(y, 0.5)), p10: r1(q(y, 0.1)), p90: r1(q(y, 0.9)), mostOften: Object.entries(used).sort((a, b) => b[1] - a[1])[0] });
+}
+const audits = extra.filter((r) => r.what === "audit"), audited = { ledgers: audits.length, postings: audits.reduce((a, r) => a + r.postings, 0), problems: audits.reduce((a, r) => a + r.problems, 0) };
 // The second model, same draws.
-const file = `${raw}/draws-used.jsonl`;
-fs.writeFileSync(file, ids.map((id) => JSON.stringify({ id, p: P[id] })).join("\n") + "\n");
-const other = Object.fromEntries(execFileSync("python3", [`${here}second_model.py`, file], { maxBuffer: 1e8 }).toString().trim().split("\n").map(JSON.parse).map((r) => [r.id, r]));
+const second = `${raw}/second.jsonl`;
+if (!fs.existsSync(second)) fs.writeFileSync(second, execFileSync("python3", [`${here}second_model.py`, `${raw}/draws.jsonl`], { maxBuffer: 1e8 }));
+const other = Object.fromEntries(fs.readFileSync(second, "utf8").trim().split("\n").map(JSON.parse).map((r) => [r.id, r]));
 const gaps = {}, all = []; let agree = 0;
 for (const k of PROPOSALS) {
-  const g = []; 
+  const g = [];
   for (const r of get(k)) {
     const a = inf(r.years), b = other[r.id][k];
     if ((a <= 20) === (b <= 20)) agree++;
@@ -66,7 +77,7 @@ for (const k of PROPOSALS) {
 const pass = ids.map((id) => PROPOSALS.filter((k) => inf(base.find((r) => r.kind === k && r.id === id).years) <= 20));
 const trips = ids.map((id) => voyage(P[id]).days), rock = base.map((r) => r.rock);
 const results = {
-  draws: n, seed: 4500, inputs: inputs.length, proposals, sensitivity,
+  draws: n, seed: 4500, inputs: inputs.length, audited, proposals, bestDesign, sensitivity,
   anyWithin20: share(pass, (x) => x.length > 0), allWithin20: pass.filter((x) => x.length === 5).length, noneWithin20: share(pass, (x) => !x.length),
   secondModel: { overall: { compared: all.length, median: r1(q(all, 0.5), 4), within25: share(all, (v) => v <= 0.25), sameAnswerAt20: r1(agree / base.length, 3) }, ...gaps },
   merer: { predicted: [0.1, 0.5, 0.9].map((f) => r1(q(trips, f))), observed: 5.4, inside: q(trips, 0.1) <= 5.4 && q(trips, 0.9) >= 5.4 },
@@ -74,8 +85,11 @@ const results = {
 };
 fs.writeFileSync(`${here}results.json`, JSON.stringify(results, null, 1) + "\n");
 fs.writeFileSync(`${here}runs.csv`, ["draw,proposal,years,last_stone_year,summit_year,ramp_m3,rock_cut_m3,idle_share,second_model_years", ...base.sort((a, b) => a.id - b.id || PROPOSALS.indexOf(a.kind) - PROPOSALS.indexOf(b.kind)).map((r) => [r.id, r.kind, r.years ?? ">100", r.last ?? ">100", r.summit ?? ">100", r.fill, r.rock, r.idle, other[r.id][r.kind]].join())].join("\n") + "\n");
+const more = [...rows.filter((r) => r.what !== "base"), ...extra].filter((r) => r.what !== "audit");
+fs.writeFileSync(`${here}variants.csv`, ["draw,proposal,run,people,next_team_closes_up,years,smallest_roster,design", ...more.sort((a, b) => (a.what < b.what ? -1 : a.what > b.what ? 1 : a.id - b.id || PROPOSALS.indexOf(a.kind) - PROPOSALS.indexOf(b.kind))).map((r) => [r.id, r.kind, r.what, r.crew ?? "drawn", r.closeUp ?? false, r.what === "crew" ? "" : (r.years ?? ">100"), r.what === "crew" ? (r.people ?? ">100000") : "", r.design ? Object.entries(r.design).map((x) => x.join(" ")).join(" ") : ""].join())].join("\n") + "\n");
 // The page: inputs, a few scenarios and the spread.
 const best = ids.map((id, i) => ({ id, n: pass[i].length, people: P[id].people })).filter((d) => d.n).sort((a, b) => b.n - a.n || a.people - b.people)[0];
+const PAPER = { people: 60000, hours: 10, rest: 1, storm: 10, fatigue: 0.95, heat: 1, speed: 0.15, pull: 300, mu: 0.2, grade: 0.12278, corner: 2.8, openLanes: 12, openHeight: 10, rock: 0, mortar: 0, footprint: 1.61, unload: 5, barges: 40 };
 const short = (p) => Object.fromEntries(Object.entries(p).map(([k, v]) => [k, +v.toPrecision(7)]));
 fs.writeFileSync(new URL("../../web/build.json", import.meta.url), JSON.stringify({
   inputs, short: ["people", "hours", "quarryRate", "speed", "unload", "corner", "lanes", "setTime"],
@@ -83,6 +97,7 @@ fs.writeFileSync(new URL("../../web/build.json", import.meta.url), JSON.stringif
     middle: { name: "Middle of every range", p: {}, kind: "levers" },
     crowd: { name: "Middle values, 40,000 people", p: { people: 40000 } },
     good: { name: `Draw ${best.id}: ${best.n} of 5 fit in 20 years`, p: short(P[best.id]), seed: 4500 + best.id },
+    paper: { name: "Pace and hours of the edge ramp paper", p: PAPER, kind: "edge" },
     slow: { name: `Draw ${ids[0]}, picked by order`, p: short(P[ids[0]]), seed: 4500 + ids[0] },
   },
 }) + "\n");
@@ -90,10 +105,11 @@ fs.writeFileSync(new URL("../../web/build.json", import.meta.url), JSON.stringif
 const NAMES = { straight: "Straight ramp", wrap: "Wrapping ramp", edge: "Recessed edge ramps", internal: "Internal ramp", levers: "Ramp, then levers" };
 const OF = { site: "other", people: "people", "quarry room": "supply", route: "route", tracks: "supply", terrace: "terrace", ramp: "works", "Tura stone": "supply", granite: "supply", finish: "other" };
 const SAY = { route: "Room on the route", people: "Too few people", works: "Ramp not ready", terrace: "Room on top", supply: "Stone not here yet", other: "Clearing" };
-const pc = (x) => `${Math.round(100 * x)}%`, yr = (x) => (x === null ? "over 100" : String(Math.round(x))), en = (x) => (x === null ? "over 100,000" : (Math.round(x / 1000) * 1000).toLocaleString("en"));
+const pc = (x) => (x > 0 && x < 0.01 ? "under 1%" : `${Math.round(100 * x)}%`), yr = (x) => (x === null ? "over 100" : String(Math.round(x)));
+const best40 = (k) => { const x = (bestDesign[k] ?? []).find((v) => v.people === 40000 && !v.nextTeamClosesUp); return x ? `${Math.round(x.within20 * x.draws)} of ${x.draws} (${pc(x.within20)})` : ""; };
 const spanRow = (k) => {
   const x = proposals[k], lo = x.years.p10 ?? 100, hi = x.years.p90 ?? 100, mid = x.years.p50 ?? 100;
-  return `<tr><th scope="row">${NAMES[k]}</th><td data-name="Years"><div class="span" role="img" aria-label="${yr(x.years.p10)} to ${yr(x.years.p90)} years, middle ${yr(x.years.p50)}"><i style="left:${lo}%;width:${(hi - lo).toFixed(1)}%"></i><b style="left:${mid}%"></b><u style="left:20%"></u></div>${yr(x.years.p10)} to ${yr(x.years.p90)}, middle ${yr(x.years.p50)}</td><td data-name="Done in 20 years">${x.count20} of ${n} (${pc(x.within20)})</td><td data-name="With 20,000 people or more">${pc(x.with20000people.within20)}</td><td data-name="Smallest roster that takes 20 years, middle case">${x.smallestRoster.p50 === null ? "none up to 100,000" : en(x.smallestRoster.p50)}</td></tr>`;
+  return `<tr><th scope="row">${NAMES[k]}</th><td data-name="Years"><div class="span" role="img" aria-label="${yr(x.years.p10)} to ${yr(x.years.p90)} years, middle ${yr(x.years.p50)}"><i style="left:${lo}%;width:${(hi - lo).toFixed(1)}%"></i><b style="left:${mid}%"></b><u style="left:20%"></u></div>${yr(x.years.p10)} to ${yr(x.years.p90)}, middle ${yr(x.years.p50)}</td><td data-name="Done in 20 years">${x.count20} of ${n} (${pc(x.within20)})</td><td data-name="Best layout, 40,000 people">${best40(k)}</td></tr>`;
 };
 const bands = [[0, 2], [2, 5], [5, 8], [8, 11], [11, 15]];
 const heat = bands.map(([a, b]) => `<tr><th scope="row">${a * 10} to ${b === 15 ? 147 : b * 10} m</th>${PROPOSALS.map((k) => {
@@ -102,11 +118,12 @@ const heat = bands.map(([a, b]) => `<tr><th scope="row">${a * 10} to ${b === 15 
   const [w, v] = Object.entries(sum).sort((x, y) => y[1] - x[1])[0];
   return `<td><i style="background:var(--${w})"></i>${SAY[w]} ${pc(v / all)}</td>`;
 }).join("")}</tr>`).join("\n");
-const table = `<table class="results"><thead><tr><th>Way up</th><th>Years, 8 in 10 draws. Dashed line: 20</th><th>Done in 20 years</th><th>Same, with 20,000 people or more</th><th>Smallest roster for 20 years</th></tr></thead><tbody>\n${PROPOSALS.map(spanRow).join("\n")}\n</tbody></table>
+const table = `<table class="results"><thead><tr><th>Way up</th><th>Years, 8 in 10 draws. Dashed line: 20</th><th>Done in 20 years</th><th>Best layout, 40,000 people</th></tr></thead><tbody>\n${PROPOSALS.map(spanRow).join("\n")}\n</tbody></table>
 <h2>What stops the work at each height</h2>
 <p>The constraint that held back the next stone on the most days, and its share of those days.</p>
 <div class="wide"><table class="heat"><thead><tr><th>Height</th>${PROPOSALS.map((k) => `<th>${NAMES[k]}</th>`).join("")}</tr></thead><tbody>\n${heat}\n</tbody></table></div>`;
 const page = new URL("../../web/build.html", import.meta.url), html = fs.readFileSync(page, "utf8");
 fs.writeFileSync(page, html.replace(/(<!--TABLES-->)[\s\S]*?(<!--\/TABLES-->)/, (_, a, b) => `${a}\n${table}\n${b}`));
+console.log(JSON.stringify(audited)); for (const [k, l] of Object.entries(bestDesign)) for (const x of l) console.log(k, JSON.stringify(x));
 console.log(JSON.stringify({ n, any: results.anyWithin20, all5: results.allWithin20, second: results.secondModel.overall, merer: results.merer, quarry: results.quarry, best }));
 for (const k of PROPOSALS) { const x = proposals[k]; console.log(k, JSON.stringify(x.years), "w20", x.within20, "20k", JSON.stringify(x.with20000people), "crew", JSON.stringify(x.smallestRoster), "\n  leave", JSON.stringify(x.leaveOut), "\n  sens", JSON.stringify(sensitivity[k]), "lim", x.breaks.teamNoLongerFits.join(), "idle", x.idle); }

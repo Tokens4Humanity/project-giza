@@ -2,6 +2,11 @@
  "draws": 500,
  "seed": 4500,
  "inputs": 56,
+ "audited": {
+  "ledgers": 100,
+  "postings": 36221527,
+  "problems": 0
+ },
  "proposals": {
   "straight": {
    "years": {
@@ -278,7 +283,7 @@
      "within20": 0
     },
     "noRamps": {
-     "median": null,
+     "median": 42.3,
      "within20": 0
     },
     "noEnds": {
@@ -1071,6 +1076,226 @@
     }
    ]
   }
+ },
+ "bestDesign": {
+  "straight": [
+   {
+    "people": "drawn",
+    "nextTeamClosesUp": false,
+    "draws": 100,
+    "within20": 0.08,
+    "median": 40.6,
+    "p10": 21.1,
+    "p90": 85.4,
+    "mostOften": [
+     "{\"lanes\":4}",
+     34
+    ]
+   },
+   {
+    "people": 40000,
+    "nextTeamClosesUp": false,
+    "draws": 100,
+    "within20": 0.35,
+    "median": 22.6,
+    "p10": 15.9,
+    "p90": 31.6,
+    "mostOften": [
+     "{\"lanes\":12}",
+     96
+    ]
+   }
+  ],
+  "wrap": [
+   {
+    "people": "drawn",
+    "nextTeamClosesUp": false,
+    "draws": 100,
+    "within20": 0.05,
+    "median": 30.5,
+    "p10": 21.9,
+    "p90": 47.8,
+    "mostOften": [
+     "{}",
+     100
+    ]
+   },
+   {
+    "people": "drawn",
+    "nextTeamClosesUp": true,
+    "draws": 100,
+    "within20": 0.24,
+    "median": 28.4,
+    "p10": 18.2,
+    "p90": 47.1,
+    "mostOften": [
+     "{}",
+     100
+    ]
+   },
+   {
+    "people": 40000,
+    "nextTeamClosesUp": false,
+    "draws": 100,
+    "within20": 0.1,
+    "median": 28.3,
+    "p10": 20.1,
+    "p90": 39,
+    "mostOften": [
+     "{}",
+     100
+    ]
+   },
+   {
+    "people": 40000,
+    "nextTeamClosesUp": true,
+    "draws": 100,
+    "within20": 0.37,
+    "median": 23.9,
+    "p10": 16,
+    "p90": 36.6,
+    "mostOften": [
+     "{}",
+     100
+    ]
+   }
+  ],
+  "edge": [
+   {
+    "people": "drawn",
+    "nextTeamClosesUp": false,
+    "draws": 100,
+    "within20": 0.01,
+    "median": 35.4,
+    "p10": 25.5,
+    "p90": 52.2,
+    "mostOften": [
+     "{}",
+     100
+    ]
+   },
+   {
+    "people": "drawn",
+    "nextTeamClosesUp": true,
+    "draws": 100,
+    "within20": 0.08,
+    "median": 31,
+    "p10": 20.7,
+    "p90": 49.4,
+    "mostOften": [
+     "{}",
+     100
+    ]
+   },
+   {
+    "people": 40000,
+    "nextTeamClosesUp": false,
+    "draws": 100,
+    "within20": 0.01,
+    "median": 32.9,
+    "p10": 23.3,
+    "p90": 46.2,
+    "mostOften": [
+     "{}",
+     100
+    ]
+   },
+   {
+    "people": 40000,
+    "nextTeamClosesUp": true,
+    "draws": 100,
+    "within20": 0.17,
+    "median": 27.7,
+    "p10": 17.9,
+    "p90": 39.2,
+    "mostOften": [
+     "{}",
+     100
+    ]
+   }
+  ],
+  "internal": [
+   {
+    "people": "drawn",
+    "nextTeamClosesUp": false,
+    "draws": 100,
+    "within20": 0,
+    "median": 60,
+    "p10": 47.1,
+    "p90": 84.3,
+    "mostOften": [
+     "{\"lanes\":8,\"handover\":50}",
+     97
+    ]
+   },
+   {
+    "people": "drawn",
+    "nextTeamClosesUp": true,
+    "draws": 100,
+    "within20": 0,
+    "median": 59.3,
+    "p10": 45.6,
+    "p90": 84.3,
+    "mostOften": [
+     "{\"lanes\":8,\"handover\":50}",
+     97
+    ]
+   },
+   {
+    "people": 40000,
+    "nextTeamClosesUp": false,
+    "draws": 100,
+    "within20": 0,
+    "median": 55.3,
+    "p10": 43.3,
+    "p90": 73.2,
+    "mostOften": [
+     "{\"lanes\":8,\"handover\":50}",
+     99
+    ]
+   },
+   {
+    "people": 40000,
+    "nextTeamClosesUp": true,
+    "draws": 100,
+    "within20": 0,
+    "median": 54.1,
+    "p10": 41.8,
+    "p90": 72.8,
+    "mostOften": [
+     "{\"lanes\":8,\"handover\":50}",
+     99
+    ]
+   }
+  ],
+  "levers": [
+   {
+    "people": "drawn",
+    "nextTeamClosesUp": false,
+    "draws": 100,
+    "within20": 0.37,
+    "median": 22.8,
+    "p10": 11.4,
+    "p90": 43,
+    "mostOften": [
+     "{\"lanes\":4,\"handover\":30}",
+     31
+    ]
+   },
+   {
+    "people": 40000,
+    "nextTeamClosesUp": false,
+    "draws": 100,
+    "within20": 0.75,
+    "median": 15.3,
+    "p10": 9.7,
+    "p90": 24.5,
+    "mostOften": [
+     "{\"lanes\":12,\"handover\":30}",
+     38
+    ]
+   }
+  ]
  },
  "sensitivity": {
   "straight": {

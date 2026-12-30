@@ -1,9 +1,11 @@
 // The whole-build ledger must balance, repeat published results and fail when it is broken.
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { audit } from "./whole/audit.js";
 import { courses, maxSpacing, middle, PROPOSALS, route, sharedInterval, simulate, voyage } from "./whole/engine.js";
-import { inputs } from "../experiments/whole-build/study.mjs";
+import { draws, inputs } from "../experiments/whole-build/study.mjs";
 
 const p = middle(inputs), lots = { ...p, people: 60000 };
 const runs = Object.fromEntries(PROPOSALS.map((k) => [k, simulate(k, lots, { log: true })]));
@@ -60,6 +62,19 @@ assert.ok(Math.abs(maxSpacing(900, 0.3) - 206.5) < 0.1);
   const years = minutes / 60 / 10 / (365.25 * (6 / 7));
   console.log(`edge ramps with the author's hours and pace: ${Math.round(blocks)} blocks, ${years.toFixed(1)} years (published 2.3 million, 13.67)`);
   assert.ok(Math.abs(years / 13.67 - 1) < 0.1, `${years}`);
+}
+// Two published draws again, in both models.
+{
+  const at = (f) => fileURLToPath(new URL(`../experiments/whole-build/${f}`, import.meta.url)), all = draws(276);
+  const saved = readFileSync(at("runs.csv"), "utf8").trim().split("\n").slice(1).map((x) => x.split(","));
+  const lines = [0, 275].map((id) => JSON.stringify(all[id])).join("\n");
+  const other = execFileSync("python3", [at("second_model.py")], { input: lines }).toString().trim().split("\n").map(JSON.parse);
+  for (const { id, ...second } of other) for (const k of PROPOSALS) {
+    const row = saved.find((x) => +x[0] === id && x[1] === k), y = simulate(k, all[id].p, { seed: 4500 + id }).years;
+    assert.equal(Number.isFinite(y) ? y.toFixed(3) : ">100", row[2] === ">100" ? row[2] : (+row[2]).toFixed(3), `${id} ${k}`);
+    assert.ok(Math.abs(second[k] - +row[8]) < 0.002);
+    if (Number.isFinite(y)) assert.ok(Math.abs(second[k] / y - 1) < 0.35);
+  }
 }
 // Break it.
 for (const k of PROPOSALS) assert.ok(simulate(k, lots, { noReturn: true }).years <= runs[k].years + 2 / 365, k);

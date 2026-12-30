@@ -5,8 +5,8 @@ import { draw, palette } from "./scene.js";
 
 if (typeof document === "undefined") {
   // The same file is the worker that builds.
-  onmessage = ({ data: { kind, p, seed, books, id } }) => {
-    const r = simulate(kind, p, { seed, days: true, log: books });
+  onmessage = ({ data: { kind, p, seed, books, id, closeUp, noReturn } }) => {
+    const r = simulate(kind, p, { seed, days: !books, log: books, closeUp, noReturn });
     if (books) {
       const done = Number.isFinite(r.years);
       const a = audit(r.log, done ? { blocks: r.blocks, fill: r.fill } : null);
@@ -34,7 +34,8 @@ function start() {
   const LABEL = { quarry: "Quarry", ascent: "Going up", road: "To the yard", set: "Setting", ramps: "Build ramps", remove: "Remove ramps", tura: "Tura quarry", boats: "Boats", granite: "Granite", tools: "Tools", water: "Water", dress: "Dressing", prepare: "Leveling" };
   let data, run, day = 0, playing = false, last = 0, tick = 0, kind = "levers", p, colors = palette(), whole = false, job = 0, timer, seed = 1;
   const worker = new Worker(document.querySelector("script[src*='build.js']").src);
-  const build = () => { $("busy").hidden = false; job++; $("books").textContent = ""; worker.postMessage({ kind, p, seed, id: job }); };
+  const ask = () => ({ kind, p, seed, closeUp: $("close").checked, noReturn: $("vanish").checked });
+  const build = () => { $("busy").hidden = false; job++; $("books").textContent = ""; worker.postMessage({ ...ask(), id: job }); };
   worker.onmessage = ({ data: r }) => {
     if (r.books) {
       $("books").textContent = r.problems.length ? `The books do not balance: ${r.problems[0]}` : `${num(r.postings)} postings read. No stone, worker or ramp is missing${r.done ? "" : ", up to year 100"}.`;
@@ -115,7 +116,7 @@ function start() {
       const l = document.createElement("label"), log = i.scale.startsWith("log"), whole = i.scale.endsWith("int");
       const to = (v) => (log ? Math.log(v / i.low) / Math.log(i.high / i.low) : (v - i.low) / (i.high - i.low));
       const from = (u) => { const v = log ? i.low * (i.high / i.low) ** u : i.low + u * (i.high - i.low); return whole ? Math.round(v) : v; };
-      l.innerHTML = `<output>${shown(i, p[i.id])} ${i.unit}</output>${i.name}<input type="range" min="0" max="1" step="0.01">${about ? `<small>${shown(i, i.low)} to ${shown(i, i.high)}. ${i.label[0].toUpperCase() + i.label.slice(1)}. ${/^No measured/.test(i.source) ? i.source : i.source.replace(/https?:\/\/([^/;\s]+)\S*/g, "$1")}.</small>` : ""}`;
+      l.innerHTML = `<output>${shown(i, p[i.id])} ${i.unit}</output>${i.name}<input type="range" min="0" max="1" step="0.01">${about ? `<small>${shown(i, i.low)} to ${shown(i, i.high)}. ${i.label[0].toUpperCase() + i.label.slice(1)}. ${/^No measured/.test(i.source) ? i.source : i.source.replace(/https?:\/\/([^/;\s]+)[^;\s]*/g, "$1")}.</small>` : ""}`;
       const input = l.querySelector("input"); input.value = to(p[i.id]);
       input.oninput = () => { p = { ...p, [i.id]: from(+input.value) }; l.querySelector("output").textContent = `${shown(i, p[i.id])} ${i.unit}`; $("preset").value = "own"; clearTimeout(timer); timer = setTimeout(build, 250); };
       el.append(l);
@@ -137,6 +138,7 @@ function start() {
     $("key").innerHTML = GROUPS.map(([c, t]) => `<li><i style="background:var(--${c})"></i>${t}</li>`).join("");
     choose(Object.keys(d.presets)[0]);
   }).catch((e) => { $("answer").textContent = `The data did not load (${e.message}).`; });
+  $("close").onchange = $("vanish").onchange = () => data && build();
   $("time").oninput = (e) => { day = +e.target.value; show(); };
   $("strip").onclick = (e) => { if (!run) return; day = Math.min(run.n - 1, Math.max(0, Math.floor((e.offsetX / e.target.clientWidth) * run.n))); show(); };
   $("play").onclick = () => { if (!run) return; playing = !playing; if (playing && day >= run.n - 1) day = 0; $("play").textContent = playing ? "Pause" : "Play"; last = performance.now(); if (playing) requestAnimationFrame(frame); };
@@ -151,7 +153,7 @@ function start() {
   $("whole").onclick = () => { whole = !whole; $("whole").setAttribute("aria-pressed", whole); show(); };
   $("trace").onclick = () => run && trace();
   $("block").onkeydown = (e) => { if (e.key === "Enter" && run) trace(); };
-  $("audit").onclick = () => { $("books").textContent = "Reading every posting…"; worker.postMessage({ kind, p, seed, books: true, id: job }); };
+  $("audit").onclick = () => { $("books").textContent = "Reading every posting…"; worker.postMessage({ ...ask(), books: true, id: job }); };
   $("save").onclick = () => {
     if (!run) return;
     const keys = Object.keys(run.fields).filter((k) => k !== "low"), F = run.fields, out = [["day", ...keys.map((k) => k.replace("use ", "people "))].join(",")];

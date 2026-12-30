@@ -793,6 +793,18 @@
     ]
   },
   {
+    "id": "brier-internal",
+    "topic": "Transport",
+    "kind": "Article",
+    "title": "How to Build a Pyramid",
+    "by": "Bob Brier · Archaeology · 2007",
+    "description": "Describes Houdin’s proposal: an external ramp for the lower third, then an internal ramp with open corners. Also gives the usual objections to straight and wrapping ramps.",
+    "links": {
+      "Open article": "https://archive.archaeology.org/0705/etc/pyramid.html"
+    },
+    "keywords": "Houdin internal ramp straight ramp spiral grade"
+  },
+  {
     "id": "press",
     "topic": "Transport",
     "kind": "Article",

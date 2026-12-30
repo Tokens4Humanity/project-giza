@@ -147,7 +147,7 @@ export function draw(canvas, run, day, tick, colors, wholeSite) {
   const walkers = climbs.filter((r) => r.length);
   const climb = (i, down) => {
     if (!walkers.length) { const r = side(Math.min(up, open)) / 2, t = hash(i + 40), a = (hash(i + 77) - 0.5) * 2 * r0 * 0.8; return i % 2 ? [a, -r - 60 * t, 0] : [r + 60 * t, a, 0]; }
-    const [q, at] = along(walkers[i % walkers.length], (hash(i + 11) + (down ? -1 : 1) * tick * 0.06 + 40) % 1);
+    const [q, at] = along(kind === "levers" && i % 2 ? walkers.at(-1) : walkers[i % walkers.length], (hash(i + 11) + (down ? -1 : 1) * tick * 0.06 + 40) % 1);
     if (q.face > 1) return null;
     if (q.w) at[0] += (hash(i + 5) - 0.5) * q.w;
     return at;

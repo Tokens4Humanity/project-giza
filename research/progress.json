@@ -238,27 +238,28 @@
       "id": "clock",
       "title": "Whole build",
       "headline": "Could it all fit into twenty years?",
-      "study": "sprint/README.md",
+      "study": "experiments/whole-build/README.md",
       "source": "petrie-viii",
-      "lab": "twin.html",
+      "lab": "build.html",
       "record": {
         "level": 0,
         "detail": "No complete construction timetable is in the project archive. Twenty years is a scenario to test."
       },
       "calculation": {
         "level": 2,
-        "detail": "Of {runs} proposed schedules, {schedules} had usable numerical inputs. They test delivery rates under assumed conditions."
+        "detail": "Of {runs} proposed schedules, {schedules} had usable numerical inputs. They test delivery rates under assumed conditions.",
+        "study": "sprint/README.md"
       },
       "simulation": {
-        "level": 1,
-        "detail": "We can replay a single shift and preview 214 construction steps. We cannot yet replay a continuous build with a shared pool of people, stone and tools.",
-        "study": "docs/15-twin.md"
+        "level": 2,
+        "detail": "One ledger follows every stone, worker, tool and ramp from the first day to the last. In 73 of 500 sets of inputs, one of five ways up is finished in 20 years. In 72 of those it is a ramp followed by levers. Most labor times are assumed.",
+        "study": "experiments/whole-build/README.md"
       },
       "check": {
-        "level": 0,
-        "detail": "There is no complete construction run to replicate. The next comparison needs the same starting resources across competing sequences."
+        "level": 1,
+        "detail": "A second model by the same author agrees within 2% at the median. Nobody else has reproduced the result yet."
       },
-      "next": "Can one event log account for every stone, worker, tool, delay and dismantling task over a 20-year scenario?",
+      "next": "Can a second loaded sled close up while the first turns a corner?",
       "issue": 14
     }
   ],
