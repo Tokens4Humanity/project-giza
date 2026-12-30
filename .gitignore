@@ -11,3 +11,5 @@ twin/node_modules/
 /cinema/*.mp4
 
 .wrangler/
+
+experiments/whole-build/raw/
