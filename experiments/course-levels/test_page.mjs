@@ -227,11 +227,9 @@ test("the picture follows the window without errors", desktop, async (page) => {
 
 for (const width of [320, 390, 640, 768, 1024, 1280, 1600]) {
   test(`nothing overflows or collides at ${width} px`, { width, height: 844, touch: width < 800 }, async (page) => {
-    for (const key of [null, "Home", "End"]) {
-      if (key) {
-        await page.evaluate(`document.getElementById("range").focus()`);
-        await page.key(key);
-      }
+    // The first and last courses, and three whose names come close to a marked one.
+    for (const course of [35, 1, 101, 128, 203]) {
+      await page.evaluate(`{ const range = document.getElementById("range"); range.value = ${course}; range.dispatchEvent(new Event("input", { bubbles: true })); }`);
       const { over, hits } = await page.evaluate(`(() => {
         const label = (el) => el.id || el.textContent.trim().slice(0, 24);
         const items = [...document.querySelectorAll("#plot text"), ...document.querySelectorAll("h1, .fact strong, .fact span, #play")]
@@ -252,7 +250,7 @@ for (const width of [320, 390, 640, 768, 1024, 1280, 1600]) {
         return { over: document.documentElement.scrollWidth - innerWidth, hits };
       })()`);
       assert.ok(over <= 0, `sideways scroll of ${over} px`);
-      assert.deepEqual(hits, [], `after ${key ?? "opening"}`);
+      assert.deepEqual(hits, [], `at course ${course}`);
     }
   });
 }

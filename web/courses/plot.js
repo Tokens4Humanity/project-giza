@@ -101,7 +101,7 @@ const plot = (() => {
       }
       // Numbers for the courses where thick stone returns. The sharpest return wins when two would touch.
       const named = peaks.filter((c) => {
-        const free = taken.every((other) => Math.abs(other - middle(c)) >= (small ? 12 : 15));
+        const free = taken.every((other) => Math.abs(other - middle(c)) >= (small ? 12 : other === beside ? 20 : 15));
         if (free) taken.push(middle(c));
         return free;
       });
