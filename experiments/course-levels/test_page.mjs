@@ -226,6 +226,16 @@ for (const width of [320, 390, 768, 1024, 1280, 1600]) {
   });
 }
 
+test("the two volume pages link to each other and reach the same share", desktop, async (page) => {
+  assert.ok(await page.evaluate(`!!document.querySelector('main a[href="lift.html"]')`));
+  await page.open(site.url + "lift.html");
+  assert.ok(await page.evaluate(`!!document.querySelector('main a[href="./courses.html"]')`));
+  await page.evaluate(`new Promise((ready) => { const look = () => document.getElementById("lesson") ? ready() : setTimeout(look, 30); look(); })`);
+  // Half the height on both pages: 1 - (1/2) cubed = 87.5%.
+  await page.evaluate(`(() => { const h = document.getElementById("height"); h.value = 50; h.dispatchEvent(new Event("input")); })()`);
+  assert.equal(await page.evaluate(`document.getElementById("volume").textContent`), "87.50%");
+});
+
 let failed = 0;
 if (shots) await mkdir(shots, { recursive: true });
 for (const { name, view, run } of tests) {
