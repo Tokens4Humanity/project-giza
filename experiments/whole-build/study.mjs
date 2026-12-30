@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { audit } from "../../twin/whole/audit.js";
-import { simulate, random, value, PROPOSALS } from "../../twin/whole/engine.js";
+import { simulate, random, value, FIXED, PROPOSALS } from "../../twin/whole/engine.js";
 
 const here = new URL(".", import.meta.url);
 export const inputs = JSON.parse(fs.readFileSync(new URL("inputs.json", here))).inputs;
@@ -66,6 +66,13 @@ if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv[2] === "e
   const dir = process.env.OUT ?? fileURLToPath(new URL("raw", here)), out = [];
   for (const { id, p } of draws(100)) out.push(...choices(id, p), ...(id < 20 ? books(id, p) : []));
   fs.writeFileSync(`${dir}/extra.jsonl`, out.map((r) => JSON.stringify(r)).join("\n") + "\n");
+} else if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv[2] === "levers") {
+  // Slower levers, on 40 draws.
+  for (const times of [1, 3, 6]) {
+    FIXED.liftSeconds = 220 * times;
+    const y = draws(40).map(({ id, p }) => simulate("levers", p, { seed: SEED + id }).years).sort((a, b) => a - b);
+    console.log(`${times} times the lift time: middle ${y[20].toFixed(1)} years, ${y.filter((v) => v <= 20).length} of 40 in 20 years`);
+  }
 } else if (process.argv[1] === fileURLToPath(import.meta.url)) {
   // Runs in parts of 20 draws, so it can stop and resume. `node study.mjs 500 0 25` does all 25.
   const n = +(process.argv[2] ?? 500), size = 20, from = +(process.argv[3] ?? 0), to = +(process.argv[4] ?? Math.ceil(n / size));

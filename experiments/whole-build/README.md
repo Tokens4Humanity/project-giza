@@ -92,11 +92,11 @@ node experiments/whole-build/study.mjs extra # best layouts and audits, about 6 
 node experiments/whole-build/summary.mjs     # results.json, the tables and the page
 ```
 
-Seed 4500. `runs.csv` has every main run and `variants.csv` every other run.
+Seed 4500. A full second run gave identical files. `runs.csv` has every main run and `variants.csv` every other run.
 
 ## Limits
 
-- **The winner is the least tested.** Lifting about two million tonnes by lever up the faces rests on one modern trial of a 2.5-tonne block. The faces would need steps to stand on while the casing goes up. Lifts six times slower changed little in a test on 40 draws, because many lines work at once. Whether they can work at once is not known.
+- **The winner is the least tested.** Lifting about two million tonnes by lever up the faces rests on one modern trial of a 2.5-tonne block. The faces would need steps to stand on while the casing goes up. Lifts six times slower moved the middle case from 28 to 33 years on 40 draws (`study.mjs levers`). Many lines work at once. Whether they can work at once is not known.
 - Labor for shaping, setting, dressing, placing fill and removing it has no measured value. The ranges are wide and assumed. So are the life of a sledge and a rope.
 - Too much rock is cut. The waste share, or the rock left inside the pyramid, may be wrong. Less cutting would help every way up.
 - Inputs are drawn independently. Real ones were linked.
