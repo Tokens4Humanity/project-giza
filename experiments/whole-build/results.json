@@ -24,6 +24,7 @@
    "within27": 0.05,
    "within100": 0.906,
    "count20": 3,
+   "count27": 25,
    "stoneWithin20": 0.02,
    "with20000people": {
     "draws": 169,
@@ -246,6 +247,7 @@
    "within27": 0.056,
    "within100": 0.898,
    "count20": 4,
+   "count27": 28,
    "stoneWithin20": 0.008,
    "with20000people": {
     "draws": 169,
@@ -457,6 +459,7 @@
    "within27": 0.078,
    "within100": 1,
    "count20": 1,
+   "count27": 39,
    "stoneWithin20": 0.002,
    "with20000people": {
     "draws": 169,
@@ -669,6 +672,7 @@
    "within27": 0,
    "within100": 0.736,
    "count20": 0,
+   "count27": 0,
    "stoneWithin20": 0,
    "with20000people": {
     "draws": 169,
@@ -869,6 +873,7 @@
    "within27": 0.444,
    "within100": 1,
    "count20": 72,
+   "count27": 222,
    "stoneWithin20": 0.16,
    "with20000people": {
     "draws": 169,
@@ -1084,6 +1089,7 @@
     "nextTeamClosesUp": false,
     "draws": 100,
     "within20": 0.08,
+    "within27": 0.21,
     "median": 40.6,
     "p10": 21.1,
     "p90": 85.4,
@@ -1097,6 +1103,7 @@
     "nextTeamClosesUp": false,
     "draws": 100,
     "within20": 0.35,
+    "within27": 0.75,
     "median": 22.6,
     "p10": 15.9,
     "p90": 31.6,
@@ -1112,6 +1119,7 @@
     "nextTeamClosesUp": false,
     "draws": 100,
     "within20": 0.05,
+    "within27": 0.33,
     "median": 30.5,
     "p10": 21.9,
     "p90": 47.8,
@@ -1125,6 +1133,7 @@
     "nextTeamClosesUp": true,
     "draws": 100,
     "within20": 0.24,
+    "within27": 0.46,
     "median": 28.4,
     "p10": 18.2,
     "p90": 47.1,
@@ -1138,6 +1147,7 @@
     "nextTeamClosesUp": false,
     "draws": 100,
     "within20": 0.1,
+    "within27": 0.49,
     "median": 28.3,
     "p10": 20.1,
     "p90": 39,
@@ -1151,6 +1161,7 @@
     "nextTeamClosesUp": true,
     "draws": 100,
     "within20": 0.37,
+    "within27": 0.66,
     "median": 23.9,
     "p10": 16,
     "p90": 36.6,
@@ -1166,6 +1177,7 @@
     "nextTeamClosesUp": false,
     "draws": 100,
     "within20": 0.01,
+    "within27": 0.17,
     "median": 35.4,
     "p10": 25.5,
     "p90": 52.2,
@@ -1179,6 +1191,7 @@
     "nextTeamClosesUp": true,
     "draws": 100,
     "within20": 0.08,
+    "within27": 0.36,
     "median": 31,
     "p10": 20.7,
     "p90": 49.4,
@@ -1192,6 +1205,7 @@
     "nextTeamClosesUp": false,
     "draws": 100,
     "within20": 0.01,
+    "within27": 0.24,
     "median": 32.9,
     "p10": 23.3,
     "p90": 46.2,
@@ -1205,6 +1219,7 @@
     "nextTeamClosesUp": true,
     "draws": 100,
     "within20": 0.17,
+    "within27": 0.48,
     "median": 27.7,
     "p10": 17.9,
     "p90": 39.2,
@@ -1220,6 +1235,7 @@
     "nextTeamClosesUp": false,
     "draws": 100,
     "within20": 0,
+    "within27": 0,
     "median": 60,
     "p10": 47.1,
     "p90": 84.3,
@@ -1233,6 +1249,7 @@
     "nextTeamClosesUp": true,
     "draws": 100,
     "within20": 0,
+    "within27": 0,
     "median": 59.3,
     "p10": 45.6,
     "p90": 84.3,
@@ -1246,6 +1263,7 @@
     "nextTeamClosesUp": false,
     "draws": 100,
     "within20": 0,
+    "within27": 0,
     "median": 55.3,
     "p10": 43.3,
     "p90": 73.2,
@@ -1259,6 +1277,7 @@
     "nextTeamClosesUp": true,
     "draws": 100,
     "within20": 0,
+    "within27": 0,
     "median": 54.1,
     "p10": 41.8,
     "p90": 72.8,
@@ -1274,6 +1293,7 @@
     "nextTeamClosesUp": false,
     "draws": 100,
     "within20": 0.37,
+    "within27": 0.64,
     "median": 22.8,
     "p10": 11.4,
     "p90": 43,
@@ -1287,6 +1307,7 @@
     "nextTeamClosesUp": false,
     "draws": 100,
     "within20": 0.75,
+    "within27": 0.92,
     "median": 15.3,
     "p10": 9.7,
     "p90": 24.5,
@@ -1351,6 +1372,36 @@
     "unload": 0.071,
     "openLanes": 0.058,
     "rest": 0.05
+   }
+  }
+ },
+ "anyWayUp": {
+  "ledger": {
+   "in20": 73,
+   "in27": 227
+  },
+  "secondModel": {
+   "in20": 96,
+   "in27": 255,
+   "straight": {
+    "in20": 6,
+    "in27": 34
+   },
+   "wrap": {
+    "in20": 4,
+    "in27": 39
+   },
+   "edge": {
+    "in20": 3,
+    "in27": 38
+   },
+   "internal": {
+    "in20": 0,
+    "in27": 0
+   },
+   "levers": {
+    "in20": 95,
+    "in27": 251
    }
   }
  },

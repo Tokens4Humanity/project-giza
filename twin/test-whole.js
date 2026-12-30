@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { audit } from "./whole/audit.js";
 import { courses, maxSpacing, middle, PROPOSALS, route, sharedInterval, simulate, voyage } from "./whole/engine.js";
+import { advance } from "./whole/scene.js";
 import { draws, inputs } from "../experiments/whole-build/study.mjs";
 
 const p = middle(inputs), lots = { ...p, people: 60000 };
@@ -81,5 +82,10 @@ for (const k of PROPOSALS) assert.ok(simulate(k, lots, { noReturn: true }).years
 assert.equal(simulate("levers", lots, { boats: 0 }).years, Infinity);
 assert.ok(simulate("levers", { ...p, people: 5000 }).years > runs.levers.years);
 assert.ok(simulate("straight", lots, { noRamps: true, noFinish: true }).years < runs.straight.years);
+// The replay never leaves the build, even when the first frame is older than the click on Play.
+assert.equal(advance(0, 1000, 950, 365, 7000), 0);
+assert.equal(advance(12, 1000, 100, 365, 7000), 12);
+assert.ok(Math.abs(advance(12, 1000, 1050, 365, 7000) - 30.25) < 1e-9);
+assert.equal(advance(6999, 1000, 9000, 365, 7000), 7000);
 const v = voyage(p);
 console.log(`whole build: ${PROPOSALS.map((k) => `${k} ${runs[k].years.toFixed(1)}`).join(", ")} years with 60,000 people; voyage ${v.days.toFixed(1)} days`);

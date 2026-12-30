@@ -7,6 +7,8 @@ export function palette() {
   const s = getComputedStyle(document.documentElement), get = (n) => s.getPropertyValue(`--${n}`).trim();
   return Object.fromEntries(["card", "ink", "muted", "line", "sand", "stone", "stone2", "edge", "clad", "clad2", "ramp", "ramp2", "water", "dot", "back", "route", "people", "works", "terrace", "supply", "other"].map((n) => [n, get(n)]));
 }
+// Where the replay is after one frame. A frame can carry an earlier time than the click that started it.
+export const advance = (day, last, now, perSecond, end) => Math.max(0, Math.min(end, day + Math.max(0, Math.min(0.1, (now - last) / 1000)) * perSecond));
 const hash = (i) => { const x = Math.sin(i * 127.1 + 3.7) * 43758.5453; return x - Math.floor(x); };
 // A point t metres along a spiral that climbs with grade s, starting at a corner at height z0.
 function spiral(start, z0, z1, s, out) {

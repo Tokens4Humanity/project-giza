@@ -115,7 +115,7 @@ Documentary analysis of Papyrus Jarf B, days 26–27, with an investigation boar
 
 ## Whole build: one ledger from the first day to the last (issue #14)
 
-[Report](whole-build/README.md) · `node twin/test-whole.js` for the checks. Seeded, day by day. Five ways up share the same quarry, boats, people and rules. Every stone, worker, tool, delay and temporary ramp is posted, and a separate audit of 100 full ledgers finds no mismatch. In 500 draws, 73 have a way up that is finished in 20 years, 72 of them a ramp followed by levers. With the best layout and 40,000 people that rises to 75 of 100. A second model agrees within 2% at the median. Most labor times are assumed. Possible on paper only. Provisional, needs human review; maintainer to assign registry ID.
+[Report](whole-build/README.md) · `node twin/test-whole.js` for the checks. Seeded, day by day. Five ways up share the same quarry, boats, people and rules. Stone, people, ramps, sledges, rope and water are posted, and a separate audit of 100 full ledgers finds no mismatch. Copper labor, mortar and lever timber are left out. In roughly 15 to 20% of 500 draws a way up is finished in 20 years: 73 in the ledger, 96 in a second model that agrees within 2% at the median. In 27 years it is 227 and 255. Nearly all are a straight ramp stopped at 30 to 50 m, then levers, and the lever pace rests on one modern trial by Hodges, as reported by De Haan. With the best layout and 40,000 people, more than modern estimates, levers finish in 75 of 100 draws in 20 years and 92 in 27, and a straight ramp in 35 and 75. Most labor times are assumed. Possible on paper only. Provisional, needs human review; maintainer to assign registry ID.
 
 ## Muon ramp search: open internal spiral in published images (issue #22)
 

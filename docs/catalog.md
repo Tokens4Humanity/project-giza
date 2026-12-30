@@ -304,7 +304,7 @@ Look for quarry channels, sockets and extraction waste south of the pyramid. Qua
 
 [Evidence register](../research/evidence.json) · EVD-004
 
-Related work · [competition/register.py](../competition/register.py) · [docs/06-materials.md](../docs/06-materials.md) · [docs/15-twin.md](../docs/15-twin.md) · [docs/sources.md](../docs/sources.md) · [expedition/brief.html](../expedition/brief.html) · [expedition/brief.py](../expedition/brief.py) · [experiments/whole-build/inputs.json](../experiments/whole-build/inputs.json) · [research/evidence.json](../research/evidence.json) · [twin/model.js](../twin/model.js)
+Related work · [competition/register.py](../competition/register.py) · [docs/06-materials.md](../docs/06-materials.md) · [docs/15-twin.md](../docs/15-twin.md) · [docs/sources.md](../docs/sources.md) · [expedition/brief.html](../expedition/brief.html) · [expedition/brief.py](../expedition/brief.py) · [experiments/whole-build/README.md](../experiments/whole-build/README.md) · [experiments/whole-build/inputs.json](../experiments/whole-build/inputs.json) · [research/evidence.json](../research/evidence.json) · [twin/model.js](../twin/model.js)
 
 ### Sustainability problems of the Giza pyramids
 
@@ -398,9 +398,9 @@ Herodotus
 
 A much later account of lifting in stages with short timbers. Compare the accounts of lifting and finishing.
 
-[Read passage](<https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Herodotus/2b*.html#125>) · [Perseus edition](<https://www.perseus.tufts.edu/hopper/text?doc=Hdt.+2.125>)
+[Read passage](<https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Herodotus/2b*.html#125>) · [Years of work (2.124)](<https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Herodotus/2b*.html#124>) · [Perseus edition](<https://www.perseus.tufts.edu/hopper/text?doc=Hdt.+2.125>)
 
-Related work · [docs/sources.md](../docs/sources.md) · [experiments/T-003A.md](../experiments/T-003A.md) · [research/Team-I-pulley-evidence.md](../research/Team-I-pulley-evidence.md)
+Related work · [docs/sources.md](../docs/sources.md) · [experiments/T-003A.md](../experiments/T-003A.md) · [experiments/whole-build/README.md](../experiments/whole-build/README.md) · [research/Team-I-pulley-evidence.md](../research/Team-I-pulley-evidence.md)
 
 ### The production method of the Khufu-1 sheer planks
 
@@ -532,7 +532,7 @@ Lehner explains his workforce estimate and says four to six people at most can w
 
 [Read interview](<https://www.pbs.org/wgbh/nova/article/who-built-the-pyramids/>)
 
-Related work · [experiments/construction-clock/README.md](../experiments/construction-clock/README.md) · [experiments/whole-build/inputs.json](../experiments/whole-build/inputs.json)
+Related work · [experiments/construction-clock/README.md](../experiments/construction-clock/README.md) · [experiments/whole-build/README.md](../experiments/whole-build/README.md) · [experiments/whole-build/inputs.json](../experiments/whole-build/inputs.json)
 
 ### Quantifying the impact of heat on human physical work capacity; part IV
 

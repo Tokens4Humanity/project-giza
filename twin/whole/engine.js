@@ -31,7 +31,7 @@ export const FIXED = {
   fillDensity: 1.7,
   bulking: 1.3, // compacted fill from 1 m³ of solid waste
   dig: 1.5, // person-hours per m³ when waste runs out
-  liftSeconds: 220, // Hodges: 200 s up 0.813 m and 20 s sideways
+  liftSeconds: 220, // Hodges, as reported by De Haan 2009: 200 s up 0.813 m and 20 s sideways
   liftHeight: 0.813,
   leverTeam: 8,
   setTeam: 8,

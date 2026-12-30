@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Usage: node experiments/whole-build/study.mjs [draws] [first part] [last part], then study.mjs extra
+// Usage: node experiments/whole-build/study.mjs [draws] [first part] [last part], then study.mjs extra, levers or after
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { audit } from "../../twin/whole/audit.js";
@@ -73,6 +73,13 @@ if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv[2] === "e
     const y = draws(40).map(({ id, p }) => simulate("levers", p, { seed: SEED + id }).years).sort((a, b) => a - b);
     console.log(`${times} times the lift time: middle ${y[20].toFixed(1)} years, ${y.filter((v) => v <= 20).length} of 40 in 20 years`);
   }
+} else if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv[2] === "after") {
+  // Three questions from a review of the results.
+  const sorted = (a) => a.sort((x, y) => x - y), years = (kind, change) => sorted(draws(40).map(({ id, p }) => simulate(kind, { ...p, ...change }, { seed: SEED + id }).years));
+  const dug = sorted(draws(100).map(({ id, p }) => simulate("straight", p, { seed: SEED + id }).dug / 1e6));
+  console.log(`rock dug only for fill, straight ramp, 100 draws: ${[10, 50, 90].map((i) => dug[i].toFixed(1)).join(", ")} million m3 (10th, middle, 90th)`);
+  for (const kind of PROPOSALS) console.log(`${kind}: middle ${years(kind, {})[20].toFixed(1)} years as drawn, ${years(kind, { hours: 10, rest: 1 })[20].toFixed(1)} with a 10-hour day and one rest day in ten (40 draws)`);
+  console.log(`internal ramp taking over at 49 m, a third of the height: middle ${years("internal", { handover: 48.9 })[20].toFixed(1)} years (40 draws)`);
 } else if (process.argv[1] === fileURLToPath(import.meta.url)) {
   // Runs in parts of 20 draws, so it can stop and resume. `node study.mjs 500 0 25` does all 25.
   const n = +(process.argv[2] ?? 500), size = 20, from = +(process.argv[3] ?? 0), to = +(process.argv[4] ?? Math.ceil(n / size));

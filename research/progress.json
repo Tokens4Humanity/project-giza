@@ -252,12 +252,12 @@
       },
       "simulation": {
         "level": 2,
-        "detail": "One ledger follows every stone, worker, tool and ramp from the first day to the last. In 73 of 500 sets of inputs, one of five ways up is finished in 20 years. In 72 of those it is a ramp followed by levers. Most labor times are assumed.",
+        "detail": "One ledger follows stone, people, ramps, sledges, rope and water from the first day to the last. Copper labor, mortar and lever timber are left out. In roughly 15 to 20% of 500 sets of inputs, one of five ways up is finished in 20 years. In 27 years it is about half. Nearly all of those are a ramp followed by levers, whose pace rests on one modern trial known second-hand. Most labor times are assumed.",
         "study": "experiments/whole-build/README.md"
       },
       "check": {
         "level": 1,
-        "detail": "A second model by the same author agrees within 2% at the median. Nobody else has reproduced the result yet."
+        "detail": "A second model by the same author agrees within 2% at the median, but counts 96 sets done in 20 years where the ledger counts 73. Nobody else has reproduced the result yet."
       },
       "next": "Can a second loaded sled close up while the first turns a corner?",
       "issue": 14

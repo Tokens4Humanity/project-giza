@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The whole build · Giza</title>
-<meta name="description" content="Replay the whole build of the Great Pyramid, day by day, under five access proposals. Change the inputs, trace any block and check the ledger.">
+<meta name="description" content="Replay the whole build of the Great Pyramid, day by day, with five ways up. Change the inputs, trace any block and check the ledger.">
 <link rel="canonical" href="https://giza.ac/build.html">
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -23,7 +23,7 @@ p{margin:8px 0;max-width:72ch}
 .lead{font-size:clamp(17px,1.5vw,20px)}
 .quiet{color:var(--muted);font-size:14px}
 button,select,input{font:inherit;color:inherit;accent-color:var(--green)}
-select{max-width:100%}
+select{max-width:min(100%,300px)}
 button,select,input[type=number]{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:8px 12px;min-height:42px}
 button{cursor:pointer}
 button:hover,select:hover{border-color:var(--green)}
@@ -71,14 +71,17 @@ summary{cursor:pointer;padding:10px 0;font-weight:500}
 @media(max-width:560px){#picks{display:grid;grid-template-columns:1fr 1fr}#picks button{padding:8px;font-size:15px}#date{font-size:24px}.results thead{display:none}.results tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.results th,.results td{display:block;border:0;padding:2px 0}.results td[data-name]::before{content:attr(data-name) ": ";color:var(--muted)}.results .span{margin:8px 0}}
 </style></head><body>
 <header><a href="./index.html">Giza</a> · <a href="./twin.html">Research model</a> · <a href="./replay.html">One shift</a> · <a href="./sources.html">Document center</a></header>
-<h1>Can the whole pyramid be built in 20 years with nothing left out?</h1>
-<p class="lead"><b>Sometimes, and mostly in one way.</b> We tried 500 sets of plausible inputs. In 73 of them some way up was finished in 20 years. In 72 of those it was a ramp for the lower part and levers above it.</p>
-<p class="lead">With 40,000 people and the best layout for each set, that way was finished in time in 75 of 100 sets. A straight ramp was in 35, a wrapping ramp in 10, recessed edge ramps in 1 and an internal ramp in none.</p>
-<p><b>Who can use this.</b> Anyone with an idea of how the pyramid was built. Put in your numbers below. The page then counts every stone, person, tool and ramp until the last ramp is gone.</p>
-<p><b>What to do differently.</b> Time two loaded sleds at one corner. If the second team can close up while the first turns, the wrapping ramp goes from 10 sets in 100 to 37, and the edge ramps from 1 to 17. A brief search found no trial that measured it.</p>
+<h1>Can the whole pyramid be built in 20 years, or in 27?</h1>
+<p class="lead"><b>On paper, sometimes. Mostly in one way, and that way is the least tested.</b> We tried 500 sets of plausible inputs. In roughly 15 to 20% of them, some way up was finished in 20 years: 73 sets in this ledger, 96 in a second model. In 27 years it was about half: 227 and 255.</p>
+<p class="lead">Nearly all of those are a straight ramp stopped at 30 to 50 m, then levers up the faces. The pace of the levers rests on one modern trial by Hodges, which we know only as reported by De Haan.</p>
+<p><b>Why 20 and 27.</b> Herodotus was told that the pyramid took twenty years. The last known year of Khufu's reign is year 26, and some studies plan with 27. Nobody knows how long the work took.</p>
+<p><b>With the best layout and 40,000 people,</b> more ways up come close. In 27 years the levers were finished in 92 of 100 sets, a straight ramp in 75, a wrapping ramp in 49, edge ramps in 24 and an internal ramp in none. In 20 years it was 75, 35, 10, 1 and none. That is more people than modern estimates: Lehner speaks of 20,000 to 30,000 and Hawass of 36,000.</p>
+<p><b>Who can use this.</b> Anyone with an idea of how the pyramid was built. Put in your numbers below. The page then follows the stone, people, ramps, sledges, rope and water until the last ramp is gone.</p>
+<p><b>What to do differently.</b> Time two loaded sleds at one corner. If the second team can close up while the first turns, the wrapping ramp goes from 10 sets in 100 to 37 within 20 years, and the edge ramps from 1 to 17. Within 27 years it is 49 to 66, and 24 to 48. A brief search found no trial that measured it.</p>
 <h2 id="replay">Replay a whole build</h2>
 <div class="row" id="picks" role="group" aria-label="Access proposal"></div>
 <div class="row" style="margin-top:8px"><label>Inputs <select id="preset"></select></label><span id="answer" role="status"></span></div>
+<p class="quiet" id="typical"></p>
 <div class="stage"><section>
 <div class="view"><canvas id="scene" role="img" aria-label="Drawing of the pyramid, its ramps and its work sites on the chosen day"></canvas><div id="date"></div><div id="busy" hidden>Building…</div></div>
 <input type="range" id="time" min="0" max="100" value="0" aria-label="Day of the build">
@@ -102,14 +105,15 @@ summary{cursor:pointer;padding:10px 0;font-weight:500}
 <details><summary>All inputs, with ranges and sources</summary><div class="fields" id="full"></div></details>
 <div class="row"><button id="audit">Check the books</button><button id="save">Download the daily ledger</button><span id="books" role="status"></span></div>
 <h2>Five hundred sets of inputs</h2>
-<p>Every value was drawn from its range. The five ways up got the same draws, people, quarry and boats. These shares describe what we do not know. They are not chances that something happened.</p>
+<p>Every value was drawn from its range. The five ways up got the same draws, people, quarry and boats. These shares describe what we do not know. They are not chances that something happened. The best layouts were added after the first results.</p>
+<p>The edge ramp paper by Rosell Roig gives 20 to 27 years for the whole project, with a 10-hour day. Our draws stop at 9 hours, so they are harder on it. With its own hours and pace, listed under Inputs, this page gives 27 years. If teams never waited at corners it would give 19.</p>
 <!--TABLES-->
-<table class="results"><thead><tr><th>Way up</th><th>Years, 8 in 10 draws. Dashed line: 20</th><th>Done in 20 years</th><th>Best layout, 40,000 people</th></tr></thead><tbody>
-<tr><th scope="row">Straight ramp</th><td data-name="Years"><div class="span" role="img" aria-label="30 to 99 years, middle 50"><i style="left:30.3%;width:68.3%"></i><b style="left:50.1%"></b><u style="left:20%"></u></div>30 to 99, middle 50</td><td data-name="Done in 20 years">3 of 500 (under 1%)</td><td data-name="Best layout, 40,000 people">35 of 100 (35%)</td></tr>
-<tr><th scope="row">Wrapping ramp</th><td data-name="Years"><div class="span" role="img" aria-label="29 to over 100 years, middle 49"><i style="left:29.1%;width:70.9%"></i><b style="left:48.9%"></b><u style="left:20%"></u></div>29 to over 100, middle 49</td><td data-name="Done in 20 years">4 of 500 (under 1%)</td><td data-name="Best layout, 40,000 people">10 of 100 (10%)</td></tr>
-<tr><th scope="row">Recessed edge ramps</th><td data-name="Years"><div class="span" role="img" aria-label="28 to 55 years, middle 39"><i style="left:27.9%;width:26.7%"></i><b style="left:39.2%"></b><u style="left:20%"></u></div>28 to 55, middle 39</td><td data-name="Done in 20 years">1 of 500 (under 1%)</td><td data-name="Best layout, 40,000 people">1 of 100 (1%)</td></tr>
-<tr><th scope="row">Internal ramp</th><td data-name="Years"><div class="span" role="img" aria-label="59 to over 100 years, middle 84"><i style="left:59.2%;width:40.8%"></i><b style="left:84.1%"></b><u style="left:20%"></u></div>59 to over 100, middle 84</td><td data-name="Done in 20 years">0 of 500 (0%)</td><td data-name="Best layout, 40,000 people">0 of 100 (0%)</td></tr>
-<tr><th scope="row">Ramp, then levers</th><td data-name="Years"><div class="span" role="img" aria-label="18 to 49 years, middle 28"><i style="left:18.2%;width:31.0%"></i><b style="left:28.2%"></b><u style="left:20%"></u></div>18 to 49, middle 28</td><td data-name="Done in 20 years">72 of 500 (14%)</td><td data-name="Best layout, 40,000 people">75 of 100 (75%)</td></tr>
+<table class="results"><thead><tr><th>Way up</th><th>Years, 8 in 10 draws. Dashed lines: 20 and 27</th><th>Done in 20 years, of 500</th><th>Done in 27 years, of 500</th><th>Best layout, 40,000 people, of 100</th></tr></thead><tbody>
+<tr><th scope="row">Straight ramp</th><td data-name="Years"><div class="span" role="img" aria-label="30 to 99 years, middle 50"><i style="left:30.3%;width:68.3%"></i><b style="left:50.1%"></b><u style="left:20%"></u><u style="left:27%"></u></div>30 to 99, middle 50</td><td data-name="Done in 20 years">3 (under 1%)</td><td data-name="Done in 27 years">25 (5%)</td><td data-name="Best layout, 40,000 people, of 100">35 in 20 years, 75 in 27</td></tr>
+<tr><th scope="row">Wrapping ramp</th><td data-name="Years"><div class="span" role="img" aria-label="29 to over 100 years, middle 49"><i style="left:29.1%;width:70.9%"></i><b style="left:48.9%"></b><u style="left:20%"></u><u style="left:27%"></u></div>29 to over 100, middle 49</td><td data-name="Done in 20 years">4 (under 1%)</td><td data-name="Done in 27 years">28 (6%)</td><td data-name="Best layout, 40,000 people, of 100">10 in 20 years, 49 in 27</td></tr>
+<tr><th scope="row">Recessed edge ramps</th><td data-name="Years"><div class="span" role="img" aria-label="28 to 55 years, middle 39"><i style="left:27.9%;width:26.7%"></i><b style="left:39.2%"></b><u style="left:20%"></u><u style="left:27%"></u></div>28 to 55, middle 39</td><td data-name="Done in 20 years">1 (under 1%)</td><td data-name="Done in 27 years">39 (8%)</td><td data-name="Best layout, 40,000 people, of 100">1 in 20 years, 24 in 27</td></tr>
+<tr><th scope="row">Internal ramp</th><td data-name="Years"><div class="span" role="img" aria-label="59 to over 100 years, middle 84"><i style="left:59.2%;width:40.8%"></i><b style="left:84.1%"></b><u style="left:20%"></u><u style="left:27%"></u></div>59 to over 100, middle 84</td><td data-name="Done in 20 years">0 (0%)</td><td data-name="Done in 27 years">0 (0%)</td><td data-name="Best layout, 40,000 people, of 100">0 in 20 years, 0 in 27</td></tr>
+<tr><th scope="row">Ramp, then levers</th><td data-name="Years"><div class="span" role="img" aria-label="18 to 49 years, middle 28"><i style="left:18.2%;width:31.0%"></i><b style="left:28.2%"></b><u style="left:20%"></u><u style="left:27%"></u></div>18 to 49, middle 28</td><td data-name="Done in 20 years">72 (14%)</td><td data-name="Done in 27 years">222 (44%)</td><td data-name="Best layout, 40,000 people, of 100">75 in 20 years, 92 in 27</td></tr>
 </tbody></table>
 <h2>What stops the work at each height</h2>
 <p>The constraint that held back the next stone on the most days, and its share of those days.</p>
@@ -123,11 +127,12 @@ summary{cursor:pointer;padding:10px 0;font-weight:500}
 <!--/TABLES-->
 <h2>Limits</h2>
 <ul>
-<li>Nobody has shown that levers can carry two million tonnes up the faces, or that the faces had steps to stand on. The case rests on one modern trial.</li>
+<li>Nobody has shown that levers can carry two million tonnes up the faces, or that the faces had steps to stand on. The case rests on one modern trial by Hodges, as reported by De Haan.</li>
+<li>Some work is done by nobody. Copper is added up by weight, with no labor. Mortar is counted, but nobody makes or carries it. Timber for levers is not counted at all.</li>
 <li>Most labor times have no measured value. The ranges are wide on purpose.</li>
-<li>The ledger cuts 3.1 to 4.1 million m³ of rock at Giza in 8 of 10 sets. The quarry is missing about 2.8 million. Waste, or the rock left inside the pyramid, may be wrong.</li>
+<li>The ledger cuts 3.1 to 4.1 million m³ of rock at Giza in 8 of 10 sets. The quarry is missing about 2.8 million, which is itself an estimate. The straight ramp needs another 0.4 to 4.5 million m³ of fill dug from the ground. Waste, or the rock left inside the pyramid, may be wrong.</li>
+<li>The internal ramp has one shared passage with openings at the corners only. Other internal layouts were not tried. Brier says the outer ramp's blocks were reused higher up, on an inner ramp of about 7%. Here they are removed, and the ramp is steeper.</li>
 <li>Temples, causeway, smaller pyramids, housing and farming are not included.</li>
-<li>The internal ramp has one shared passage with openings at the corners only. Other internal layouts were not tried.</li>
 </ul>
 <p><a href="https://github.com/Tokens4Humanity/project-giza/blob/main/experiments/whole-build/README.md">Method, checks and data</a> · <a href="https://github.com/Tokens4Humanity/project-giza/blob/main/experiments/whole-build/PLAN.md">Plan, written before the first run</a></p>
 <script src="build.js"></script></body></html>

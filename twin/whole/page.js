@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import { simulate, PROPOSALS, TASKS, BIND, middle, side } from "./engine.js";
 import { audit } from "./audit.js";
-import { draw, palette } from "./scene.js";
+import { advance, draw, palette } from "./scene.js";
 
 if (typeof document === "undefined") {
   // The same file is the worker that builds.
@@ -42,7 +42,7 @@ function start() {
       return;
     }
     if (r.id !== job) return;
-    const at = run ? day / run.n : 0, turns = r.turns, levels = r.levels;
+    const at = run ? day / run.n : 0.25, turns = r.turns, levels = r.levels;
     r.turns = (z) => { let i = levels.findIndex((q) => q > z); return turns[Math.max(0, (i < 0 ? levels.length : i) - 1)]; };
     r.top = 146.6;
     r.quarryNear = 330;
@@ -57,8 +57,9 @@ function start() {
     $("time").max = r.n - 1;
     day = Math.min(r.n - 1, Math.round(at * r.n));
     $("busy").hidden = true;
-    const within = r.years <= 20;
-    $("answer").textContent = Number.isFinite(r.years) ? `Done in ${num(r.years, 1)} years. ${within ? "It fits in 20." : `Too slow by ${num(r.years - 20, 1)}.`}` : "Not finished after 100 years.";
+    $("answer").textContent = Number.isFinite(r.years) ? `Done in ${num(r.years, 1)} years. ${r.years <= 20 ? "Within 20." : r.years <= 27 ? "Within 27, not 20." : "Longer than 27."}` : "Not finished after 100 years.";
+    const s = data.spread[r.kind], part = (k) => (k > 0 && k < s.draws / 100 ? "under 1%" : `${num((100 * k) / s.draws)}%`);
+    $("typical").textContent = `Across all ${s.draws} sets of inputs, the middle for this way up is ${num(s.middle)} years. ${s.in20} (${part(s.in20)}) finish in 20 years and ${s.in27} (${part(s.in27)}) in 27.`;
     $("block").max = r.blocks[0];
     strip(); show(); trace();
   };
@@ -79,8 +80,10 @@ function start() {
     g.font = "13px Inter, system-ui"; g.fillStyle = colors.muted; g.fillText("Height", 4, 16);
     const years = run.n / 365, step = [1, 2, 5, 10, 20].find((s) => (W * s) / years > 48) ?? 20;
     for (let y = step; y < years - step * 0.25; y += step) { const x = (y / years) * W; g.fillRect(x, foot, 1, 4); g.fillText(y === step ? `${y} ${y > 1 ? "years" : "year"}` : String(y), x - (y > 9 ? 7 : 4), H - 2); }
-    const x = (20 / years) * W;
-    if (x < W) { g.setLineDash([4, 3]); g.strokeStyle = colors.people; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, foot); g.stroke(); g.setLineDash([]); g.fillStyle = colors.ink; if (x < W - 70) g.fillText("20 years", x + 5, 14); }
+    for (const line of [20, 27]) {
+      const x = (line / years) * W;
+      if (x >= W) continue; g.setLineDash([4, 3]); g.strokeStyle = colors.people; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, foot); g.stroke(); g.setLineDash([]); g.fillStyle = colors.ink; if (x < W - 24) g.fillText(line, x + 5, 14);
+    }
   }
   const list = (el, rows) => (el.innerHTML = rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join(""));
   function show() {
@@ -145,9 +148,8 @@ function start() {
   let exact = 0;
   function frame(now) {
     if (!playing) return;
-    const dt = Math.min(0.1, (now - last) / 1000); last = now; tick += dt;
     if (Math.abs(exact - day) > 2) exact = day;
-    exact += dt * +$("speed").value; day = Math.min(run.n - 1, Math.floor(exact)); show();
+    tick = advance(tick, last, now, 1, Infinity); exact = advance(exact, last, now, +$("speed").value, run.n - 1); last = now; day = Math.floor(exact); show();
     if (day >= run.n - 1) { playing = false; $("play").textContent = "Play"; } else requestAnimationFrame(frame);
   }
   $("whole").onclick = () => { whole = !whole; $("whole").setAttribute("aria-pressed", whole); show(); };
