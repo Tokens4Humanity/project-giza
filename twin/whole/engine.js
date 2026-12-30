@@ -88,7 +88,7 @@ export const maxSpacing = (seconds, up, down = FIXED.back, margin = 5) =>
   (seconds - margin) / (1 / up + 1 / down);
 
 export function gang(mass, slope, p) {
-  const m = mass * 1000 * (1 + FIXED.sled), c = 1 / Math.hypot(1, slope);
+  const m = mass * 1000 * (1 + FIXED.sled), c = 1 / Math.sqrt(1 + slope * slope);
   return Math.max(2, Math.ceil((m * G * (slope + p.mu) * c) / p.pull));
 }
 // Person-hours to drag one load and walk back.
@@ -339,14 +339,15 @@ export function simulate(kind, p, opt = {}) {
   let phase = prepLeft > 0 ? 0 : 1;
   if (phase) done[0] = 0;
   note(0, "Work starts on the site");
-  const maxDays = F.maxYears * 365;
+  const maxDays = (opt.maxYears ?? F.maxYears) * 365;
+  const use = new Float64Array(TASKS.length);
   for (; d < maxDays; d++) {
     const doy = d % 365, flood = doy < p.season, hot = doy < 45 || doy >= 290;
     const roster = p.people * (flood ? 1 + p.floodExtra : 1);
     const support = roster * p.support, absent = (roster - support) * p.absent;
     const able = roster - support - absent;
     const off = d % 10 >= 10 - p.rest, storm = rnd() < p.storm / 365;
-    const use = new Float64Array(TASKS.length);
+    use.fill(0);
     let bind = -1;
     // River. Boats and barges move on every day of the season.
     while (afloat.length && afloat[0][0] <= d) {

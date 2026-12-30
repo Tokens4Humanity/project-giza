@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The whole build · Giza</title>
+<meta name="description" content="Replay the whole build of the Great Pyramid, day by day, under five access proposals. Change the inputs, trace any block and check the ledger.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{--paper:#fcfbf8;--card:#fff;--ink:#1d2925;--muted:#59615b;--line:#dedfd8;--green:#165642;--on:#fff;--sand:#efe8d8;--stone:#d9c7a0;--stone2:#c2ae84;--edge:#8f7c55;--clad:#fbf8ef;--clad2:#e6e0d0;--ramp:#b98a5a;--ramp2:#9a6f43;--water:#a9cbd8;--dot:#1d2925;--back:#007a63;
+--route:#257de0;--people:#f47230;--works:#00b894;--terrace:#f2a600;--supply:#ee7fac;--other:#8b918c}
+@media(prefers-color-scheme:dark){:root{--paper:#0e191c;--card:#16272a;--ink:#f6f0e4;--muted:#b3c1be;--line:#31474a;--green:#8bdac4;--on:#142324;--sand:#1b2a2b;--stone:#a8946a;--stone2:#867451;--edge:#4d4229;--clad:#f4ead2;--clad2:#cdc3aa;--ramp:#8f6540;--ramp2:#6e4b2d;--water:#2c5666;--dot:#fff3d6;--back:#5cc9c0;
+--route:#338ced;--people:#e76624;--works:#00a888;--terrace:#d28e05;--supply:#e24d8b;--other:#7d8885}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:auto;max-width:1320px;padding:0 max(16px,3%) 48px;background:var(--paper);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+a{color:var(--green);text-underline-offset:3px}
+header{padding:18px 0;font-size:15px;border-bottom:1px solid var(--line)}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:normal;text-wrap:balance;line-height:1.12;letter-spacing:-.02em}
+h1{font-size:clamp(31px,4.6vw,54px);margin:28px 0 14px;max-width:21ch}
+h2{font-size:clamp(24px,2.6vw,32px);margin:44px 0 10px}
+p{margin:8px 0;max-width:72ch}
+.lead{font-size:clamp(17px,1.5vw,20px)}
+.quiet{color:var(--muted);font-size:14px}
+button,select,input{font:inherit;color:inherit;accent-color:var(--green)}
+button,select,input[type=number]{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:8px 12px;min-height:42px}
+button{cursor:pointer}
+button:hover,select:hover{border-color:var(--green)}
+button[aria-pressed=true],.main{background:var(--green);color:var(--on);border-color:var(--green)}
+:focus-visible{outline:3px solid #b8743a;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;margin-top:12px}
+.view{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+#scene{display:block;width:100%;height:470px}
+#date{position:absolute;left:14px;top:10px;font:normal 30px/1.1 "Source Serif 4",Georgia,serif;font-variant-numeric:tabular-nums}
+#date small{display:block;font:14px/1.45 Inter,system-ui,sans-serif;color:var(--muted);margin-top:4px}
+#busy{position:absolute;right:14px;top:12px;font-size:14px;color:var(--muted)}
+#time{width:100%;margin:10px 0 2px;display:block;height:28px}
+#strip{display:block;width:100%;height:78px;touch-action:pan-y}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin:6px 0 10px;padding:0;list-style:none}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:5px 12px;font-size:15px}
+dt{color:var(--muted)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+aside h3{font-size:15px;margin:16px 0 6px}
+aside h3:first-child{margin-top:0}
+#stop{font-size:18px;margin:0;min-height:54px}
+.bar{display:grid;grid-template-columns:104px 1fr 58px;gap:8px;align-items:center;font-size:14px;margin:3px 0}
+.bar b{display:block;height:10px;border-radius:0 4px 4px 0;background:var(--route);min-width:1px}
+.bar.off b{background:var(--other)}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.wide{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}thead th{color:var(--muted);font-size:14px}
+.span{position:relative;height:18px;min-width:230px}
+.span i,.span b,.span u{position:absolute}
+.span i{height:8px;top:5px;border-radius:4px;background:var(--route);opacity:.42}
+.span b{width:3px;height:18px;top:0;background:var(--route)}
+.span u{width:0;height:26px;top:-4px;border-left:2px dashed var(--people)}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:12px 24px;margin:12px 0}
+.fields label{font-size:14px;display:block}
+.fields output{float:right;font-variant-numeric:tabular-nums}
+.fields input{width:100%;height:26px}
+.fields small{color:var(--muted);display:block}
+summary{cursor:pointer;padding:10px 0;font-weight:500}
+#trail{padding-left:22px}#trail li{margin:4px 0}
+#answer{min-height:1.5em}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}#scene{height:350px}}
+@media(max-width:560px){#picks{display:grid;grid-template-columns:1fr 1fr}#picks button{padding:8px;font-size:15px}#date{font-size:24px}.results thead{display:none}.results tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.results th,.results td{display:block;border:0;padding:2px 0}.results td[data-name]::before{content:attr(data-name) ": ";color:var(--muted)}.results .span{margin:8px 0}}
+</style></head><body>
+<header><a href="./index.html">Giza</a> · <a href="./twin.html">Research model</a> · <a href="./replay.html">One shift</a> · <a href="./sources.html">Document center</a></header>
+<h1>Can the whole pyramid be built in 20 years with nothing left out?</h1>
+<!--ANSWER-->
+<h2 id="replay">Replay a whole build</h2>
+<div class="row" id="picks" role="group" aria-label="Access proposal"></div>
+<div class="row" style="margin-top:8px"><label>Inputs <select id="preset"></select></label><span id="answer" role="status"></span></div>
+<div class="stage"><section>
+<div class="view"><canvas id="scene" role="img" aria-label="Drawing of the pyramid, its ramps and its work sites on the chosen day"></canvas><div id="date"></div><div id="busy" hidden>Building…</div></div>
+<input type="range" id="time" min="0" max="100" value="0" aria-label="Day of the build">
+<canvas id="strip" role="img" aria-label="What stopped more stone from being set, over time, with the height of the pyramid"></canvas>
+<ul class="key" id="key"></ul>
+<div class="row"><button id="play" class="main">Play</button><select id="speed" aria-label="Playback speed"><option value="60">2 months a second</option><option value="365" selected>1 year a second</option><option value="1100">3 years a second</option></select><button id="whole" aria-pressed="false">Show all of the site</button></div>
+<p class="quiet">Drawn to scale in one view from the southeast. Each dot is 50 people. Their exact places are schematic. A schedule that works on paper is not evidence that it happened.</p>
+</section><aside>
+<h3>What holds back the next stone</h3><p id="stop"></p>
+<h3>Stone</h3><dl id="stone"></dl>
+<h3>People, average of ten days</h3><div id="crews"></div>
+</aside></div>
+<h2>Trace one block</h2>
+<p>Every core block has a number, in the order it was placed. Follow one through the ledger.</p>
+<div class="row"><label>Block <input type="number" id="block" min="1" value="1000000" style="width:130px"></label><button id="trace">Trace it</button></div>
+<ol id="trail"></ol>
+<h2>Try your own numbers</h2>
+<p>Move a value. The whole build runs again in your browser.</p>
+<div class="fields" id="short"></div>
+<details><summary>All inputs, with ranges and sources</summary><div class="fields" id="full"></div></details>
+<div class="row"><button id="audit">Check the books</button><button id="save">Download the daily ledger</button><span id="books" role="status"></span></div>
+<h2>Five hundred sets of inputs</h2>
+<!--RESULTS-->
+<script src="build.js"></script></body></html>
