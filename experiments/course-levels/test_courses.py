@@ -1,15 +1,42 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Checks on the re-read course levels.
+"""Checks on the re-read course levels and on the table in web/courses.html.
 
 Expected values come from Petrie's printed text or were worked by hand from the plate.
 Run python3 experiments/course-levels/test_courses.py from the repository root.
 """
 import re
 import unittest
+from html.parser import HTMLParser
 
 import courses
 
 TWIN = (courses.ROOT / "twin/model.js").read_text(encoding="utf-8")
+
+
+class Table(HTMLParser):
+    """Body rows of the only table on the page, as lists of cell text."""
+
+    def __init__(self, content):
+        super().__init__()
+        self.rows, self.body, self.cell = [], False, False
+        self.feed(content)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        self.body = self.body or tag == "tbody"
+        if self.body and tag == "tr":
+            self.rows.append([])
+        self.cell = self.body and tag in ("th", "td")
+        if self.cell:
+            self.rows[-1].append("")
+
+    def handle_endtag(self, tag):
+        self.body = self.body and tag != "tbody"
+        self.cell = False
+
+    def handle_data(self, data):
+        if self.cell:
+            self.rows[-1][-1] += data
 
 
 class LevelTests(unittest.TestCase):
@@ -92,6 +119,40 @@ class LevelTests(unittest.TestCase):
     def test_same_ideal_pyramid_as_the_3d_model(self):
         self.assertEqual(courses.HEIGHT, float(re.search(r"H = ([\d.]+)", TWIN)[1]))
         self.assertEqual(courses.SIDE, 2 * float(re.search(r"R = ([\d.]+)", TWIN)[1]))
+
+
+class PageTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.rows = courses.load()
+        cls.html = courses.PAGE.read_text(encoding="utf-8")
+        cls.table = Table(cls.html).rows
+
+    def test_table_is_built_from_the_csv(self):
+        self.assertEqual(courses.render(self.html, self.rows), self.html)
+        self.assertEqual(len(self.table), 203)
+
+    def test_cells_a_reader_can_check(self):
+        # Plate in inches, top in m, thickness at each corner in m, volume below.
+        self.assertEqual(self.table[34], ["35", "1187.4", "30.16", "1.26", "1.25", "49.9%"])
+        self.assertEqual(self.table[202], ["203", "5451.8", "138.48", "0.54", "not given", "99.98%"])
+
+    def test_doubtful_levels_carry_a_question_mark(self):
+        self.assertEqual([row[0] for row in self.table if "?" in row[1]], ["74", "121", "135", "137", "157"])
+
+    def test_corner_agreement_quoted_on_the_page(self):
+        inches = {c: [0] + [r[c] for r in self.rows if r[c] is not None] for c in ("ne_in", "sw_in")}
+        gaps = [abs((inches["ne_in"][n] - inches["ne_in"][n - 1])
+                    - (inches["sw_in"][n] - inches["sw_in"][n - 1])) * 2.54 for n in range(1, 202)]
+        close = sum(gap <= 5 for gap in gaps)
+        self.assertIn(f"{close} of the {len(gaps)} courses", " ".join(self.html.split()))
+
+    def test_opening_words_match_course_35(self):
+        # The page is readable before the script runs.
+        text = " ".join(re.sub(r"<[^>]+>|&nbsp;", " ", self.html).split())
+        self.assertIn("1.26 m", text)
+        self.assertIn("The one below it is 0.67 m", text)
+        self.assertRegex(text, r"50% of the volume is below this level\. Part of it is natural rock")
 
 
 if __name__ == "__main__":

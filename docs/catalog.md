@@ -134,7 +134,7 @@ Chapter VI of The Pyramids and Temples of Gizeh. Base dimensions, foundation soc
 
 [Evidence register](../research/evidence.json) · EVD-006
 
-Related work · [docs/12-inside.md](../docs/12-inside.md) · [docs/15-twin.md](../docs/15-twin.md) · [docs/20-shafts.md](../docs/20-shafts.md) · [docs/sources.md](../docs/sources.md) · [research/evidence.json](../research/evidence.json) · [twin/model.js](../twin/model.js)
+Related work · [docs/12-inside.md](../docs/12-inside.md) · [docs/15-twin.md](../docs/15-twin.md) · [docs/20-shafts.md](../docs/20-shafts.md) · [docs/sources.md](../docs/sources.md) · [experiments/course-levels/README.md](../experiments/course-levels/README.md) · [research/evidence.json](../research/evidence.json) · [twin/model.js](../twin/model.js)
 
 ### Plate VIII · Heights of the masonry courses
 
@@ -146,7 +146,7 @@ Northeast and southwest corner heights. The model extends the northeast measurem
 
 [Evidence register](../research/evidence.json) · EVD-005
 
-Related work · [docs/15-twin.md](../docs/15-twin.md) · [docs/21-shaft-blocks.md](../docs/21-shaft-blocks.md) · [experiments/gc/README.md](../experiments/gc/README.md) · [research/evidence.json](../research/evidence.json) · [twin/model.js](../twin/model.js) · [twin/shaft-lab.js](../twin/shaft-lab.js)
+Related work · [docs/15-twin.md](../docs/15-twin.md) · [docs/21-shaft-blocks.md](../docs/21-shaft-blocks.md) · [experiments/course-levels/README.md](../experiments/course-levels/README.md) · [experiments/gc/README.md](../experiments/gc/README.md) · [research/evidence.json](../research/evidence.json) · [twin/model.js](../twin/model.js) · [twin/shaft-lab.js](../twin/shaft-lab.js)
 
 ### Plate XIII · King’s Chamber walls
 
