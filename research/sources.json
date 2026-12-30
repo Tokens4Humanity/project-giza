@@ -230,9 +230,11 @@
     "kind": "Drawing",
     "title": "Plate VIII · Heights of the masonry courses",
     "by": "W. M. Flinders Petrie · 1883",
-    "description": "Northeast and southwest corner heights. The model extends the northeast measurements around the pyramid as a simplifying assumption.",
+    "description": "Northeast and southwest corner heights. The model extends the northeast measurements around the pyramid as a simplifying assumption. A second reading differs from the model in nine levels. The Cornell copy is sharper, but cut near course 81.",
     "links": {
-      "Open plate VIII": "https://www.ronaldbirdsall.com/gizeh/petrie/photo/plate8.html"
+      "Open plate VIII": "https://www.ronaldbirdsall.com/gizeh/petrie/photo/plate8.html",
+      "Cornell copy": "https://archive.org/details/cu31924012038927/page/n306/mode/1up",
+      "Petrie on the thick courses · §146": "https://archive.org/details/cu31924012038927/page/n222/mode/1up"
     },
     "keywords": "Flinders plate 8 NE 203 levels digital twin Gizeh",
     "files": [

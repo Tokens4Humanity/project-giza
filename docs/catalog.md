@@ -140,9 +140,9 @@ Related work · [docs/12-inside.md](../docs/12-inside.md) · [docs/15-twin.md](.
 
 W. M. Flinders Petrie · 1883
 
-Northeast and southwest corner heights. The model extends the northeast measurements around the pyramid as a simplifying assumption.
+Northeast and southwest corner heights. The model extends the northeast measurements around the pyramid as a simplifying assumption. A second reading differs from the model in nine levels. The Cornell copy is sharper, but cut near course 81.
 
-[Open plate VIII](<https://www.ronaldbirdsall.com/gizeh/petrie/photo/plate8.html>)
+[Open plate VIII](<https://www.ronaldbirdsall.com/gizeh/petrie/photo/plate8.html>) · [Cornell copy](<https://archive.org/details/cu31924012038927/page/n306/mode/1up>) · [Petrie on the thick courses · §146](<https://archive.org/details/cu31924012038927/page/n222/mode/1up>)
 
 [Evidence register](../research/evidence.json) · EVD-005
 
