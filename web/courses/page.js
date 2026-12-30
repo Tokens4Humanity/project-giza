@@ -124,7 +124,13 @@
   const menu = document.querySelector(".menu"), nav = get("nav");
   document.documentElement.classList.add("enhanced");
   menu.hidden = false;
-  menu.addEventListener("click", () => menu.setAttribute("aria-expanded", nav.classList.toggle("active")));
+  const openMenu = (open) => menu.setAttribute("aria-expanded", nav.classList.toggle("active", open));
+  menu.addEventListener("click", () => openMenu(!nav.classList.contains("active")));
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !nav.classList.contains("active")) return;
+    openMenu(false);
+    menu.focus();
+  });
 
   new ResizeObserver(draw).observe(stage);
   addEventListener("resize", draw);

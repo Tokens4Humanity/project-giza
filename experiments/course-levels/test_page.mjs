@@ -204,6 +204,15 @@ test("the words keep clear of the source while the picture is missing", { ...des
   assert.equal(grip, 0, "a loose handle");
 });
 
+test("Escape closes the phone menu and returns to its button", phone, async (page) => {
+  const open = () => page.evaluate(`[document.getElementById("nav").offsetHeight > 0, document.querySelector(".menu").getAttribute("aria-expanded"), document.activeElement.className]`);
+  await page.tap(await middle(page, ".menu"));
+  assert.deepEqual((await open()).slice(0, 2), [true, "true"]);
+  await page.evaluate(`document.querySelector("#nav a").focus()`);
+  await page.key("Escape");
+  assert.deepEqual(await open(), [false, "false", "menu"]);
+});
+
 for (const width of [320, 390, 768, 1024, 1280, 1600]) {
   test(`nothing overflows or collides at ${width} px`, { width, height: 844, touch: width < 800 }, async (page) => {
     for (const key of [null, "Home", "End"]) {
