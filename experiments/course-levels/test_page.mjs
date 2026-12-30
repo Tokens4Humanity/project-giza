@@ -104,8 +104,8 @@ test("a thickness that rests on a doubtful level says so", desktop, async (page)
     if (words.length === 1) throw new Error("course " + n + " says so in one place only");
     return words.length;
   }).join()`);
-  // Levels 74, 121, 135, 137 and 157 are doubtful. Each one bounds two courses.
-  assert.equal(doubtful, "74,75,121,122,135,136,137,138,157,158");
+  // Levels 74, 105, 121, 135, 137 and 157 are doubtful. Each one bounds two courses.
+  assert.equal(doubtful, "74,75,105,106,121,122,135,136,137,138,157,158");
 });
 
 test("equal time gives equal volume, and pause holds the level", desktop, async (page) => {

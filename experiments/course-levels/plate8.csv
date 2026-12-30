@@ -87,7 +87,7 @@ course,ne_in,sw_in,earlier_ne_in,reading,note
 86,2643.1,2643.4,,clear,
 87,2665.0,2666.1,,clear,
 88,2688.1,2688.5,,clear,
-89,2710.5,2711.7,,clear,
+89,2710.8,2711.7,2710.5,clear,"The last digit could pass for 5. Petrie's mean of 2711.2 in section 146 and the bars need 2710.8"
 90,2749.3,2749.9,,clear,
 91,2783.6,2785.4,,clear,
 92,2816.7,2817.3,,clear,
@@ -99,16 +99,16 @@ course,ne_in,sw_in,earlier_ne_in,reading,note
 98,2984.3,2985.6,,clear,
 99,3022.6,3024.6,,clear,
 100,3058.2,3058.9,,clear,
-101,3091.7,3091.9,,clear,
+101,3091.7,3091.3,,clear,
 102,3119.1,3120.6,,clear,
 103,3148.4,3149.5,,clear,
 104,3174.7,3176.0,,clear,
-105,3201.5,3202.6,,clear,
+105,3201.1,3202.6,3201.5,doubtful,"The last digit could be 1 or 5. It is too narrow for his 5, and the bars fit 3201.1"
 106,3226.1,3227.1,,clear,
 107,3250.9,3251.9,,clear,
 108,3280.2,3281.3,,clear,
 109,3306.8,3307.5,,clear,
-110,3330.0,3331.1,,clear,
+110,3330.0,3331.2,,clear,
 111,3352.9,3354.8,,clear,
 112,3377.0,3377.8,,clear,
 113,3400.2,3401.7,,clear,
@@ -135,7 +135,7 @@ course,ne_in,sw_in,earlier_ne_in,reading,note
 134,3932.1,3932.9,,clear,
 135,3953.3,3954.7,3955.3,doubtful,The fourth digit could be 3 or 5. The bars on the plate fit 3953.3
 136,3977.0,3977.1,,clear,
-137,3997.3,4000.0,,doubtful,"Smeared by the fold, 3997.3 or 3999.3. Earlier value kept. The bars on the plate fit 3999.3"
+137,3999.3,4000.0,3997.3,doubtful,"Smeared by the fold, 3997.3 or 3999.3. The bars on the plate fit 3999.3"
 138,4025.0,4027.2,,clear,
 139,4050.5,4051.8,,clear,
 140,4072.2,4074.1,,clear,
@@ -155,12 +155,12 @@ course,ne_in,sw_in,earlier_ne_in,reading,note
 154,4400.1,4402.6,,clear,
 155,4420.6,4423.9,,clear,
 156,4441.9,4444.7,,clear,
-157,4462.1,4465.1,,doubtful,Smeared by the fold. Earlier value kept
+157,4463.1,4466.1,4462.1,doubtful,"Smeared by the fold, 4462.1 or 4463.1. The bars on the plate fit 4463.1"
 158,4484.7,4487.1,,clear,
 159,4505.3,4508.4,4505.0,clear,
 160,4526.8,4529.6,4528.8,clear,
 161,4547.5,4550.6,,clear,
-162,4571.3,4574.6,,clear,
+162,4571.3,4574.0,,clear,
 163,4593.4,4597.0,,clear,
 164,4619.2,4621.9,,clear,
 165,4640.6,4643.8,,clear,
@@ -175,7 +175,7 @@ course,ne_in,sw_in,earlier_ne_in,reading,note
 174,4825.1,4827.9,,clear,
 175,4845.4,4848.0,4845.7,clear,
 176,4865.9,4868.5,,clear,
-177,4886.2,4888.2,,clear,
+177,4886.2,4888.3,,clear,
 178,4906.3,4909.2,,clear,
 179,4926.9,4929.0,,clear,
 180,4953.4,4955.3,,clear,

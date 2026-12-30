@@ -78,8 +78,22 @@ class LevelTests(unittest.TestCase):
                    90: 2749.6, 73: 2317.8, 66: 2112.4, 67: 2146.9, 43: 1460.9, 34: 1137.7, 35: 1187.2}
         for n, level in printed.items():
             mean = (self.course[n]["ne_in"] + self.course[n]["sw_in"]) / 2
-            # He averaged readings to 0.01 inch and the plate gives tenths, so allow one tenth.
-            self.assertLessEqual(abs(mean - level), 0.1 + 1e-9, n)
+            # The mean of two tenths can end in 0.05, which he rounds either way.
+            self.assertLessEqual(abs(mean - level), 0.05 + 1e-9, n)
+
+    def test_disputed_levels_match_a_reading_published_in_2006(self):
+        # Northeast thickness in cm, transcribed from the same plate by someone else:
+        # https://www.cheops-pyramide.ch/khufu-pyramid/stonecourses-pyramid.html
+        published = {36: 104.4, 37: 97.0, 50: 71.1, 51: 67.6, 73: 64.3, 74: 77.2, 75: 73.7, 89: 57.7, 90: 97.8,
+                     105: 67.1, 106: 63.5, 121: 73.9, 122: 66.0, 125: 63.0, 126: 58.4, 135: 53.8, 136: 60.2,
+                     137: 56.6, 138: 65.3, 157: 53.8, 158: 54.9, 159: 52.3, 160: 54.6, 161: 52.6, 175: 51.6, 176: 52.1}
+        for n, thick in published.items():
+            self.assertAlmostEqual(self.course[n]["thick_ne_m"] * 100, thick, delta=0.07, msg=n)
+
+    def test_southwest_levels_fit_the_lines_drawn_on_the_plate(self):
+        # Thickness in inches, measured on the scan at the nearest of the four lines in each bar.
+        for n, line in {101: 32.3, 102: 29.4, 157: 21.4, 158: 20.9, 162: 23.3, 163: 22.9}.items():
+            self.assertAlmostEqual(self.course[n]["thick_sw_m"] / courses.INCH, line, delta=0.2, msg=n)
 
     def test_worked_by_hand(self):
         # 58.6 in x 0.0254 = 1.48844 m
@@ -108,13 +122,14 @@ class LevelTests(unittest.TestCase):
     def test_only_the_reported_levels_differ_from_the_3d_model(self):
         first = [float(x) for x in re.search(r"levels = \[(.*?)\]", TWIN, re.S)[1].split(",") if x.strip()][1:]
         self.assertEqual(len(first), 203)
-        reported = {36: 1229.5, 50: 1697.0, 73: 2317.8, 74: 2348.6, 125: 3721.6,
-                    135: 3955.3, 159: 4505.0, 160: 4528.8, 175: 4845.7}
+        reported = {36: 1229.5, 50: 1697.0, 73: 2317.8, 74: 2348.6, 89: 2710.5, 105: 3201.5, 125: 3721.6,
+                    135: 3955.3, 137: 3997.3, 157: 4462.1, 159: 4505.0, 160: 4528.8, 175: 4845.7}
         self.assertEqual({n: row["earlier_ne_in"] for n, row in self.course.items()
                           if row["earlier_ne_in"] is not None}, reported)
         # The model may adopt a corrected level later. Any other difference is an error here.
         for row, level in zip(self.rows, first):
             self.assertIn(level, (row["ne_in"], row["earlier_ne_in"]), row["course"])
+        self.assertIn(f"differs from this table in {len(reported)} levels", courses.PAGE.read_text(encoding="utf-8"))
 
     def test_same_ideal_pyramid_as_the_3d_model(self):
         self.assertEqual(courses.HEIGHT, float(re.search(r"H = ([\d.]+)", TWIN)[1]))
@@ -138,7 +153,7 @@ class PageTests(unittest.TestCase):
         self.assertEqual(self.table[202], ["203", "5451.8", "138.48", "0.54", "not given", "99.98%"])
 
     def test_doubtful_levels_carry_a_question_mark(self):
-        self.assertEqual([row[0] for row in self.table if "?" in row[1]], ["74", "121", "135", "137", "157"])
+        self.assertEqual([row[0] for row in self.table if "?" in row[1]], ["74", "105", "121", "135", "137", "157"])
 
     def test_corner_agreement_quoted_on_the_page(self):
         inches = {c: [0] + [r[c] for r in self.rows if r[c] is not None] for c in ("ne_in", "sw_in")}
