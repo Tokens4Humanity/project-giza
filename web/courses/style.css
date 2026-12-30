@@ -9,9 +9,11 @@
 .cta .hold, .cta[aria-pressed=true] .go { display: none }
 .cta[aria-pressed=true] .hold { display: inline }
 
-#stage { position: relative; touch-action: pan-y; cursor: ns-resize; user-select: none; -webkit-user-select: none }
+/* As tall as the picture page.js draws, so the words keep clear of the caption while it loads. */
+#stage { min-height: calc(clamp(440px, 100vh - 232px, 660px) + 56px); position: relative; touch-action: pan-y; cursor: ns-resize; user-select: none; -webkit-user-select: none }
 #plot { display: block; width: 100%; overflow: visible }
 #grip { position: absolute; left: -24px; top: -24px; width: 48px; height: 48px; touch-action: none; cursor: grab }
+#grip:not([style]) { display: none }
 #grip:active { cursor: grabbing }
 #grip svg { display: block }
 #grip .knob { fill: var(--green); stroke: var(--paper); stroke-width: 2.5 }
@@ -53,7 +55,7 @@
   .lead { position: static; grid-template-columns: repeat(2, minmax(0, 250px)); gap: 0 32px }
   .lead h1 { max-width: none; font-size: 42px; margin-bottom: 20px }
   .lead .cta { margin-top: 20px; justify-self: start }
-  #stage { margin-top: 10px }
+  #stage { min-height: 0; margin-top: 10px }
 }
 @media (max-width: 610px) {
   .study { padding-top: 24px }

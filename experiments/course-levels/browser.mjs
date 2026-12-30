@@ -66,7 +66,7 @@ export async function launch() {
     socket.send(JSON.stringify({ id: last, method, params, sessionId }));
   });
 
-  async function page({ width, height, touch = false, calm = false, scripts = true }) {
+  async function page({ width, height, touch = false, calm = false, scripts = true, block = [] }) {
     const { targetId } = await send("Target.createTarget", { url: "about:blank" });
     const { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true });
     const call = (method, params) => send(method, params, sessionId);
@@ -77,10 +77,11 @@ export async function launch() {
       if (method === "Runtime.exceptionThrown") errors.push(params.exceptionDetails.exception?.description ?? params.exceptionDetails.text);
       if (method === "Log.entryAdded" && params.entry.level === "error") errors.push(params.entry.text);
     });
-    for (const domain of ["Page", "Runtime", "Log"]) await call(domain + ".enable");
+    for (const domain of ["Page", "Runtime", "Log", "Network"]) await call(domain + ".enable");
     await call("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: touch });
     await call("Emulation.setTouchEmulationEnabled", { enabled: touch });
     await call("Emulation.setScriptExecutionDisabled", { value: !scripts });
+    await call("Network.setBlockedURLs", { urls: block });
     await call("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: calm ? "reduce" : "no-preference" }] });
     const mouse = (type, at, buttons) => call("Input.dispatchMouseEvent",
       { type, ...at, button: type === "mouseMoved" && !buttons ? "none" : "left", buttons, clickCount: 1 });

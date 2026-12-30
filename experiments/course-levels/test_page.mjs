@@ -194,6 +194,16 @@ test("without scripts the words, the source and the table remain and nothing ove
   assert.ok(overlap <= 0, `overlap of ${overlap} px`);
 });
 
+test("the words keep clear of the source while the picture is missing", { ...desktop, block: ["*/courses/page.js"] }, async (page) => {
+  page.errors.length = 0;
+  const { overlap, grip } = await page.evaluate(`(() => {
+    const [lead, caption, grip] = [".lead", "figcaption", "#grip"].map((s) => document.querySelector(s).getBoundingClientRect());
+    return { overlap: lead.bottom - caption.top, grip: grip.height };
+  })()`);
+  assert.ok(overlap <= 0, `overlap of ${overlap} px`);
+  assert.equal(grip, 0, "a loose handle");
+});
+
 for (const width of [320, 390, 768, 1024, 1280, 1600]) {
   test(`nothing overflows or collides at ${width} px`, { width, height: 844, touch: width < 800 }, async (page) => {
     for (const key of [null, "Home", "End"]) {
