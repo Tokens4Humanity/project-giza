@@ -644,7 +644,7 @@ Compares the logbook date with dated marks in the western boat pit.
 
 [AERA](<https://aeraweb.org/khufus-30-year-jubilee/>)
 
-Related work · [experiments/merer-logbook/board/board-data.js](../experiments/merer-logbook/board/board-data.js)
+Related work · [experiments/merer-logbook/board/board-data.js](../experiments/merer-logbook/board/board-data.js) · [experiments/whole-build/README.md](../experiments/whole-build/README.md)
 
 ### Brief Report of the Project of the Second Boat of King Khufu
 

@@ -4,11 +4,11 @@
 
 **Answer.** One log can follow the stone, the people, the ramps, the sledges, the rope and the water. It does not yet cover copper labor, mortar and lever timber.
 
-We drew 500 sets of plausible inputs and ran five ways up on each. In roughly 15 to 20% of the sets, at least one way up was finished in 20 years: 73 sets in the ledger, 96 in a second, simpler model. In 27 years it was about half: 227 and 255. Nearly all of these are one way up, a straight ramp stopped at 30 to 50 m, then levers up the faces.
+We drew 500 sets of plausible inputs and ran five ways up on each. In roughly 15 to 20% of the sets, at least one way up was finished in 20 years: 73 sets in the ledger, 96 in a second, simpler model. In 27 years it was about half: 227 and 255. Nearly all of these are one way up, a straight ramp stopped at 30 to 50 m, then levers up the faces. In 68 of the 227 sets another way up was finished in 27 years too.
 
 **That way up is also the least tested.** Its lifting pace rests on one modern trial by Hodges, which we know only as reported by De Haan. Read the lead of the levers with that in mind.
 
-**Why 20 and 27.** Herodotus was told that the pyramid took [twenty years](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Herodotus/2b*.html#124) (2.124). De Haan and the question in issue #14 use the same number. The logbook of Merer, from work on the pyramid, is dated by Tallet to year 26, the last known year of Khufu's reign. Rosell Roig plans with about 27 years. Nobody knows how long the work took, so both are shown.
+**Why 20 and 27.** Herodotus was told that the pyramid took [twenty years](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Herodotus/2b*.html#124) (2.124). De Haan and the question in issue #14 use the same number. The logbook of Merer, from work on the pyramid, is dated by Tallet to year 26 of Khufu's reign. A mark in the boat pit is later, [year 28 or 29](https://aeraweb.org/khufus-30-year-jubilee/) if cattle counts were held every two years. We use 27 because Rosell Roig plans with about 27 years. Nobody knows how long the work took, so both are shown.
 
 **Who can use it.** Anyone with an idea of how the pyramid was built. Open `web/build.html`, choose a way up, change the numbers and see what stops the work.
 
