@@ -38,6 +38,9 @@ The hill JSON contains the grid counts and a single least-flagged example for ea
 ## Construction clock
 Open `web/replay.html` or use `/replay.html` on the local server. It replays event logs from [one simulated hauling lane](../experiments/construction-clock/README.md) and can move backward. The scenarios marked "Tools" compare it with [Gabriel's drums, levers and small pyramids](../experiments/lane-tools/README.md). To view other inputs, run `python3 make_log.py my-case.json --teams 5` in that experiment's folder and open the file on the page. Run `npm run replay` in `twin/` after changing the logs or the viewer.
 
+## Whole build
+Open `web/build.html` or use `/build.html` on the local server. It runs [the whole-build ledger](../experiments/whole-build/README.md) in the browser, for five ways up. Change an input, move through the years, trace one block or check the books. The page needs a local server because it loads `web/build.json`. Run `npm run whole` in `twin/` after changing the ledger or the page.
+
 ## Shaft assembly
 Open `web/modules.html` or use `/modules.html#ks15` on the local server. The bundle is self-contained apart from its neighboring HTML file. Run `node twin/module-test.js` to recompute distances and band counts and check both end-plane variants from the published numerical inputs. `npm run build` in `twin/` builds both browser bundles. Inspection of the original drawing is a separate step; source artwork and private research ledgers are not bundled.
 

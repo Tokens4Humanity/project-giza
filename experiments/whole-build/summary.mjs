@@ -86,5 +86,27 @@ fs.writeFileSync(new URL("../../web/build.json", import.meta.url), JSON.stringif
     slow: { name: `Draw ${ids[0]}, picked by order`, p: short(P[ids[0]]), seed: 4500 + ids[0] },
   },
 }) + "\n");
+// Static tables of the page.
+const NAMES = { straight: "Straight ramp", wrap: "Wrapping ramp", edge: "Recessed edge ramps", internal: "Internal ramp", levers: "Ramp, then levers" };
+const OF = { site: "other", people: "people", "quarry room": "supply", route: "route", tracks: "supply", terrace: "terrace", ramp: "works", "Tura stone": "supply", granite: "supply", finish: "other" };
+const SAY = { route: "Room on the route", people: "Too few people", works: "Ramp not ready", terrace: "Room on top", supply: "Stone not here yet", other: "Clearing" };
+const pc = (x) => `${Math.round(100 * x)}%`, yr = (x) => (x === null ? "over 100" : String(Math.round(x))), en = (x) => (x === null ? "over 100,000" : (Math.round(x / 1000) * 1000).toLocaleString("en"));
+const spanRow = (k) => {
+  const x = proposals[k], lo = x.years.p10 ?? 100, hi = x.years.p90 ?? 100, mid = x.years.p50 ?? 100;
+  return `<tr><th scope="row">${NAMES[k]}</th><td data-name="Years"><div class="span" role="img" aria-label="${yr(x.years.p10)} to ${yr(x.years.p90)} years, middle ${yr(x.years.p50)}"><i style="left:${lo}%;width:${(hi - lo).toFixed(1)}%"></i><b style="left:${mid}%"></b><u style="left:20%"></u></div>${yr(x.years.p10)} to ${yr(x.years.p90)}, middle ${yr(x.years.p50)}</td><td data-name="Done in 20 years">${x.count20} of ${n} (${pc(x.within20)})</td><td data-name="With 20,000 people or more">${pc(x.with20000people.within20)}</td><td data-name="Smallest roster that takes 20 years, middle case">${x.smallestRoster.p50 === null ? "none up to 100,000" : en(x.smallestRoster.p50)}</td></tr>`;
+};
+const bands = [[0, 2], [2, 5], [5, 8], [8, 11], [11, 15]];
+const heat = bands.map(([a, b]) => `<tr><th scope="row">${a * 10} to ${b === 15 ? 147 : b * 10} m</th>${PROPOSALS.map((k) => {
+  const sum = {}; let all = 0;
+  for (const z of proposals[k].zones.slice(a, b)) for (const [w, v] of Object.entries(z.share)) { sum[OF[w]] = (sum[OF[w]] ?? 0) + v * z.days; all += v * z.days; }
+  const [w, v] = Object.entries(sum).sort((x, y) => y[1] - x[1])[0];
+  return `<td><i style="background:var(--${w})"></i>${SAY[w]} ${pc(v / all)}</td>`;
+}).join("")}</tr>`).join("\n");
+const table = `<table class="results"><thead><tr><th>Way up</th><th>Years, 8 in 10 draws. Dashed line: 20</th><th>Done in 20 years</th><th>Same, with 20,000 people or more</th><th>Smallest roster for 20 years</th></tr></thead><tbody>\n${PROPOSALS.map(spanRow).join("\n")}\n</tbody></table>
+<h2>What stops the work at each height</h2>
+<p>The constraint that held back the next stone on the most days, and its share of those days.</p>
+<div class="wide"><table class="heat"><thead><tr><th>Height</th>${PROPOSALS.map((k) => `<th>${NAMES[k]}</th>`).join("")}</tr></thead><tbody>\n${heat}\n</tbody></table></div>`;
+const page = new URL("../../web/build.html", import.meta.url), html = fs.readFileSync(page, "utf8");
+fs.writeFileSync(page, html.replace(/(<!--TABLES-->)[\s\S]*?(<!--\/TABLES-->)/, (_, a, b) => `${a}\n${table}\n${b}`));
 console.log(JSON.stringify({ n, any: results.anyWithin20, all5: results.allWithin20, second: results.secondModel.overall, merer: results.merer, quarry: results.quarry, best }));
 for (const k of PROPOSALS) { const x = proposals[k]; console.log(k, JSON.stringify(x.years), "w20", x.within20, "20k", JSON.stringify(x.with20000people), "crew", JSON.stringify(x.smallestRoster), "\n  leave", JSON.stringify(x.leaveOut), "\n  sens", JSON.stringify(sensitivity[k]), "lim", x.breaks.teamNoLongerFits.join(), "idle", x.idle); }

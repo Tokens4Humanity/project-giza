@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
-// Usage: node experiments/whole-build/study.mjs [draws] [first part] [last part]
+// Usage: node experiments/whole-build/study.mjs [draws] [first part] [last part], then study.mjs extra
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
+import { audit } from "../../twin/whole/audit.js";
 import { simulate, random, value, PROPOSALS } from "../../twin/whole/engine.js";
 
 const here = new URL(".", import.meta.url);
@@ -15,7 +16,7 @@ const VARIANTS = { noReturn: { noReturn: true }, noRamps: { noRamps: true }, noE
   nothing: { noReturn: true, noRamps: true, noPrep: true, noFinish: true } };
 const round = (x, d = 3) => (Number.isFinite(x) ? +x.toFixed(d) : null);
 
-function job({ kind, id, p, what }) {
+export function job({ kind, id, p, what }) {
   const seed = SEED + id;
   if (what === "base") {
     const r = simulate(kind, p, { seed, bindAt: true });
@@ -36,7 +37,36 @@ function job({ kind, id, p, what }) {
   return { kind, id, what, years: round(simulate(kind, p, { ...VARIANTS[what], seed }).years) };
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+// Added after the first results. Lanes, ramps, boats and crews were choices, so take the best design for each draw.
+const GOOD = { openLanes: 16, openHeight: 17, starts: 4, boats: 30, barges: 40, tracks: 16 };
+const DESIGNS = {
+  straight: [2, 4, 6, 8, 12].map((lanes) => ({ lanes })), wrap: [{}], edge: [{}],
+  internal: [30, 50].map((handover) => ({ lanes: 8, handover })),
+  levers: [4, 8, 12].flatMap((lanes) => [30, 50].map((handover) => ({ lanes, handover }))),
+};
+function choices(id, p) {
+  const out = [], seed = SEED + id;
+  for (const kind of PROPOSALS) for (const crew of ["drawn", 40000]) for (const closeUp of ["wrap", "edge", "internal"].includes(kind) ? [false, true] : [false]) {
+    let years = Infinity, design = null;
+    for (const d of DESIGNS[kind]) {
+      const y = simulate(kind, { ...p, ...GOOD, ...d, people: crew === "drawn" ? p.people : crew }, { seed, closeUp }).years;
+      if (y < years) [years, design] = [y, d];
+    }
+    out.push({ kind, id, what: "choices", crew, closeUp, years: round(years), design });
+  }
+  return out;
+}
+function books(id, p) {
+  return PROPOSALS.map((kind) => {
+    const r = simulate(kind, p, { seed: SEED + id, log: true }), a = audit(r.log, Number.isFinite(r.years) ? { blocks: r.blocks, fill: r.fill } : null);
+    return { kind, id, what: "audit", postings: a.postings, problems: a.problems.length };
+  });
+}
+if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv[2] === "extra") {
+  const dir = process.env.OUT ?? fileURLToPath(new URL("raw", here)), out = [];
+  for (const { id, p } of draws(100)) out.push(...choices(id, p), ...(id < 20 ? books(id, p) : []));
+  fs.writeFileSync(`${dir}/extra.jsonl`, out.map((r) => JSON.stringify(r)).join("\n") + "\n");
+} else if (process.argv[1] === fileURLToPath(import.meta.url)) {
   // Runs in parts of 20 draws, so it can stop and resume. `node study.mjs 500 0 25` does all 25.
   const n = +(process.argv[2] ?? 500), size = 20, from = +(process.argv[3] ?? 0), to = +(process.argv[4] ?? Math.ceil(n / size));
   const all = draws(n), dir = process.env.OUT ?? fileURLToPath(new URL("raw", here));

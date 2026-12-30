@@ -201,6 +201,8 @@ export function route(kind, p, cs, opt = {}) {
     }
     return { path: z / sin, corners };
   };
+  // A sled that turns blocks the corner. With opt.closeUp the next team closes up meanwhile.
+  const turn = (seconds) => (opt.closeUp ? Math.max(seconds, p.corner * 60) : seconds + p.corner * 60);
   const cycle = (h, mass) =>
     ((F.liftSeconds * h) / F.liftHeight) * Math.max(1, mass / 2.5) + p.leverReset * 60;
   function lift(z, mass) {
@@ -227,15 +229,15 @@ export function route(kind, p, cs, opt = {}) {
     else if (low) lanes = Math.max(1, Math.floor(width(y) / F.laneWidth));
     else if (kind === "wrap") {
       lanes = turns(y);
-      seconds += p.corner * 60;
+      seconds = turn(seconds);
     } else if (kind === "edge") {
       const n = turns(y);
       lanes = n > 1 && !opt.noReturn ? n - 1 : n;
-      seconds += p.corner * 60;
+      seconds = turn(seconds);
       if (n === 1 && !opt.noReturn) seconds = Math.max(seconds, sharedInterval(side(y), p.speed));
     } else {
       lanes = 1;
-      seconds += p.corner * 60;
+      seconds = turn(seconds);
       if (!opt.noReturn) seconds = Math.max(seconds, sharedInterval(side(y) - 20, p.speed));
     }
     seconds = Math.max(seconds, (p.unload * 60) / 2); // two places to unload on each lane
@@ -629,7 +631,7 @@ export function simulate(kind, p, opt = {}) {
       const zi = front < seq.length ? seq[front].c.z : 0;
       if (!opt.noFinish) {
         if (dressed < faceArea - 1e-6) {
-          const cover = kind === "wrap" ? way.limit * Math.cbrt(Math.max(0, 1 - removed / Math.max(1, builtFill))) : zi;
+          const cover = kind === "wrap" && builtFill > 0 ? way.limit * Math.cbrt(Math.max(0, 1 - removed / Math.max(1, builtFill))) : zi;
           const free = faceArea * (1 - Math.max(0, cover) / H) ** 2;
           const y = H * (1 - Math.sqrt(dressed / faceArea)), fit = Math.max(8, ((4 * side(y)) / 1.5) * 3);
           const v = Math.max(0, Math.min(free - dressed, (Math.min(L, fit * day) / personDay) * p.dress));

@@ -3,6 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The whole build · Giza</title>
 <meta name="description" content="Replay the whole build of the Great Pyramid, day by day, under five access proposals. Change the inputs, trace any block and check the ledger.">
+<link rel="canonical" href="https://giza.ac/build.html">
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
@@ -56,6 +57,7 @@ th{font-weight:600}thead th{color:var(--muted);font-size:14px}
 .span i{height:8px;top:5px;border-radius:4px;background:var(--route);opacity:.42}
 .span b{width:3px;height:18px;top:0;background:var(--route)}
 .span u{width:0;height:26px;top:-4px;border-left:2px dashed var(--people)}
+.heat td{white-space:nowrap;padding-right:18px}.heat i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:12px 24px;margin:12px 0}
 .fields label{font-size:14px;display:block}
 .fields output{float:right;font-variant-numeric:tabular-nums}
@@ -70,6 +72,7 @@ summary{cursor:pointer;padding:10px 0;font-weight:500}
 <header><a href="./index.html">Giza</a> · <a href="./twin.html">Research model</a> · <a href="./replay.html">One shift</a> · <a href="./sources.html">Document center</a></header>
 <h1>Can the whole pyramid be built in 20 years with nothing left out?</h1>
 <!--ANSWER-->
+<!--/ANSWER-->
 <h2 id="replay">Replay a whole build</h2>
 <div class="row" id="picks" role="group" aria-label="Access proposal"></div>
 <div class="row" style="margin-top:8px"><label>Inputs <select id="preset"></select></label><span id="answer" role="status"></span></div>
@@ -95,5 +98,22 @@ summary{cursor:pointer;padding:10px 0;font-weight:500}
 <details><summary>All inputs, with ranges and sources</summary><div class="fields" id="full"></div></details>
 <div class="row"><button id="audit">Check the books</button><button id="save">Download the daily ledger</button><span id="books" role="status"></span></div>
 <h2>Five hundred sets of inputs</h2>
-<!--RESULTS-->
+<!--TABLES-->
+<table class="results"><thead><tr><th>Way up</th><th>Years, 8 in 10 draws. Dashed line: 20</th><th>Done in 20 years</th><th>Same, with 20,000 people or more</th><th>Smallest roster for 20 years</th></tr></thead><tbody>
+<tr><th scope="row">Straight ramp</th><td data-name="Years"><div class="span" role="img" aria-label="30 to 99 years, middle 50"><i style="left:30.3%;width:68.3%"></i><b style="left:50.1%"></b><u style="left:20%"></u></div>30 to 99, middle 50</td><td data-name="Done in 20 years">3 of 500 (1%)</td><td data-name="With 20,000 people or more">2%</td><td data-name="Smallest roster that takes 20 years, middle case">none up to 100,000</td></tr>
+<tr><th scope="row">Wrapping ramp</th><td data-name="Years"><div class="span" role="img" aria-label="29 to over 100 years, middle 49"><i style="left:29.1%;width:70.9%"></i><b style="left:48.9%"></b><u style="left:20%"></u></div>29 to over 100, middle 49</td><td data-name="Done in 20 years">4 of 500 (1%)</td><td data-name="With 20,000 people or more">2%</td><td data-name="Smallest roster that takes 20 years, middle case">none up to 100,000</td></tr>
+<tr><th scope="row">Recessed edge ramps</th><td data-name="Years"><div class="span" role="img" aria-label="28 to 55 years, middle 39"><i style="left:27.9%;width:26.7%"></i><b style="left:39.2%"></b><u style="left:20%"></u></div>28 to 55, middle 39</td><td data-name="Done in 20 years">1 of 500 (0%)</td><td data-name="With 20,000 people or more">1%</td><td data-name="Smallest roster that takes 20 years, middle case">none up to 100,000</td></tr>
+<tr><th scope="row">Internal ramp</th><td data-name="Years"><div class="span" role="img" aria-label="59 to over 100 years, middle 84"><i style="left:59.2%;width:40.8%"></i><b style="left:84.1%"></b><u style="left:20%"></u></div>59 to over 100, middle 84</td><td data-name="Done in 20 years">0 of 500 (0%)</td><td data-name="With 20,000 people or more">0%</td><td data-name="Smallest roster that takes 20 years, middle case">none up to 100,000</td></tr>
+<tr><th scope="row">Ramp, then levers</th><td data-name="Years"><div class="span" role="img" aria-label="18 to 49 years, middle 28"><i style="left:18.2%;width:31.0%"></i><b style="left:28.2%"></b><u style="left:20%"></u></div>18 to 49, middle 28</td><td data-name="Done in 20 years">72 of 500 (14%)</td><td data-name="With 20,000 people or more">27%</td><td data-name="Smallest roster that takes 20 years, middle case">none up to 100,000</td></tr>
+</tbody></table>
+<h2>What stops the work at each height</h2>
+<p>The constraint that held back the next stone on the most days, and its share of those days.</p>
+<div class="wide"><table class="heat"><thead><tr><th>Height</th><th>Straight ramp</th><th>Wrapping ramp</th><th>Recessed edge ramps</th><th>Internal ramp</th><th>Ramp, then levers</th></tr></thead><tbody>
+<tr><th scope="row">0 to 20 m</th><td><i style="background:var(--people)"></i>Too few people 63%</td><td><i style="background:var(--route)"></i>Room on the route 66%</td><td><i style="background:var(--route)"></i>Room on the route 53%</td><td><i style="background:var(--people)"></i>Too few people 63%</td><td><i style="background:var(--people)"></i>Too few people 63%</td></tr>
+<tr><th scope="row">20 to 50 m</th><td><i style="background:var(--people)"></i>Too few people 46%</td><td><i style="background:var(--route)"></i>Room on the route 94%</td><td><i style="background:var(--route)"></i>Room on the route 86%</td><td><i style="background:var(--route)"></i>Room on the route 87%</td><td><i style="background:var(--route)"></i>Room on the route 47%</td></tr>
+<tr><th scope="row">50 to 80 m</th><td><i style="background:var(--people)"></i>Too few people 55%</td><td><i style="background:var(--route)"></i>Room on the route 95%</td><td><i style="background:var(--route)"></i>Room on the route 87%</td><td><i style="background:var(--route)"></i>Room on the route 100%</td><td><i style="background:var(--route)"></i>Room on the route 51%</td></tr>
+<tr><th scope="row">80 to 110 m</th><td><i style="background:var(--works)"></i>Ramp not ready 67%</td><td><i style="background:var(--route)"></i>Room on the route 97%</td><td><i style="background:var(--route)"></i>Room on the route 89%</td><td><i style="background:var(--route)"></i>Room on the route 100%</td><td><i style="background:var(--route)"></i>Room on the route 39%</td></tr>
+<tr><th scope="row">110 to 147 m</th><td><i style="background:var(--works)"></i>Ramp not ready 78%</td><td><i style="background:var(--route)"></i>Room on the route 61%</td><td><i style="background:var(--route)"></i>Room on the route 54%</td><td><i style="background:var(--route)"></i>Room on the route 61%</td><td><i style="background:var(--terrace)"></i>Room on top 91%</td></tr>
+</tbody></table></div>
+<!--/TABLES-->
 <script src="build.js"></script></body></html>
