@@ -43,11 +43,13 @@ const plot = (() => {
     const band = (c, kind, x, w) => `<rect class="${kind}" x="${px(x)}" y="${px(y(c.top))}" width="${px(w)}" height="${px(px(y(c.base)) - px(y(c.top)))}" fill="${tone(c.thick)}"/>`;
     const rule = (m) => line("grid", zero + m * perMetre, top + 20, zero + m * perMetre, base + 6);
     const unit = (m, words) => text(zero + m * perMetre, base + 21, words, "middle");
+    // The number sits under its line and the word runs on, clear of "1 m" on a narrow page.
+    const longest = text(zero + 1.5 * perMetre - 17, base + 21, "1.5 m thick");
     svg.innerHTML = `<defs>
         <clipPath id="face"><path d="${face}"/></clipPath>
         <clipPath id="under"><rect id="fill" x="0" width="${px(width)}" y="0" height="0"/></clipPath>
       </defs>
-      ${small ? rule(1) + unit(1, "1 m thick") : [0.5, 1, 1.5].map((m) => rule(m) + unit(m, m === 1.5 ? "1.5 m thick" : m + " m")).join("")}
+      ${small ? rule(1) + unit(1, "1 m thick") : [0.5, 1].map((m) => rule(m) + unit(m, m + " m")).join("") + rule(1.5) + longest}
       ${text(axis, base + 21, "Half the pyramid", "end")}
       <path class="rest" d="${face}"/>
       <path class="joints" d="${measured.map((c) => `M${px(axis - reach(c.top))} ${px(y(c.top))}H${px(axis)}`).join("")}"/>

@@ -225,7 +225,7 @@ test("the picture follows the window without errors", desktop, async (page) => {
   assert.deepEqual(await page.evaluate("trouble"), []);
 });
 
-for (const width of [320, 390, 768, 1024, 1280, 1600]) {
+for (const width of [320, 390, 640, 768, 1024, 1280, 1600]) {
   test(`nothing overflows or collides at ${width} px`, { width, height: 844, touch: width < 800 }, async (page) => {
     for (const key of [null, "Home", "End"]) {
       if (key) {
