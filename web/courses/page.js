@@ -3,7 +3,7 @@
   const get = (id) => document.getElementById(id);
   const courses = model.build(Array.from(document.querySelectorAll("#courses tbody tr"), (row) => row.cells[1].textContent));
   const range = get("range"), stage = get("stage"), svg = get("plot"), grip = get("grip"), play = get("play");
-  const calm = matchMedia("(prefers-reduced-motion: reduce)"), beside = matchMedia("(min-width: 1256px)");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)"), lead = document.querySelector(".lead");
   const last = courses.at(-1), FILL_MS = 14000;
   let course = courses[+range.value], z = course.top, hovered = null, chosen = false, picture, drawn = 0, timer = 0;
 
@@ -20,8 +20,10 @@
   }
   function draw() {
     const width = drawn = svg.getBoundingClientRect().width;
-    const size = beside.matches ? "wide" : width < 560 ? "small" : "medium";
-    const tallest = Math.max(440, Math.min(660, innerHeight - (beside.matches ? 232 : 330)));
+    // style.css lifts the words over the picture where there is room for both.
+    const wide = getComputedStyle(lead).position === "absolute";
+    const size = wide ? "wide" : width < 560 ? "small" : "medium";
+    const tallest = Math.max(440, Math.min(660, innerHeight - (wide ? 232 : 330)));
     picture = plot.draw(svg, courses, tallest, size);
     show();
   }
