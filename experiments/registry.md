@@ -120,3 +120,7 @@ Documentary analysis of Papyrus Jarf B, days 26–27, with an investigation boar
 ## Gabriel's tools on the hauling lane (issue #14)
 
 [Report](lane-tools/README.md) · `python3 experiments/lane-tools/compare.py --check` (stdlib, seeded). Compares drums in series, paired levers and small pyramids first, all credited to Gabriel Correa Soares, with eight alternating crews at equal workforce. Drums tie at a one-minute reset and fall behind at two. The reset time is not measured. Provisional, needs human review; maintainer to assign registry ID.
+
+## Ramp reuse: external ramp and edge lanes (issue #23)
+
+[Report](ramp-reuse/README.md) · `python3 experiments/ramp-reuse/ramp_reuse.py --check` (stdlib, seeded). Compares the stone in a straight external ramp with the core still to be built above it. Of 27 assumed shapes, 24 fit if the ramp stops at 48.8 m and none at 73.3 m. Narrow ramps with near-vertical sides are the exception. Recovered stone always needs a second route. Four recessed edge lanes need about 74,000 m³ of infill. Provisional, needs human review; maintainer to assign registry ID.
