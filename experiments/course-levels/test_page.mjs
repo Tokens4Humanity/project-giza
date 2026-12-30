@@ -213,6 +213,18 @@ test("Escape closes the phone menu and returns to its button", phone, async (pag
   assert.deepEqual(await open(), [false, "false", "menu"]);
 });
 
+test("the picture follows the window without errors", desktop, async (page) => {
+  await page.evaluate(`{ window.trouble = []; addEventListener("error", (event) => trouble.push(event.message)); }`);
+  // The last step narrows the page alone, as a new scrollbar does.
+  for (const [width, height] of [[900, 700], [1280, 800], [390, 844], [1280, 800], []]) {
+    await (width ? page.resize(width, height) : page.evaluate(`document.body.style.paddingRight = "60px"`));
+    await page.wait(200);
+    const [drawn, room] = await page.evaluate(`[+document.getElementById("plot").getAttribute("viewBox").split(" ")[2], document.getElementById("stage").clientWidth]`);
+    assert.ok(Math.abs(drawn - room) < 1, `${drawn} drawn in ${room} px`);
+  }
+  assert.deepEqual(await page.evaluate("trouble"), []);
+});
+
 for (const width of [320, 390, 768, 1024, 1280, 1600]) {
   test(`nothing overflows or collides at ${width} px`, { width, height: 844, touch: width < 800 }, async (page) => {
     for (const key of [null, "Home", "End"]) {

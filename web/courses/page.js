@@ -5,7 +5,7 @@
   const range = get("range"), stage = get("stage"), svg = get("plot"), grip = get("grip"), play = get("play");
   const calm = matchMedia("(prefers-reduced-motion: reduce)"), beside = matchMedia("(min-width: 1256px)");
   const last = courses.at(-1), FILL_MS = 14000;
-  let course = courses[+range.value], z = course.top, hovered = null, chosen = false, picture, timer = 0;
+  let course = courses[+range.value], z = course.top, hovered = null, chosen = false, picture, drawn = 0, timer = 0;
 
   function show() {
     const { n, thick, doubtful } = course, share = model.percent(model.below(z));
@@ -19,7 +19,7 @@
     range.setAttribute("aria-valuetext", `Course ${n}, ${thick.toFixed(2)} metres thick, top at ${course.top.toFixed(1)} metres, ${model.percent(model.below(course.top))} of the volume below${doubtful ? ", one of its levels is hard to read" : ""}`);
   }
   function draw() {
-    const width = svg.getBoundingClientRect().width;
+    const width = drawn = svg.getBoundingClientRect().width;
     const size = beside.matches ? "wide" : width < 560 ? "small" : "medium";
     const tallest = Math.max(440, Math.min(660, innerHeight - (beside.matches ? 232 : 330)));
     picture = plot.draw(svg, courses, tallest, size);
@@ -132,8 +132,9 @@
     menu.focus();
   });
 
-  new ResizeObserver(draw).observe(stage);
   addEventListener("resize", draw);
+  // A new scrollbar changes the width without a resize event.
+  new ResizeObserver(() => { if (svg.getBoundingClientRect().width !== drawn) requestAnimationFrame(draw); }).observe(stage);
   document.fonts.ready.then(draw);
   draw();
   label();

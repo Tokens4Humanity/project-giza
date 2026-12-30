@@ -120,6 +120,7 @@ export async function launch() {
         for (const at of path(a, b)) await mouse("mouseMoved", at, 1);
         await mouse("mouseReleased", b, 0);
       },
+      resize: (width, height) => call("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: touch }),
       async tap({ x, y }) {
         await finger("touchStart", { x, y });
         await finger("touchEnd");
