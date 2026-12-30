@@ -96,7 +96,7 @@ Conditional experiment: traced bedrock profile (`bedrock.py`) coupled to the spr
 
 ## Petrie's course levels, second reading
 
-[Report](course-levels/README.md) · `python3 experiments/course-levels/test_courses.py` (stdlib, deterministic). Reads Plate VIII again at the northeast and southwest corners and draws the thickness of all 203 courses in `web/courses.html`. Nine levels differ from `twin/model.js`, by up to 5 cm, and the model is unchanged. Petrie's own text confirms course 50 and 14 mean levels. Five levels stay doubtful. Seven courses are at least 25 cm thicker than the one below. Volumes are those of an ideal solid and count the natural rock. Provisional, needs human review; maintainer to assign registry ID.
+[Report](course-levels/README.md) · `python3 experiments/course-levels/test_courses.py` (stdlib, deterministic). Reads Plate VIII again at the northeast and southwest corners and draws the thickness of all 203 courses in `web/courses.html`. It differs from `twin/model.js` in 13 levels, by up to 5 cm, and the model is unchanged. Petrie's own text confirms course 50 and 14 mean levels. A table published in 2006 agrees with 202 of the 203 northeast thicknesses. Six levels stay doubtful. Seven courses are at least 25 cm thicker than the one below. Volumes are those of an ideal solid and count the natural rock. Provisional, needs human review; maintainer to assign registry ID.
 
 ## HYP-GC · Gabriel Correa Soares
 
