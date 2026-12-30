@@ -9,7 +9,8 @@
       "lab": "interior.html",
       "record": {
         "level": 2,
-        "detail": "Exposed rock is reported on three faces. Petrie’s northeast survey gives us 203 provisional course heights. Neither tells us the shape of the buried hill."
+        "detail": "Exposed rock is reported on three faces. Petrie’s northeast survey gives us 203 provisional course heights. A second reading of his plate differs in nine, by up to 5 cm. Neither tells us the shape of the buried hill.",
+        "study": "experiments/course-levels/README.md"
       },
       "calculation": {
         "level": 2,
@@ -715,6 +716,16 @@
     }
   ],
   "questions": [
+    {
+      "id": "levels",
+      "area": "bedrock",
+      "title": "Petrie’s course levels",
+      "study": "experiments/course-levels/README.md",
+      "source": "petrie-viii",
+      "lab": "courses.html",
+      "result": "Courses do not thin steadily toward the top. Thick ones return again and again, and the 35th is the thickest after the first. Five levels are hard to read on the two scans we have.",
+      "next": "Can a sharper scan of Plate VIII settle the levels of courses 74, 121, 135, 137 and 157?"
+    },
     {
       "id": "provenance",
       "area": "ascent",
