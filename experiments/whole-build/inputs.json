@@ -1,5 +1,5 @@
 {
- "note": "One row for each input of the whole-build ledger. low and high bound the draws. scale: lin, log or int. label follows the research charter where it can: measured, experiment, ancient record, published estimate, calculated, assumed.",
+ "note": "One row for each input of the whole-build ledger. low and high bound the draws. scale: lin, log, int or logint (whole numbers). label follows the research charter where it can: measured, experiment, ancient record, published estimate, calculated, assumed.",
  "inputs": [
   {
    "id": "people",
@@ -363,14 +363,14 @@
   },
   {
    "id": "barges",
-   "name": "Granite barges a season",
+   "name": "Granite voyages a season",
    "unit": "trips",
-   "low": 3,
-   "high": 15,
-   "scale": "int",
+   "low": 5,
+   "high": 40,
+   "scale": "logint",
    "label": "assumed",
    "source": "No measured value found",
-   "note": "One beam, or 40 t of smaller blocks, each.",
+   "note": "One beam, or 70 t of smaller blocks, each. Widened from 3 to 15 before the first run: that range alone would have fixed the answer.",
    "group": "river"
   },
   {
