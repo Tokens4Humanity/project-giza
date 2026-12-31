@@ -134,19 +134,19 @@ Chapter VI of The Pyramids and Temples of Gizeh. Base dimensions, foundation soc
 
 [Evidence register](../research/evidence.json) · EVD-006
 
-Related work · [docs/12-inside.md](../docs/12-inside.md) · [docs/15-twin.md](../docs/15-twin.md) · [docs/20-shafts.md](../docs/20-shafts.md) · [docs/sources.md](../docs/sources.md) · [research/evidence.json](../research/evidence.json) · [twin/model.js](../twin/model.js)
+Related work · [docs/12-inside.md](../docs/12-inside.md) · [docs/15-twin.md](../docs/15-twin.md) · [docs/20-shafts.md](../docs/20-shafts.md) · [docs/sources.md](../docs/sources.md) · [experiments/course-levels/README.md](../experiments/course-levels/README.md) · [research/evidence.json](../research/evidence.json) · [twin/model.js](../twin/model.js)
 
 ### Plate VIII · Heights of the masonry courses
 
 W. M. Flinders Petrie · 1883
 
-Northeast and southwest corner heights. The model extends the northeast measurements around the pyramid as a simplifying assumption.
+Northeast and southwest corner heights. The model extends the northeast measurements around the pyramid as a simplifying assumption. A second reading differs from the model in 13 levels. The Cornell copy is sharper, but cut near course 81.
 
-[Open plate VIII](<https://www.ronaldbirdsall.com/gizeh/petrie/photo/plate8.html>)
+[Open plate VIII](<https://www.ronaldbirdsall.com/gizeh/petrie/photo/plate8.html>) · [Cornell copy](<https://archive.org/details/cu31924012038927/page/n306/mode/1up>) · [Petrie on the thick courses · §146](<https://archive.org/details/cu31924012038927/page/n222/mode/1up>) · [Another transcription · 2006](<https://www.cheops-pyramide.ch/khufu-pyramid/stonecourses-pyramid.html>)
 
 [Evidence register](../research/evidence.json) · EVD-005
 
-Related work · [docs/15-twin.md](../docs/15-twin.md) · [docs/21-shaft-blocks.md](../docs/21-shaft-blocks.md) · [experiments/gc/README.md](../experiments/gc/README.md) · [research/evidence.json](../research/evidence.json) · [twin/model.js](../twin/model.js) · [twin/shaft-lab.js](../twin/shaft-lab.js)
+Related work · [docs/15-twin.md](../docs/15-twin.md) · [docs/21-shaft-blocks.md](../docs/21-shaft-blocks.md) · [experiments/course-levels/README.md](../experiments/course-levels/README.md) · [experiments/course-levels/test_courses.py](../experiments/course-levels/test_courses.py) · [experiments/gc/README.md](../experiments/gc/README.md) · [research/evidence.json](../research/evidence.json) · [twin/model.js](../twin/model.js) · [twin/shaft-lab.js](../twin/shaft-lab.js)
 
 ### Plate XIII · King’s Chamber walls
 

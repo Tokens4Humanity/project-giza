@@ -1,0 +1,80 @@
+/* courses.html. Tokens, header, buttons and footer come from home/site.css. */
+.study { position: relative; padding-top: 26px }
+.lead { position: absolute; z-index: 1; left: 0; top: 46px; display: grid; grid-template-columns: 185px 165px; gap: 0 22px; pointer-events: none }
+.lead h1 { grid-column: 1/-1; max-width: 370px; font-size: 46px; line-height: 1.04; letter-spacing: -.045em; margin: 0 0 30px -.03em }
+.fact strong { display: block; font: normal 63px/1 var(--serif); letter-spacing: -.055em; margin-left: -.03em; white-space: nowrap; color: var(--green); font-variant-numeric: lining-nums tabular-nums }
+.fact span { display: block; margin-top: 7px; font-size: 15px; line-height: 1.42; letter-spacing: -.008em; color: #37433b; font-variant-numeric: tabular-nums }
+.lead .cta { grid-column: 1/-1; pointer-events: auto; display: flex; align-items: center; margin-top: 22px; padding: 11px 17px 11px 14px; font-size: 15px; white-space: nowrap }
+.lead .cta .icon { width: 18px; height: 18px }
+.cta .hold, .cta[aria-pressed=true] .go { display: none }
+.cta[aria-pressed=true] .hold { display: inline }
+
+/* As tall as the picture page.js draws, so the words keep clear of the caption while it loads. */
+#stage { min-height: calc(clamp(440px, 100vh - 232px, 660px) + 56px); position: relative; touch-action: pan-y; cursor: ns-resize; user-select: none; -webkit-user-select: none }
+#plot { display: block; width: 100%; overflow: visible }
+#grip { position: absolute; left: -24px; top: -24px; width: 48px; height: 48px; touch-action: none; cursor: grab }
+#grip:not([style]) { display: none }
+#grip:active { cursor: grabbing }
+#grip svg { display: block }
+#grip .knob { fill: var(--green); stroke: var(--paper); stroke-width: 2.5 }
+#grip path { fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+#grip .halo { fill: none; stroke: #995727; stroke-width: 3; opacity: 0 }
+#range { position: absolute; left: 45%; top: 60%; width: 1px; height: 1px; opacity: 0; pointer-events: none }
+#range:focus-visible ~ #stage .halo { opacity: 1 }
+
+#plot text { font: 500 13px Inter, system-ui, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .01em; fill: #5d594f; stroke: var(--paper); stroke-width: 5px; stroke-linejoin: round; paint-order: stroke }
+#plot .peak { stroke-width: 3px }
+#plot .now { font-size: 15px; font-weight: 600; fill: var(--ink) }
+#plot .size { font-weight: 500; fill: #4d5750 }
+#plot .stone, #plot .bar { shape-rendering: crispEdges }
+#plot .rest { fill: #f1e9da }
+#plot path { fill: none }
+#plot .joints { stroke: #e0d3bb; stroke-width: .7 }
+#plot .grid { stroke: #d9dacf }
+#plot .tenth { stroke: var(--paper); stroke-width: 1.6 }
+#plot .tick, #plot .dim, #plot .lost { stroke: #81755f; stroke-width: 1.4 }
+#plot .lost, #plot .far { stroke-dasharray: 5 5 }
+#plot .level { stroke: var(--green); stroke-width: 2 }
+#plot .far { stroke-width: 1.4 }
+#plot .peek { fill: none; stroke: var(--ink); stroke-width: 1.5 }
+
+.study figcaption { display: block; margin: 12px 0 0; font-size: 14px; line-height: 1.55; color: var(--muted) }
+.study figcaption p { max-width: 830px }
+.study figcaption p a:not(.link), #courses p a { color: var(--green); text-decoration: underline; text-decoration-color: #a0b7a7; text-underline-offset: 4px }
+.study .link { display: flex; align-items: center; margin-top: 8px; font-size: 15px; color: var(--green) }
+
+#courses { margin-top: 18px; padding: 20px 0 34px; border-block: 1px solid var(--line) }
+#courses p { max-width: 760px }
+#courses table { width: 100%; max-width: 760px; margin-top: 20px; border-collapse: collapse; font-size: 14px; color: var(--ink); font-variant-numeric: tabular-nums }
+#courses th, #courses td { padding: 7px 0 7px 14px; border-top: 1px solid var(--line); font-weight: 400; text-align: right }
+#courses th:first-child { padding-left: 0; font-weight: 500; text-align: left }
+#courses thead th { border: 0; font-weight: 500; line-height: 1.25; vertical-align: bottom; color: #47574d }
+
+@media (max-width: 1255px) {
+  .study { padding-top: 32px }
+  .lead { position: static; grid-template-columns: repeat(2, minmax(0, 250px)); gap: 0 32px }
+  .lead h1 { max-width: none; font-size: 42px; margin-bottom: 20px }
+  .lead .cta { margin-top: 20px; justify-self: start }
+  #stage { min-height: 0; margin-top: 10px }
+}
+@media (max-width: 610px) {
+  .study { padding-top: 24px }
+  .lead { gap: 0 18px }
+  .lead h1 { font-size: 33px; margin-bottom: 16px }
+  .fact strong { font-size: 54px }
+  .fact span { font-size: 14px; line-height: 1.4 }
+  #plot text { font-size: 11.5px; stroke-width: 4px }
+  #plot .peak { stroke-width: 3px }
+  #plot .now { font-size: 13px }
+  #courses table { font-size: 13px }
+  #courses th, #courses td { padding-left: 7px }
+}
+@media (max-width: 370px) {
+  .lead { gap: 0 14px }
+  .lead h1 { font-size: 31px }
+  .fact strong { font-size: 46px }
+}
+@media (scripting: none) {
+  .lead { position: static }
+  .lead .cta, #stage, #range { display: none }
+}
