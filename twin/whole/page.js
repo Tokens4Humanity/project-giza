@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import { simulate, PROPOSALS, TASKS, BIND, middle, side } from "./engine.js";
+import { Select } from "./select.js";
 import { audit } from "./audit.js";
 import { advance, draw, palette } from "./scene.js";
 
@@ -33,15 +34,20 @@ function start() {
     "Tura stone": "Casing stone. The boats have not brought enough.", granite: "Granite from Aswan has not arrived.", finish: "Nothing. The stone is set. Ramps are being removed." };
   const LABEL = { quarry: "Quarry", ascent: "Going up", road: "To the yard", set: "Setting", ramps: "Build ramps", remove: "Remove ramps", tura: "Tura quarry", boats: "Boats", granite: "Granite", tools: "Tools", water: "Water", dress: "Dressing", prepare: "Leveling" };
   let data, run, day = 0, playing = false, last = 0, tick = 0, kind = "levers", p, colors = palette(), whole = false, job = 0, timer, seed = 1;
+  const mirrors = new Map();
+  let preset;
+  const speed = Select($("speed"), "Playback speed", {
+    60: "2 months a second", 365: "1 year a second", 1100: "3 years a second"
+  }, "365", () => {});
   const worker = new Worker(document.querySelector("script[src*='build.js']").src);
   const ask = () => ({ kind, p, seed, closeUp: $("close").checked, noReturn: $("vanish").checked });
   const build = () => { $("busy").hidden = false; job++; $("books").textContent = ""; worker.postMessage({ ...ask(), id: job }); };
   worker.onmessage = ({ data: r }) => {
+    if (r.id !== job) return;
     if (r.books) {
       $("books").textContent = r.problems.length ? `The books do not balance: ${r.problems[0]}` : `${num(r.postings)} postings read. No stone, worker or ramp is missing${r.done ? "" : ", up to year 100"}.`;
       return;
     }
-    if (r.id !== job) return;
     const at = run ? day / run.n : 0.25, turns = r.turns, levels = r.levels;
     r.turns = (z) => { let i = levels.findIndex((q) => q > z); return turns[Math.max(0, (i < 0 ? levels.length : i) - 1)]; };
     r.top = 146.6;
@@ -121,11 +127,22 @@ function start() {
       const from = (u) => { const v = log ? i.low * (i.high / i.low) ** u : i.low + u * (i.high - i.low); return whole ? Math.round(v) : v; };
       l.innerHTML = `<output>${shown(i, p[i.id])} ${i.unit}</output>${i.name}<input type="range" min="0" max="1" step="0.01">${about ? `<small>${shown(i, i.low)} to ${shown(i, i.high)}. ${i.label[0].toUpperCase() + i.label.slice(1)}. ${/^No measured/.test(i.source) ? i.source : i.source.replace(/https?:\/\/([^/;\s]+)[^;\s]*/g, "$1")}.</small>` : ""}`;
       const input = l.querySelector("input"); input.value = to(p[i.id]);
-      input.oninput = () => { p = { ...p, [i.id]: from(+input.value) }; l.querySelector("output").textContent = `${shown(i, p[i.id])} ${i.unit}`; $("preset").value = "own"; clearTimeout(timer); timer = setTimeout(build, 250); };
+      if (!mirrors.has(i.id)) mirrors.set(i.id, []);
+      mirrors.get(i.id).push({ input, output: l.querySelector("output") });
+      input.oninput = () => {
+        p = { ...p, [i.id]: from(+input.value) };
+        for (const other of mirrors.get(i.id)) {
+          other.input.value = input.value;
+          other.output.textContent = `${shown(i, p[i.id])} ${i.unit}`;
+        }
+        preset.value = "own";
+        clearTimeout(timer);
+        timer = setTimeout(build, 250);
+      };
       el.append(l);
     }
   }
-  const controls = () => { fields($("short"), data.short, false); fields($("full"), data.inputs.map((i) => i.id), true); };
+  const controls = () => { mirrors.clear(); fields($("short"), data.short, false); fields($("full"), data.inputs.map((i) => i.id), true); };
   function choose(name) {
     const s = data.presets[name]; if (!s) return;
     p = { ...middle(data.inputs), ...s.p }; seed = s.seed ?? 1; if (s.kind) kind = s.kind;
@@ -136,8 +153,8 @@ function start() {
     data = d;
     $("picks").innerHTML = PROPOSALS.map((k) => `<button data-kind="${k}">${NAMES[k]}</button>`).join("");
     $("picks").onclick = (e) => { const k = e.target.dataset.kind; if (k) { kind = k; pressed(); build(); } };
-    $("preset").innerHTML = Object.entries(d.presets).map(([k, v]) => `<option value="${k}">${v.name}</option>`).join("") + '<option value="own">Your own</option>';
-    $("preset").onchange = (e) => choose(e.target.value);
+    const choices = Object.fromEntries(Object.entries(d.presets).map(([k, v]) => [k, v.name]));
+    preset = Select($("preset"), "Inputs", { ...choices, own: "Your own" }, Object.keys(choices)[0], choose);
     $("key").innerHTML = GROUPS.map(([c, t]) => `<li><i style="background:var(--${c})"></i>${t}</li>`).join("");
     choose(Object.keys(d.presets)[0]);
   }).catch((e) => { $("answer").textContent = `The data did not load (${e.message}).`; });
@@ -149,7 +166,7 @@ function start() {
   function frame(now) {
     if (!playing) return;
     if (Math.abs(exact - day) > 2) exact = day;
-    tick = advance(tick, last, now, 1, Infinity); exact = advance(exact, last, now, +$("speed").value, run.n - 1); last = now; day = Math.floor(exact); show();
+    tick = advance(tick, last, now, 1, Infinity); exact = advance(exact, last, now, +speed.value, run.n - 1); last = now; day = Math.floor(exact); show();
     if (day >= run.n - 1) { playing = false; $("play").textContent = "Play"; } else requestAnimationFrame(frame);
   }
   $("whole").onclick = () => { whole = !whole; $("whole").setAttribute("aria-pressed", whole); show(); };

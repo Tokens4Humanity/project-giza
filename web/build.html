@@ -22,11 +22,19 @@ h2{font-size:clamp(24px,2.6vw,32px);margin:44px 0 10px}
 p{margin:8px 0;max-width:72ch}
 .lead{font-size:clamp(17px,1.5vw,20px)}
 .quiet{color:var(--muted);font-size:14px}
-button,select,input{font:inherit;color:inherit;accent-color:var(--green)}
-select{max-width:min(100%,300px)}
-button,select,input[type=number]{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:8px 12px;min-height:42px}
+button,input{font:inherit;color:inherit;accent-color:var(--green)}
+.picker{position:relative;display:inline-block;width:300px;max-width:100%}
+#speed{width:205px}
+.picker:after{content:"";position:absolute;right:14px;top:16px;width:7px;height:7px;border:solid var(--green);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+.picker input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:7px;padding:8px 34px 8px 12px;min-height:42px;text-overflow:ellipsis}
+.picker input:hover{border-color:var(--green)}
+.picker [role=listbox]{position:absolute;left:0;top:calc(100% + 4px);width:100%;max-height:min(260px,43vh);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px;z-index:5;box-shadow:0 6px 18px #0002}
+.picker [role=option]{cursor:pointer;padding:9px;border-radius:4px}
+.picker [role=option]:hover{background:var(--line)}
+.picker [aria-selected=true]{background:var(--green);color:var(--on)}
+button,input[type=number]{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:8px 12px;min-height:42px}
 button{cursor:pointer}
-button:hover,select:hover{border-color:var(--green)}
+button:hover{border-color:var(--green)}
 button[aria-pressed=true],.main{background:var(--green);color:var(--on);border-color:var(--green)}
 :focus-visible{outline:3px solid #b8743a;outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -80,14 +88,14 @@ summary{cursor:pointer;padding:10px 0;font-weight:500}
 <p><b>What to do differently.</b> Time two loaded sleds at one corner. If the second team can close up while the first turns, the wrapping ramp goes from 10 sets in 100 to 37 within 20 years, and the edge ramps from 1 to 17. Within 27 years it is 49 to 66, and 24 to 48. A brief search found no trial that measured it.</p>
 <h2 id="replay">Replay a whole build</h2>
 <div class="row" id="picks" role="group" aria-label="Access proposal"></div>
-<div class="row" style="margin-top:8px"><label>Inputs <select id="preset"></select></label><span id="answer" role="status"></span></div>
+<div class="row" style="margin-top:8px"><span>Inputs</span><div class="picker" id="preset"></div><span id="answer" role="status"></span></div>
 <p class="quiet" id="typical"></p>
 <div class="stage"><section>
 <div class="view"><canvas id="scene" role="img" aria-label="Drawing of the pyramid, its ramps and its work sites on the chosen day"></canvas><div id="date"></div><div id="busy" hidden>Building…</div></div>
 <input type="range" id="time" min="0" max="100" value="0" aria-label="Day of the build">
 <canvas id="strip" role="img" aria-label="What stopped more stone from being set, over time, with the height of the pyramid"></canvas>
 <ul class="key" id="key"></ul>
-<div class="row"><button id="play" class="main">Play</button><select id="speed" aria-label="Playback speed"><option value="60">2 months a second</option><option value="365" selected>1 year a second</option><option value="1100">3 years a second</option></select><button id="whole" aria-pressed="false">Show all of the site</button></div>
+<div class="row"><button id="play" class="main">Play</button><div class="picker" id="speed"></div><button id="whole" aria-pressed="false">Show all of the site</button></div>
 <p class="quiet">Drawn to scale in one view from the southeast. Each dot is 50 people. Their exact places are schematic. A schedule that works on paper is not evidence that it happened.</p>
 </section><aside>
 <h3>What holds back the next stone</h3><p id="stop"></p>
