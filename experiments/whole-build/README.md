@@ -102,6 +102,8 @@ The 56 inputs, with range, source and label, are in [inputs.json](inputs.json). 
 
 ## Reproduce
 
+A project rerun of revision `5493287` matched the reported outcomes for all 500 input sets and five routes in each model. All 100 audited ledgers balanced. The rerun counted 36,221,526 postings, one fewer than the published 36,221,527. The cause of that difference remains open. Repeating these calculations does not verify the assumed work rates.
+
 ```sh
 cd twin && npm ci --ignore-scripts && cd ..
 node twin/test-whole.js                      # all checks, about 10 seconds
