@@ -1,0 +1,3 @@
+training*.npz
+*.log
+__pycache__/

@@ -1,0 +1,25 @@
+t0: 40 images, image size 8.1 to 22.9 errors
+  diffusion found 1585 of 1837 true cells with signal (86.3%; mean over images 84.4%); claimed 2195, false 160 (7.3%), not next to a true cell 7; images with any claimed cell 40
+  baseline  found 1224 of 1837 true cells with signal (66.6%; mean over images 67.2%); claimed 2117, false 837 (39.5%), not next to a true cell 701; images with any claimed cell 40
+  samples with a claimed tunnel: 614 of 640 (95.9%); images where the baseline claims a tunnel: 39; claimed cells by face N E S W: [525, 687, 455, 528]
+t1: 40 images, image size 0.0 to 0.0 errors
+  diffusion found 0 of 0 true cells with signal; claimed 0, false 0 (none), not next to a true cell 0; images with any claimed cell 0
+  baseline  found 0 of 0 true cells with signal; claimed 925, false 925 (100.0%), not next to a true cell 925; images with any claimed cell 40
+  samples with a claimed tunnel: 206 of 640 (32.2%); images where the baseline claims a tunnel: 2; claimed cells by face N E S W: [0, 0, 0, 0]
+t2: 40 images, image size 8.3 to 17.5 errors
+  diffusion found 746 of 1583 true cells with signal (47.1%; mean over images 45.7%); claimed 808, false 55 (6.8%), not next to a true cell 10; images with any claimed cell 37
+  baseline  found 1121 of 1583 true cells with signal (70.8%; mean over images 70.9%); claimed 1951, false 820 (42.0%), not next to a true cell 715; images with any claimed cell 40
+  samples with a claimed tunnel: 569 of 640 (88.9%); images where the baseline claims a tunnel: 40; claimed cells by face N E S W: [161, 641, 6, 0]
+t3: 40 images, image size 0.0 to 0.9 errors
+  diffusion found 0 of 1 true cells with signal (0.0%; mean over images 0.0%); claimed 0, false 0 (none), not next to a true cell 0; images with any claimed cell 0
+  baseline  found 0 of 1 true cells with signal (0.0%; mean over images 0.0%); claimed 915, false 915 (100.0%), not next to a true cell 912; images with any claimed cell 40
+  samples with a claimed tunnel: 204 of 640 (31.9%); images where the baseline claims a tunnel: 5; claimed cells by face N E S W: [0, 0, 0, 0]
+t4: 1 images, image size 0.0 to 0.0 errors
+  diffusion found 0 of 0 true cells with signal; claimed 2, false 2 (100.0%), not next to a true cell 2; images with any claimed cell 1
+  baseline  found 0 of 0 true cells with signal; claimed 164, false 164 (100.0%), not next to a true cell 164; images with any claimed cell 1
+  samples with a claimed tunnel: 56 of 64 (87.5%); images where the baseline claims a tunnel: 1; claimed cells by face N E S W: [0, 0, 2, 0]
+t4-rim: 1 images, image size 0.0 to 0.0 errors
+  diffusion found 0 of 0 true cells with signal; claimed 0, false 0 (none), not next to a true cell 0; images with any claimed cell 0
+  baseline  found 0 of 0 true cells with signal; claimed 188, false 188 (100.0%), not next to a true cell 188; images with any claimed cell 1
+  samples with a claimed tunnel: 60 of 64 (93.8%); images where the baseline claims a tunnel: 1; claimed cells by face N E S W: [0, 0, 0, 0]
+no image: 406 of 640 samples have a claimed tunnel (63.4%); claimed cells per sample 21.8; by face [0.0141, 0.0134, 0.0141, 0.0152]

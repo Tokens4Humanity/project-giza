@@ -1,0 +1,940 @@
+{
+ "inputs": {
+  "side_m": 230.3,
+  "height_m": 146.6,
+  "volume_m3": 2591795,
+  "casing_m": 1.5,
+  "grades": [
+   0.07,
+   0.1,
+   0.1228
+  ],
+  "crests_m": [
+   10,
+   20,
+   30
+  ],
+  "batters": [
+   0.25,
+   0.5,
+   1.0
+  ],
+  "lane": [
+   3.8,
+   4.26,
+   7
+  ],
+  "block_m3": 1.145
+ },
+ "external": {
+  "stops": {
+   "160 ft, Rigby p. 6": {
+    "height_m": 48.8,
+    "pyramid_above_share": 0.297,
+    "ratio_range": [
+     0.21,
+     1.346
+    ],
+    "ramps_that_fit": 24,
+    "ramps": 27,
+    "cases": [
+     {
+      "grade": 0.07,
+      "crest_m": 10,
+      "batter": 0.25,
+      "ramp_m3": 284305,
+      "core_needed_m3": 725309,
+      "ramp_over_need": 0.392,
+      "left_over_m3": 0,
+      "usable_share_to_fill_need": 2.551,
+      "mean_height_in_ramp_m": 14.5,
+      "mean_second_lift_m": 58.8,
+      "extra_lift_share": 0.043
+     },
+     {
+      "grade": 0.07,
+      "crest_m": 10,
+      "batter": 0.5,
+      "ramp_m3": 407860,
+      "core_needed_m3": 725309,
+      "ramp_over_need": 0.562,
+      "left_over_m3": 0,
+      "usable_share_to_fill_need": 1.778,
+      "mean_height_in_ramp_m": 13.8,
+      "mean_second_lift_m": 59.4,
+      "extra_lift_share": 0.059
+     },
+     {
+      "grade": 0.07,
+      "crest_m": 10,
+      "batter": 1.0,
+      "ramp_m3": 654969,
+      "core_needed_m3": 725309,
+      "ramp_over_need": 0.903,
+      "left_over_m3": 0,
+      "usable_share_to_fill_need": 1.107,
+      "mean_height_in_ramp_m": 13.2,
+      "mean_second_lift_m": 60.1,
+      "extra_lift_share": 0.091
+     },
+     {
+      "grade": 0.07,
+      "crest_m": 20,
+      "batter": 0.25,
+      "ramp_m3": 445055,
+      "core_needed_m3": 725309,
+      "ramp_over_need": 0.614,
+      "left_over_m3": 0,
+      "usable_share_to_fill_need": 1.63,
+      "mean_height_in_ramp_m": 15.1,
+      "mean_second_lift_m": 58.1,
+      "extra_lift_share": 0.071
+     },
+     {
+      "grade": 0.07,
+      "crest_m": 20,
+      "batter": 0.5,
+      "ramp_m3": 568610,
+      "core_needed_m3": 725309,
+      "ramp_over_need": 0.784,
+      "left_over_m3": 0,
+      "usable_share_to_fill_need": 1.276,
+      "mean_height_in_ramp_m": 14.5,
+      "mean_second_lift_m": 58.8,
+      "extra_lift_share": 0.087
+     },
+     {
+      "grade": 0.07,
+      "crest_m": 20,
+      "batter": 1.0,
+      "ramp_m3": 815719,
+      "core_needed_m3": 725309,
+      "ramp_over_need": 1.125,
+      "left_over_m3": 90410,
+      "usable_share_to_fill_need": 0.889,
+      "mean_height_in_ramp_m": 13.8,
+      "mean_second_lift_m": 59.4,
+      "extra_lift_share": 0.119
+     },
+     {
+      "grade": 0.07,
+      "crest_m": 30,
+      "batter": 0.25,
+      "ramp_m3": 605805,
+      "core_needed_m3": 725309,
+      "ramp_over_need": 0.835,
+      "left_over_m3": 0,
+      "usable_share_to_fill_need": 1.197,
+      "mean_height_in_ramp_m": 15.4,
+      "mean_second_lift_m": 57.8,
+      "extra_lift_share": 0.098
+     },
+     {
+      "grade": 0.07,
+      "crest_m": 30,
+      "batter": 0.5,
+      "ramp_m3": 729360,
+      "core_needed_m3": 725309,
+      "ramp_over_need": 1.006,
+      "left_over_m3": 4051,
+      "usable_share_to_fill_need": 0.994,
+      "mean_height_in_ramp_m": 14.9,
+      "mean_second_lift_m": 58.4,
+      "extra_lift_share": 0.114
+     },
+     {
+      "grade": 0.07,
+      "crest_m": 30,
+      "batter": 1.0,
+      "ramp_m3": 976469,
+      "core_needed_m3": 725309,
+      "ramp_over_need": 1.346,
+      "left_over_m3": 251161,
+      "usable_share_to_fill_need": 0.743,
+      "mean_height_in_ramp_m": 14.2,
+      "mean_second_lift_m": 59.0,
+      "extra_lift_share": 0.146
+     },
+     {
+      "grade": 0.1,
+      "crest_m": 10,
+      "batter": 0.25,
+      "ramp_m3": 191948,
+      "core_needed_m3": 725309,
+      "ramp_over_need": 0.265,
+      "left_over_m3": 0,
+      "usable_share_to_fill_need": 3.779,
+      "mean_height_in_ramp_m": 14.5,
+      "mean_second_lift_m": 58.7,
+      "extra_lift_share": 0.029
+     },
+     {
+      "grade": 0.1,
+      "crest_m": 10,
+      "batter": 0.5,
+      "ramp_m3": 274177,
+      "core_needed_m3": 725309,
+      "ramp_over_need": 0.378,
+      "left_over_m3": 0,
+      "usable_share_to_fill_need": 2.645,
+      "mean_height_in_ramp_m": 13.8,
+      "mean_second_lift_m": 59.4,
+      "extra_lift_share": 0.04
+     },
+     {
+      "grade": 0.1,
+      "crest_m": 10,
+      "batter": 1.0,
+      "ramp_m3": 438635,
+      "core_needed_m3": 725309,
+      "ramp_over_need": 0.605,
+      "left_over_m3": 0,
+      "usable_share_to_fill_need": 1.654,
+      "mean_height_in_ramp_m": 13.2,
+      "mean_second_lift_m": 60.0,
+      "extra_lift_share": 0.061
+     },
+     {
+      "grade": 0.1,
+      "crest_m": 20,
+      "batter": 0.25,
+      "ramp_m3": 301667,
+      "core_needed_m3": 725309,
+      "ramp_over_need": 0.416,
+      "left_over_m3": 0,
+      "usable_share_to_fill_need": 2.404,
+      "mean_height_in_ramp_m": 15.2,
+      "mean_second_lift_m": 58.1,
+      "extra_lift_share": 0.048
+     },
+     {
+      "grade": 0.1,
+      "crest_m": 20,
+      "batter": 0.5,
+      "ramp_m3": 383896,
+      "core_needed_m3": 725309,
+      "ramp_over_need": 0.529,
+      "left_over_m3": 0,
+      "usable_share_to_fill_need": 1.889,
+      "mean_height_in_ramp_m": 14.5,
+      "mean_second_lift_m": 58.7,
+      "extra_lift_share": 0.059
+     },
+     {
+      "grade": 0.1,
+      "crest_m": 20,
+      "batter": 1.0,
+      "ramp_m3": 548354,
+      "core_needed_m3": 725309,
+      "ramp_over_need": 0.756,
+      "left_over_m3": 0,
+      "usable_share_to_fill_need": 1.323,
+      "mean_height_in_ramp_m": 13.8,
+      "mean_second_lift_m": 59.4,
+      "extra_lift_share": 0.08
+     },
+     {
+      "grade": 0.1,
+      "crest_m": 30,
+      "batter": 0.25,
+      "ramp_m3": 411387,
+      "core_needed_m3": 725309,
+      "ramp_over_need": 0.567,
+      "left_over_m3": 0,
+      "usable_share_to_fill_need": 1.763,
+      "mean_height_in_ramp_m": 15.5,
+      "mean_second_lift_m": 57.8,
+      "extra_lift_share": 0.067
+     },
+     {
+      "grade": 0.1,
+      "crest_m": 30,
+      "batter": 0.5,
+      "ramp_m3": 493616,
+      "core_needed_m3": 725309,
+      "ramp_over_need": 0.681,
+      "left_over_m3": 0,
+      "usable_share_to_fill_need": 1.469,
+      "mean_height_in_ramp_m": 14.9,
+      "mean_second_lift_m": 58.3,
+      "extra_lift_share": 0.077
+     },
+     {
+      "grade": 0.1,
+      "crest_m": 30,
+      "batter": 1.0,
+      "ramp_m3": 658073,
+      "core_needed_m3": 725309,
+      "ramp_over_need": 0.907,
+      "left_over_m3": 0,
+      "usable_share_to_fill_need": 1.102,
+      "mean_height_in_ramp_m": 14.2,
+      "mean_second_lift_m": 59.0,
+      "extra_lift_share": 0.099
+     },
+     {
+      "grade": 0.1228,
+      "crest_m": 10,
+      "batter": 0.25,
+      "ramp_m3": 152018,
+      "core_needed_m3": 725309,
+      "ramp_over_need": 0.21,
+      "left_over_m3": 0,
+      "usable_share_to_fill_need": 4.771,
+      "mean_height_in_ramp_m": 14.5,
+      "mean_second_lift_m": 58.7,
+      "extra_lift_share": 0.023
+     },
+     {
+      "grade": 0.1228,
+      "crest_m": 10,
+      "batter": 0.5,
+      "ramp_m3": 216411,
+      "core_needed_m3": 725309,
+      "ramp_over_need": 0.298,
+      "left_over_m3": 0,
+      "usable_share_to_fill_need": 3.352,
+      "mean_height_in_ramp_m": 13.8,
+      "mean_second_lift_m": 59.4,
+      "extra_lift_share": 0.032
+     },
+     {
+      "grade": 0.1228,
+      "crest_m": 10,
+      "batter": 1.0,
+      "ramp_m3": 345199,
+      "core_needed_m3": 725309,
+      "ramp_over_need": 0.476,
+      "left_over_m3": 0,
+      "usable_share_to_fill_need": 2.101,
+      "mean_height_in_ramp_m": 13.2,
+      "mean_second_lift_m": 60.0,
+      "extra_lift_share": 0.048
+     },
+     {
+      "grade": 0.1228,
+      "crest_m": 20,
+      "batter": 0.25,
+      "ramp_m3": 239641,
+      "core_needed_m3": 725309,
+      "ramp_over_need": 0.33,
+      "left_over_m3": 0,
+      "usable_share_to_fill_need": 3.027,
+      "mean_height_in_ramp_m": 15.2,
+      "mean_second_lift_m": 58.1,
+      "extra_lift_share": 0.038
+     },
+     {
+      "grade": 0.1228,
+      "crest_m": 20,
+      "batter": 0.5,
+      "ramp_m3": 304035,
+      "core_needed_m3": 725309,
+      "ramp_over_need": 0.419,
+      "left_over_m3": 0,
+      "usable_share_to_fill_need": 2.386,
+      "mean_height_in_ramp_m": 14.5,
+      "mean_second_lift_m": 58.7,
+      "extra_lift_share": 0.047
+     },
+     {
+      "grade": 0.1228,
+      "crest_m": 20,
+      "batter": 1.0,
+      "ramp_m3": 432823,
+      "core_needed_m3": 725309,
+      "ramp_over_need": 0.597,
+      "left_over_m3": 0,
+      "usable_share_to_fill_need": 1.676,
+      "mean_height_in_ramp_m": 13.8,
+      "mean_second_lift_m": 59.4,
+      "extra_lift_share": 0.063
+     },
+     {
+      "grade": 0.1228,
+      "crest_m": 30,
+      "batter": 0.25,
+      "ramp_m3": 327265,
+      "core_needed_m3": 725309,
+      "ramp_over_need": 0.451,
+      "left_over_m3": 0,
+      "usable_share_to_fill_need": 2.216,
+      "mean_height_in_ramp_m": 15.5,
+      "mean_second_lift_m": 57.8,
+      "extra_lift_share": 0.053
+     },
+     {
+      "grade": 0.1228,
+      "crest_m": 30,
+      "batter": 0.5,
+      "ramp_m3": 391659,
+      "core_needed_m3": 725309,
+      "ramp_over_need": 0.54,
+      "left_over_m3": 0,
+      "usable_share_to_fill_need": 1.852,
+      "mean_height_in_ramp_m": 14.9,
+      "mean_second_lift_m": 58.3,
+      "extra_lift_share": 0.062
+     },
+     {
+      "grade": 0.1228,
+      "crest_m": 30,
+      "batter": 1.0,
+      "ramp_m3": 520447,
+      "core_needed_m3": 725309,
+      "ramp_over_need": 0.718,
+      "left_over_m3": 0,
+      "usable_share_to_fill_need": 1.394,
+      "mean_height_in_ramp_m": 14.3,
+      "mean_second_lift_m": 59.0,
+      "extra_lift_share": 0.078
+     }
+    ]
+   },
+   "Half height, issue #23": {
+    "height_m": 73.3,
+    "pyramid_above_share": 0.125,
+    "ratio_range": [
+     1.39,
+     9.231
+    ],
+    "ramps_that_fit": 0,
+    "ramps": 27,
+    "cases": [
+     {
+      "grade": 0.07,
+      "crest_m": 10,
+      "batter": 0.25,
+      "ramp_m3": 781385,
+      "core_needed_m3": 299307,
+      "ramp_over_need": 2.611,
+      "left_over_m3": 482078,
+      "usable_share_to_fill_need": 0.383,
+      "mean_height_in_ramp_m": 21.2,
+      "mean_second_lift_m": 70.5,
+      "extra_lift_share": 0.174
+     },
+     {
+      "grade": 0.07,
+      "crest_m": 10,
+      "batter": 0.5,
+      "ramp_m3": 1200094,
+      "core_needed_m3": 299307,
+      "ramp_over_need": 4.01,
+      "left_over_m3": 900787,
+      "usable_share_to_fill_need": 0.249,
+      "mean_height_in_ramp_m": 20.2,
+      "mean_second_lift_m": 71.5,
+      "extra_lift_share": 0.255
+     },
+     {
+      "grade": 0.07,
+      "crest_m": 10,
+      "batter": 1.0,
+      "ramp_m3": 2037511,
+      "core_needed_m3": 299307,
+      "ramp_over_need": 6.807,
+      "left_over_m3": 1738204,
+      "usable_share_to_fill_need": 0.147,
+      "mean_height_in_ramp_m": 19.4,
+      "mean_second_lift_m": 72.2,
+      "extra_lift_share": 0.416
+     },
+     {
+      "grade": 0.07,
+      "crest_m": 20,
+      "batter": 0.25,
+      "ramp_m3": 1144062,
+      "core_needed_m3": 299307,
+      "ramp_over_need": 3.822,
+      "left_over_m3": 844755,
+      "usable_share_to_fill_need": 0.262,
+      "mean_height_in_ramp_m": 22.2,
+      "mean_second_lift_m": 69.4,
+      "extra_lift_share": 0.267
+     },
+     {
+      "grade": 0.07,
+      "crest_m": 20,
+      "batter": 0.5,
+      "ramp_m3": 1562771,
+      "core_needed_m3": 299307,
+      "ramp_over_need": 5.221,
+      "left_over_m3": 1263464,
+      "usable_share_to_fill_need": 0.192,
+      "mean_height_in_ramp_m": 21.2,
+      "mean_second_lift_m": 70.5,
+      "extra_lift_share": 0.348
+     },
+     {
+      "grade": 0.07,
+      "crest_m": 20,
+      "batter": 1.0,
+      "ramp_m3": 2400188,
+      "core_needed_m3": 299307,
+      "ramp_over_need": 8.019,
+      "left_over_m3": 2100881,
+      "usable_share_to_fill_need": 0.125,
+      "mean_height_in_ramp_m": 20.2,
+      "mean_second_lift_m": 71.5,
+      "extra_lift_share": 0.51
+     },
+     {
+      "grade": 0.07,
+      "crest_m": 30,
+      "batter": 0.25,
+      "ramp_m3": 1506739,
+      "core_needed_m3": 299307,
+      "ramp_over_need": 5.034,
+      "left_over_m3": 1207432,
+      "usable_share_to_fill_need": 0.199,
+      "mean_height_in_ramp_m": 22.7,
+      "mean_second_lift_m": 68.9,
+      "extra_lift_share": 0.361
+     },
+     {
+      "grade": 0.07,
+      "crest_m": 30,
+      "batter": 0.5,
+      "ramp_m3": 1925447,
+      "core_needed_m3": 299307,
+      "ramp_over_need": 6.433,
+      "left_over_m3": 1626140,
+      "usable_share_to_fill_need": 0.155,
+      "mean_height_in_ramp_m": 21.8,
+      "mean_second_lift_m": 69.8,
+      "extra_lift_share": 0.441
+     },
+     {
+      "grade": 0.07,
+      "crest_m": 30,
+      "batter": 1.0,
+      "ramp_m3": 2762864,
+      "core_needed_m3": 299307,
+      "ramp_over_need": 9.231,
+      "left_over_m3": 2463558,
+      "usable_share_to_fill_need": 0.108,
+      "mean_height_in_ramp_m": 20.7,
+      "mean_second_lift_m": 70.9,
+      "extra_lift_share": 0.603
+     },
+     {
+      "grade": 0.1,
+      "crest_m": 10,
+      "batter": 0.25,
+      "ramp_m3": 526205,
+      "core_needed_m3": 299307,
+      "ramp_over_need": 1.758,
+      "left_over_m3": 226898,
+      "usable_share_to_fill_need": 0.569,
+      "mean_height_in_ramp_m": 21.2,
+      "mean_second_lift_m": 70.4,
+      "extra_lift_share": 0.117
+     },
+     {
+      "grade": 0.1,
+      "crest_m": 10,
+      "batter": 0.5,
+      "ramp_m3": 804866,
+      "core_needed_m3": 299307,
+      "ramp_over_need": 2.689,
+      "left_over_m3": 505559,
+      "usable_share_to_fill_need": 0.372,
+      "mean_height_in_ramp_m": 20.2,
+      "mean_second_lift_m": 71.4,
+      "extra_lift_share": 0.171
+     },
+     {
+      "grade": 0.1,
+      "crest_m": 10,
+      "batter": 1.0,
+      "ramp_m3": 1362189,
+      "core_needed_m3": 299307,
+      "ramp_over_need": 4.551,
+      "left_over_m3": 1062882,
+      "usable_share_to_fill_need": 0.22,
+      "mean_height_in_ramp_m": 19.4,
+      "mean_second_lift_m": 72.2,
+      "extra_lift_share": 0.279
+     },
+     {
+      "grade": 0.1,
+      "crest_m": 20,
+      "batter": 0.25,
+      "ramp_m3": 773748,
+      "core_needed_m3": 299307,
+      "ramp_over_need": 2.585,
+      "left_over_m3": 474441,
+      "usable_share_to_fill_need": 0.387,
+      "mean_height_in_ramp_m": 22.2,
+      "mean_second_lift_m": 69.4,
+      "extra_lift_share": 0.181
+     },
+     {
+      "grade": 0.1,
+      "crest_m": 20,
+      "batter": 0.5,
+      "ramp_m3": 1052410,
+      "core_needed_m3": 299307,
+      "ramp_over_need": 3.516,
+      "left_over_m3": 753103,
+      "usable_share_to_fill_need": 0.284,
+      "mean_height_in_ramp_m": 21.2,
+      "mean_second_lift_m": 70.4,
+      "extra_lift_share": 0.235
+     },
+     {
+      "grade": 0.1,
+      "crest_m": 20,
+      "batter": 1.0,
+      "ramp_m3": 1609733,
+      "core_needed_m3": 299307,
+      "ramp_over_need": 5.378,
+      "left_over_m3": 1310426,
+      "usable_share_to_fill_need": 0.186,
+      "mean_height_in_ramp_m": 20.2,
+      "mean_second_lift_m": 71.4,
+      "extra_lift_share": 0.342
+     },
+     {
+      "grade": 0.1,
+      "crest_m": 30,
+      "batter": 0.25,
+      "ramp_m3": 1021291,
+      "core_needed_m3": 299307,
+      "ramp_over_need": 3.412,
+      "left_over_m3": 721984,
+      "usable_share_to_fill_need": 0.293,
+      "mean_height_in_ramp_m": 22.8,
+      "mean_second_lift_m": 68.9,
+      "extra_lift_share": 0.245
+     },
+     {
+      "grade": 0.1,
+      "crest_m": 30,
+      "batter": 0.5,
+      "ramp_m3": 1299953,
+      "core_needed_m3": 299307,
+      "ramp_over_need": 4.343,
+      "left_over_m3": 1000646,
+      "usable_share_to_fill_need": 0.23,
+      "mean_height_in_ramp_m": 21.8,
+      "mean_second_lift_m": 69.8,
+      "extra_lift_share": 0.299
+     },
+     {
+      "grade": 0.1,
+      "crest_m": 30,
+      "batter": 1.0,
+      "ramp_m3": 1857276,
+      "core_needed_m3": 299307,
+      "ramp_over_need": 6.205,
+      "left_over_m3": 1557969,
+      "usable_share_to_fill_need": 0.161,
+      "mean_height_in_ramp_m": 20.8,
+      "mean_second_lift_m": 70.9,
+      "extra_lift_share": 0.406
+     },
+     {
+      "grade": 0.1228,
+      "crest_m": 10,
+      "batter": 0.25,
+      "ramp_m3": 415914,
+      "core_needed_m3": 299307,
+      "ramp_over_need": 1.39,
+      "left_over_m3": 116607,
+      "usable_share_to_fill_need": 0.72,
+      "mean_height_in_ramp_m": 21.2,
+      "mean_second_lift_m": 70.4,
+      "extra_lift_share": 0.093
+     },
+     {
+      "grade": 0.1228,
+      "crest_m": 10,
+      "batter": 0.5,
+      "ramp_m3": 634135,
+      "core_needed_m3": 299307,
+      "ramp_over_need": 2.119,
+      "left_over_m3": 334828,
+      "usable_share_to_fill_need": 0.472,
+      "mean_height_in_ramp_m": 20.2,
+      "mean_second_lift_m": 71.4,
+      "extra_lift_share": 0.135
+     },
+     {
+      "grade": 0.1228,
+      "crest_m": 10,
+      "batter": 1.0,
+      "ramp_m3": 1070578,
+      "core_needed_m3": 299307,
+      "ramp_over_need": 3.577,
+      "left_over_m3": 771271,
+      "usable_share_to_fill_need": 0.28,
+      "mean_height_in_ramp_m": 19.5,
+      "mean_second_lift_m": 72.2,
+      "extra_lift_share": 0.219
+     },
+     {
+      "grade": 0.1228,
+      "crest_m": 20,
+      "batter": 0.25,
+      "ramp_m3": 613606,
+      "core_needed_m3": 299307,
+      "ramp_over_need": 2.05,
+      "left_over_m3": 314299,
+      "usable_share_to_fill_need": 0.488,
+      "mean_height_in_ramp_m": 22.3,
+      "mean_second_lift_m": 69.4,
+      "extra_lift_share": 0.144
+     },
+     {
+      "grade": 0.1228,
+      "crest_m": 20,
+      "batter": 0.5,
+      "ramp_m3": 831827,
+      "core_needed_m3": 299307,
+      "ramp_over_need": 2.779,
+      "left_over_m3": 532520,
+      "usable_share_to_fill_need": 0.36,
+      "mean_height_in_ramp_m": 21.2,
+      "mean_second_lift_m": 70.4,
+      "extra_lift_share": 0.186
+     },
+     {
+      "grade": 0.1228,
+      "crest_m": 20,
+      "batter": 1.0,
+      "ramp_m3": 1268270,
+      "core_needed_m3": 299307,
+      "ramp_over_need": 4.237,
+      "left_over_m3": 968963,
+      "usable_share_to_fill_need": 0.236,
+      "mean_height_in_ramp_m": 20.2,
+      "mean_second_lift_m": 71.4,
+      "extra_lift_share": 0.27
+     },
+     {
+      "grade": 0.1228,
+      "crest_m": 30,
+      "batter": 0.25,
+      "ramp_m3": 811298,
+      "core_needed_m3": 299307,
+      "ramp_over_need": 2.711,
+      "left_over_m3": 511991,
+      "usable_share_to_fill_need": 0.369,
+      "mean_height_in_ramp_m": 22.8,
+      "mean_second_lift_m": 68.8,
+      "extra_lift_share": 0.195
+     },
+     {
+      "grade": 0.1228,
+      "crest_m": 30,
+      "batter": 0.5,
+      "ramp_m3": 1029519,
+      "core_needed_m3": 299307,
+      "ramp_over_need": 3.44,
+      "left_over_m3": 730212,
+      "usable_share_to_fill_need": 0.291,
+      "mean_height_in_ramp_m": 21.8,
+      "mean_second_lift_m": 69.8,
+      "extra_lift_share": 0.237
+     },
+     {
+      "grade": 0.1228,
+      "crest_m": 30,
+      "batter": 1.0,
+      "ramp_m3": 1465962,
+      "core_needed_m3": 299307,
+      "ramp_over_need": 4.898,
+      "left_over_m3": 1166655,
+      "usable_share_to_fill_need": 0.204,
+      "mean_height_in_ramp_m": 20.8,
+      "mean_second_lift_m": 70.8,
+      "extra_lift_share": 0.321
+     }
+    ]
+   }
+  },
+  "highest_stop_that_fits_m": [
+   45.3,
+   69.0
+  ],
+  "reference_ramp": {
+   "ramp": [
+    0.07,
+    20,
+    0.5
+   ],
+   "highest_stop_m": 51.8,
+   "by_usable_share": {
+    "1": 51.8,
+    "0.75": 55.5,
+    "0.5": 60.7,
+    "0.25": 69.8
+   },
+   "by_casing_m": {
+    "0": 52.6,
+    "1.5": 51.8,
+    "3": 51.1
+   }
+  }
+ },
+ "half_height_widest_crest": [
+  {
+   "grade": 0.07,
+   "batter": 0,
+   "widest_crest_m": 8.3
+  },
+  {
+   "grade": 0.07,
+   "batter": 0.25,
+   "widest_crest_m": -3.3
+  },
+  {
+   "grade": 0.07,
+   "batter": 0.5,
+   "widest_crest_m": -14.8
+  },
+  {
+   "grade": 0.07,
+   "batter": 1.0,
+   "widest_crest_m": -37.9
+  },
+  {
+   "grade": 0.1,
+   "batter": 0,
+   "widest_crest_m": 12.1
+  },
+  {
+   "grade": 0.1,
+   "batter": 0.25,
+   "widest_crest_m": 0.8
+  },
+  {
+   "grade": 0.1,
+   "batter": 0.5,
+   "widest_crest_m": -10.4
+  },
+  {
+   "grade": 0.1,
+   "batter": 1.0,
+   "widest_crest_m": -32.9
+  },
+  {
+   "grade": 0.1228,
+   "batter": 0,
+   "widest_crest_m": 15.1
+  },
+  {
+   "grade": 0.1228,
+   "batter": 0.25,
+   "widest_crest_m": 4.1
+  },
+  {
+   "grade": 0.1228,
+   "batter": 0.5,
+   "widest_crest_m": -6.9
+  },
+  {
+   "grade": 0.1228,
+   "batter": 1.0,
+   "widest_crest_m": -29.0
+  }
+ ],
+ "edge": [
+  {
+   "top_m": 73.3,
+   "lanes": 1,
+   "lane_length_m": 601,
+   "infill_m3": 9736,
+   "share_of_pyramid": 0.0038,
+   "blocks_per_lane": 8502,
+   "minutes_per_block": 8,
+   "closing_years": 0.38
+  },
+  {
+   "top_m": 139,
+   "lanes": 1,
+   "lane_length_m": 1141,
+   "infill_m3": 18463,
+   "share_of_pyramid": 0.0071,
+   "blocks_per_lane": 16123,
+   "minutes_per_block": 8,
+   "closing_years": 0.72
+  },
+  {
+   "top_m": 139,
+   "lanes": 4,
+   "lane_length_m": 1141,
+   "infill_m3": 73854,
+   "share_of_pyramid": 0.0285,
+   "blocks_per_lane": 16123,
+   "minutes_per_block": 4,
+   "closing_years": 0.36
+  },
+  {
+   "top_m": 139,
+   "lanes": 4,
+   "lane_length_m": 1141,
+   "infill_m3": 73854,
+   "share_of_pyramid": 0.0285,
+   "blocks_per_lane": 16123,
+   "minutes_per_block": 8,
+   "closing_years": 0.72
+  },
+  {
+   "top_m": 139,
+   "lanes": 4,
+   "lane_length_m": 1141,
+   "infill_m3": 73854,
+   "share_of_pyramid": 0.0285,
+   "blocks_per_lane": 16123,
+   "minutes_per_block": 15,
+   "closing_years": 1.34
+  }
+ ],
+ "volume_check": [
+  {
+   "ramp": [
+    0.07,
+    20,
+    0.5
+   ],
+   "formula_m3": 568610,
+   "sampled_m3": 566733,
+   "error": -0.0033,
+   "mean_height_m": [
+    14.5,
+    14.49
+   ]
+  },
+  {
+   "ramp": [
+    0.1,
+    10,
+    0.25
+   ],
+   "formula_m3": 191948,
+   "sampled_m3": 191207,
+   "error": -0.0039,
+   "mean_height_m": [
+    14.52,
+    14.52
+   ]
+  },
+  {
+   "ramp": [
+    0.1228,
+    30,
+    1.0
+   ],
+   "formula_m3": 520447,
+   "sampled_m3": 518454,
+   "error": -0.0038,
+   "mean_height_m": [
+    14.25,
+    14.23
+   ]
+  }
+ ]
+}

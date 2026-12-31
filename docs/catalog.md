@@ -554,6 +554,16 @@ Formula for the muon flux at sea level by energy and zenith angle. The muon ramp
 
 Related work · [experiments/muon-ramp-search/README.md](../experiments/muon-ramp-search/README.md)
 
+### Diffusion Posterior Sampling for General Noisy Inverse Problems
+
+Chung et al. · 2022
+
+A way to draw samples from a diffusion model that agree with a noisy measurement. The muon diffusion prior uses it to read the muon images.
+
+[Open paper](<https://arxiv.org/abs/2209.14687>)
+
+Related work · [experiments/muon-diffusion-prior/README.md](../experiments/muon-diffusion-prior/README.md)
+
 ## Fieldwork
 
 ### Digital Giza library
@@ -736,7 +746,7 @@ Investigating Ramp Models compares straight and spiral ramps, corner handling an
 
 [Open PDF](<https://archaeology.brown.edu/sites/default/files/papers/Rigby2016.pdf>)
 
-Related work · [research/Team-I-pulley-evidence.md](../research/Team-I-pulley-evidence.md)
+Related work · [experiments/ramp-reuse/README.md](../experiments/ramp-reuse/README.md) · [research/Team-I-pulley-evidence.md](../research/Team-I-pulley-evidence.md)
 
 ### Hatnoub quarry · 2019 campaign
 
@@ -812,7 +822,7 @@ A computational framework for evaluating a multi-ramp proposal. Compare dispatch
 
 [Open paper](<https://doi.org/10.1038/s40494-026-02405-x>) · [Publisher page](<https://www.nature.com/articles/s40494-026-02405-x>) · [Preprint and supplement](<https://arxiv.org/pdf/2511.06112>) · [Abstract](<https://arxiv.org/abs/2511.06112>)
 
-Related work · [cinema/README.md](../cinema/README.md) · [expedition/brief.html](../expedition/brief.html) · [expedition/brief.py](../expedition/brief.py) · [experiments/construction-clock/README.md](../experiments/construction-clock/README.md) · [experiments/muon-ramp-search/README.md](../experiments/muon-ramp-search/README.md) · [experiments/registry.md](../experiments/registry.md) · [experiments/return-traffic/README.md](../experiments/return-traffic/README.md) · [twin/variants.js](../twin/variants.js)
+Related work · [cinema/README.md](../cinema/README.md) · [expedition/brief.html](../expedition/brief.html) · [expedition/brief.py](../expedition/brief.py) · [experiments/construction-clock/README.md](../experiments/construction-clock/README.md) · [experiments/muon-ramp-search/README.md](../experiments/muon-ramp-search/README.md) · [experiments/ramp-reuse/README.md](../experiments/ramp-reuse/README.md) · [experiments/registry.md](../experiments/registry.md) · [experiments/return-traffic/README.md](../experiments/return-traffic/README.md) · [twin/variants.js](../twin/variants.js)
 
 ### How the pyramids were built
 

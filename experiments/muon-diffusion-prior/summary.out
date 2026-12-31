@@ -1,0 +1,114 @@
+====================================================================================================
+FIRST VERSION. Rules: PROTOCOL.md. A single sample is read for invented tunnels.
+====================================================================================================
+no image at all: 406 of 640 samples have a claimed tunnel (63.4%); claimed cells per sample 21.8; share of cells claimed by face N E S W [0.0141, 0.0134, 0.0141, 0.0152]
+t0: 40 images, image size 8.1 to 22.9 errors
+  diffusion found 1585 of 1837 true cells with signal (86.3%; mean over images 84.4%); claimed 2195, false 160 (7.3%), not next to a true cell 7; images with any claimed cell 40
+  baseline  found 1224 of 1837 true cells with signal (66.6%; mean over images 67.2%); claimed 2117, false 837 (39.5%), not next to a true cell 701; images with any claimed cell 40
+  of all true cells, with or without signal, the diffusion answers hold 2035 of 3032 (67.1%)
+  single samples with a claimed tunnel: 614 of 640 (95.9%); images where the baseline claims a tunnel: 39 of 40; claimed cells by face N E S W: [525, 687, 455, 528]
+  RULE: T0 gate: pass if, on average, at least half of the true cells that carry signal are found
+  SEEN: 86.3% over all images together, 84.4% as the mean of the images
+  -> PASS
+t1: 40 images, image size 0.0 to 0.0 errors
+  diffusion found 0 of 0 true cells with signal; claimed 0, false 0 (none), not next to a true cell 0; images with any claimed cell 0
+  baseline  found 0 of 0 true cells with signal; claimed 925, false 925 (100.0%), not next to a true cell 925; images with any claimed cell 40
+  single samples with a claimed tunnel: 206 of 640 (32.2%); images where the baseline claims a tunnel: 2 of 40; claimed cells by face N E S W: [0, 0, 0, 0]
+  RULE: T1: 'invents tunnels' if more than 5% of samples of noise-only images have a claimed tunnel
+  SEEN: 206 of 640 samples (32.2%); with no image at all 63.4%
+  -> FAIL: invents tunnels
+t2: 40 images, image size 8.3 to 17.5 errors
+  diffusion found 746 of 1583 true cells with signal (47.1%; mean over images 45.7%); claimed 808, false 55 (6.8%), not next to a true cell 10; images with any claimed cell 37
+  baseline  found 1121 of 1583 true cells with signal (70.8%; mean over images 70.9%); claimed 1951, false 820 (42.0%), not next to a true cell 715; images with any claimed cell 40
+  of all true cells, with or without signal, the diffusion answers hold 753 of 2093 (36.0%)
+  single samples with a claimed tunnel: 569 of 640 (88.9%); images where the baseline claims a tunnel: 40 of 40; claimed cells by face N E S W: [161, 641, 6, 0]
+  RULE: T2: 'finds an unseen kind' if at least half of the true cells that carry signal are found
+  SEEN: 47.1% over all images together, 45.7% as the mean of the images; baseline 70.8%
+  -> FAIL: does not find the unseen kind
+t3: 40 images, image size 0.0 to 0.9 errors
+  diffusion found 0 of 1 true cells with signal (0.0%; mean over images 0.0%); claimed 0, false 0 (none), not next to a true cell 0; images with any claimed cell 0
+  baseline  found 0 of 1 true cells with signal (0.0%; mean over images 0.0%); claimed 915, false 915 (100.0%), not next to a true cell 912; images with any claimed cell 40
+  of all true cells, with or without signal, the diffusion answers hold 0 of 700 (0.0%)
+  single samples with a claimed tunnel: 204 of 640 (31.9%); images where the baseline claims a tunnel: 5 of 40; claimed cells by face N E S W: [0, 0, 0, 0]
+  RULE: T3 has no pass mark. Expected: nothing found, and samples with a claimed tunnel equal to the share with no image at all
+  SEEN: 0 cells claimed in the answers; 31.9% of samples have a claimed tunnel, against 63.4% with no image at all and 32.2% on noise only (T1)
+  -> nothing found, as expected; samples with a tunnel 31.9%, not the expected 63.4%
+t4 (rim removed): the published images, 64 samples
+  diffusion answer: 2 cells claimed by more than half of the samples (by face N E S W: [0, 0, 2, 0]); claimed tunnel in the answer: no
+  single samples with a claimed tunnel: 56 of 64 (87.5%)
+  baseline: 164 cells claimed; claims a tunnel: yes
+t4-rim (rim kept): the published images, 64 samples
+  diffusion answer: 0 cells claimed by more than half of the samples (by face N E S W: [0, 0, 0, 0]); claimed tunnel in the answer: no
+  single samples with a claimed tunnel: 60 of 64 (93.8%)
+  baseline: 188 cells claimed; claims a tunnel: yes
+  RULE: the protocol allows a statement about the pyramid only if T0 passes and T1 is at or below 5%
+  SEEN: T0 passed, T1 failed
+  -> NOTHING may be said about the pyramid from the first version
+
+====================================================================================================
+SECOND VERSION. Rules: PROTOCOL-v2.md, written after the first version was run. The answer is what more than
+half of the samples agree on. New seeds. A second attempt, not a confirmation.
+====================================================================================================
+step size, on the tuning set (8 samples an image): 0.1: found 0.0%, false 0.0%, score 0.000; 0.3: found 0.0%, false 0.0%, score 0.000; 1.0: found 26.5%, false 3.7%, score 0.228; 3.0: found 85.7%, false 6.4%, score 0.793; 10.0: found 90.5%, false 56.5%, score 0.340; 30.0: found 92.2%, false 70.7%, score 0.215
+  frozen: step 3.0; baseline penalty 1.0 and threshold 0.5
+t0-v2: 40 images, image size 8.3 to 21.0 errors
+  diffusion found 1485 of 1726 true cells with signal (86.0%; mean over images 84.1%); claimed 1947, false 123 (6.3%), not next to a true cell 6; images with any claimed cell 39
+  baseline  found 1188 of 1726 true cells with signal (68.8%; mean over images 69.3%); claimed 2055, false 822 (40.0%), not next to a true cell 687; images with any claimed cell 40
+  of all true cells, with or without signal, the diffusion answers hold 1824 of 2696 (67.7%)
+  single samples with a claimed tunnel: 603 of 640 (94.2%); images where the baseline claims a tunnel: 37 of 40; claimed cells by face N E S W: [508, 538, 344, 557]
+  RULE: T0 gate: pass if at least half of the true cells that carry signal are in the answers
+  SEEN: 86.0% over all images together, 84.1% as the mean of the images
+  -> PASS
+t1-v2: 40 images, image size 0.0 to 0.0 errors
+  diffusion found 0 of 0 true cells with signal; claimed 0, false 0 (none), not next to a true cell 0; images with any claimed cell 0
+  baseline  found 0 of 0 true cells with signal; claimed 927, false 927 (100.0%), not next to a true cell 927; images with any claimed cell 40
+  single samples with a claimed tunnel: 208 of 640 (32.5%); images where the baseline claims a tunnel: 3 of 40; claimed cells by face N E S W: [0, 0, 0, 0]
+  RULE: T1, noise only: 'invents tunnels' if more than 2 of the 40 answers hold a claimed tunnel
+  SEEN: 0 of 40 answers hold a claimed tunnel; 0 of 40 hold any claimed cell; the largest share of samples on one cell is 37.5%; the baseline claims a tunnel in 3 of 40
+  -> PASS
+t5-v2: 40 images, image size 0.0 to 0.0 errors
+  diffusion found 0 of 0 true cells with signal; claimed 0, false 0 (none), not next to a true cell 0; images with any claimed cell 0
+  baseline  found 0 of 0 true cells with signal; claimed 4428, false 4428 (100.0%), not next to a true cell 4428; images with any claimed cell 40
+  single samples with a claimed tunnel: 272 of 640 (42.5%); images where the baseline claims a tunnel: 40 of 40; claimed cells by face N E S W: [0, 0, 0, 0]
+  RULE: T5, noise as loud as the real images: 'invents tunnels' if more than 2 of the 40 answers hold a claimed tunnel
+  SEEN: 0 of 40 answers hold a claimed tunnel; 0 of 40 hold any claimed cell; the largest share of samples on one cell is 37.5%; the baseline claims a tunnel in 40 of 40
+  -> PASS
+  NOTE: these two passes are partly automatic. An answer that needs more than half of the samples rarely claims anything: samples drawn
+  with no image at all claim a given cell about 1.4% of the time (result-prior.json), so they would pass too. In T5 the baseline was not told
+  that the error is wider; told it, it claims a tunnel in 2 of 40 and not 40 of 40 (fair_baseline.py, fair-baseline.out).
+t2-v2: 40 images, image size 8.6 to 16.9 errors
+  diffusion found 703 of 1498 true cells with signal (46.9%; mean over images 43.3%); claimed 751, false 39 (5.2%), not next to a true cell 8; images with any claimed cell 37
+  baseline  found 1081 of 1498 true cells with signal (72.2%; mean over images 70.8%); claimed 1913, false 821 (42.9%), not next to a true cell 722; images with any claimed cell 40
+  of all true cells, with or without signal, the diffusion answers hold 712 of 1990 (35.8%)
+  single samples with a claimed tunnel: 569 of 640 (88.9%); images where the baseline claims a tunnel: 39 of 40; claimed cells by face N E S W: [160, 591, 0, 0]
+  run after the review of the second version, together with the third step; named in PROTOCOL-v2.md
+  RULE: T2: 'finds an unseen kind' if at least half of the true cells that carry signal are found
+  SEEN: 46.9% over all images together, 43.3% as the mean of the images; baseline 72.2%; 29 of 40 answers hold a claimed tunnel
+  -> FAIL: does not find the unseen kind
+t3 was not run again.
+t4-v2 (rim removed): the published images, 64 samples
+  diffusion answer: 2 cells claimed by more than half of the samples (by face N E S W: [0, 0, 2, 0]); claimed tunnel in the answer: no; largest share of samples on one cell 56.2%
+  single samples with a claimed tunnel: 56 of 64 (87.5%)
+  baseline: 164 cells claimed; claims a tunnel: yes
+t4-rim-v2 (rim kept): the published images, 64 samples
+  diffusion answer: 0 cells claimed by more than half of the samples (by face N E S W: [0, 0, 0, 0]); claimed tunnel in the answer: no; largest share of samples on one cell 43.8%
+  single samples with a claimed tunnel: 59 of 64 (92.2%)
+  baseline: 188 cells claimed; claims a tunnel: yes
+  RULE: the protocol allows a statement about the pyramid only if T0 passes and both T1 and T5 stay at or below 2 of 40
+  SEEN: T0 passed, T1 passed, T5 passed
+  -> the condition is met. No candidate exists. The protocol permits nothing more. See the third step for what the answer is worth
+
+====================================================================================================
+THIRD STEP. Rules: PROTOCOL-v3.md, written after a review of the second version and before this run.
+Can the rule of agreement still find a tunnel under noise as loud as the real images? Nothing is tuned.
+====================================================================================================
+t6-v2: 40 images, image size 8.1 to 23.2 errors
+  diffusion found 807 of 1927 true cells with signal (41.9%; mean over images 36.9%); claimed 927, false 48 (5.2%), not next to a true cell 2; images with any claimed cell 33
+  baseline  found 712 of 1927 true cells with signal (36.9%; mean over images 37.5%); claimed 1466, false 746 (50.9%), not next to a true cell 617; images with any claimed cell 40
+  of all true cells, with or without signal, the diffusion answers hold 879 of 2965 (29.6%)
+  single samples with a claimed tunnel: 542 of 640 (84.7%); images where the baseline claims a tunnel: 20 of 40; claimed cells by face N E S W: [220, 347, 166, 194]
+  here the baseline is told the wider error (its penalty times 1.61 squared), as the sampler is
+  RULE: T6, tunnels of the trained kinds under noise 1.61 times wider: pass if at least half of the true cells that carry signal are in the answers and at most a quarter of the claimed cells are false
+  SEEN: 41.9% found over all images together, 36.9% as the mean of the images; 5.2% of claimed cells false; 31 of 40 answers hold a claimed tunnel. Told baseline: 36.9% found, 50.9% false, a tunnel in 20 of 40
+  -> FAIL: under noise this loud the answers hold under half of a true tunnel
+  CONSEQUENCE (PROTOCOL-v3.md): the empty answer on the real images says nothing, because the method would also miss a tunnel that is there

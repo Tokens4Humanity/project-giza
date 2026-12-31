@@ -1,0 +1,16 @@
+BASE_MIN=0.5 sort=quicksort numpy=2.4.6 disabled=none
+  random [39, 40, 39]  cross-entropy [41, 40, 40]  rounds with a tie at the cut: 17 of 21
+BASE_MIN=0.5 sort=quicksort numpy=2.4.6 disabled=X86_V3
+  random [39, 40, 39]  cross-entropy [40, 42, 41]  rounds with a tie at the cut: 18 of 21
+BASE_MIN=0.5 sort=stable numpy=2.4.6 disabled=none
+  random [39, 40, 39]  cross-entropy [40, 41, 40]  rounds with a tie at the cut: 17 of 21
+BASE_MIN=2 sort=quicksort numpy=2.4.6 disabled=none
+  random [38, 40, 40]  cross-entropy [40, 40, 40]  rounds with a tie at the cut: 18 of 21
+BASE_MIN=2 sort=quicksort numpy=2.4.6 disabled=X86_V3
+  random [38, 40, 40]  cross-entropy [40, 40, 41]  rounds with a tie at the cut: 18 of 21
+BASE_MIN=2 sort=stable numpy=2.4.6 disabled=none
+  random [38, 40, 40]  cross-entropy [40, 40, 40]  rounds with a tie at the cut: 19 of 21
+BASE_MIN=0.5 sort=stable numpy=2.4.6 disabled=X86_V3
+  random [39, 40, 39]  cross-entropy [40, 41, 40]  rounds with a tie at the cut: 17 of 21
+BASE_MIN=2 sort=stable numpy=2.4.6 disabled=X86_V3
+  random [38, 40, 40]  cross-entropy [40, 40, 40]  rounds with a tie at the cut: 19 of 21

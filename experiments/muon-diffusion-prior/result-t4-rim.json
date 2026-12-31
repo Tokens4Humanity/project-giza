@@ -1,0 +1,30 @@
+{
+ "images": [
+  {
+   "size of the image in errors": 0.0,
+   "diffusion": {
+    "true cells with signal": 0,
+    "found of those": 0,
+    "claimed": 0,
+    "claimed and false": 0,
+    "claimed and not next to a true cell": 0
+   },
+   "baseline": {
+    "true cells with signal": 0,
+    "found of those": 0,
+    "claimed": 188,
+    "claimed and false": 188,
+    "claimed and not next to a true cell": 188
+   },
+   "samples with a claimed tunnel": 60,
+   "samples": 64,
+   "baseline claims a tunnel": true,
+   "claimed cells by face, diffusion": [
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ ]
+}
