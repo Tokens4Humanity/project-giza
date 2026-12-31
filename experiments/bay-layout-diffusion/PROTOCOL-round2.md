@@ -1,0 +1,3 @@
+## Second round, written 2026-12-29 before it was run
+
+The first round used the clock's default of zero minutes at the base. A review showed that the layouts found there exploit that default. The comparison is repeated with crews spending 0.5 and 2 minutes at the base (`BASE_MIN=0.5` and `BASE_MIN=2`), with new training layouts scored at that setting. Everything else is as above, with one change fixed now: the diffusion model is asked for the best score of its own training set with guidance 0.5, because asking for 55 was shown to give no valid layout. The verdict rule is the same and is applied to each setting. Also reported: whether any method beats equal spacing at each setting.

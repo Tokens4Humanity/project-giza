@@ -1,0 +1,6 @@
+replica of stored baseline, max abs diff: 3.501219191237581e-07 tunnels 40 cells 4428
+baseline told the error is 1.61 wider (weights/1.61^2 == penalty*1.61^2): tunnels in 2 of 40; cells 858
+chi2 per used bin: T1 noise 0.6082388557576798  T5 1.5864465795006006
+chi2 per used bin, real images: 1.58042906405526
+t4 real, penalty 1 cells 164 tunnel True
+t4 real, told cells 54 tunnel True

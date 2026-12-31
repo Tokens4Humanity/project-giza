@@ -1,0 +1,934 @@
+[
+ {
+  "bays": 3,
+  "rule": "loaded-priority",
+  "equal spacing": 25,
+  "best in the training set": 34,
+  "asked for the best seen, guidance 2": {
+   "best": [
+    32,
+    31,
+    32
+   ],
+   "mean": [
+    15.79,
+    27.1,
+    9.24
+   ],
+   "share valid": [
+    0.5275,
+    0.95,
+    0.3025
+   ]
+  },
+  "asked for the best seen, guidance 0.5": {
+   "best": [
+    37,
+    34,
+    32
+   ],
+   "mean": [
+    20.3825,
+    27.1025,
+    21.2
+   ],
+   "share valid": [
+    0.695,
+    0.9375,
+    0.71
+   ]
+  },
+  "asked for 55, guidance 0.5": {
+   "best": [
+    0,
+    0,
+    0
+   ],
+   "mean": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "share valid": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "best layouts": {
+   "training set": {
+    "score": 34,
+    "bays at m": [
+     36.366029212716235,
+     326.91609799010473,
+     553.2560444437004
+    ],
+    "fresh runs, mean": 34.0,
+    "fresh runs, fewest": 32
+   },
+   "diffusion": {
+    "score": 37,
+    "bays at m": [
+     33.17657470703125,
+     274.4269714355469,
+     517.69677734375
+    ],
+    "fresh runs, mean": 35.65217391304348,
+    "fresh runs, fewest": 31
+   },
+   "random": {
+    "score": 35,
+    "bays at m": [
+     41.730715170250875,
+     277.903429761948,
+     514.6485442689846
+    ],
+    "fresh runs, mean": 35.21739130434783,
+    "fresh runs, fewest": 31
+   },
+   "cross-entropy": {
+    "score": 36,
+    "bays at m": [
+     34.56421378351227,
+     294.65361644816016,
+     531.2188415784622
+    ],
+    "fresh runs, mean": 36.08695652173913,
+    "fresh runs, fewest": 33
+   },
+   "equal spacing": {
+    "score": 25,
+    "bays at m": [
+     184.1639707570403,
+     368.3279415140806,
+     552.4919122711209
+    ],
+    "fresh runs, mean": 28.73913043478261,
+    "fresh runs, fewest": 25
+   }
+  }
+ },
+ {
+  "bays": 3,
+  "rule": "alternating",
+  "equal spacing": 34,
+  "best in the training set": 42,
+  "asked for the best seen, guidance 2": {
+   "best": [
+    35,
+    39,
+    33
+   ],
+   "mean": [
+    31.0425,
+    35.635,
+    29.605
+   ],
+   "share valid": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "asked for the best seen, guidance 0.5": {
+   "best": [
+    41,
+    42,
+    38
+   ],
+   "mean": [
+    30.8725,
+    33.31,
+    29.9325
+   ],
+   "share valid": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "asked for 55, guidance 0.5": {
+   "best": [
+    34,
+    34,
+    31
+   ],
+   "mean": [
+    28.76,
+    28.95,
+    25.44
+   ],
+   "share valid": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "best layouts": {
+   "training set": {
+    "score": 42,
+    "bays at m": [
+     241.179134995514,
+     427.6616927395183,
+     611.5135037021471
+    ],
+    "fresh runs, mean": 41.65217391304348,
+    "fresh runs, fewest": 37
+   },
+   "diffusion": {
+    "score": 42,
+    "bays at m": [
+     228.9295196533203,
+     417.5552062988281,
+     587.7849731445312
+    ],
+    "fresh runs, mean": 42.04347826086956,
+    "fresh runs, fewest": 37
+   },
+   "random": {
+    "score": 39,
+    "bays at m": [
+     271.6898075284789,
+     412.6664404184743,
+     568.7526552832167
+    ],
+    "fresh runs, mean": 36.73913043478261,
+    "fresh runs, fewest": 29
+   },
+   "cross-entropy": {
+    "score": 42,
+    "bays at m": [
+     226.48695996133262,
+     409.1993018240991,
+     575.2842249333124
+    ],
+    "fresh runs, mean": 40.608695652173914,
+    "fresh runs, fewest": 33
+   },
+   "equal spacing": {
+    "score": 34,
+    "bays at m": [
+     184.1639707570403,
+     368.3279415140806,
+     552.4919122711209
+    ],
+    "fresh runs, mean": 34.91304347826087,
+    "fresh runs, fewest": 34
+   }
+  }
+ },
+ {
+  "bays": 4,
+  "rule": "loaded-priority",
+  "equal spacing": 30,
+  "best in the training set": 40,
+  "asked for the best seen, guidance 2": {
+   "best": [
+    0,
+    34,
+    34
+   ],
+   "mean": [
+    0.0,
+    0.085,
+    0.085
+   ],
+   "share valid": [
+    0.0,
+    0.0025,
+    0.0025
+   ]
+  },
+  "asked for the best seen, guidance 0.5": {
+   "best": [
+    38,
+    39,
+    39
+   ],
+   "mean": [
+    9.1725,
+    8.1625,
+    11.4375
+   ],
+   "share valid": [
+    0.2775,
+    0.245,
+    0.345
+   ]
+  },
+  "asked for 55, guidance 0.5": {
+   "best": [
+    0,
+    0,
+    0
+   ],
+   "mean": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "share valid": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "best layouts": {
+   "training set": {
+    "score": 40,
+    "bays at m": [
+     25.723679227687956,
+     210.3819820545511,
+     397.2205782722959,
+     553.558529012967
+    ],
+    "fresh runs, mean": 38.82608695652174,
+    "fresh runs, fewest": 33
+   },
+   "diffusion": {
+    "score": 39,
+    "bays at m": [
+     37.31842803955078,
+     232.29762268066406,
+     407.4670104980469,
+     571.3603515625
+    ],
+    "fresh runs, mean": 38.91304347826087,
+    "fresh runs, fewest": 36
+   },
+   "random": {
+    "score": 39,
+    "bays at m": [
+     38.66450956939342,
+     228.38978237717794,
+     402.0520951676713,
+     570.8568198820466
+    ],
+    "fresh runs, mean": 38.91304347826087,
+    "fresh runs, fewest": 36
+   },
+   "cross-entropy": {
+    "score": 40,
+    "bays at m": [
+     44.71320538994251,
+     232.44354106864165,
+     413.16428050384326,
+     580.5470893825021
+    ],
+    "fresh runs, mean": 39.391304347826086,
+    "fresh runs, fewest": 35
+   },
+   "equal spacing": {
+    "score": 30,
+    "bays at m": [
+     147.33117660563224,
+     294.6623532112645,
+     441.99352981689674,
+     589.324706422529
+    ],
+    "fresh runs, mean": 33.73913043478261,
+    "fresh runs, fewest": 29
+   }
+  }
+ },
+ {
+  "bays": 4,
+  "rule": "alternating",
+  "equal spacing": 42,
+  "best in the training set": 45,
+  "asked for the best seen, guidance 2": {
+   "best": [
+    44,
+    45,
+    45
+   ],
+   "mean": [
+    38.65,
+    41.7175,
+    40.2125
+   ],
+   "share valid": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "asked for the best seen, guidance 0.5": {
+   "best": [
+    44,
+    46,
+    45
+   ],
+   "mean": [
+    36.1425,
+    38.875,
+    38.2475
+   ],
+   "share valid": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "asked for 55, guidance 0.5": {
+   "best": [
+    45,
+    46,
+    46
+   ],
+   "mean": [
+    34.435,
+    39.2675,
+    35.5075
+   ],
+   "share valid": [
+    0.9975,
+    1.0,
+    1.0
+   ]
+  },
+  "best layouts": {
+   "training set": {
+    "score": 45,
+    "bays at m": [
+     193.024115339248,
+     362.50877656389247,
+     513.9755245074716,
+     664.6556757967609
+    ],
+    "fresh runs, mean": 45.56521739130435,
+    "fresh runs, fewest": 42
+   },
+   "diffusion": {
+    "score": 46,
+    "bays at m": [
+     182.81048583984375,
+     345.87847900390625,
+     485.38043212890625,
+     641.7157592773438
+    ],
+    "fresh runs, mean": 46.30434782608695,
+    "fresh runs, fewest": 43
+   },
+   "random": {
+    "score": 44,
+    "bays at m": [
+     174.64384882694338,
+     350.5673509755831,
+     500.0900733808712,
+     652.2408516944566
+    ],
+    "fresh runs, mean": 45.73913043478261,
+    "fresh runs, fewest": 37
+   },
+   "cross-entropy": {
+    "score": 46,
+    "bays at m": [
+     164.63227622565384,
+     322.8164246432686,
+     452.94225449360016,
+     588.0807786884568
+    ],
+    "fresh runs, mean": 44.47826086956522,
+    "fresh runs, fewest": 41
+   },
+   "equal spacing": {
+    "score": 42,
+    "bays at m": [
+     147.33117660563224,
+     294.6623532112645,
+     441.99352981689674,
+     589.324706422529
+    ],
+    "fresh runs, mean": 44.30434782608695,
+    "fresh runs, fewest": 41
+   }
+  }
+ },
+ {
+  "bays": 5,
+  "rule": "loaded-priority",
+  "equal spacing": 32,
+  "best in the training set": 41,
+  "asked for the best seen, guidance 2": {
+   "best": [
+    36,
+    0,
+    0
+   ],
+   "mean": [
+    0.18,
+    0.0,
+    0.0
+   ],
+   "share valid": [
+    0.005,
+    0.0,
+    0.0
+   ]
+  },
+  "asked for the best seen, guidance 0.5": {
+   "best": [
+    42,
+    40,
+    41
+   ],
+   "mean": [
+    14.385,
+    3.715,
+    5.1075
+   ],
+   "share valid": [
+    0.395,
+    0.1025,
+    0.1375
+   ]
+  },
+  "asked for 55, guidance 0.5": {
+   "best": [
+    0,
+    0,
+    0
+   ],
+   "mean": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "share valid": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "best layouts": {
+   "training set": {
+    "score": 41,
+    "bays at m": [
+     27.662073820822755,
+     231.23714934235306,
+     425.6700229269571,
+     498.9826876318102,
+     644.9001649840054
+    ],
+    "fresh runs, mean": 40.65217391304348,
+    "fresh runs, fewest": 38
+   },
+   "diffusion": {
+    "score": 42,
+    "bays at m": [
+     27.29269027709961,
+     184.45156860351562,
+     334.8157958984375,
+     471.1144104003906,
+     619.758544921875
+    ],
+    "fresh runs, mean": 41.82608695652174,
+    "fresh runs, fewest": 39
+   },
+   "random": {
+    "score": 40,
+    "bays at m": [
+     26.563074258749555,
+     246.5945689197339,
+     409.63025931410573,
+     479.8902794500928,
+     619.8485871193285
+    ],
+    "fresh runs, mean": 41.26086956521739,
+    "fresh runs, fewest": 39
+   },
+   "cross-entropy": {
+    "score": 43,
+    "bays at m": [
+     26.36557004770464,
+     177.11457131737714,
+     338.87694683981005,
+     475.08410107989835,
+     623.6737195813563
+    ],
+    "fresh runs, mean": 41.95652173913044,
+    "fresh runs, fewest": 39
+   },
+   "equal spacing": {
+    "score": 32,
+    "bays at m": [
+     122.77598050469352,
+     245.55196100938704,
+     368.3279415140806,
+     491.1039220187741,
+     613.8799025234676
+    ],
+    "fresh runs, mean": 37.17391304347826,
+    "fresh runs, fewest": 32
+   }
+  }
+ },
+ {
+  "bays": 5,
+  "rule": "alternating",
+  "equal spacing": 47,
+  "best in the training set": 46,
+  "asked for the best seen, guidance 2": {
+   "best": [
+    48,
+    48,
+    48
+   ],
+   "mean": [
+    44.725,
+    42.7175,
+    42.03
+   ],
+   "share valid": [
+    1.0,
+    1.0,
+    0.9925
+   ]
+  },
+  "asked for the best seen, guidance 0.5": {
+   "best": [
+    48,
+    48,
+    48
+   ],
+   "mean": [
+    40.48,
+    39.155,
+    39.4225
+   ],
+   "share valid": [
+    0.995,
+    1.0,
+    0.9825
+   ]
+  },
+  "asked for 55, guidance 0.5": {
+   "best": [
+    48,
+    48,
+    48
+   ],
+   "mean": [
+    40.7375,
+    38.64,
+    39.355
+   ],
+   "share valid": [
+    1.0,
+    1.0,
+    0.9775
+   ]
+  },
+  "best layouts": {
+   "training set": {
+    "score": 46,
+    "bays at m": [
+     182.05248212920873,
+     346.4060730159515,
+     483.241168763016,
+     533.2597552869497,
+     668.7974196201912
+    ],
+    "fresh runs, mean": 45.869565217391305,
+    "fresh runs, fewest": 43
+   },
+   "diffusion": {
+    "score": 48,
+    "bays at m": [
+     135.61668395996094,
+     264.58331298828125,
+     384.563720703125,
+     520.9115600585938,
+     625.0181884765625
+    ],
+    "fresh runs, mean": 47.65217391304348,
+    "fresh runs, fewest": 46
+   },
+   "random": {
+    "score": 47,
+    "bays at m": [
+     174.4321818639539,
+     344.4463846227692,
+     484.04290356646084,
+     526.0591736194967,
+     645.9444556637476
+    ],
+    "fresh runs, mean": 47.130434782608695,
+    "fresh runs, fewest": 41
+   },
+   "cross-entropy": {
+    "score": 49,
+    "bays at m": [
+     135.78285506763862,
+     270.3362616982328,
+     385.3305956066202,
+     503.63712692506897,
+     621.1296777572435
+    ],
+    "fresh runs, mean": 47.91304347826087,
+    "fresh runs, fewest": 46
+   },
+   "equal spacing": {
+    "score": 47,
+    "bays at m": [
+     122.77598050469352,
+     245.55196100938704,
+     368.3279415140806,
+     491.1039220187741,
+     613.8799025234676
+    ],
+    "fresh runs, mean": 48.73913043478261,
+    "fresh runs, fewest": 46
+   }
+  }
+ },
+ {
+  "bays": 6,
+  "rule": "loaded-priority",
+  "equal spacing": 39,
+  "best in the training set": 42,
+  "asked for the best seen, guidance 2": {
+   "best": [
+    43,
+    43,
+    44
+   ],
+   "mean": [
+    0.21,
+    10.925,
+    3.2375
+   ],
+   "share valid": [
+    0.005,
+    0.275,
+    0.0825
+   ]
+  },
+  "asked for the best seen, guidance 0.5": {
+   "best": [
+    42,
+    43,
+    43
+   ],
+   "mean": [
+    10.835,
+    24.28,
+    21.895
+   ],
+   "share valid": [
+    0.2775,
+    0.6375,
+    0.5675
+   ]
+  },
+  "asked for 55, guidance 0.5": {
+   "best": [
+    0,
+    42,
+    0
+   ],
+   "mean": [
+    0.0,
+    1.1025,
+    0.0
+   ],
+   "share valid": [
+    0.0,
+    0.0275,
+    0.0
+   ]
+  },
+  "best layouts": {
+   "training set": {
+    "score": 42,
+    "bays at m": [
+     33.76081980620618,
+     202.68175609083508,
+     355.89035611429955,
+     511.58608575150595,
+     666.1193401646203,
+     709.2247802074126
+    ],
+    "fresh runs, mean": 41.08695652173913,
+    "fresh runs, fewest": 39
+   },
+   "diffusion": {
+    "score": 44,
+    "bays at m": [
+     25.568132400512695,
+     140.73963928222656,
+     309.9200439453125,
+     426.1204528808594,
+     523.3458862304688,
+     629.647705078125
+    ],
+    "fresh runs, mean": 42.52173913043478,
+    "fresh runs, fewest": 41
+   },
+   "random": {
+    "score": 42,
+    "bays at m": [
+     27.957921888181264,
+     221.90882291240285,
+     386.40292253085164,
+     506.7444060529062,
+     598.4063042229667,
+     698.0279154222372
+    ],
+    "fresh runs, mean": 42.78260869565217,
+    "fresh runs, fewest": 41
+   },
+   "cross-entropy": {
+    "score": 43,
+    "bays at m": [
+     37.281291380403914,
+     162.8098100253564,
+     288.9699117272752,
+     433.594992396315,
+     545.1405249816397,
+     631.6219068642206
+    ],
+    "fresh runs, mean": 42.34782608695652,
+    "fresh runs, fewest": 40
+   },
+   "equal spacing": {
+    "score": 39,
+    "bays at m": [
+     105.23655471830874,
+     210.47310943661748,
+     315.7096641549262,
+     420.94621887323495,
+     526.1827735915437,
+     631.4193283098524
+    ],
+    "fresh runs, mean": 41.43478260869565,
+    "fresh runs, fewest": 36
+   }
+  }
+ },
+ {
+  "bays": 6,
+  "rule": "alternating",
+  "equal spacing": 50,
+  "best in the training set": 48,
+  "asked for the best seen, guidance 2": {
+   "best": [
+    49,
+    47,
+    48
+   ],
+   "mean": [
+    42.48,
+    39.4475,
+    41.69
+   ],
+   "share valid": [
+    0.995,
+    0.95,
+    0.9925
+   ]
+  },
+  "asked for the best seen, guidance 0.5": {
+   "best": [
+    49,
+    48,
+    49
+   ],
+   "mean": [
+    39.765,
+    34.735,
+    36.845
+   ],
+   "share valid": [
+    0.9675,
+    0.885,
+    0.9275
+   ]
+  },
+  "asked for 55, guidance 0.5": {
+   "best": [
+    48,
+    46,
+    48
+   ],
+   "mean": [
+    39.5175,
+    35.3525,
+    37.8525
+   ],
+   "share valid": [
+    0.96,
+    0.875,
+    0.93
+   ]
+  },
+  "best layouts": {
+   "training set": {
+    "score": 48,
+    "bays at m": [
+     35.296569874233704,
+     167.60368266277345,
+     334.84835499842166,
+     488.17684694272776,
+     616.2166222895476,
+     652.382229109594
+    ],
+    "fresh runs, mean": 46.130434782608695,
+    "fresh runs, fewest": 39
+   },
+   "diffusion": {
+    "score": 49,
+    "bays at m": [
+     117.07439422607422,
+     207.8509521484375,
+     327.8844909667969,
+     431.92584228515625,
+     520.1921997070312,
+     616.6114501953125
+    ],
+    "fresh runs, mean": 48.56521739130435,
+    "fresh runs, fewest": 47
+   },
+   "random": {
+    "score": 48,
+    "bays at m": [
+     129.91362878859752,
+     227.37737847358906,
+     339.1101219133354,
+     462.21007896359,
+     554.6120778163881,
+     679.8220914563764
+    ],
+    "fresh runs, mean": 48.69565217391305,
+    "fresh runs, fewest": 46
+   },
+   "cross-entropy": {
+    "score": 50,
+    "bays at m": [
+     117.22568602873785,
+     222.45833557562636,
+     331.23892086806086,
+     429.0530317380584,
+     540.8784111627575,
+     643.4599659607835
+    ],
+    "fresh runs, mean": 49.82608695652174,
+    "fresh runs, fewest": 47
+   },
+   "equal spacing": {
+    "score": 50,
+    "bays at m": [
+     105.23655471830874,
+     210.47310943661748,
+     315.7096641549262,
+     420.94621887323495,
+     526.1827735915437,
+     631.4193283098524
+    ],
+    "fresh runs, mean": 50.21739130434783,
+    "fresh runs, fewest": 46
+   }
+  }
+ }
+]

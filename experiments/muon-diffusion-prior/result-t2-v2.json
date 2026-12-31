@@ -1,0 +1,1124 @@
+{
+ "images": [
+  {
+   "size of the image in errors": 9.153788566589355,
+   "diffusion": {
+    "true cells with signal": 21,
+    "found of those": 0,
+    "claimed": 0,
+    "claimed and false": 0,
+    "claimed and not next to a true cell": 0
+   },
+   "baseline": {
+    "true cells with signal": 21,
+    "found of those": 11,
+    "claimed": 43,
+    "claimed and false": 31,
+    "claimed and not next to a true cell": 26
+   },
+   "samples with a claimed tunnel": 12,
+   "samples": 16,
+   "baseline claims a tunnel": true,
+   "answer claims a tunnel": false,
+   "largest share on a cell": 0.4375,
+   "claimed cells by face, diffusion": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "size of the image in errors": 9.493420600891113,
+   "diffusion": {
+    "true cells with signal": 24,
+    "found of those": 1,
+    "claimed": 1,
+    "claimed and false": 0,
+    "claimed and not next to a true cell": 0
+   },
+   "baseline": {
+    "true cells with signal": 24,
+    "found of those": 14,
+    "claimed": 32,
+    "claimed and false": 18,
+    "claimed and not next to a true cell": 17
+   },
+   "samples with a claimed tunnel": 12,
+   "samples": 16,
+   "baseline claims a tunnel": true,
+   "answer claims a tunnel": false,
+   "largest share on a cell": 0.6875,
+   "claimed cells by face, diffusion": [
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "size of the image in errors": 10.376114845275879,
+   "diffusion": {
+    "true cells with signal": 30,
+    "found of those": 19,
+    "claimed": 20,
+    "claimed and false": 1,
+    "claimed and not next to a true cell": 0
+   },
+   "baseline": {
+    "true cells with signal": 30,
+    "found of those": 21,
+    "claimed": 36,
+    "claimed and false": 15,
+    "claimed and not next to a true cell": 12
+   },
+   "samples with a claimed tunnel": 16,
+   "samples": 16,
+   "baseline claims a tunnel": true,
+   "answer claims a tunnel": true,
+   "largest share on a cell": 0.6875,
+   "claimed cells by face, diffusion": [
+    20,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "size of the image in errors": 8.612930297851562,
+   "diffusion": {
+    "true cells with signal": 19,
+    "found of those": 3,
+    "claimed": 3,
+    "claimed and false": 0,
+    "claimed and not next to a true cell": 0
+   },
+   "baseline": {
+    "true cells with signal": 19,
+    "found of those": 10,
+    "claimed": 32,
+    "claimed and false": 22,
+    "claimed and not next to a true cell": 20
+   },
+   "samples with a claimed tunnel": 9,
+   "samples": 16,
+   "baseline claims a tunnel": false,
+   "answer claims a tunnel": false,
+   "largest share on a cell": 0.5625,
+   "claimed cells by face, diffusion": [
+    3,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "size of the image in errors": 9.048938751220703,
+   "diffusion": {
+    "true cells with signal": 22,
+    "found of those": 2,
+    "claimed": 3,
+    "claimed and false": 1,
+    "claimed and not next to a true cell": 0
+   },
+   "baseline": {
+    "true cells with signal": 22,
+    "found of those": 12,
+    "claimed": 35,
+    "claimed and false": 22,
+    "claimed and not next to a true cell": 18
+   },
+   "samples with a claimed tunnel": 11,
+   "samples": 16,
+   "baseline claims a tunnel": true,
+   "answer claims a tunnel": false,
+   "largest share on a cell": 0.625,
+   "claimed cells by face, diffusion": [
+    3,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "size of the image in errors": 11.333233833312988,
+   "diffusion": {
+    "true cells with signal": 39,
+    "found of those": 2,
+    "claimed": 2,
+    "claimed and false": 0,
+    "claimed and not next to a true cell": 0
+   },
+   "baseline": {
+    "true cells with signal": 39,
+    "found of those": 21,
+    "claimed": 45,
+    "claimed and false": 24,
+    "claimed and not next to a true cell": 19
+   },
+   "samples with a claimed tunnel": 13,
+   "samples": 16,
+   "baseline claims a tunnel": true,
+   "answer claims a tunnel": false,
+   "largest share on a cell": 0.625,
+   "claimed cells by face, diffusion": [
+    2,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "size of the image in errors": 16.310882568359375,
+   "diffusion": {
+    "true cells with signal": 48,
+    "found of those": 30,
+    "claimed": 32,
+    "claimed and false": 2,
+    "claimed and not next to a true cell": 0
+   },
+   "baseline": {
+    "true cells with signal": 48,
+    "found of those": 37,
+    "claimed": 69,
+    "claimed and false": 32,
+    "claimed and not next to a true cell": 27
+   },
+   "samples with a claimed tunnel": 16,
+   "samples": 16,
+   "baseline claims a tunnel": true,
+   "answer claims a tunnel": true,
+   "largest share on a cell": 0.9375,
+   "claimed cells by face, diffusion": [
+    0,
+    32,
+    0,
+    0
+   ]
+  },
+  {
+   "size of the image in errors": 14.911176681518555,
+   "diffusion": {
+    "true cells with signal": 48,
+    "found of those": 26,
+    "claimed": 26,
+    "claimed and false": 0,
+    "claimed and not next to a true cell": 0
+   },
+   "baseline": {
+    "true cells with signal": 48,
+    "found of those": 37,
+    "claimed": 49,
+    "claimed and false": 12,
+    "claimed and not next to a true cell": 9
+   },
+   "samples with a claimed tunnel": 16,
+   "samples": 16,
+   "baseline claims a tunnel": true,
+   "answer claims a tunnel": true,
+   "largest share on a cell": 1.0,
+   "claimed cells by face, diffusion": [
+    0,
+    26,
+    0,
+    0
+   ]
+  },
+  {
+   "size of the image in errors": 15.219435691833496,
+   "diffusion": {
+    "true cells with signal": 37,
+    "found of those": 33,
+    "claimed": 38,
+    "claimed and false": 5,
+    "claimed and not next to a true cell": 2
+   },
+   "baseline": {
+    "true cells with signal": 37,
+    "found of those": 31,
+    "claimed": 52,
+    "claimed and false": 21,
+    "claimed and not next to a true cell": 18
+   },
+   "samples with a claimed tunnel": 15,
+   "samples": 16,
+   "baseline claims a tunnel": true,
+   "answer claims a tunnel": true,
+   "largest share on a cell": 0.9375,
+   "claimed cells by face, diffusion": [
+    2,
+    36,
+    0,
+    0
+   ]
+  },
+  {
+   "size of the image in errors": 15.60233211517334,
+   "diffusion": {
+    "true cells with signal": 37,
+    "found of those": 18,
+    "claimed": 20,
+    "claimed and false": 2,
+    "claimed and not next to a true cell": 1
+   },
+   "baseline": {
+    "true cells with signal": 37,
+    "found of those": 31,
+    "claimed": 53,
+    "claimed and false": 22,
+    "claimed and not next to a true cell": 19
+   },
+   "samples with a claimed tunnel": 14,
+   "samples": 16,
+   "baseline claims a tunnel": true,
+   "answer claims a tunnel": true,
+   "largest share on a cell": 0.9375,
+   "claimed cells by face, diffusion": [
+    1,
+    19,
+    0,
+    0
+   ]
+  },
+  {
+   "size of the image in errors": 16.247467041015625,
+   "diffusion": {
+    "true cells with signal": 58,
+    "found of those": 38,
+    "claimed": 42,
+    "claimed and false": 4,
+    "claimed and not next to a true cell": 1
+   },
+   "baseline": {
+    "true cells with signal": 58,
+    "found of those": 47,
+    "claimed": 60,
+    "claimed and false": 13,
+    "claimed and not next to a true cell": 12
+   },
+   "samples with a claimed tunnel": 16,
+   "samples": 16,
+   "baseline claims a tunnel": true,
+   "answer claims a tunnel": true,
+   "largest share on a cell": 1.0,
+   "claimed cells by face, diffusion": [
+    0,
+    42,
+    0,
+    0
+   ]
+  },
+  {
+   "size of the image in errors": 15.446362495422363,
+   "diffusion": {
+    "true cells with signal": 49,
+    "found of those": 40,
+    "claimed": 42,
+    "claimed and false": 2,
+    "claimed and not next to a true cell": 2
+   },
+   "baseline": {
+    "true cells with signal": 49,
+    "found of those": 38,
+    "claimed": 61,
+    "claimed and false": 23,
+    "claimed and not next to a true cell": 22
+   },
+   "samples with a claimed tunnel": 15,
+   "samples": 16,
+   "baseline claims a tunnel": true,
+   "answer claims a tunnel": true,
+   "largest share on a cell": 0.9375,
+   "claimed cells by face, diffusion": [
+    1,
+    41,
+    0,
+    0
+   ]
+  },
+  {
+   "size of the image in errors": 10.516295433044434,
+   "diffusion": {
+    "true cells with signal": 34,
+    "found of those": 2,
+    "claimed": 2,
+    "claimed and false": 0,
+    "claimed and not next to a true cell": 0
+   },
+   "baseline": {
+    "true cells with signal": 34,
+    "found of those": 22,
+    "claimed": 50,
+    "claimed and false": 27,
+    "claimed and not next to a true cell": 26
+   },
+   "samples with a claimed tunnel": 10,
+   "samples": 16,
+   "baseline claims a tunnel": true,
+   "answer claims a tunnel": false,
+   "largest share on a cell": 0.5625,
+   "claimed cells by face, diffusion": [
+    2,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "size of the image in errors": 15.21803092956543,
+   "diffusion": {
+    "true cells with signal": 36,
+    "found of those": 34,
+    "claimed": 37,
+    "claimed and false": 3,
+    "claimed and not next to a true cell": 0
+   },
+   "baseline": {
+    "true cells with signal": 36,
+    "found of those": 34,
+    "claimed": 51,
+    "claimed and false": 17,
+    "claimed and not next to a true cell": 15
+   },
+   "samples with a claimed tunnel": 16,
+   "samples": 16,
+   "baseline claims a tunnel": true,
+   "answer claims a tunnel": true,
+   "largest share on a cell": 1.0,
+   "claimed cells by face, diffusion": [
+    0,
+    37,
+    0,
+    0
+   ]
+  },
+  {
+   "size of the image in errors": 8.831010818481445,
+   "diffusion": {
+    "true cells with signal": 21,
+    "found of those": 11,
+    "claimed": 15,
+    "claimed and false": 2,
+    "claimed and not next to a true cell": 1
+   },
+   "baseline": {
+    "true cells with signal": 21,
+    "found of those": 16,
+    "claimed": 35,
+    "claimed and false": 19,
+    "claimed and not next to a true cell": 16
+   },
+   "samples with a claimed tunnel": 15,
+   "samples": 16,
+   "baseline claims a tunnel": true,
+   "answer claims a tunnel": true,
+   "largest share on a cell": 0.875,
+   "claimed cells by face, diffusion": [
+    13,
+    2,
+    0,
+    0
+   ]
+  },
+  {
+   "size of the image in errors": 10.431253433227539,
+   "diffusion": {
+    "true cells with signal": 34,
+    "found of those": 7,
+    "claimed": 8,
+    "claimed and false": 1,
+    "claimed and not next to a true cell": 0
+   },
+   "baseline": {
+    "true cells with signal": 34,
+    "found of those": 20,
+    "claimed": 44,
+    "claimed and false": 24,
+    "claimed and not next to a true cell": 21
+   },
+   "samples with a claimed tunnel": 13,
+   "samples": 16,
+   "baseline claims a tunnel": true,
+   "answer claims a tunnel": true,
+   "largest share on a cell": 0.75,
+   "claimed cells by face, diffusion": [
+    8,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "size of the image in errors": 9.308091163635254,
+   "diffusion": {
+    "true cells with signal": 20,
+    "found of those": 12,
+    "claimed": 13,
+    "claimed and false": 0,
+    "claimed and not next to a true cell": 0
+   },
+   "baseline": {
+    "true cells with signal": 20,
+    "found of those": 13,
+    "claimed": 22,
+    "claimed and false": 9,
+    "claimed and not next to a true cell": 8
+   },
+   "samples with a claimed tunnel": 15,
+   "samples": 16,
+   "baseline claims a tunnel": true,
+   "answer claims a tunnel": true,
+   "largest share on a cell": 0.75,
+   "claimed cells by face, diffusion": [
+    13,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "size of the image in errors": 16.7452449798584,
+   "diffusion": {
+    "true cells with signal": 51,
+    "found of those": 43,
+    "claimed": 44,
+    "claimed and false": 0,
+    "claimed and not next to a true cell": 0
+   },
+   "baseline": {
+    "true cells with signal": 51,
+    "found of those": 40,
+    "claimed": 62,
+    "claimed and false": 22,
+    "claimed and not next to a true cell": 22
+   },
+   "samples with a claimed tunnel": 16,
+   "samples": 16,
+   "baseline claims a tunnel": true,
+   "answer claims a tunnel": true,
+   "largest share on a cell": 1.0,
+   "claimed cells by face, diffusion": [
+    0,
+    44,
+    0,
+    0
+   ]
+  },
+  {
+   "size of the image in errors": 15.603168487548828,
+   "diffusion": {
+    "true cells with signal": 37,
+    "found of those": 29,
+    "claimed": 31,
+    "claimed and false": 2,
+    "claimed and not next to a true cell": 0
+   },
+   "baseline": {
+    "true cells with signal": 37,
+    "found of those": 32,
+    "claimed": 50,
+    "claimed and false": 18,
+    "claimed and not next to a true cell": 16
+   },
+   "samples with a claimed tunnel": 16,
+   "samples": 16,
+   "baseline claims a tunnel": true,
+   "answer claims a tunnel": true,
+   "largest share on a cell": 0.9375,
+   "claimed cells by face, diffusion": [
+    0,
+    31,
+    0,
+    0
+   ]
+  },
+  {
+   "size of the image in errors": 14.712044715881348,
+   "diffusion": {
+    "true cells with signal": 48,
+    "found of those": 18,
+    "claimed": 19,
+    "claimed and false": 1,
+    "claimed and not next to a true cell": 0
+   },
+   "baseline": {
+    "true cells with signal": 48,
+    "found of those": 30,
+    "claimed": 57,
+    "claimed and false": 27,
+    "claimed and not next to a true cell": 25
+   },
+   "samples with a claimed tunnel": 15,
+   "samples": 16,
+   "baseline claims a tunnel": true,
+   "answer claims a tunnel": true,
+   "largest share on a cell": 1.0,
+   "claimed cells by face, diffusion": [
+    0,
+    19,
+    0,
+    0
+   ]
+  },
+  {
+   "size of the image in errors": 11.827372550964355,
+   "diffusion": {
+    "true cells with signal": 43,
+    "found of those": 15,
+    "claimed": 18,
+    "claimed and false": 1,
+    "claimed and not next to a true cell": 0
+   },
+   "baseline": {
+    "true cells with signal": 43,
+    "found of those": 25,
+    "claimed": 44,
+    "claimed and false": 19,
+    "claimed and not next to a true cell": 15
+   },
+   "samples with a claimed tunnel": 15,
+   "samples": 16,
+   "baseline claims a tunnel": true,
+   "answer claims a tunnel": true,
+   "largest share on a cell": 0.8125,
+   "claimed cells by face, diffusion": [
+    18,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "size of the image in errors": 10.947173118591309,
+   "diffusion": {
+    "true cells with signal": 32,
+    "found of those": 0,
+    "claimed": 0,
+    "claimed and false": 0,
+    "claimed and not next to a true cell": 0
+   },
+   "baseline": {
+    "true cells with signal": 32,
+    "found of those": 22,
+    "claimed": 47,
+    "claimed and false": 24,
+    "claimed and not next to a true cell": 22
+   },
+   "samples with a claimed tunnel": 12,
+   "samples": 16,
+   "baseline claims a tunnel": true,
+   "answer claims a tunnel": false,
+   "largest share on a cell": 0.4375,
+   "claimed cells by face, diffusion": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "size of the image in errors": 15.346549034118652,
+   "diffusion": {
+    "true cells with signal": 48,
+    "found of those": 18,
+    "claimed": 21,
+    "claimed and false": 3,
+    "claimed and not next to a true cell": 1
+   },
+   "baseline": {
+    "true cells with signal": 48,
+    "found of those": 31,
+    "claimed": 52,
+    "claimed and false": 21,
+    "claimed and not next to a true cell": 17
+   },
+   "samples with a claimed tunnel": 13,
+   "samples": 16,
+   "baseline claims a tunnel": true,
+   "answer claims a tunnel": true,
+   "largest share on a cell": 0.9375,
+   "claimed cells by face, diffusion": [
+    2,
+    19,
+    0,
+    0
+   ]
+  },
+  {
+   "size of the image in errors": 9.978511810302734,
+   "diffusion": {
+    "true cells with signal": 32,
+    "found of those": 0,
+    "claimed": 0,
+    "claimed and false": 0,
+    "claimed and not next to a true cell": 0
+   },
+   "baseline": {
+    "true cells with signal": 32,
+    "found of those": 17,
+    "claimed": 36,
+    "claimed and false": 18,
+    "claimed and not next to a true cell": 16
+   },
+   "samples with a claimed tunnel": 13,
+   "samples": 16,
+   "baseline claims a tunnel": true,
+   "answer claims a tunnel": false,
+   "largest share on a cell": 0.5,
+   "claimed cells by face, diffusion": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "size of the image in errors": 16.879106521606445,
+   "diffusion": {
+    "true cells with signal": 57,
+    "found of those": 41,
+    "claimed": 42,
+    "claimed and false": 0,
+    "claimed and not next to a true cell": 0
+   },
+   "baseline": {
+    "true cells with signal": 57,
+    "found of those": 48,
+    "claimed": 66,
+    "claimed and false": 18,
+    "claimed and not next to a true cell": 16
+   },
+   "samples with a claimed tunnel": 16,
+   "samples": 16,
+   "baseline claims a tunnel": true,
+   "answer claims a tunnel": true,
+   "largest share on a cell": 0.875,
+   "claimed cells by face, diffusion": [
+    0,
+    42,
+    0,
+    0
+   ]
+  },
+  {
+   "size of the image in errors": 9.633316993713379,
+   "diffusion": {
+    "true cells with signal": 27,
+    "found of those": 6,
+    "claimed": 6,
+    "claimed and false": 0,
+    "claimed and not next to a true cell": 0
+   },
+   "baseline": {
+    "true cells with signal": 27,
+    "found of those": 18,
+    "claimed": 42,
+    "claimed and false": 24,
+    "claimed and not next to a true cell": 22
+   },
+   "samples with a claimed tunnel": 13,
+   "samples": 16,
+   "baseline claims a tunnel": true,
+   "answer claims a tunnel": false,
+   "largest share on a cell": 0.75,
+   "claimed cells by face, diffusion": [
+    6,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "size of the image in errors": 11.060687065124512,
+   "diffusion": {
+    "true cells with signal": 36,
+    "found of those": 14,
+    "claimed": 16,
+    "claimed and false": 2,
+    "claimed and not next to a true cell": 0
+   },
+   "baseline": {
+    "true cells with signal": 36,
+    "found of those": 24,
+    "claimed": 51,
+    "claimed and false": 26,
+    "claimed and not next to a true cell": 23
+   },
+   "samples with a claimed tunnel": 15,
+   "samples": 16,
+   "baseline claims a tunnel": true,
+   "answer claims a tunnel": true,
+   "largest share on a cell": 0.9375,
+   "claimed cells by face, diffusion": [
+    16,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "size of the image in errors": 16.67691421508789,
+   "diffusion": {
+    "true cells with signal": 52,
+    "found of those": 44,
+    "claimed": 45,
+    "claimed and false": 1,
+    "claimed and not next to a true cell": 0
+   },
+   "baseline": {
+    "true cells with signal": 52,
+    "found of those": 46,
+    "claimed": 67,
+    "claimed and false": 21,
+    "claimed and not next to a true cell": 17
+   },
+   "samples with a claimed tunnel": 15,
+   "samples": 16,
+   "baseline claims a tunnel": true,
+   "answer claims a tunnel": true,
+   "largest share on a cell": 0.9375,
+   "claimed cells by face, diffusion": [
+    0,
+    45,
+    0,
+    0
+   ]
+  },
+  {
+   "size of the image in errors": 15.259695053100586,
+   "diffusion": {
+    "true cells with signal": 45,
+    "found of those": 25,
+    "claimed": 27,
+    "claimed and false": 1,
+    "claimed and not next to a true cell": 0
+   },
+   "baseline": {
+    "true cells with signal": 45,
+    "found of those": 37,
+    "claimed": 53,
+    "claimed and false": 16,
+    "claimed and not next to a true cell": 15
+   },
+   "samples with a claimed tunnel": 16,
+   "samples": 16,
+   "baseline claims a tunnel": true,
+   "answer claims a tunnel": true,
+   "largest share on a cell": 0.875,
+   "claimed cells by face, diffusion": [
+    0,
+    27,
+    0,
+    0
+   ]
+  },
+  {
+   "size of the image in errors": 15.936394691467285,
+   "diffusion": {
+    "true cells with signal": 41,
+    "found of those": 28,
+    "claimed": 29,
+    "claimed and false": 1,
+    "claimed and not next to a true cell": 0
+   },
+   "baseline": {
+    "true cells with signal": 41,
+    "found of those": 33,
+    "claimed": 55,
+    "claimed and false": 22,
+    "claimed and not next to a true cell": 20
+   },
+   "samples with a claimed tunnel": 16,
+   "samples": 16,
+   "baseline claims a tunnel": true,
+   "answer claims a tunnel": true,
+   "largest share on a cell": 0.9375,
+   "claimed cells by face, diffusion": [
+    0,
+    29,
+    0,
+    0
+   ]
+  },
+  {
+   "size of the image in errors": 12.937230110168457,
+   "diffusion": {
+    "true cells with signal": 23,
+    "found of those": 16,
+    "claimed": 16,
+    "claimed and false": 0,
+    "claimed and not next to a true cell": 0
+   },
+   "baseline": {
+    "true cells with signal": 23,
+    "found of those": 20,
+    "claimed": 42,
+    "claimed and false": 22,
+    "claimed and not next to a true cell": 22
+   },
+   "samples with a claimed tunnel": 16,
+   "samples": 16,
+   "baseline claims a tunnel": true,
+   "answer claims a tunnel": true,
+   "largest share on a cell": 0.9375,
+   "claimed cells by face, diffusion": [
+    0,
+    16,
+    0,
+    0
+   ]
+  },
+  {
+   "size of the image in errors": 10.490742683410645,
+   "diffusion": {
+    "true cells with signal": 31,
+    "found of those": 2,
+    "claimed": 2,
+    "claimed and false": 0,
+    "claimed and not next to a true cell": 0
+   },
+   "baseline": {
+    "true cells with signal": 31,
+    "found of those": 21,
+    "claimed": 37,
+    "claimed and false": 15,
+    "claimed and not next to a true cell": 11
+   },
+   "samples with a claimed tunnel": 13,
+   "samples": 16,
+   "baseline claims a tunnel": true,
+   "answer claims a tunnel": false,
+   "largest share on a cell": 0.625,
+   "claimed cells by face, diffusion": [
+    2,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "size of the image in errors": 10.605562210083008,
+   "diffusion": {
+    "true cells with signal": 37,
+    "found of those": 6,
+    "claimed": 6,
+    "claimed and false": 0,
+    "claimed and not next to a true cell": 0
+   },
+   "baseline": {
+    "true cells with signal": 37,
+    "found of those": 23,
+    "claimed": 37,
+    "claimed and false": 13,
+    "claimed and not next to a true cell": 11
+   },
+   "samples with a claimed tunnel": 13,
+   "samples": 16,
+   "baseline claims a tunnel": true,
+   "answer claims a tunnel": true,
+   "largest share on a cell": 0.625,
+   "claimed cells by face, diffusion": [
+    6,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "size of the image in errors": 15.553006172180176,
+   "diffusion": {
+    "true cells with signal": 46,
+    "found of those": 21,
+    "claimed": 22,
+    "claimed and false": 1,
+    "claimed and not next to a true cell": 0
+   },
+   "baseline": {
+    "true cells with signal": 46,
+    "found of those": 32,
+    "claimed": 59,
+    "claimed and false": 27,
+    "claimed and not next to a true cell": 25
+   },
+   "samples with a claimed tunnel": 16,
+   "samples": 16,
+   "baseline claims a tunnel": true,
+   "answer claims a tunnel": true,
+   "largest share on a cell": 0.9375,
+   "claimed cells by face, diffusion": [
+    0,
+    22,
+    0,
+    0
+   ]
+  },
+  {
+   "size of the image in errors": 16.769649505615234,
+   "diffusion": {
+    "true cells with signal": 59,
+    "found of those": 34,
+    "claimed": 34,
+    "claimed and false": 0,
+    "claimed and not next to a true cell": 0
+   },
+   "baseline": {
+    "true cells with signal": 59,
+    "found of those": 45,
+    "claimed": 66,
+    "claimed and false": 21,
+    "claimed and not next to a true cell": 20
+   },
+   "samples with a claimed tunnel": 16,
+   "samples": 16,
+   "baseline claims a tunnel": true,
+   "answer claims a tunnel": true,
+   "largest share on a cell": 1.0,
+   "claimed cells by face, diffusion": [
+    0,
+    34,
+    0,
+    0
+   ]
+  },
+  {
+   "size of the image in errors": 10.376358032226562,
+   "diffusion": {
+    "true cells with signal": 28,
+    "found of those": 14,
+    "claimed": 14,
+    "claimed and false": 0,
+    "claimed and not next to a true cell": 0
+   },
+   "baseline": {
+    "true cells with signal": 28,
+    "found of those": 19,
+    "claimed": 36,
+    "claimed and false": 17,
+    "claimed and not next to a true cell": 15
+   },
+   "samples with a claimed tunnel": 14,
+   "samples": 16,
+   "baseline claims a tunnel": true,
+   "answer claims a tunnel": true,
+   "largest share on a cell": 0.8125,
+   "claimed cells by face, diffusion": [
+    14,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "size of the image in errors": 10.747527122497559,
+   "diffusion": {
+    "true cells with signal": 37,
+    "found of those": 5,
+    "claimed": 5,
+    "claimed and false": 0,
+    "claimed and not next to a true cell": 0
+   },
+   "baseline": {
+    "true cells with signal": 37,
+    "found of those": 25,
+    "claimed": 47,
+    "claimed and false": 21,
+    "claimed and not next to a true cell": 17
+   },
+   "samples with a claimed tunnel": 13,
+   "samples": 16,
+   "baseline claims a tunnel": true,
+   "answer claims a tunnel": true,
+   "largest share on a cell": 0.5625,
+   "claimed cells by face, diffusion": [
+    5,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "size of the image in errors": 14.95956802368164,
+   "diffusion": {
+    "true cells with signal": 35,
+    "found of those": 27,
+    "claimed": 28,
+    "claimed and false": 1,
+    "claimed and not next to a true cell": 0
+   },
+   "baseline": {
+    "true cells with signal": 35,
+    "found of those": 28,
+    "claimed": 45,
+    "claimed and false": 17,
+    "claimed and not next to a true cell": 16
+   },
+   "samples with a claimed tunnel": 14,
+   "samples": 16,
+   "baseline claims a tunnel": true,
+   "answer claims a tunnel": true,
+   "largest share on a cell": 0.875,
+   "claimed cells by face, diffusion": [
+    0,
+    28,
+    0,
+    0
+   ]
+  },
+  {
+   "size of the image in errors": 11.24101734161377,
+   "diffusion": {
+    "true cells with signal": 37,
+    "found of those": 17,
+    "claimed": 20,
+    "claimed and false": 2,
+    "claimed and not next to a true cell": 0
+   },
+   "baseline": {
+    "true cells with signal": 37,
+    "found of those": 26,
+    "claimed": 45,
+    "claimed and false": 18,
+    "claimed and not next to a true cell": 14
+   },
+   "samples with a claimed tunnel": 16,
+   "samples": 16,
+   "baseline claims a tunnel": true,
+   "answer claims a tunnel": true,
+   "largest share on a cell": 0.8125,
+   "claimed cells by face, diffusion": [
+    20,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "size of the image in errors": 11.181309700012207,
+   "diffusion": {
+    "true cells with signal": 39,
+    "found of those": 2,
+    "claimed": 2,
+    "claimed and false": 0,
+    "claimed and not next to a true cell": 0
+   },
+   "baseline": {
+    "true cells with signal": 39,
+    "found of those": 24,
+    "claimed": 48,
+    "claimed and false": 23,
+    "claimed and not next to a true cell": 20
+   },
+   "samples with a claimed tunnel": 13,
+   "samples": 16,
+   "baseline claims a tunnel": true,
+   "answer claims a tunnel": false,
+   "largest share on a cell": 0.625,
+   "claimed cells by face, diffusion": [
+    2,
+    0,
+    0,
+    0
+   ]
+  }
+ ]
+}
