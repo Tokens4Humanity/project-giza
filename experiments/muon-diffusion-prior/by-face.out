@@ -1,0 +1,73 @@
+T2, switchbacks, both versions together (80 images). Exploratory: done after the tests were opened.
+
+1. Share of true cells with signal that are found, by face
+  both versions  N, 41 images: diffusion  21.4% (287 of 1341), baseline  63.0% (845 of 1341)
+  both versions  E, 39 images: diffusion  66.8% (1162 of 1740), baseline  78.0% (1357 of 1740)
+  first version  N, 20 images: diffusion  21.1% (147 of 698), baseline  63.2% (441 of 698)
+  first version  E, 20 images: diffusion  67.7% (599 of 885), baseline  76.8% (680 of 885)
+  second version N, 21 images: diffusion  21.8% (140 of 643), baseline  62.8% (404 of 643)
+  second version E, 19 images: diffusion  65.8% (563 of 855), baseline  79.2% (677 of 855)
+
+2. What differs between the faces
+  N: true cells an image 50.7, of them with signal 32.7 (65%); mean row of the tunnel 13.6; image size 10.4 errors (8.3 to 12.0); mean signal of a visible true cell 1.97 errors
+     claimed cells false: diffusion   6.3% (20 of 316), baseline  49.1% (827 of 1686); a single sample holds 32.1% of the visible true cells
+  E: true cells an image 51.4, of them with signal 44.6 (87%); mean row of the tunnel 13.4; image size 15.5 errors (12.9 to 17.5); mean signal of a visible true cell 2.54 errors
+     claimed cells false: diffusion   6.0% (74 of 1243), baseline  37.4% (814 of 2178); a single sample holds 61.2% of the visible true cells
+  cells of the grid with signal, by face N E S W: [0.42, 0.59, 0.33, 0.53]; their mean signal in errors: [1.84, 2.3, 2.1, 1.83]
+  cells with signal in columns 9 to 11 of the 16 of a face, rows 9 to 23: north 4 of 45, east 44 of 45
+  training: tunnel cells by face N E S W in the first 20,000 layouts of the training stream: [0.25, 0.249, 0.251, 0.25]
+  samples with no image: share of cells claimed by face N E S W: [0.0141, 0.0134, 0.0141, 0.0152] (result-prior.json)
+
+3. Found share by the signal of the cell
+  diffusion:
+    cell signal 1.0 to 1.5 errors:  N   6.2% (17 of 272)  E  27.2% (31 of 114)
+    cell signal 1.5 to 2.0 errors:  N  16.3% (68 of 418)  E  30.4% (90 of 296)
+    cell signal 2.0 to 2.5 errors:  N  31.0% (134 of 432)  E  66.9% (277 of 414)
+    cell signal 2.5 to 3.0 errors:  N  31.1% (68 of 219)  E  79.3% (390 of 492)
+    cell signal 3.0 to 9.0 errors:  N     none  E  88.2% (374 of 424)
+  baseline:
+    cell signal 1.0 to 1.5 errors:  N  38.2% (104 of 272)  E  44.7% (51 of 114)
+    cell signal 1.5 to 2.0 errors:  N  57.9% (242 of 418)  E  60.5% (179 of 296)
+    cell signal 2.0 to 2.5 errors:  N  76.9% (332 of 432)  E  76.6% (317 of 414)
+    cell signal 2.5 to 3.0 errors:  N  76.3% (167 of 219)  E  86.8% (427 of 492)
+    cell signal 3.0 to 9.0 errors:  N     none  E  90.3% (383 of 424)
+  diffusion: north 21.4%, east 66.8%. North cells found as often as east cells of the same signal would give 47.6% (1341 of 1341 north cells have east cells of their signal): the signal of the cells accounts for 19 of the 45 points
+  baseline: north 63.0%, east 78.0%. North cells found as often as east cells of the same signal would give 66.2% (1341 of 1341 north cells have east cells of their signal): the signal of the cells accounts for 12 of the 15 points
+
+4. Found share by the size of the image, within each face (thirds)
+  N 14 images of 8.3 to 10.1 errors: diffusion  22.6% (73 of 323), baseline  62.5% (202 of 323)
+  N 14 images of 10.4 to 11.1 errors: diffusion  21.4% (102 of 476), baseline  63.7% (303 of 476)
+  N 13 images of 11.1 to 12.0 errors: diffusion  20.7% (112 of 542), baseline  62.7% (340 of 542)
+  E 13 images of 12.9 to 15.1 errors: diffusion  65.9% (303 of 460), baseline  77.6% (357 of 460)
+  E 13 images of 15.2 to 16.0 errors: diffusion  68.0% (374 of 550), baseline  79.5% (437 of 550)
+  E 13 images of 16.1 to 17.5 errors: diffusion  66.4% (485 of 730), baseline  77.1% (563 of 730)
+
+5. The trained kinds (T0, both versions): is the north face itself hard?
+  N: diffusion  87.0% (703 of 808), baseline  65.5% (529 of 808)
+  E: diffusion  90.2% (1040 of 1153), baseline  72.1% (831 of 1153)
+  S: diffusion  80.4% (468 of 582), baseline  68.9% (401 of 582)
+  W: diffusion  84.2% (859 of 1020), baseline  63.8% (651 of 1020)
+  diffusion, by the signal of the cell:
+    cell signal 1.0 to 1.5 errors:  N  81.7% (215 of 263)  E  86.4% (222 of 257)
+    cell signal 1.5 to 2.0 errors:  N  86.8% (230 of 265)  E  88.8% (222 of 250)
+    cell signal 2.0 to 2.5 errors:  N  91.2% (186 of 204)  E  89.5% (248 of 277)
+    cell signal 2.5 to 3.0 errors:  N  94.7% (72 of 76)  E  93.2% (206 of 221)
+    cell signal 3.0 to 9.0 errors:  N     none  E  95.9% (142 of 148)
+  T0 images no larger than the largest north switchback (12.0 errors): 35 images, diffusion  79.8% (779 of 976)
+
+6. First-version T2 images sampled again with the noise scaled (by_face.py rerun). Same interiors and noise draws, other sampler seeds.
+   North with noise times 0.67 has the image size of the east; east with noise times 1.49 that of the north. Both methods are told.
+  N, 20 images: image size 10.7 -> 15.9 errors; diffusion  21.1% (147 of 698) ->  77.5% (541 of 698); baseline  63.2% (441 of 698) ->  83.8% (585 of 698); diffusion claimed cells false   6.2% (10 of 160) ->   6.0% (37 of 618)
+  E, 20 images: image size 15.5 -> 10.4 errors; diffusion  67.7% (599 of 885) ->  16.0% (142 of 885); baseline  76.8% (680 of 885) ->  51.3% (454 of 885); diffusion claimed cells false   6.9% (45 of 648) ->   7.1% (11 of 154)
+  control, the first 10 north images with the noise unchanged and the new sampler seed: diffusion  11.7% (39 of 334) ->  16.5% (55 of 334)
+
+
+T6, tunnels under noise 1.61 times wider. Exploratory.
+
+A cell 'has signal' at 1 error of the simulated noise. Under the T6 noise that is 0.62 of an error.
+  ten faintest images   8.1 to 9.9 errors: diffusion   8.3% (20 of 242), told baseline  26.0% (63 of 242); empty answers 6
+  twenty in between     10.3 to 16.7 errors: diffusion  40.8% (362 of 888), told baseline  36.1% (321 of 888); empty answers 1
+  ten strongest images  16.7 to 23.2 errors: diffusion  53.3% (425 of 797), told baseline  41.2% (328 of 797); empty answers 0
+  'signal' from 1.00 simulated errors: diffusion  41.9% (807 of 1927) over all images together, 36.9% as the mean of 40 images
+  'signal' from 1.61 simulated errors: diffusion  50.4% (645 of 1280) over all images together, 41.4% as the mean of 39 images
+  summary.py asks for both numbers at one half or more. The verdict of T6 stands as written; the second line is not a rule of any protocol.

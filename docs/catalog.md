@@ -554,6 +554,16 @@ Formula for the muon flux at sea level by energy and zenith angle. The muon ramp
 
 Related work · [experiments/muon-ramp-search/README.md](../experiments/muon-ramp-search/README.md)
 
+### Diffusion Posterior Sampling for General Noisy Inverse Problems
+
+Chung et al. · 2022
+
+A way to draw samples from a diffusion model that agree with a noisy measurement. The muon diffusion prior uses it to read the muon images.
+
+[Open paper](<https://arxiv.org/abs/2209.14687>)
+
+Related work · [experiments/muon-diffusion-prior/README.md](../experiments/muon-diffusion-prior/README.md)
+
 ## Fieldwork
 
 ### Digital Giza library

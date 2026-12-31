@@ -1369,5 +1369,17 @@
       "Open paper": "https://arxiv.org/abs/1509.06176"
     },
     "keywords": "muography cosmic ray flux scan"
+  },
+  {
+    "id": "chung-posterior-sampling",
+    "topic": "Engineering",
+    "kind": "Paper",
+    "title": "Diffusion Posterior Sampling for General Noisy Inverse Problems",
+    "by": "Chung et al. · 2022",
+    "description": "A way to draw samples from a diffusion model that agree with a noisy measurement. The muon diffusion prior uses it to read the muon images.",
+    "links": {
+      "Open paper": "https://arxiv.org/abs/2209.14687"
+    },
+    "keywords": "diffusion inverse problem sampler muography"
   }
 ]
