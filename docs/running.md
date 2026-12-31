@@ -35,6 +35,10 @@ npm run build
 
 The hill JSON contains the grid counts and a single least-flagged example for each height, preferring larger volume on ties. The haul JSON includes extrema and the fixed baseline slice, not every combination. The export button captures the current model inputs, display anchors, preview event order, view, probes and selected load calculation. Save/restore retains a single view locally; JSON is for analysis, not a video or an import format.
 
+## Course by course
+
+Open `/courses.html` on the local server. It draws the thickness of the 203 courses beside the volume below each one. The numbers come from [a second reading of Petrie's Plate VIII](../experiments/course-levels/README.md). After changing `plate8.csv`, run `python3 experiments/course-levels/courses.py` to rebuild the table on the page. The report lists the tests.
+
 ## Construction clock
 Open `web/replay.html` or use `/replay.html` on the local server. It replays event logs from [one simulated hauling lane](../experiments/construction-clock/README.md) and can move backward. The scenarios marked "Tools" compare it with [Gabriel's drums, levers and small pyramids](../experiments/lane-tools/README.md). To view other inputs, run `python3 make_log.py my-case.json --teams 5` in that experiment's folder and open the file on the page. Run `npm run replay` in `twin/` after changing the logs or the viewer.
 

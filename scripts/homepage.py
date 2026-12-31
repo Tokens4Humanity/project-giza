@@ -24,7 +24,8 @@ LABS = [
     ("drum", "A capstan in sand", "Change the depth of a buried post and the height of the rope.", "capstan.html"),
     ("carrier", "Moving a granite beam", "Compare the loads on eight levers as a beam rises.", "gc.html#carrier"),
 ]
-LINKS = {"twin.html": "3D model", "lift.html": "Height and volume", "transport.html": "Sled forces",
+LINKS = {"twin.html": "3D model", "lift.html": "Height and volume",
+         "courses.html": "Course by course", "transport.html": "Sled forces",
          "crew.html": "Hauling crews", "replay.html": "Shift replay", "build.html": "Whole build", "yard.html": "Construction yard",
          "arena.html": "Team trials", "modules.html": "Shaft assembly", "interior.html": "Bedrock lab"}
 

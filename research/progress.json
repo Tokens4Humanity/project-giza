@@ -9,7 +9,8 @@
       "lab": "interior.html",
       "record": {
         "level": 2,
-        "detail": "Exposed rock is reported on three faces. Petrie’s northeast survey gives us 203 provisional course heights. Neither tells us the shape of the buried hill."
+        "detail": "Exposed rock is reported on three faces. Petrie’s northeast survey gives us 203 provisional course heights. A second reading of his plate differs from the 3D model in 13 of them, by up to 5 cm. None of this tells us the shape of the buried hill.",
+        "study": "experiments/course-levels/README.md"
       },
       "calculation": {
         "level": 2,
@@ -615,11 +616,11 @@
       "title": "Reuse ramp blocks in later courses",
       "by": "Research question 23",
       "origin": "undetermined",
-      "study": "docs/10-ramps.md",
+      "study": "experiments/ramp-reuse/README.md",
       "lab": null,
-      "status": "untested",
-      "result": "Reusing a construction road supplies stone but adds a second move. Filling a reserved edge road consumes stone. Those flows need separate accounts.",
-      "next": "Would the recovered stone justify the work of dismantling and lifting it again?",
+      "status": "challenged",
+      "result": "A straight external ramp stopped near 49 m fits in the core above it in 24 of 27 assumed shapes. At half height none fit. Narrow ramps with near-vertical sides remain possible.",
+      "next": "Which second route could carry the recovered stone above the level where the ramp stops?",
       "issue": 23
     },
     {
@@ -716,6 +717,16 @@
     }
   ],
   "questions": [
+    {
+      "id": "levels",
+      "area": "bedrock",
+      "title": "Petrie’s course levels",
+      "study": "experiments/course-levels/README.md",
+      "source": "petrie-viii",
+      "lab": "courses.html",
+      "result": "Courses do not thin steadily toward the top. Thick ones return again and again, and the 35th is nearly twice as thick as the 34th. Six levels are hard to read on the two scans we have.",
+      "next": "Can a sharper scan of Plate VIII settle the levels of courses 74, 105, 121, 135, 137 and 157?"
+    },
     {
       "id": "provenance",
       "area": "ascent",

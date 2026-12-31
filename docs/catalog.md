@@ -134,19 +134,19 @@ Chapter VI of The Pyramids and Temples of Gizeh. Base dimensions, foundation soc
 
 [Evidence register](../research/evidence.json) · EVD-006
 
-Related work · [docs/12-inside.md](../docs/12-inside.md) · [docs/15-twin.md](../docs/15-twin.md) · [docs/20-shafts.md](../docs/20-shafts.md) · [docs/sources.md](../docs/sources.md) · [research/evidence.json](../research/evidence.json) · [twin/model.js](../twin/model.js)
+Related work · [docs/12-inside.md](../docs/12-inside.md) · [docs/15-twin.md](../docs/15-twin.md) · [docs/20-shafts.md](../docs/20-shafts.md) · [docs/sources.md](../docs/sources.md) · [experiments/course-levels/README.md](../experiments/course-levels/README.md) · [research/evidence.json](../research/evidence.json) · [twin/model.js](../twin/model.js)
 
 ### Plate VIII · Heights of the masonry courses
 
 W. M. Flinders Petrie · 1883
 
-Northeast and southwest corner heights. The model extends the northeast measurements around the pyramid as a simplifying assumption.
+Northeast and southwest corner heights. The model extends the northeast measurements around the pyramid as a simplifying assumption. A second reading differs from the model in 13 levels. The Cornell copy is sharper, but cut near course 81.
 
-[Open plate VIII](<https://www.ronaldbirdsall.com/gizeh/petrie/photo/plate8.html>)
+[Open plate VIII](<https://www.ronaldbirdsall.com/gizeh/petrie/photo/plate8.html>) · [Cornell copy](<https://archive.org/details/cu31924012038927/page/n306/mode/1up>) · [Petrie on the thick courses · §146](<https://archive.org/details/cu31924012038927/page/n222/mode/1up>) · [Another transcription · 2006](<https://www.cheops-pyramide.ch/khufu-pyramid/stonecourses-pyramid.html>)
 
 [Evidence register](../research/evidence.json) · EVD-005
 
-Related work · [docs/15-twin.md](../docs/15-twin.md) · [docs/21-shaft-blocks.md](../docs/21-shaft-blocks.md) · [experiments/gc/README.md](../experiments/gc/README.md) · [research/evidence.json](../research/evidence.json) · [twin/model.js](../twin/model.js) · [twin/shaft-lab.js](../twin/shaft-lab.js)
+Related work · [docs/15-twin.md](../docs/15-twin.md) · [docs/21-shaft-blocks.md](../docs/21-shaft-blocks.md) · [experiments/course-levels/README.md](../experiments/course-levels/README.md) · [experiments/course-levels/test_courses.py](../experiments/course-levels/test_courses.py) · [experiments/gc/README.md](../experiments/gc/README.md) · [research/evidence.json](../research/evidence.json) · [twin/model.js](../twin/model.js) · [twin/shaft-lab.js](../twin/shaft-lab.js)
 
 ### Plate XIII · King’s Chamber walls
 
@@ -554,6 +554,16 @@ Formula for the muon flux at sea level by energy and zenith angle. The muon ramp
 
 Related work · [experiments/muon-ramp-search/README.md](../experiments/muon-ramp-search/README.md)
 
+### Diffusion Posterior Sampling for General Noisy Inverse Problems
+
+Chung et al. · 2022
+
+A way to draw samples from a diffusion model that agree with a noisy measurement. The muon diffusion prior uses it to read the muon images.
+
+[Open paper](<https://arxiv.org/abs/2209.14687>)
+
+Related work · [experiments/muon-diffusion-prior/README.md](../experiments/muon-diffusion-prior/README.md)
+
 ## Fieldwork
 
 ### Digital Giza library
@@ -736,7 +746,7 @@ Investigating Ramp Models compares straight and spiral ramps, corner handling an
 
 [Open PDF](<https://archaeology.brown.edu/sites/default/files/papers/Rigby2016.pdf>)
 
-Related work · [research/Team-I-pulley-evidence.md](../research/Team-I-pulley-evidence.md)
+Related work · [experiments/ramp-reuse/README.md](../experiments/ramp-reuse/README.md) · [research/Team-I-pulley-evidence.md](../research/Team-I-pulley-evidence.md)
 
 ### Hatnoub quarry · 2019 campaign
 
@@ -812,7 +822,7 @@ A computational framework for evaluating a multi-ramp proposal. Compare dispatch
 
 [Open paper](<https://doi.org/10.1038/s40494-026-02405-x>) · [Publisher page](<https://www.nature.com/articles/s40494-026-02405-x>) · [Preprint and supplement](<https://arxiv.org/pdf/2511.06112>) · [Abstract](<https://arxiv.org/abs/2511.06112>)
 
-Related work · [cinema/README.md](../cinema/README.md) · [expedition/brief.html](../expedition/brief.html) · [expedition/brief.py](../expedition/brief.py) · [experiments/construction-clock/README.md](../experiments/construction-clock/README.md) · [experiments/muon-ramp-search/README.md](../experiments/muon-ramp-search/README.md) · [experiments/registry.md](../experiments/registry.md) · [experiments/return-traffic/README.md](../experiments/return-traffic/README.md) · [experiments/whole-build/inputs.json](../experiments/whole-build/inputs.json) · [twin/variants.js](../twin/variants.js)
+Related work · [cinema/README.md](../cinema/README.md) · [expedition/brief.html](../expedition/brief.html) · [expedition/brief.py](../expedition/brief.py) · [experiments/construction-clock/README.md](../experiments/construction-clock/README.md) · [experiments/muon-ramp-search/README.md](../experiments/muon-ramp-search/README.md) · [experiments/ramp-reuse/README.md](../experiments/ramp-reuse/README.md) · [experiments/registry.md](../experiments/registry.md) · [experiments/return-traffic/README.md](../experiments/return-traffic/README.md) · [experiments/whole-build/inputs.json](../experiments/whole-build/inputs.json) · [twin/variants.js](../twin/variants.js)
 
 ### How to Build a Pyramid
 

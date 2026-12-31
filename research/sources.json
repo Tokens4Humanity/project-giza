@@ -230,9 +230,12 @@
     "kind": "Drawing",
     "title": "Plate VIII · Heights of the masonry courses",
     "by": "W. M. Flinders Petrie · 1883",
-    "description": "Northeast and southwest corner heights. The model extends the northeast measurements around the pyramid as a simplifying assumption.",
+    "description": "Northeast and southwest corner heights. The model extends the northeast measurements around the pyramid as a simplifying assumption. A second reading differs from the model in 13 levels. The Cornell copy is sharper, but cut near course 81.",
     "links": {
-      "Open plate VIII": "https://www.ronaldbirdsall.com/gizeh/petrie/photo/plate8.html"
+      "Open plate VIII": "https://www.ronaldbirdsall.com/gizeh/petrie/photo/plate8.html",
+      "Cornell copy": "https://archive.org/details/cu31924012038927/page/n306/mode/1up",
+      "Petrie on the thick courses · §146": "https://archive.org/details/cu31924012038927/page/n222/mode/1up",
+      "Another transcription · 2006": "https://www.cheops-pyramide.ch/khufu-pyramid/stonecourses-pyramid.html"
     },
     "keywords": "Flinders plate 8 NE 203 levels digital twin Gizeh",
     "files": [
@@ -1382,5 +1385,17 @@
       "Open paper": "https://arxiv.org/abs/1509.06176"
     },
     "keywords": "muography cosmic ray flux scan"
+  },
+  {
+    "id": "chung-posterior-sampling",
+    "topic": "Engineering",
+    "kind": "Paper",
+    "title": "Diffusion Posterior Sampling for General Noisy Inverse Problems",
+    "by": "Chung et al. · 2022",
+    "description": "A way to draw samples from a diffusion model that agree with a noisy measurement. The muon diffusion prior uses it to read the muon images.",
+    "links": {
+      "Open paper": "https://arxiv.org/abs/2209.14687"
+    },
+    "keywords": "diffusion inverse problem sampler muography"
   }
 ]

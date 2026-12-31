@@ -1,0 +1,21 @@
+| Minutes at the base | Bays | Rule | Equal spacing | Found | Mean gain | 95% interval | Found is worse | Verdict |
+|---:|---:|---|---:|---:|---:|---|---:|---|
+| 0.5 | 3 | Loaded first | 34.3 | 39.4 | +5.1 | +4.9 to +5.4 | 0% | Holds |
+| 0.5 | 3 | Alternate | 34.9 | 39.8 | +4.8 | +4.6 to +5.1 | 4% | Holds |
+| 0.5 | 4 | Loaded first | 38.1 | 40.7 | +2.6 | +2.4 to +2.8 | 3% | Holds |
+| 0.5 | 4 | Alternate | 44.1 | 44.6 | +0.5 | +0.3 to +0.7 | 30% | Holds |
+| 0.5 | 5 | Loaded first | 40.8 | 42.0 | +1.2 | +1.0 to +1.4 | 10% | Holds |
+| 0.5 | 5 | Alternate | 47.7 | 46.3 | -1.4 | -1.6 to -1.3 | 76% | Worse |
+| 0.5 | 6 | Loaded first | 42.8 | 42.7 | -0.0 | -0.2 to +0.2 | 36% | Not settled |
+| 0.5 | 6 | Alternate | 49.2 | 48.6 | -0.6 | -0.7 to -0.4 | 49% | Worse |
+| 2 | 3 | Loaded first | 37.0 | 38.2 | +1.2 | +1.0 to +1.4 | 14% | Holds |
+| 2 | 3 | Alternate | 35.3 | 39.7 | +4.4 | +4.1 to +4.7 | 5% | Holds |
+| 2 | 4 | Loaded first | 39.9 | 40.4 | +0.5 | +0.3 to +0.7 | 26% | Holds |
+| 2 | 4 | Alternate | 43.5 | 43.5 | +0.0 | -0.1 to +0.2 | 35% | Not settled |
+| 2 | 5 | Loaded first | 41.8 | 41.5 | -0.3 | -0.4 to -0.1 | 41% | Worse |
+| 2 | 5 | Alternate | 45.9 | 45.3 | -0.6 | -0.7 to -0.5 | 50% | Worse |
+| 2 | 6 | Loaded first | 43.4 | 43.1 | -0.3 | -0.5 to -0.1 | 42% | Worse |
+| 2 | 6 | Alternate | 47.3 | 47.4 | +0.2 | +0.0 to +0.3 | 24% | Holds |
+holds: 9 of 16; by bays {3: 4, 4: 3, 5: 1, 6: 1}
+not settled: 2 of 16; by bays {3: 0, 4: 1, 5: 0, 6: 1}
+worse: 5 of 16; by bays {3: 0, 4: 0, 5: 3, 6: 2}

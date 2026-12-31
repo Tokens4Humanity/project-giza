@@ -1,0 +1,67 @@
+
+### Half a minute at the base
+
+| Bays | Rule | Equal spacing | Random | Cross-entropy search | Diffusion | Best in its training set |
+|---:|---|---:|---:|---:|---:|---:|
+| 3 | Loaded first | 34 | 39 | 40 | 40 | 41 |
+| 3 | Alternate | 34 | 38 | 42 | 42 | 42 |
+| 4 | Loaded first | 38 | 42 | 43 | 42 | 42 |
+| 4 | Alternate | 42 | 42 | 46 | 44 | 45 |
+| 5 | Loaded first | 40 | 42 | 43 | 43 | 42 |
+| 5 | Alternate | 48 | 47 | 47 | 47 | 46 |
+| 6 | Loaded first | 42 | 44 | 45 | 44 | 44 |
+| 6 | Alternate | 50 | 47 | 50 | 48 | 47 |
+with the tie rule: diffusion above both searches in 0 of 8; above, level with, below the cross-entropy search in 0, 4, 4
+as submitted: diffusion above both searches in 1 of 8; above, level with, below the cross-entropy search in 1, 3, 4
+cross-entropy median, submitted -> tie rule: 3 alt 40->42, 4 loa 42->43, 4 alt 45->46, 5 alt 49->47
+cross-entropy seeds changed: 17 of 24
+best method minus equal spacing, in table order: [6, 8, 5, 4, 3, -1, 3, 0] ; above equal spacing in 6 of 8
+cross-entropy minus equal spacing, in table order: [6, 8, 5, 4, 3, -1, 3, 0]
+diffusion samples above random layouts on average (median of seeds) in 7 of 8
+a diffusion seed above the best of its training set in 4 of 8; by the median in 3 of 8
+
+### Two minutes at the base
+
+| Bays | Rule | Equal spacing | Random | Cross-entropy search | Diffusion | Best in its training set |
+|---:|---|---:|---:|---:|---:|---:|
+| 3 | Loaded first | 37 | 40 | 40 | 39 | 40 |
+| 3 | Alternate | 34 | 34 | 41 | 41 | 40 |
+| 4 | Loaded first | 42 | 41 | 41 | 41 | 42 |
+| 4 | Alternate | 41 | 42 | 44 | 44 | 42 |
+| 5 | Loaded first | 42 | 42 | 43 | 42 | 42 |
+| 5 | Alternate | 46 | 45 | 46 | 46 | 46 |
+| 6 | Loaded first | 42 | 43 | 45 | 44 | 44 |
+| 6 | Alternate | 47 | 46 | 48 | 48 | 47 |
+with the tie rule: diffusion above both searches in 0 of 8; above, level with, below the cross-entropy search in 0, 5, 3
+as submitted: diffusion above both searches in 1 of 8; above, level with, below the cross-entropy search in 1, 4, 3
+cross-entropy median, submitted -> tie rule: 3 alt 40->41, 4 loa 42->41, 5 loa 42->43, 6 loa 44->45, 6 alt 49->48
+cross-entropy seeds changed: 12 of 24
+best method minus equal spacing, in table order: [3, 7, -1, 3, 1, 0, 3, 1] ; above equal spacing in 6 of 8
+cross-entropy minus equal spacing, in table order: [3, 7, -1, 3, 1, 0, 3, 1]
+diffusion samples above random layouts on average (median of seeds) in 7 of 8
+a diffusion seed above the best of its training set in 4 of 8; by the median in 3 of 8
+
+### First round, zero minutes at the base
+
+| Bays | Rule | Equal spacing | Random | Cross-entropy search | Diffusion | Best in its training set |
+|---:|---|---:|---:|---:|---:|---:|
+| 3 | Loaded first | 25 | 34 | 36 | 0 | 34 |
+| 3 | Alternate | 34 | 38 | 41 | 32 | 42 |
+| 4 | Loaded first | 30 | 38 | 40 | 0 | 40 |
+| 4 | Alternate | 42 | 42 | 46 | 42 | 45 |
+| 5 | Loaded first | 32 | 40 | 42 | 0 | 41 |
+| 5 | Alternate | 47 | 46 | 48 | 47 | 46 |
+| 6 | Loaded first | 39 | 42 | 43 | 0 | 42 |
+| 6 | Alternate | 50 | 46 | 50 | 47 | 48 |
+with the tie rule: diffusion above both searches in 0 of 8; above, level with, below the cross-entropy search in 0, 0, 8
+as submitted: diffusion above both searches in 0 of 8; above, level with, below the cross-entropy search in 0, 0, 8
+cross-entropy median, submitted -> tie rule: 3 alt 42->41, 4 alt 45->46, 5 alt 49->48, 6 loa 42->43
+cross-entropy seeds changed: 12 of 24
+best method minus equal spacing, in table order: [11, 7, 10, 4, 10, 1, 4, 0] ; above equal spacing in 7 of 8
+cross-entropy minus equal spacing, in table order: [11, 7, 10, 4, 10, 1, 4, 0]
+diffusion samples above random layouts on average (median of seeds) in 4 of 8
+a diffusion seed above the best of its training set in 1 of 8; by the median in 1 of 8
+
+Second round, 16 cases, with the tie rule: diffusion above, level with, below the cross-entropy search in 0, 9, 7; differences [-2, -1, 0]
+
+Second round, 16 cases, as submitted: diffusion above, level with, below the cross-entropy search in 2, 7, 7; differences [-2, -1, 0, 1, 2]

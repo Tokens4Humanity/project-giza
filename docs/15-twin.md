@@ -24,7 +24,7 @@ One origin sits at the center of the ideal pavement square. The stored order is 
 
 ### How much trust should we put in a course line?
 
-The NE series is a first reading of a historical plate, not a verified digital edition. The first level is 58.6 inches. Level 201 is 5,407.9 inches, matching the NE figure Petrie quotes in his discussion of the top. The last two levels reach 5,430.4 and 5,451.8 inches. The remaining rise to the ideal apex is approximately 8.12 m. We represent it with one explicit **reconstructed cap** event, not a claim of one gigantic final course. A second independent transcription, comparison with the southwest corner and metadata for ambiguous readings are still needed.
+The NE series is a first reading of a historical plate, not a verified digital edition. The first level is 58.6 inches. Level 201 is 5,407.9 inches, matching the NE figure Petrie quotes in his discussion of the top. The last two levels reach 5,430.4 and 5,451.8 inches. The remaining rise to the ideal apex is approximately 8.12 m. We represent it with one explicit **reconstructed cap** event, not a claim of one gigantic final course. [A second transcription](../experiments/course-levels/README.md) compares both corners and marks the ambiguous readings. It differs from the model in 13 levels, by up to 5 cm. The model still uses the first reading until someone reviews the difference. [See every course drawn to its thickness](../web/courses.html).
 
 ## CAM-002 · What happens if we insist that the hill match all our markers?
 
