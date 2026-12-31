@@ -304,7 +304,7 @@ Look for quarry channels, sockets and extraction waste south of the pyramid. Qua
 
 [Evidence register](../research/evidence.json) · EVD-004
 
-Related work · [competition/register.py](../competition/register.py) · [docs/06-materials.md](../docs/06-materials.md) · [docs/15-twin.md](../docs/15-twin.md) · [docs/sources.md](../docs/sources.md) · [expedition/brief.html](../expedition/brief.html) · [expedition/brief.py](../expedition/brief.py) · [research/evidence.json](../research/evidence.json) · [twin/model.js](../twin/model.js)
+Related work · [competition/register.py](../competition/register.py) · [docs/06-materials.md](../docs/06-materials.md) · [docs/15-twin.md](../docs/15-twin.md) · [docs/sources.md](../docs/sources.md) · [expedition/brief.html](../expedition/brief.html) · [expedition/brief.py](../expedition/brief.py) · [experiments/whole-build/README.md](../experiments/whole-build/README.md) · [experiments/whole-build/inputs.json](../experiments/whole-build/inputs.json) · [research/evidence.json](../research/evidence.json) · [twin/model.js](../twin/model.js)
 
 ### Sustainability problems of the Giza pyramids
 
@@ -398,9 +398,9 @@ Herodotus
 
 A much later account of lifting in stages with short timbers. Compare the accounts of lifting and finishing.
 
-[Read passage](<https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Herodotus/2b*.html#125>) · [Perseus edition](<https://www.perseus.tufts.edu/hopper/text?doc=Hdt.+2.125>)
+[Read passage](<https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Herodotus/2b*.html#125>) · [Years of work (2.124)](<https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Herodotus/2b*.html#124>) · [Perseus edition](<https://www.perseus.tufts.edu/hopper/text?doc=Hdt.+2.125>)
 
-Related work · [docs/sources.md](../docs/sources.md) · [experiments/T-003A.md](../experiments/T-003A.md) · [research/Team-I-pulley-evidence.md](../research/Team-I-pulley-evidence.md)
+Related work · [docs/sources.md](../docs/sources.md) · [experiments/T-003A.md](../experiments/T-003A.md) · [experiments/whole-build/README.md](../experiments/whole-build/README.md) · [research/Team-I-pulley-evidence.md](../research/Team-I-pulley-evidence.md)
 
 ### The production method of the Khufu-1 sheer planks
 
@@ -532,7 +532,7 @@ Lehner explains his workforce estimate and says four to six people at most can w
 
 [Read interview](<https://www.pbs.org/wgbh/nova/article/who-built-the-pyramids/>)
 
-Related work · [experiments/construction-clock/README.md](../experiments/construction-clock/README.md)
+Related work · [experiments/construction-clock/README.md](../experiments/construction-clock/README.md) · [experiments/whole-build/README.md](../experiments/whole-build/README.md) · [experiments/whole-build/inputs.json](../experiments/whole-build/inputs.json)
 
 ### Quantifying the impact of heat on human physical work capacity; part IV
 
@@ -654,7 +654,7 @@ Compares the logbook date with dated marks in the western boat pit.
 
 [AERA](<https://aeraweb.org/khufus-30-year-jubilee/>)
 
-Related work · [experiments/merer-logbook/board/board-data.js](../experiments/merer-logbook/board/board-data.js)
+Related work · [experiments/merer-logbook/board/board-data.js](../experiments/merer-logbook/board/board-data.js) · [experiments/whole-build/README.md](../experiments/whole-build/README.md)
 
 ### Brief Report of the Project of the Second Boat of King Khufu
 
@@ -822,7 +822,17 @@ A computational framework for evaluating a multi-ramp proposal. Compare dispatch
 
 [Open paper](<https://doi.org/10.1038/s40494-026-02405-x>) · [Publisher page](<https://www.nature.com/articles/s40494-026-02405-x>) · [Preprint and supplement](<https://arxiv.org/pdf/2511.06112>) · [Abstract](<https://arxiv.org/abs/2511.06112>)
 
-Related work · [cinema/README.md](../cinema/README.md) · [expedition/brief.html](../expedition/brief.html) · [expedition/brief.py](../expedition/brief.py) · [experiments/construction-clock/README.md](../experiments/construction-clock/README.md) · [experiments/muon-ramp-search/README.md](../experiments/muon-ramp-search/README.md) · [experiments/ramp-reuse/README.md](../experiments/ramp-reuse/README.md) · [experiments/registry.md](../experiments/registry.md) · [experiments/return-traffic/README.md](../experiments/return-traffic/README.md) · [twin/variants.js](../twin/variants.js)
+Related work · [cinema/README.md](../cinema/README.md) · [expedition/brief.html](../expedition/brief.html) · [expedition/brief.py](../expedition/brief.py) · [experiments/construction-clock/README.md](../experiments/construction-clock/README.md) · [experiments/muon-ramp-search/README.md](../experiments/muon-ramp-search/README.md) · [experiments/ramp-reuse/README.md](../experiments/ramp-reuse/README.md) · [experiments/registry.md](../experiments/registry.md) · [experiments/return-traffic/README.md](../experiments/return-traffic/README.md) · [experiments/whole-build/inputs.json](../experiments/whole-build/inputs.json) · [twin/variants.js](../twin/variants.js)
+
+### How to Build a Pyramid
+
+Bob Brier · Archaeology · 2007
+
+Describes Houdin’s proposal: an external ramp for the lower third, then an internal ramp with open corners. Also gives the usual objections to straight and wrapping ramps.
+
+[Open article](<https://archive.archaeology.org/0705/etc/pyramid.html>)
+
+Related work · [experiments/whole-build/inputs.json](../experiments/whole-build/inputs.json)
 
 ### How the pyramids were built
 
@@ -862,7 +872,7 @@ English and Arabic translations of the connected sections of papyri A and B.
 
 [Open PDF](<https://www.orient-mediterranee.com/wp-content/uploads/2022/04/1705_tallet.pdf>)
 
-Related work · [experiments/merer-logbook/README.md](../experiments/merer-logbook/README.md) · [experiments/merer-logbook/board/board-data.js](../experiments/merer-logbook/board/board-data.js)
+Related work · [experiments/merer-logbook/README.md](../experiments/merer-logbook/README.md) · [experiments/merer-logbook/board/board-data.js](../experiments/merer-logbook/board/board-data.js) · [experiments/whole-build/inputs.json](../experiments/whole-build/inputs.json)
 
 ### Les papyrus de la mer Rouge (ouadi el-Jarf, golfe de Suez)
 
@@ -952,7 +962,7 @@ A mathematical model of quarrying, hauling and levering. Reports Hodges’s time
 
 [Open paper](<https://www.leatherandshoes.nl/wp-content/uploads/2020/12/De_Haan_2009_6_2.pdf>)
 
-Related work · [experiments/construction-clock/README.md](../experiments/construction-clock/README.md) · [experiments/lane-tools/README.md](../experiments/lane-tools/README.md)
+Related work · [experiments/construction-clock/README.md](../experiments/construction-clock/README.md) · [experiments/lane-tools/README.md](../experiments/lane-tools/README.md) · [experiments/whole-build/inputs.json](../experiments/whole-build/inputs.json)
 
 ### Extracting limestone blocks in the Old Kingdom: an experiment at Wadi el-Jarf
 
@@ -962,7 +972,7 @@ Extraction of a 1 m³ limestone block with replica copper chisels. Page 92 estim
 
 [Open paper](<https://web.ujaen.es/investiga/egiptologia/journalarchitecture/downloads/JAEA4/JAEA4_Burgos_Laroze.pdf>) · [HAL record](<https://hal.science/hal-02555867>)
 
-Related work · [experiments/construction-clock/README.md](../experiments/construction-clock/README.md)
+Related work · [experiments/construction-clock/README.md](../experiments/construction-clock/README.md) · [experiments/whole-build/inputs.json](../experiments/whole-build/inputs.json)
 
 ### The transportation of the Djehutihotep statue revisited
 

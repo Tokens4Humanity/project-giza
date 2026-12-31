@@ -1,0 +1,1466 @@
+{
+ "draws": 500,
+ "seed": 4500,
+ "inputs": 56,
+ "audited": {
+  "ledgers": 100,
+  "postings": 36221527,
+  "problems": 0
+ },
+ "proposals": {
+  "straight": {
+   "years": {
+    "p5": 27.4,
+    "p10": 30.3,
+    "p25": 38.4,
+    "p50": 50.1,
+    "p75": 72.3,
+    "p90": 98.6,
+    "p95": null
+   },
+   "lastStone": 42.2,
+   "within5": 0,
+   "within20": 0.006,
+   "within27": 0.05,
+   "within100": 0.906,
+   "count20": 3,
+   "count27": 25,
+   "stoneWithin20": 0.02,
+   "with20000people": {
+    "draws": 169,
+    "within20": 0.018,
+    "median": 38.3
+   },
+   "breaks": {
+    "teamNoLongerFits": [
+     115.5,
+     122.6,
+     125.1
+    ]
+   },
+   "rampVolume": [
+    2531564,
+    4277078,
+    6256189
+   ],
+   "idle": 0.135,
+   "smallestRoster": {
+    "draws": 100,
+    "never": 96,
+    "p10": null,
+    "p25": null,
+    "p50": null,
+    "p75": null
+   },
+   "leaveOut": {
+    "complete": {
+     "median": 48.2,
+     "within20": 0.02
+    },
+    "noReturn": {
+     "median": 46.5,
+     "within20": 0.03
+    },
+    "noRamps": {
+     "median": 27.4,
+     "within20": 0.16
+    },
+    "noEnds": {
+     "median": 42.3,
+     "within20": 0.03
+    },
+    "nothing": {
+     "median": 25.6,
+     "within20": 0.23
+    }
+   },
+   "tasks": {
+    "prepare": 0.001,
+    "quarry": 0.083,
+    "tura": 0.0046,
+    "boats": 0.0031,
+    "granite": 0.0072,
+    "road": 0.0465,
+    "ascent": 0.0413,
+    "set": 0.0045,
+    "ramps": 0.1255,
+    "remove": 0.0798,
+    "dress": 0.0007,
+    "tools": 0.0011,
+    "water": 0.0225
+   },
+   "zones": [
+    {
+     "from": 0,
+     "days": 686,
+     "share": {
+      "people": 0.801,
+      "route": 0.087,
+      "Tura stone": 0.11
+     }
+    },
+    {
+     "from": 10,
+     "days": 1328,
+     "share": {
+      "people": 0.547,
+      "route": 0.429,
+      "Tura stone": 0.024
+     }
+    },
+    {
+     "from": 20,
+     "days": 1125,
+     "share": {
+      "people": 0.467,
+      "route": 0.514,
+      "Tura stone": 0.019
+     }
+    },
+    {
+     "from": 30,
+     "days": 1074,
+     "share": {
+      "people": 0.545,
+      "route": 0.437,
+      "Tura stone": 0.018
+     }
+    },
+    {
+     "from": 40,
+     "days": 1169,
+     "share": {
+      "people": 0.387,
+      "route": 0.424,
+      "Tura stone": 0.017,
+      "granite": 0.172
+     }
+    },
+    {
+     "from": 50,
+     "days": 896,
+     "share": {
+      "people": 0.501,
+      "route": 0.477,
+      "Tura stone": 0.022
+     }
+    },
+    {
+     "from": 60,
+     "days": 877,
+     "share": {
+      "people": 0.535,
+      "route": 0.432,
+      "Tura stone": 0.025
+     }
+    },
+    {
+     "from": 70,
+     "days": 768,
+     "share": {
+      "people": 0.612,
+      "route": 0.288,
+      "terrace": 0.005,
+      "ramp": 0.079,
+      "Tura stone": 0.016
+     }
+    },
+    {
+     "from": 80,
+     "days": 846,
+     "share": {
+      "people": 0.379,
+      "route": 0.235,
+      "terrace": 0.01,
+      "ramp": 0.364,
+      "Tura stone": 0.012
+     }
+    },
+    {
+     "from": 90,
+     "days": 1052,
+     "share": {
+      "people": 0.14,
+      "route": 0.144,
+      "terrace": 0.014,
+      "ramp": 0.696,
+      "Tura stone": 0.005
+     }
+    },
+    {
+     "from": 100,
+     "days": 1221,
+     "share": {
+      "people": 0.052,
+      "route": 0.072,
+      "terrace": 0.022,
+      "ramp": 0.852
+     }
+    },
+    {
+     "from": 110,
+     "days": 1413,
+     "share": {
+      "people": 0.014,
+      "route": 0.025,
+      "terrace": 0.048,
+      "ramp": 0.913
+     }
+    },
+    {
+     "from": 120,
+     "days": 565,
+     "share": {
+      "terrace": 0.27,
+      "ramp": 0.725
+     }
+    },
+    {
+     "from": 130,
+     "days": 186,
+     "share": {
+      "terrace": 0.998
+     }
+    },
+    {
+     "from": 140,
+     "days": 31,
+     "share": {
+      "terrace": 0.999
+     }
+    }
+   ]
+  },
+  "wrap": {
+   "years": {
+    "p5": 26.7,
+    "p10": 29.1,
+    "p25": 35.9,
+    "p50": 48.9,
+    "p75": 67.5,
+    "p90": null,
+    "p95": null
+   },
+   "lastStone": 48.2,
+   "within5": 0,
+   "within20": 0.008,
+   "within27": 0.056,
+   "within100": 0.898,
+   "count20": 4,
+   "count27": 28,
+   "stoneWithin20": 0.008,
+   "with20000people": {
+    "draws": 169,
+    "within20": 0.018,
+    "median": 44.1
+   },
+   "breaks": {
+    "teamNoLongerFits": [
+     115.5,
+     122.6,
+     125.1
+    ]
+   },
+   "rampVolume": [
+    56714,
+    117185,
+    193490
+   ],
+   "idle": 0.364,
+   "smallestRoster": {
+    "draws": 100,
+    "never": 100,
+    "p10": null,
+    "p25": null,
+    "p50": null,
+    "p75": null
+   },
+   "leaveOut": {
+    "complete": {
+     "median": 42.5,
+     "within20": 0
+    },
+    "noReturn": {
+     "median": 42.3,
+     "within20": 0
+    },
+    "noRamps": {
+     "median": 42.3,
+     "within20": 0
+    },
+    "noEnds": {
+     "median": 41.6,
+     "within20": 0
+    },
+    "nothing": {
+     "median": 41.3,
+     "within20": 0
+    }
+   },
+   "tasks": {
+    "prepare": 0.0012,
+    "quarry": 0.0958,
+    "tura": 0.0053,
+    "boats": 0.0037,
+    "granite": 0.0084,
+    "road": 0.055,
+    "ascent": 0.0549,
+    "set": 0.0051,
+    "ramps": 0.0037,
+    "remove": 0.0027,
+    "dress": 0.0008,
+    "tools": 0.0006,
+    "water": 0.0232
+   },
+   "zones": [
+    {
+     "from": 0,
+     "days": 1027,
+     "share": {
+      "people": 0.447,
+      "route": 0.254,
+      "Tura stone": 0.063,
+      "granite": 0.235
+     }
+    },
+    {
+     "from": 10,
+     "days": 2535,
+     "share": {
+      "people": 0.115,
+      "route": 0.823,
+      "granite": 0.059
+     }
+    },
+    {
+     "from": 20,
+     "days": 2177,
+     "share": {
+      "people": 0.047,
+      "route": 0.952
+     }
+    },
+    {
+     "from": 30,
+     "days": 1906,
+     "share": {
+      "people": 0.069,
+      "route": 0.929
+     }
+    },
+    {
+     "from": 40,
+     "days": 1726,
+     "share": {
+      "people": 0.046,
+      "route": 0.945,
+      "granite": 0.007
+     }
+    },
+    {
+     "from": 50,
+     "days": 1402,
+     "share": {
+      "people": 0.045,
+      "route": 0.952
+     }
+    },
+    {
+     "from": 60,
+     "days": 1214,
+     "share": {
+      "people": 0.038,
+      "route": 0.957
+     }
+    },
+    {
+     "from": 70,
+     "days": 784,
+     "share": {
+      "people": 0.053,
+      "route": 0.942,
+      "Tura stone": 0.005
+     }
+    },
+    {
+     "from": 80,
+     "days": 666,
+     "share": {
+      "people": 0.035,
+      "route": 0.959,
+      "Tura stone": 0.005
+     }
+    },
+    {
+     "from": 90,
+     "days": 513,
+     "share": {
+      "people": 0.025,
+      "route": 0.968,
+      "Tura stone": 0.006
+     }
+    },
+    {
+     "from": 100,
+     "days": 420,
+     "share": {
+      "people": 0.007,
+      "route": 0.984,
+      "Tura stone": 0.005
+     }
+    },
+    {
+     "from": 110,
+     "days": 358,
+     "share": {
+      "route": 0.969,
+      "terrace": 0.025,
+      "Tura stone": 0.006
+     }
+    },
+    {
+     "from": 120,
+     "days": 194,
+     "share": {
+      "route": 0.59,
+      "terrace": 0.404,
+      "Tura stone": 0.007
+     }
+    },
+    {
+     "from": 130,
+     "days": 171,
+     "share": {
+      "terrace": 0.992
+     }
+    },
+    {
+     "from": 140,
+     "days": 29,
+     "share": {
+      "terrace": 0.999
+     }
+    }
+   ]
+  },
+  "edge": {
+   "years": {
+    "p5": 26.1,
+    "p10": 27.9,
+    "p25": 32.7,
+    "p50": 39.2,
+    "p75": 46.8,
+    "p90": 54.6,
+    "p95": 58.2
+   },
+   "lastStone": 39.1,
+   "within5": 0,
+   "within20": 0.002,
+   "within27": 0.078,
+   "within100": 1,
+   "count20": 1,
+   "count27": 39,
+   "stoneWithin20": 0.002,
+   "with20000people": {
+    "draws": 169,
+    "within20": 0.006,
+    "median": 36.6
+   },
+   "breaks": {
+    "teamNoLongerFits": [
+     115.5,
+     122.6,
+     125.1
+    ]
+   },
+   "rampVolume": [
+    13006,
+    49370,
+    128841
+   ],
+   "idle": 0.305,
+   "smallestRoster": {
+    "draws": 100,
+    "never": 100,
+    "p10": null,
+    "p25": null,
+    "p50": null,
+    "p75": null
+   },
+   "leaveOut": {
+    "complete": {
+     "median": 37.9,
+     "within20": 0
+    },
+    "noReturn": {
+     "median": 31.4,
+     "within20": 0.04
+    },
+    "noRamps": {
+     "median": 37.8,
+     "within20": 0
+    },
+    "noEnds": {
+     "median": 37.8,
+     "within20": 0
+    },
+    "nothing": {
+     "median": 31.1,
+     "within20": 0.05
+    }
+   },
+   "tasks": {
+    "prepare": 0.0014,
+    "quarry": 0.1174,
+    "tura": 0.0064,
+    "boats": 0.0044,
+    "granite": 0.0101,
+    "road": 0.0667,
+    "ascent": 0.0667,
+    "set": 0.0062,
+    "ramps": 0.002,
+    "remove": 0.0014,
+    "dress": 0.001,
+    "tools": 0.0006,
+    "water": 0.0242
+   },
+   "zones": [
+    {
+     "from": 0,
+     "days": 941,
+     "share": {
+      "people": 0.498,
+      "route": 0.175,
+      "Tura stone": 0.067,
+      "granite": 0.26
+     }
+    },
+    {
+     "from": 10,
+     "days": 1756,
+     "share": {
+      "people": 0.198,
+      "route": 0.712,
+      "granite": 0.086
+     }
+    },
+    {
+     "from": 20,
+     "days": 1388,
+     "share": {
+      "people": 0.113,
+      "route": 0.886
+     }
+    },
+    {
+     "from": 30,
+     "days": 1222,
+     "share": {
+      "people": 0.167,
+      "route": 0.831
+     }
+    },
+    {
+     "from": 40,
+     "days": 1098,
+     "share": {
+      "people": 0.112,
+      "route": 0.872,
+      "granite": 0.015
+     }
+    },
+    {
+     "from": 50,
+     "days": 887,
+     "share": {
+      "people": 0.124,
+      "route": 0.875
+     }
+    },
+    {
+     "from": 60,
+     "days": 781,
+     "share": {
+      "people": 0.108,
+      "route": 0.891
+     }
+    },
+    {
+     "from": 70,
+     "days": 508,
+     "share": {
+      "people": 0.162,
+      "route": 0.835
+     }
+    },
+    {
+     "from": 80,
+     "days": 408,
+     "share": {
+      "people": 0.137,
+      "route": 0.858
+     }
+    },
+    {
+     "from": 90,
+     "days": 327,
+     "share": {
+      "people": 0.105,
+      "route": 0.883,
+      "terrace": 0.007,
+      "Tura stone": 0.005
+     }
+    },
+    {
+     "from": 100,
+     "days": 274,
+     "share": {
+      "people": 0.033,
+      "route": 0.94,
+      "terrace": 0.022,
+      "Tura stone": 0.006
+     }
+    },
+    {
+     "from": 110,
+     "days": 296,
+     "share": {
+      "route": 0.941,
+      "terrace": 0.05,
+      "Tura stone": 0.006
+     }
+    },
+    {
+     "from": 120,
+     "days": 205,
+     "share": {
+      "route": 0.544,
+      "terrace": 0.446,
+      "Tura stone": 0.009
+     }
+    },
+    {
+     "from": 130,
+     "days": 193,
+     "share": {
+      "terrace": 0.989,
+      "Tura stone": 0.007
+     }
+    },
+    {
+     "from": 140,
+     "days": 32,
+     "share": {
+      "terrace": 0.999
+     }
+    }
+   ]
+  },
+  "internal": {
+   "years": {
+    "p5": 55.6,
+    "p10": 59.2,
+    "p25": 69.3,
+    "p50": 84.1,
+    "p75": null,
+    "p90": null,
+    "p95": null
+   },
+   "lastStone": 83.8,
+   "within5": 0,
+   "within20": 0,
+   "within27": 0,
+   "within100": 0.736,
+   "count20": 0,
+   "count27": 0,
+   "stoneWithin20": 0,
+   "with20000people": {
+    "draws": 169,
+    "within20": 0,
+    "median": 82.2
+   },
+   "breaks": {
+    "teamNoLongerFits": [
+     101.5,
+     105.1,
+     112.3
+    ]
+   },
+   "rampVolume": [
+    176802,
+    314225,
+    548547
+   ],
+   "idle": 0.44,
+   "smallestRoster": {
+    "draws": 100,
+    "never": 100,
+    "p10": null,
+    "p25": null,
+    "p50": null,
+    "p75": null
+   },
+   "leaveOut": {
+    "complete": {
+     "median": 81.5,
+     "within20": 0
+    },
+    "noReturn": {
+     "median": 59.3,
+     "within20": 0
+    },
+    "noRamps": {
+     "median": 81,
+     "within20": 0
+    },
+    "noEnds": {
+     "median": 81,
+     "within20": 0
+    },
+    "nothing": {
+     "median": 57.7,
+     "within20": 0
+    }
+   },
+   "tasks": {
+    "prepare": 0.0007,
+    "quarry": 0.0574,
+    "tura": 0.0032,
+    "boats": 0.0022,
+    "granite": 0.005,
+    "road": 0.032,
+    "ascent": 0.0293,
+    "set": 0.0031,
+    "ramps": 0.0057,
+    "remove": 0.0038,
+    "dress": 0.0004,
+    "tools": 0.0003,
+    "water": 0.0212
+   },
+   "zones": [
+    {
+     "from": 0,
+     "days": 690,
+     "share": {
+      "people": 0.792,
+      "route": 0.1,
+      "Tura stone": 0.107
+     }
+    },
+    {
+     "from": 10,
+     "days": 1330,
+     "share": {
+      "people": 0.543,
+      "route": 0.433,
+      "Tura stone": 0.024
+     }
+    },
+    {
+     "from": 20,
+     "days": 1125,
+     "share": {
+      "people": 0.466,
+      "route": 0.515,
+      "Tura stone": 0.019
+     }
+    },
+    {
+     "from": 30,
+     "days": 2529,
+     "share": {
+      "people": 0.162,
+      "route": 0.831,
+      "Tura stone": 0.005
+     }
+    },
+    {
+     "from": 40,
+     "days": 4848,
+     "share": {
+      "people": 0.021,
+      "route": 0.97,
+      "granite": 0.008
+     }
+    },
+    {
+     "from": 50,
+     "days": 4406,
+     "share": {
+      "route": 1
+     }
+    },
+    {
+     "from": 60,
+     "days": 3414,
+     "share": {
+      "route": 1
+     }
+    },
+    {
+     "from": 70,
+     "days": 1713,
+     "share": {
+      "route": 1
+     }
+    },
+    {
+     "from": 80,
+     "days": 1197,
+     "share": {
+      "route": 1
+     }
+    },
+    {
+     "from": 90,
+     "days": 756,
+     "share": {
+      "route": 1
+     }
+    },
+    {
+     "from": 100,
+     "days": 463,
+     "share": {
+      "route": 0.999
+     }
+    },
+    {
+     "from": 110,
+     "days": 306,
+     "share": {
+      "route": 0.974,
+      "terrace": 0.026
+     }
+    },
+    {
+     "from": 120,
+     "days": 161,
+     "share": {
+      "route": 0.573,
+      "terrace": 0.427
+     }
+    },
+    {
+     "from": 130,
+     "days": 144,
+     "share": {
+      "terrace": 0.998
+     }
+    },
+    {
+     "from": 140,
+     "days": 24,
+     "share": {
+      "terrace": 0.999
+     }
+    }
+   ]
+  },
+  "levers": {
+   "years": {
+    "p5": 16.5,
+    "p10": 18.2,
+    "p25": 22.9,
+    "p50": 28.2,
+    "p75": 38.2,
+    "p90": 49.2,
+    "p95": 54.9
+   },
+   "lastStone": 27.5,
+   "within5": 0,
+   "within20": 0.144,
+   "within27": 0.444,
+   "within100": 1,
+   "count20": 72,
+   "count27": 222,
+   "stoneWithin20": 0.16,
+   "with20000people": {
+    "draws": 169,
+    "within20": 0.272,
+    "median": 24.9
+   },
+   "breaks": {
+    "teamNoLongerFits": [
+     32.2,
+     40.2,
+     47.8
+    ]
+   },
+   "rampVolume": [
+    176802,
+    314225,
+    548547
+   ],
+   "idle": 0.172,
+   "smallestRoster": {
+    "draws": 100,
+    "never": 73,
+    "p10": 11149,
+    "p25": 18321,
+    "p50": null,
+    "p75": null
+   },
+   "leaveOut": {
+    "complete": {
+     "median": 27.6,
+     "within20": 0.14
+    },
+    "noReturn": {
+     "median": 27.4,
+     "within20": 0.15
+    },
+    "noRamps": {
+     "median": 27.4,
+     "within20": 0.14
+    },
+    "noEnds": {
+     "median": 26.8,
+     "within20": 0.16
+    },
+    "nothing": {
+     "median": 26.3,
+     "within20": 0.21
+    }
+   },
+   "tasks": {
+    "prepare": 0.0018,
+    "quarry": 0.1443,
+    "tura": 0.008,
+    "boats": 0.0056,
+    "granite": 0.013,
+    "road": 0.0843,
+    "ascent": 0.0904,
+    "set": 0.0081,
+    "ramps": 0.0144,
+    "remove": 0.0103,
+    "dress": 0.0013,
+    "tools": 0.0009,
+    "water": 0.0258
+   },
+   "zones": [
+    {
+     "from": 0,
+     "days": 690,
+     "share": {
+      "people": 0.792,
+      "route": 0.1,
+      "Tura stone": 0.107
+     }
+    },
+    {
+     "from": 10,
+     "days": 1330,
+     "share": {
+      "people": 0.543,
+      "route": 0.433,
+      "Tura stone": 0.024
+     }
+    },
+    {
+     "from": 20,
+     "days": 1125,
+     "share": {
+      "people": 0.466,
+      "route": 0.515,
+      "Tura stone": 0.019
+     }
+    },
+    {
+     "from": 30,
+     "days": 1041,
+     "share": {
+      "people": 0.532,
+      "route": 0.444,
+      "Tura stone": 0.019,
+      "granite": 0.005
+     }
+    },
+    {
+     "from": 40,
+     "days": 1073,
+     "share": {
+      "people": 0.347,
+      "route": 0.438,
+      "Tura stone": 0.021,
+      "granite": 0.193
+     }
+    },
+    {
+     "from": 50,
+     "days": 724,
+     "share": {
+      "people": 0.442,
+      "route": 0.524,
+      "Tura stone": 0.032
+     }
+    },
+    {
+     "from": 60,
+     "days": 657,
+     "share": {
+      "people": 0.417,
+      "route": 0.532,
+      "terrace": 0.01,
+      "Tura stone": 0.041
+     }
+    },
+    {
+     "from": 70,
+     "days": 458,
+     "share": {
+      "people": 0.485,
+      "route": 0.445,
+      "terrace": 0.024,
+      "Tura stone": 0.046
+     }
+    },
+    {
+     "from": 80,
+     "days": 382,
+     "share": {
+      "people": 0.417,
+      "route": 0.451,
+      "terrace": 0.077,
+      "Tura stone": 0.056
+     }
+    },
+    {
+     "from": 90,
+     "days": 298,
+     "share": {
+      "people": 0.341,
+      "route": 0.389,
+      "terrace": 0.199,
+      "Tura stone": 0.072
+     }
+    },
+    {
+     "from": 100,
+     "days": 218,
+     "share": {
+      "people": 0.21,
+      "route": 0.274,
+      "terrace": 0.438,
+      "Tura stone": 0.078
+     }
+    },
+    {
+     "from": 110,
+     "days": 205,
+     "share": {
+      "people": 0.053,
+      "route": 0.097,
+      "terrace": 0.774,
+      "Tura stone": 0.075
+     }
+    },
+    {
+     "from": 120,
+     "days": 185,
+     "share": {
+      "route": 0.007,
+      "terrace": 0.951,
+      "Tura stone": 0.04
+     }
+    },
+    {
+     "from": 130,
+     "days": 194,
+     "share": {
+      "terrace": 0.986,
+      "Tura stone": 0.014
+     }
+    },
+    {
+     "from": 140,
+     "days": 33,
+     "share": {
+      "terrace": 0.999
+     }
+    }
+   ]
+  }
+ },
+ "bestDesign": {
+  "straight": [
+   {
+    "people": "drawn",
+    "nextTeamClosesUp": false,
+    "draws": 100,
+    "within20": 0.08,
+    "within27": 0.21,
+    "median": 40.6,
+    "p10": 21.1,
+    "p90": 85.4,
+    "mostOften": [
+     "{\"lanes\":4}",
+     34
+    ]
+   },
+   {
+    "people": 40000,
+    "nextTeamClosesUp": false,
+    "draws": 100,
+    "within20": 0.35,
+    "within27": 0.75,
+    "median": 22.6,
+    "p10": 15.9,
+    "p90": 31.6,
+    "mostOften": [
+     "{\"lanes\":12}",
+     96
+    ]
+   }
+  ],
+  "wrap": [
+   {
+    "people": "drawn",
+    "nextTeamClosesUp": false,
+    "draws": 100,
+    "within20": 0.05,
+    "within27": 0.33,
+    "median": 30.5,
+    "p10": 21.9,
+    "p90": 47.8,
+    "mostOften": [
+     "{}",
+     100
+    ]
+   },
+   {
+    "people": "drawn",
+    "nextTeamClosesUp": true,
+    "draws": 100,
+    "within20": 0.24,
+    "within27": 0.46,
+    "median": 28.4,
+    "p10": 18.2,
+    "p90": 47.1,
+    "mostOften": [
+     "{}",
+     100
+    ]
+   },
+   {
+    "people": 40000,
+    "nextTeamClosesUp": false,
+    "draws": 100,
+    "within20": 0.1,
+    "within27": 0.49,
+    "median": 28.3,
+    "p10": 20.1,
+    "p90": 39,
+    "mostOften": [
+     "{}",
+     100
+    ]
+   },
+   {
+    "people": 40000,
+    "nextTeamClosesUp": true,
+    "draws": 100,
+    "within20": 0.37,
+    "within27": 0.66,
+    "median": 23.9,
+    "p10": 16,
+    "p90": 36.6,
+    "mostOften": [
+     "{}",
+     100
+    ]
+   }
+  ],
+  "edge": [
+   {
+    "people": "drawn",
+    "nextTeamClosesUp": false,
+    "draws": 100,
+    "within20": 0.01,
+    "within27": 0.17,
+    "median": 35.4,
+    "p10": 25.5,
+    "p90": 52.2,
+    "mostOften": [
+     "{}",
+     100
+    ]
+   },
+   {
+    "people": "drawn",
+    "nextTeamClosesUp": true,
+    "draws": 100,
+    "within20": 0.08,
+    "within27": 0.36,
+    "median": 31,
+    "p10": 20.7,
+    "p90": 49.4,
+    "mostOften": [
+     "{}",
+     100
+    ]
+   },
+   {
+    "people": 40000,
+    "nextTeamClosesUp": false,
+    "draws": 100,
+    "within20": 0.01,
+    "within27": 0.24,
+    "median": 32.9,
+    "p10": 23.3,
+    "p90": 46.2,
+    "mostOften": [
+     "{}",
+     100
+    ]
+   },
+   {
+    "people": 40000,
+    "nextTeamClosesUp": true,
+    "draws": 100,
+    "within20": 0.17,
+    "within27": 0.48,
+    "median": 27.7,
+    "p10": 17.9,
+    "p90": 39.2,
+    "mostOften": [
+     "{}",
+     100
+    ]
+   }
+  ],
+  "internal": [
+   {
+    "people": "drawn",
+    "nextTeamClosesUp": false,
+    "draws": 100,
+    "within20": 0,
+    "within27": 0,
+    "median": 60,
+    "p10": 47.1,
+    "p90": 84.3,
+    "mostOften": [
+     "{\"lanes\":8,\"handover\":50}",
+     97
+    ]
+   },
+   {
+    "people": "drawn",
+    "nextTeamClosesUp": true,
+    "draws": 100,
+    "within20": 0,
+    "within27": 0,
+    "median": 59.3,
+    "p10": 45.6,
+    "p90": 84.3,
+    "mostOften": [
+     "{\"lanes\":8,\"handover\":50}",
+     97
+    ]
+   },
+   {
+    "people": 40000,
+    "nextTeamClosesUp": false,
+    "draws": 100,
+    "within20": 0,
+    "within27": 0,
+    "median": 55.3,
+    "p10": 43.3,
+    "p90": 73.2,
+    "mostOften": [
+     "{\"lanes\":8,\"handover\":50}",
+     99
+    ]
+   },
+   {
+    "people": 40000,
+    "nextTeamClosesUp": true,
+    "draws": 100,
+    "within20": 0,
+    "within27": 0,
+    "median": 54.1,
+    "p10": 41.8,
+    "p90": 72.8,
+    "mostOften": [
+     "{\"lanes\":8,\"handover\":50}",
+     99
+    ]
+   }
+  ],
+  "levers": [
+   {
+    "people": "drawn",
+    "nextTeamClosesUp": false,
+    "draws": 100,
+    "within20": 0.37,
+    "within27": 0.64,
+    "median": 22.8,
+    "p10": 11.4,
+    "p90": 43,
+    "mostOften": [
+     "{\"lanes\":4,\"handover\":30}",
+     31
+    ]
+   },
+   {
+    "people": 40000,
+    "nextTeamClosesUp": false,
+    "draws": 100,
+    "within20": 0.75,
+    "within27": 0.92,
+    "median": 15.3,
+    "p10": 9.7,
+    "p90": 24.5,
+    "mostOften": [
+     "{\"lanes\":12,\"handover\":30}",
+     38
+    ]
+   }
+  ]
+ },
+ "sensitivity": {
+  "straight": {
+   "shuffled95": 0.034,
+   "top": {
+    "people": 0.536,
+    "batter": 0.068,
+    "lanes": 0.065,
+    "hours": 0.053,
+    "grade": 0.053,
+    "rest": 0.048
+   }
+  },
+  "wrap": {
+   "shuffled95": 0.034,
+   "top": {
+    "starts": 0.665,
+    "rest": 0.08,
+    "season": 0.046,
+    "setTime": 0.044,
+    "people": 0.039,
+    "quarryRate": 0.039
+   }
+  },
+  "edge": {
+   "shuffled95": 0.032,
+   "top": {
+    "rest": 0.192,
+    "hours": 0.151,
+    "people": 0.123,
+    "footprint": 0.12,
+    "unload": 0.118,
+    "corner": 0.075
+   }
+  },
+  "internal": {
+   "shuffled95": 0.035,
+   "top": {
+    "handover": 0.229,
+    "footprint": 0.181,
+    "rest": 0.177,
+    "hours": 0.152,
+    "speed": 0.143,
+    "people": 0.047
+   }
+  },
+  "levers": {
+   "shuffled95": 0.035,
+   "top": {
+    "people": 0.358,
+    "lanes": 0.118,
+    "quarryRate": 0.076,
+    "unload": 0.071,
+    "openLanes": 0.058,
+    "rest": 0.05
+   }
+  }
+ },
+ "anyWayUp": {
+  "ledger": {
+   "in20": 73,
+   "in27": 227
+  },
+  "secondModel": {
+   "in20": 96,
+   "in27": 255,
+   "straight": {
+    "in20": 6,
+    "in27": 34
+   },
+   "wrap": {
+    "in20": 4,
+    "in27": 39
+   },
+   "edge": {
+    "in20": 3,
+    "in27": 38
+   },
+   "internal": {
+    "in20": 0,
+    "in27": 0
+   },
+   "levers": {
+    "in20": 95,
+    "in27": 251
+   }
+  }
+ },
+ "anyWithin20": 0.146,
+ "allWithin20": 0,
+ "noneWithin20": 0.854,
+ "secondModel": {
+  "overall": {
+   "compared": 2268,
+   "median": 0.0161,
+   "within25": 0.989,
+   "sameAnswerAt20": 0.989
+  },
+  "straight": {
+   "compared": 453,
+   "median": 0.0142,
+   "within25": 0.985,
+   "worst": 0.333
+  },
+  "wrap": {
+   "compared": 449,
+   "median": 0.0231,
+   "within25": 1,
+   "worst": 0.24
+  },
+  "edge": {
+   "compared": 500,
+   "median": 0.0154,
+   "within25": 1,
+   "worst": 0.213
+  },
+  "internal": {
+   "compared": 366,
+   "median": 0.0088,
+   "within25": 1,
+   "worst": 0.207
+  },
+  "levers": {
+   "compared": 500,
+   "median": 0.0216,
+   "within25": 0.964,
+   "worst": 0.335
+  }
+ },
+ "merer": {
+  "predicted": [
+   3.5,
+   5.4,
+   9.3
+  ],
+  "observed": 5.4,
+  "inside": true
+ },
+ "quarry": {
+  "cut": [
+   3097331,
+   3599308,
+   4133897
+  ],
+  "missing": 2760000
+ }
+}

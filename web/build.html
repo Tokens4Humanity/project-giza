@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The whole build · Giza</title>
+<meta name="description" content="Replay the whole build of the Great Pyramid, day by day, with five ways up. Change the inputs, trace any block and check the ledger.">
+<link rel="canonical" href="https://giza.ac/build.html">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{--paper:#fcfbf8;--card:#fff;--ink:#1d2925;--muted:#59615b;--line:#dedfd8;--green:#165642;--on:#fff;--sand:#efe8d8;--stone:#d9c7a0;--stone2:#c2ae84;--edge:#8f7c55;--clad:#fbf8ef;--clad2:#e6e0d0;--ramp:#b98a5a;--ramp2:#9a6f43;--water:#a9cbd8;--dot:#1d2925;--back:#007a63;
+--route:#257de0;--people:#f47230;--works:#00b894;--terrace:#f2a600;--supply:#ee7fac;--other:#8b918c}
+@media(prefers-color-scheme:dark){:root{--paper:#0e191c;--card:#16272a;--ink:#f6f0e4;--muted:#b3c1be;--line:#31474a;--green:#8bdac4;--on:#142324;--sand:#1b2a2b;--stone:#a8946a;--stone2:#867451;--edge:#4d4229;--clad:#f4ead2;--clad2:#cdc3aa;--ramp:#8f6540;--ramp2:#6e4b2d;--water:#2c5666;--dot:#fff3d6;--back:#5cc9c0;
+--route:#338ced;--people:#e76624;--works:#00a888;--terrace:#d28e05;--supply:#e24d8b;--other:#7d8885}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:auto;max-width:1320px;padding:0 max(16px,3%) 48px;background:var(--paper);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+a{color:var(--green);text-underline-offset:3px}
+header{padding:18px 0;font-size:15px;border-bottom:1px solid var(--line)}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:normal;text-wrap:balance;line-height:1.12;letter-spacing:-.02em}
+h1{font-size:clamp(31px,4.6vw,54px);margin:28px 0 14px;max-width:21ch}
+h2{font-size:clamp(24px,2.6vw,32px);margin:44px 0 10px}
+p{margin:8px 0;max-width:72ch}
+.lead{font-size:clamp(17px,1.5vw,20px)}
+.quiet{color:var(--muted);font-size:14px}
+button,input{font:inherit;color:inherit;accent-color:var(--green)}
+.picker{position:relative;display:inline-block;width:300px;max-width:100%}
+#speed{width:205px}
+.picker:after{content:"";position:absolute;right:14px;top:16px;width:7px;height:7px;border:solid var(--green);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+.picker input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:7px;padding:8px 34px 8px 12px;min-height:42px;text-overflow:ellipsis}
+.picker input:hover{border-color:var(--green)}
+.picker [role=listbox]{position:absolute;left:0;top:calc(100% + 4px);width:100%;max-height:min(260px,43vh);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px;z-index:5;box-shadow:0 6px 18px #0002}
+.picker [role=option]{cursor:pointer;padding:9px;border-radius:4px}
+.picker [role=option]:hover{background:var(--line)}
+.picker [aria-selected=true]{background:var(--green);color:var(--on)}
+button,input[type=number]{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:8px 12px;min-height:42px}
+button{cursor:pointer}
+button:hover{border-color:var(--green)}
+button[aria-pressed=true],.main{background:var(--green);color:var(--on);border-color:var(--green)}
+:focus-visible{outline:3px solid #b8743a;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;margin-top:12px}
+.view{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+#scene{display:block;width:100%;height:470px}
+#date{position:absolute;left:14px;top:10px;font:normal 30px/1.1 "Source Serif 4",Georgia,serif;font-variant-numeric:tabular-nums}
+#date small{display:block;font:14px/1.45 Inter,system-ui,sans-serif;color:var(--muted);margin-top:4px}
+#busy{position:absolute;right:14px;top:12px;font-size:14px;color:var(--muted)}
+#time{width:100%;margin:10px 0 2px;display:block;height:28px}
+#strip{display:block;width:100%;height:78px;touch-action:pan-y}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin:6px 0 10px;padding:0;list-style:none}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:5px 12px;font-size:15px}
+dt{color:var(--muted)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+aside h3{font-size:15px;margin:16px 0 6px}
+aside h3:first-child{margin-top:0}
+#stop{font-size:18px;margin:0;min-height:54px}
+.bar{display:grid;grid-template-columns:104px 1fr 58px;gap:8px;align-items:center;font-size:14px;margin:3px 0}
+.bar b{display:block;height:10px;border-radius:0 4px 4px 0;background:var(--route);min-width:1px}
+.bar.off b{background:var(--other)}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.wide{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}thead th{color:var(--muted);font-size:14px}
+.span{position:relative;height:18px;min-width:230px}
+.span i,.span b,.span u{position:absolute}
+.span i{height:8px;top:5px;border-radius:4px;background:var(--route);opacity:.42}
+.span b{width:3px;height:18px;top:0;background:var(--route)}
+.span u{width:0;height:18px;top:0;border-left:2px dashed var(--people)}
+.heat td,.heat th{white-space:nowrap;padding-right:18px}.heat i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:12px 24px;margin:12px 0}
+.fields label{font-size:14px;display:block}
+.fields output{float:right;font-variant-numeric:tabular-nums}
+.fields input{width:100%;height:26px}
+.fields small{color:var(--muted);display:block}
+summary{cursor:pointer;padding:10px 0;font-weight:500}
+#trail{padding-left:22px}#trail li{margin:4px 0}
+#answer{min-height:1.5em}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}#scene{height:350px}}
+@media(max-width:560px){#picks{display:grid;grid-template-columns:1fr 1fr}#picks button{padding:8px;font-size:15px}#date{font-size:24px}.results thead{display:none}.results tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.results th,.results td{display:block;border:0;padding:2px 0}.results td[data-name]::before{content:attr(data-name) ": ";color:var(--muted)}.results .span{margin:8px 0}}
+</style></head><body>
+<header><a href="./index.html">Giza</a> · <a href="./twin.html">Research model</a> · <a href="./replay.html">One shift</a> · <a href="./sources.html">Document center</a></header>
+<h1>Can the whole pyramid be built in 20 years, or in 27?</h1>
+<p class="lead"><b>On paper, sometimes. Mostly in one way, and that way is the least tested.</b> We tried 500 sets of plausible inputs. In roughly 15 to 20% of them, some way up was finished in 20 years: 73 sets in this ledger, 96 in a second model. In 27 years it was about half: 227 and 255.</p>
+<p class="lead">Nearly all of those are a straight ramp stopped at 30 to 50 m, then levers up the faces. In 68 of the 227 sets another way up was finished in 27 years too. The pace of the levers rests on one modern trial by Hodges, which we know only as reported by De Haan.</p>
+<p><b>Why 20 and 27.</b> Herodotus was told that the pyramid took twenty years. Rosell Roig plans with about 27. The latest known date of Khufu's reign is year 28 or 29, if cattle were counted every two years. Nobody knows how long the work took.</p>
+<p><b>With the best layout and 40,000 people,</b> more ways up come close. In 27 years the levers were finished in 92 of 100 sets, a straight ramp in 75, a wrapping ramp in 49, edge ramps in 24 and an internal ramp in none. In 20 years it was 75, 35, 10, 1 and none. That is more people than modern estimates: Lehner speaks of 20,000 to 30,000 and Hawass of 36,000.</p>
+<p><b>Who can use this.</b> Anyone with an idea of how the pyramid was built. Put in your numbers below. The page then follows the stone, people, ramps, sledges, rope and water until the last ramp is gone.</p>
+<p><b>What to do differently.</b> Time two loaded sleds at one corner. If the second team can close up while the first turns, the wrapping ramp goes from 10 sets in 100 to 37 within 20 years, and the edge ramps from 1 to 17. Within 27 years it is 49 to 66, and 24 to 48. A brief search found no trial that measured it.</p>
+<h2 id="replay">Replay a whole build</h2>
+<div class="row" id="picks" role="group" aria-label="Access proposal"></div>
+<div class="row" style="margin-top:8px"><span>Inputs</span><div class="picker" id="preset"></div><span id="answer" role="status"></span></div>
+<p class="quiet" id="typical"></p>
+<div class="stage"><section>
+<div class="view"><canvas id="scene" role="img" aria-label="Drawing of the pyramid, its ramps and its work sites on the chosen day"></canvas><div id="date"></div><div id="busy" hidden>Building…</div></div>
+<input type="range" id="time" min="0" max="100" value="0" aria-label="Day of the build">
+<canvas id="strip" role="img" aria-label="What stopped more stone from being set, over time, with the height of the pyramid"></canvas>
+<ul class="key" id="key"></ul>
+<div class="row"><button id="play" class="main">Play</button><div class="picker" id="speed"></div><button id="whole" aria-pressed="false">Show all of the site</button></div>
+<p class="quiet">Drawn to scale in one view from the southeast. Each dot is 50 people. Their exact places are schematic. A schedule that works on paper is not evidence that it happened.</p>
+</section><aside>
+<h3>What holds back the next stone</h3><p id="stop"></p>
+<h3>Stone</h3><dl id="stone"></dl>
+<h3>People, average of ten days</h3><div id="crews"></div>
+</aside></div>
+<h2>Trace one block</h2>
+<p>Every core block has a number, in the order it was placed. Follow one through the ledger.</p>
+<div class="row"><label>Block <input type="number" id="block" min="1" value="1000000" style="width:130px"></label><button id="trace">Trace it</button></div>
+<ol id="trail"></ol>
+<h2>Try your own numbers</h2>
+<p>Move a value. The whole build runs again in your browser.</p>
+<div class="fields" id="short"></div>
+<p><label><input type="checkbox" id="close"> While one sled turns a corner, the next team may close up behind it</label><br><label><input type="checkbox" id="vanish"> Break it: crews vanish at the top instead of walking back</label></p>
+<details><summary>All inputs, with ranges and sources</summary><div class="fields" id="full"></div></details>
+<div class="row"><button id="audit">Check the books</button><button id="save">Download the daily ledger</button><span id="books" role="status"></span></div>
+<h2>Five hundred sets of inputs</h2>
+<p>Every value was drawn from its range. The five ways up got the same draws, people, quarry and boats. These shares describe what we do not know. They are not chances that something happened. The best layouts were added after the first results.</p>
+<p>The edge ramp paper by Rosell Roig gives 20 to 27 years for the whole project, with a 10-hour day. Our draws stop at 9 hours, so they are harder on it. With its own hours and pace, listed under Inputs, this page gives 27 years. If teams never waited at corners it would give 19.</p>
+<!--TABLES-->
+<table class="results"><thead><tr><th>Way up</th><th>Years, 8 in 10 draws. Dashed lines: 20 and 27</th><th>Done in 20 years, of 500</th><th>Done in 27 years, of 500</th><th>Best layout, 40,000 people, of 100</th></tr></thead><tbody>
+<tr><th scope="row">Straight ramp</th><td data-name="Years"><div class="span" role="img" aria-label="30 to 99 years, middle 50"><i style="left:30.3%;width:68.3%"></i><b style="left:50.1%"></b><u style="left:20%"></u><u style="left:27%"></u></div>30 to 99, middle 50</td><td data-name="Done in 20 years">3 (under 1%)</td><td data-name="Done in 27 years">25 (5%)</td><td data-name="Best layout, 40,000 people, of 100">35 in 20 years, 75 in 27</td></tr>
+<tr><th scope="row">Wrapping ramp</th><td data-name="Years"><div class="span" role="img" aria-label="29 to over 100 years, middle 49"><i style="left:29.1%;width:70.9%"></i><b style="left:48.9%"></b><u style="left:20%"></u><u style="left:27%"></u></div>29 to over 100, middle 49</td><td data-name="Done in 20 years">4 (under 1%)</td><td data-name="Done in 27 years">28 (6%)</td><td data-name="Best layout, 40,000 people, of 100">10 in 20 years, 49 in 27</td></tr>
+<tr><th scope="row">Recessed edge ramps</th><td data-name="Years"><div class="span" role="img" aria-label="28 to 55 years, middle 39"><i style="left:27.9%;width:26.7%"></i><b style="left:39.2%"></b><u style="left:20%"></u><u style="left:27%"></u></div>28 to 55, middle 39</td><td data-name="Done in 20 years">1 (under 1%)</td><td data-name="Done in 27 years">39 (8%)</td><td data-name="Best layout, 40,000 people, of 100">1 in 20 years, 24 in 27</td></tr>
+<tr><th scope="row">Internal ramp</th><td data-name="Years"><div class="span" role="img" aria-label="59 to over 100 years, middle 84"><i style="left:59.2%;width:40.8%"></i><b style="left:84.1%"></b><u style="left:20%"></u><u style="left:27%"></u></div>59 to over 100, middle 84</td><td data-name="Done in 20 years">0 (0%)</td><td data-name="Done in 27 years">0 (0%)</td><td data-name="Best layout, 40,000 people, of 100">0 in 20 years, 0 in 27</td></tr>
+<tr><th scope="row">Ramp, then levers</th><td data-name="Years"><div class="span" role="img" aria-label="18 to 49 years, middle 28"><i style="left:18.2%;width:31.0%"></i><b style="left:28.2%"></b><u style="left:20%"></u><u style="left:27%"></u></div>18 to 49, middle 28</td><td data-name="Done in 20 years">72 (14%)</td><td data-name="Done in 27 years">222 (44%)</td><td data-name="Best layout, 40,000 people, of 100">75 in 20 years, 92 in 27</td></tr>
+</tbody></table>
+<h2>What stops the work at each height</h2>
+<p>The constraint that held back the next stone on the most days, and its share of those days.</p>
+<div class="wide"><table class="heat"><thead><tr><th>Height</th><th>Straight ramp</th><th>Wrapping ramp</th><th>Recessed edge ramps</th><th>Internal ramp</th><th>Ramp, then levers</th></tr></thead><tbody>
+<tr><th scope="row">0 to 20 m</th><td><i style="background:var(--people)"></i>Too few people 63%</td><td><i style="background:var(--route)"></i>Room on the route 66%</td><td><i style="background:var(--route)"></i>Room on the route 53%</td><td><i style="background:var(--people)"></i>Too few people 63%</td><td><i style="background:var(--people)"></i>Too few people 63%</td></tr>
+<tr><th scope="row">20 to 50 m</th><td><i style="background:var(--people)"></i>Too few people 46%</td><td><i style="background:var(--route)"></i>Room on the route 94%</td><td><i style="background:var(--route)"></i>Room on the route 86%</td><td><i style="background:var(--route)"></i>Room on the route 87%</td><td><i style="background:var(--route)"></i>Room on the route 47%</td></tr>
+<tr><th scope="row">50 to 80 m</th><td><i style="background:var(--people)"></i>Too few people 55%</td><td><i style="background:var(--route)"></i>Room on the route 95%</td><td><i style="background:var(--route)"></i>Room on the route 87%</td><td><i style="background:var(--route)"></i>Room on the route 100%</td><td><i style="background:var(--route)"></i>Room on the route 51%</td></tr>
+<tr><th scope="row">80 to 110 m</th><td><i style="background:var(--works)"></i>Ramp not ready 67%</td><td><i style="background:var(--route)"></i>Room on the route 97%</td><td><i style="background:var(--route)"></i>Room on the route 89%</td><td><i style="background:var(--route)"></i>Room on the route 100%</td><td><i style="background:var(--route)"></i>Room on the route 39%</td></tr>
+<tr><th scope="row">110 to 147 m</th><td><i style="background:var(--works)"></i>Ramp not ready 78%</td><td><i style="background:var(--route)"></i>Room on the route 61%</td><td><i style="background:var(--route)"></i>Room on the route 54%</td><td><i style="background:var(--route)"></i>Room on the route 61%</td><td><i style="background:var(--terrace)"></i>Room on top 91%</td></tr>
+</tbody></table></div>
+<!--/TABLES-->
+<h2>Limits</h2>
+<ul>
+<li>Nobody has shown that levers can carry two million tonnes up the faces, or that the faces had steps to stand on. The case rests on one modern trial by Hodges, as reported by De Haan.</li>
+<li>Some work is done by nobody. Copper is added up by weight, with no labor. Mortar is counted, but nobody makes or carries it. Timber for levers is not counted at all.</li>
+<li>Most labor times have no measured value. The ranges are wide on purpose.</li>
+<li>The ledger cuts 3.1 to 4.1 million m³ of rock at Giza in 8 of 10 sets. The quarry is missing about 2.8 million, which is itself an estimate. The straight ramp needs another 0.4 to 4.5 million m³ of fill dug from the ground. Waste, or the rock left inside the pyramid, may be wrong.</li>
+<li>The internal ramp has one shared passage with openings at the corners only. Other internal layouts were not tried. Brier says the outer ramp's blocks were reused higher up, on an inner ramp of about 7%. Here they are removed, and the ramp is steeper.</li>
+<li>Temples, causeway, smaller pyramids, housing and farming are not included.</li>
+</ul>
+<p><a href="https://github.com/Tokens4Humanity/project-giza/blob/main/experiments/whole-build/README.md">Method, checks and data</a> · <a href="https://github.com/Tokens4Humanity/project-giza/blob/main/experiments/whole-build/PLAN.md">Plan, written before the first run</a></p>
+<script src="build.js"></script></body></html>

@@ -662,6 +662,7 @@
     "description": "A much later account of lifting in stages with short timbers. Compare the accounts of lifting and finishing.",
     "links": {
       "Read passage": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Herodotus/2b*.html#125",
+      "Years of work (2.124)": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Herodotus/2b*.html#124",
       "Perseus edition": "https://www.perseus.tufts.edu/hopper/text?doc=Hdt.+2.125"
     },
     "keywords": "crane lifting timber",
@@ -794,6 +795,18 @@
     "files": [
       "spiral"
     ]
+  },
+  {
+    "id": "brier-internal",
+    "topic": "Transport",
+    "kind": "Article",
+    "title": "How to Build a Pyramid",
+    "by": "Bob Brier · Archaeology · 2007",
+    "description": "Describes Houdin’s proposal: an external ramp for the lower third, then an internal ramp with open corners. Also gives the usual objections to straight and wrapping ramps.",
+    "links": {
+      "Open article": "https://archive.archaeology.org/0705/etc/pyramid.html"
+    },
+    "keywords": "Houdin internal ramp straight ramp spiral grade"
   },
   {
     "id": "press",
