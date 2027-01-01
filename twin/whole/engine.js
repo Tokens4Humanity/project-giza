@@ -2,6 +2,7 @@
 // One conserved ledger for the whole build, one step per day. No dependencies.
 // Rules, inputs and limits: experiments/whole-build/README.md
 import { levels } from "../model.js";
+import { leverRules } from "./levers.js";
 
 const H = 146.6,
   R = 115.15,
@@ -205,7 +206,10 @@ export function route(kind, p, cs, opt = {}) {
   const turn = (seconds) => (opt.closeUp ? Math.max(seconds, p.corner * 60) : seconds + p.corner * 60);
   const cycle = (h, mass) =>
     ((F.liftSeconds * h) / F.liftHeight) * Math.max(1, mass / 2.5) + p.leverReset * 60;
+  // Optional rules for lever lines, experiments/lever-lines/PLAN.md. Without opt.levers nothing changes.
+  const rules = opt.levers ? leverRules(p, cs, limit, { random, seed: opt.seed ?? 1, ...opt.levers }, { side, width }) : null;
   function lift(z, mass) {
+    if (rules) return rules.lift(z, mass, F.leverTeam);
     // lever chain from the end of the route
     let seconds = 0, slow = 0;
     for (const c of cs)
@@ -250,6 +254,7 @@ export function route(kind, p, cs, opt = {}) {
     if (z > limit) {
       const l = lift(z, mass);
       out.hours += l.hours;
+      if (rules) out.leverHours = l.hours;
       out.lines = l.lines;
       out.liftMinutes = l.minutes;
     }
@@ -257,6 +262,7 @@ export function route(kind, p, cs, opt = {}) {
   }
   // Volume left out by recessed edge ramps on a course, as shares of core and casing.
   function omitted(c) {
+    if (rules && opt.levers.O && c.z >= limit - 1e-9) return rules.omitted(c);
     if (kind !== "edge" || c.z <= p.openHeight || c.z >= limit) return [0, 0];
     const length = (turns(c.z) * c.h) / sin;
     const all = Math.min(0.9, (length * F.edgeWidth * F.edgeHeight) / c.gross);
@@ -264,7 +270,9 @@ export function route(kind, p, cs, opt = {}) {
     return [all, Math.min(0.9, (length * F.edgeHeight) / faceArea)];
   }
   return {
-    kind, limit, straightTop, straight, turns, ascent, omitted, width,
+    kind, limit, straightTop, straight, turns, ascent, omitted, width, rules,
+    // Setting teams for stones left out: one for each lever line above the handover.
+    infillTeams: (z) => (opt.levers?.O && z >= limit - 1e-9 ? rules.lines(z) : 2 * turns(z)),
     // Fill that no longer carries traffic when the work is at height z.
     spare(z) {
       if (opt.noRamps || z <= p.openHeight) return 0;
@@ -337,6 +345,9 @@ export function simulate(kind, p, opt = {}) {
   let done = [null, null, null], d = 0, lastBlock = null; // prep, last block, all
   const boats = opt.boats ?? p.boats;
   const events = [];
+  // Only counted with opt.levers: person-days on the lines, days when the lines ran out (full),
+  // and days when that was what stopped the next stone (held).
+  const onLines = opt.levers ? { days: 0, personDays: 0, peak: 0, held: 0, full: 0 } : null;
   const note = (d, text) => events.push([d, text]);
   let phase = prepLeft > 0 ? 0 : 1;
   if (phase) done[0] = 0;
@@ -457,13 +468,13 @@ export function simulate(kind, p, opt = {}) {
       while (level < way.limit && way.needs(level + 0.5) <= builtFill + 1e-6) level += 0.5;
     }
     let laneMinutes = p.hours * 60 * (raising ? 1 - p.laneLoss : 1), usedLane = 0, usedLine = 0, usedTeam = 0;
-    let why = -1;
+    let why = -1, lineHours = 0, lineFull = false;
     const ready = (j) => (level >= Math.min(seq[j].c.z, way.limit) - 0.5) || seq[j].infill;
     for (let pass = 0; phase === 1 && pass < 2; pass++) {
       advance();
       if (front >= seq.length) break;
       const q0 = seq[front], z = q0.c.z, area = side(z) ** 2;
-      const teams = q0.infill ? 2 * way.turns(z) : Math.max(1, Math.floor((area * topArea) / p.teamSpace));
+      const teams = q0.infill ? way.infillTeams(z) : Math.max(1, Math.floor((area * topArea) / p.teamSpace));
       // Beams that must ride with the terrace hold the work until they are all on it.
       const held = rideCount > 0 && front < main && z >= gate && top[BEAM] < rideEnd;
       if (held) why = B.granite;
@@ -516,12 +527,13 @@ export function simulate(kind, p, opt = {}) {
           const takes = k === BEAM ? (p.hours * 60) / 2 : a.minutes / a.lanes; // a beam holds the ramp for half a day
           n = Math.min(n, Math.max(0, Math.ceil((laneMinutes - usedLane) / takes)));
           if (a.lines) n = Math.min(n, Math.max(0, Math.ceil((p.hours * 60 - usedLine) / (a.liftMinutes / a.lines))));
-          if (n <= 0) { why = B.route; break; }
+          if (n <= 0) { why = B.route; if (a.lines && usedLine >= p.hours * 60) lineFull = true; break; }
           const can = Math.floor(L / a.hours);
           if (can <= 0) { why = B.people; break; }
           n = Math.min(n, can);
           spend(6, n * a.hours);
           usedLane += n * takes;
+          if (a.leverHours) lineHours += n * a.leverHours;
           if (a.lines) usedLine += (n * a.liftMinutes) / a.lines;
           top[k] += n;
           trips += n;
@@ -612,6 +624,14 @@ export function simulate(kind, p, opt = {}) {
       }
       bind = why;
     }
+    if (onLines && lineHours > 0) {
+      const people = lineHours / day;
+      onLines.days++;
+      onLines.personDays += people;
+      onLines.peak = Math.max(onLines.peak, people);
+    }
+    if (onLines && lineFull) onLines.full++;
+    if (onLines && lineFull && why === B.route) onLines.held++;
     // Strip temporary works as soon as no load needs them. The rest waits for the last stone.
     const loose = opt.noFinish || phase === 0 ? 0 : (front >= seq.length ? builtFill : Math.min(builtFill, way.spare(seq[front].c.z))) - removed;
     if (loose > 1e-6 && (front >= seq.length || !raising)) {
@@ -697,5 +717,6 @@ export function simulate(kind, p, opt = {}) {
     limit: way.limit, tally: Array.from(tally), people: idleTotal, bindDays: Array.from(bindDays), bindAt,
     log, days, events, seq, courses: cs, way, main, placed: set.slice(), trip,
     balance: { cut, landed, yard, top, set, dressed: dressed / faceArea },
+    ...(onLines ? { onLines } : {}),
   };
 }

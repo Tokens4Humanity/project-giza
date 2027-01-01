@@ -1,0 +1,53 @@
+{
+ "note": "New inputs of the lever-lines study, drawn from their own stream with seed 4501, in this order for each draw. Same schema as experiments/whole-build/inputs.json. All are assumed. No measured value was found.",
+ "inputs": [
+  {
+   "id": "margin",
+   "name": "Step kept past the middle of the block",
+   "unit": "m",
+   "low": 0.05,
+   "high": 0.15,
+   "scale": "lin",
+   "label": "assumed",
+   "source": "No measured value found",
+   "note": "A stage needs a step of half the block plus this.",
+   "group": "levers"
+  },
+  {
+   "id": "reach",
+   "name": "Room for a lever team at each end of a line",
+   "unit": "m",
+   "low": 1,
+   "high": 3,
+   "scale": "lin",
+   "label": "assumed",
+   "source": "No measured value found",
+   "note": "At each end. A line needs the block plus twice this.",
+   "group": "levers"
+  },
+  {
+   "id": "walk",
+   "name": "Walking back down the stairs",
+   "unit": "s per m of height",
+   "low": 3,
+   "high": 6,
+   "scale": "lin",
+   "label": "assumed",
+   "source": "No measured value found",
+   "note": "The crew of eight, for each metre of height.",
+   "group": "levers"
+  },
+  {
+   "id": "spread",
+   "name": "Spread of one stage time",
+   "unit": "coefficient of variation",
+   "low": 0.1,
+   "high": 0.6,
+   "scale": "lin",
+   "label": "assumed",
+   "source": "No measured value found",
+   "note": "Lognormal factor with mean 1.",
+   "group": "levers"
+  }
+ ]
+}
