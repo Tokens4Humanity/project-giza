@@ -467,7 +467,7 @@ def figure(result, path):
     text(40, 1378, "Share of 2,000 assumed input draws that pass, by which beam goes in last",
          size=20, weight="bold")
     text(40, 1418, "Two numbers: arriving from the south / from the north. Colour follows the lower one. "
-                   "A share is not a probability. – means not applicable.", color=MUTED)
+                   "A share is not a probability. – means not applicable or not run.", color=MUTED)
     later = result["added_after_results"]["end_beam_full_support"]
     shares = lambda way, b: result["pass_shares"][way].get(f"beam{b}", {}).get("pass_share")
     end_on = lambda support: lambda b: (shares(f"endon_south_{support}", b), shares(f"endon_north_{support}", b))

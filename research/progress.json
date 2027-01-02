@@ -149,12 +149,12 @@
       },
       "simulation": {
         "level": 1,
-        "detail": "The preview can change placement order. A statics study tests tipping, hauling and support removal for the final placement. No run models jamming or drawing packing from under the load.",
+        "detail": "The preview can change placement order. A statics study tests tipping, hauling, the size of support pieces and how far a support must drop for the final placement. It does not show a full removal. No run models jamming or drawing packing from under the load.",
         "study": "experiments/roof-bed/README.md"
       },
       "check": {
         "level": 1,
-        "detail": "The model checks that the two reactions balance the weight. A second program agreed on all 144,000 decisions of the seating study. A second calculation using the actual bearing surfaces is outstanding.",
+        "detail": "The model checks that the two reactions balance the weight. A second program using the same rules agreed on all 144,000 decisions of the seating study. A second calculation using the actual bearing surfaces is outstanding.",
         "study": "experiments/roof-bed/README.md"
       },
       "next": "Can a crew seat the last beam and recover the supports without losing the load?",
@@ -673,7 +673,7 @@
       "study": "experiments/roof-bed/README.md",
       "lab": "twin.html#beams",
       "status": "open",
-      "result": "In a model, an end beam (1 or 9) needs nothing below: it can cross sideways if that side is open, or end-on, resting also along the end wall. A bare inner beam arriving end-on needs support. One pier of about 16 m³ is enough under the plan’s tipping rule. A full bed takes about 247 m³ and blocks its own floor-level door. Lowering from above with levers only under the end faces failed in every draw. This shows feasibility, not history.",
+      "result": "In a model, an end beam (1 or 9) needs nothing below: it can cross sideways if that side is open, or end-on, resting also along the end wall. A bare inner beam arriving end-on needs support. One pier of about 16 m³ passes the planned tests, but its stones could slide if their friction is low. A full bed takes about 247 m³ and blocks its own floor-level door, so its removal is not shown. A steering rig was not tested. Lowering from above with levers only under the end faces failed in every draw. This shows feasibility, not history.",
       "next": "Can a crew draw the packing from under a loaded pier so the beam settles evenly on both walls?",
       "issue": 20,
       "source": "petrie-inside"

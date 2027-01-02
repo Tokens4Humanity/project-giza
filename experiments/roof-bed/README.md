@@ -6,7 +6,7 @@
 
 ## Result
 
-**An end beam (1 or 9) needs nothing below it. It can cross sideways on the north and south walls, if that side of the chamber is still open, or end-on, because it also rests along the end wall. A bare inner beam arriving end-on needs something below: in the model one pier is enough, with about a sixteenth of the stone of a full bed.** Lowering from above with levers under the end faces failed in every draw.
+**In the model, an end beam (1 or 9) needs nothing below it. It can cross sideways on the north and south walls, if that side of the chamber is still open, or end-on, because it also rests along the end wall. A bare inner beam arriving end-on needs something below: one pier passes the planned tests, with about a sixteenth of the stone of a full bed.** Lowering from above with levers under the end faces failed in every draw.
 
 Much of this follows from assumptions:
 
