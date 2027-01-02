@@ -145,15 +145,17 @@
       },
       "calculation": {
         "level": 2,
-        "detail": "The beam study compares {haul} combinations of dimensions, density and haul conditions. It calculates the forces at the two ends of a beam."
+        "detail": "The beam study compares {haul} combinations of dimensions, density and haul conditions. It calculates the forces at the two ends of a beam. A separate statics study tries ways to seat the last beam over 2,000 draws of assumed inputs."
       },
       "simulation": {
         "level": 1,
-        "detail": "The preview can change placement order. It does not simulate the final loaded handoff and removal of temporary supports."
+        "detail": "The preview can change placement order. A statics study tests tipping, hauling, the size of support pieces and how far a support must drop for the final placement. It does not show a full removal. No run models jamming or drawing packing from under the load.",
+        "study": "experiments/roof-bed/README.md"
       },
       "check": {
         "level": 1,
-        "detail": "The model checks that the two reactions balance the weight. A second calculation using the actual bearing surfaces is outstanding."
+        "detail": "The model checks that the two reactions balance the weight. A second program using the same rules agreed on all 144,000 decisions of the seating study. A second calculation using the actual bearing surfaces is outstanding.",
+        "study": "experiments/roof-bed/README.md"
       },
       "next": "Can a crew seat the last beam and recover the supports without losing the load?",
       "issue": 20
@@ -253,7 +255,7 @@
       },
       "simulation": {
         "level": 2,
-        "detail": "One ledger follows stone, people, ramps, sledges, rope and water from the first day to the last. Copper labor, mortar and lever timber are left out. In roughly 15 to 20% of 500 sets of inputs, one of five ways up is finished in 20 years. In 27 years it is about half. Nearly all of those are a ramp followed by levers, whose pace rests on one modern trial known second-hand. Most labor times are assumed.",
+        "detail": "One ledger follows stone, people, ramps, sledges, rope and water from the first day to the last. Copper labor, mortar and lever timber are left out. In roughly 15 to 20% of 500 sets of inputs, one of five ways up is finished in 20 years. In 27 years it is about half. Nearly all of those are a ramp followed by levers, whose pace rests on one modern trial known second-hand. Most labor times are assumed. A follow-up adds room, waiting and left-out stone for the lever lines. Their lead survives if stone can reach lines spread along two faces, and not with lines only above the drawn ramp widths.",
         "study": "experiments/whole-build/README.md"
       },
       "check": {
@@ -439,11 +441,11 @@
       "title": "A ramp followed by levers",
       "by": "Team G · Hybridists",
       "origin": "existing",
-      "study": "experiments/registry.md",
+      "study": "experiments/lever-lines/README.md",
       "lab": "yard.html#G",
       "status": "open",
-      "result": "The transfer platform is a possible bottleneck. At a friction coefficient of 0.20 even 60 workers cannot complete the modeled transfer.",
-      "next": "Can a crew switch tools on a supported platform at a measured friction value?",
+      "result": "The transfer platform is a possible bottleneck. At a friction coefficient of 0.20 even 60 workers cannot complete the modeled transfer. In a separate ledger, ramp then levers still leads when lever lines stand on two faces. With lines only above the drawn ramp widths, 26 of 500 input sets finish in 27 years instead of 226. A wider ramp head recovers much of it. Nothing models moving a block along a step.",
+      "next": "Can a crew move a loaded block sideways along a narrow step to reach other lever lines?",
       "hypothesis": "HYP-G"
     },
     {
@@ -668,11 +670,11 @@
       "title": "A temporary masonry bed for the roof",
       "by": "Research question 20",
       "origin": "undetermined",
-      "study": "docs/16-beams.md",
+      "study": "experiments/roof-bed/README.md",
       "lab": "twin.html#beams",
-      "status": "untested",
-      "result": "A temporary bed could support most of a beam’s weight while a smaller rig steers it. The beam lab calculates final bearing forces. The transfer still needs a test.",
-      "next": "What path lets crews extract the temporary masonry after the ninth beam rests on its supports?",
+      "status": "open",
+      "result": "In a model, an end beam (1 or 9) needs nothing below: it can cross sideways if that side is open, or end-on, resting also along the end wall. A bare inner beam arriving end-on needs support. One pier of about 16 m³ passes the planned tests, but its stones could slide if their friction is low. A full bed takes about 247 m³ and blocks its own floor-level door, so its removal is not shown. A steering rig was not tested. Lowering from above with levers only under the end faces failed in every draw. This shows feasibility, not history.",
+      "next": "Can a crew draw the packing from under a loaded pier so the beam settles evenly on both walls?",
       "issue": 20,
       "source": "petrie-inside"
     },
@@ -794,9 +796,24 @@
       "lab": null,
       "result": "Each proposed tool needs an inventory that survives repeated use. The whole-build schedule lacks measured replacement intervals.",
       "next": "How much timber and rope must be replaced over the full build, including the time spent on repairs?"
+    },
+    {
+      "id": "transfer-platform",
+      "area": "ascent",
+      "title": "Switching tools between ramp and levers",
+      "study": "experiments/registry.md",
+      "lab": "yard.html#G",
+      "result": "A guided trial of one transfer stalls at a friction coefficient of 0.20, even with 60 workers. The platform and its friction are not measured.",
+      "next": "Can a crew switch tools on a supported platform at a measured friction value?"
     }
   ],
   "findings": [
+    {
+      "pr": 55,
+      "title": "One pier instead of a full bed",
+      "id": "bed",
+      "text": "In a statics model, end beams needed no support. An inner beam arriving end-on needed something below. One pier of about 16 m³ passed the planned tests, against a 247 m³ bed."
+    },
     {
       "pr": 41,
       "title": "Reset time changes the outcome",

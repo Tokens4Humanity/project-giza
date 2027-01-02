@@ -1,0 +1,1655 @@
+{
+ "draws": 2000,
+ "seed": 20,
+ "fixed": {
+  "span_m": 5.23,
+  "chamber_m": 10.4724,
+  "height_m": 5.8443,
+  "axis_to_face_m": 76.79,
+  "rope_files": 16,
+  "free_length_m_by_pullers_side": {
+   "north": 80.19,
+   "south": 58.16,
+   "east": 64.04,
+   "west": 69.06
+  },
+  "length_needed_to_need_no_support_m": 10.96
+ },
+ "pass_shares": {
+  "sideways": {
+   "beam1": {
+    "pass_share": 0.985,
+    "fail_share_by_gate": {
+     "pull": 0.015
+    }
+   },
+   "beam9": {
+    "pass_share": 0.9655,
+    "fail_share_by_gate": {
+     "pull": 0.0345
+    }
+   }
+  },
+  "endon_south_none": {
+   "beam1": {
+    "pass_share": 0.744,
+    "fail_share_by_gate": {
+     "tipping": 0.2515,
+     "pull": 0.0045
+    }
+   },
+   "beam2": {
+    "pass_share": 0.0,
+    "fail_share_by_gate": {
+     "tipping": 1.0,
+     "pull": 0.0
+    }
+   },
+   "beam3": {
+    "pass_share": 0.0,
+    "fail_share_by_gate": {
+     "tipping": 1.0,
+     "pull": 0.0
+    }
+   },
+   "beam4": {
+    "pass_share": 0.0,
+    "fail_share_by_gate": {
+     "tipping": 1.0,
+     "pull": 0.0
+    }
+   },
+   "beam5": {
+    "pass_share": 0.0,
+    "fail_share_by_gate": {
+     "tipping": 1.0,
+     "pull": 0.0
+    }
+   },
+   "beam6": {
+    "pass_share": 0.0,
+    "fail_share_by_gate": {
+     "tipping": 1.0,
+     "pull": 0.0
+    }
+   },
+   "beam7": {
+    "pass_share": 0.0,
+    "fail_share_by_gate": {
+     "tipping": 1.0,
+     "pull": 0.0
+    }
+   },
+   "beam8": {
+    "pass_share": 0.0,
+    "fail_share_by_gate": {
+     "tipping": 1.0,
+     "pull": 0.0015
+    }
+   },
+   "beam9": {
+    "pass_share": 0.687,
+    "fail_share_by_gate": {
+     "tipping": 0.3065,
+     "pull": 0.0065
+    }
+   }
+  },
+  "endon_south_pier": {
+   "beam1": {
+    "pass_share": 0.949,
+    "fail_share_by_gate": {
+     "pier_length": 0.051,
+     "door": 0.0,
+     "let_go": 0.0,
+     "pull": 0.0045
+    }
+   },
+   "beam2": {
+    "pass_share": 1.0,
+    "fail_share_by_gate": {
+     "pier_length": 0.0,
+     "door": 0.0,
+     "let_go": 0.0,
+     "pull": 0.0
+    }
+   },
+   "beam3": {
+    "pass_share": 1.0,
+    "fail_share_by_gate": {
+     "pier_length": 0.0,
+     "door": 0.0,
+     "let_go": 0.0,
+     "pull": 0.0
+    }
+   },
+   "beam4": {
+    "pass_share": 1.0,
+    "fail_share_by_gate": {
+     "pier_length": 0.0,
+     "door": 0.0,
+     "let_go": 0.0,
+     "pull": 0.0
+    }
+   },
+   "beam5": {
+    "pass_share": 1.0,
+    "fail_share_by_gate": {
+     "pier_length": 0.0,
+     "door": 0.0,
+     "let_go": 0.0,
+     "pull": 0.0
+    }
+   },
+   "beam6": {
+    "pass_share": 1.0,
+    "fail_share_by_gate": {
+     "pier_length": 0.0,
+     "door": 0.0,
+     "let_go": 0.0,
+     "pull": 0.0
+    }
+   },
+   "beam7": {
+    "pass_share": 1.0,
+    "fail_share_by_gate": {
+     "pier_length": 0.0,
+     "door": 0.0,
+     "let_go": 0.0,
+     "pull": 0.0
+    }
+   },
+   "beam8": {
+    "pass_share": 0.9985,
+    "fail_share_by_gate": {
+     "pier_length": 0.0,
+     "door": 0.0,
+     "let_go": 0.0,
+     "pull": 0.0015
+    }
+   },
+   "beam9": {
+    "pass_share": 0.961,
+    "fail_share_by_gate": {
+     "pier_length": 0.0385,
+     "door": 0.0,
+     "let_go": 0.0,
+     "pull": 0.0065
+    }
+   }
+  },
+  "endon_south_bed": {
+   "beam1": {
+    "pass_share": 0.9955,
+    "fail_share_by_gate": {
+     "door": 0.0,
+     "let_go": 0.0,
+     "pull": 0.0045
+    }
+   },
+   "beam2": {
+    "pass_share": 1.0,
+    "fail_share_by_gate": {
+     "door": 0.0,
+     "let_go": 0.0,
+     "pull": 0.0
+    }
+   },
+   "beam3": {
+    "pass_share": 1.0,
+    "fail_share_by_gate": {
+     "door": 0.0,
+     "let_go": 0.0,
+     "pull": 0.0
+    }
+   },
+   "beam4": {
+    "pass_share": 1.0,
+    "fail_share_by_gate": {
+     "door": 0.0,
+     "let_go": 0.0,
+     "pull": 0.0
+    }
+   },
+   "beam5": {
+    "pass_share": 1.0,
+    "fail_share_by_gate": {
+     "door": 0.0,
+     "let_go": 0.0,
+     "pull": 0.0
+    }
+   },
+   "beam6": {
+    "pass_share": 1.0,
+    "fail_share_by_gate": {
+     "door": 0.0,
+     "let_go": 0.0,
+     "pull": 0.0
+    }
+   },
+   "beam7": {
+    "pass_share": 1.0,
+    "fail_share_by_gate": {
+     "door": 0.0,
+     "let_go": 0.0,
+     "pull": 0.0
+    }
+   },
+   "beam8": {
+    "pass_share": 0.9985,
+    "fail_share_by_gate": {
+     "door": 0.0,
+     "let_go": 0.0,
+     "pull": 0.0015
+    }
+   },
+   "beam9": {
+    "pass_share": 0.9935,
+    "fail_share_by_gate": {
+     "door": 0.0,
+     "let_go": 0.0,
+     "pull": 0.0065
+    }
+   }
+  },
+  "endon_north_none": {
+   "beam1": {
+    "pass_share": 0.702,
+    "fail_share_by_gate": {
+     "tipping": 0.2515,
+     "pull": 0.0465
+    }
+   },
+   "beam2": {
+    "pass_share": 0.0,
+    "fail_share_by_gate": {
+     "tipping": 1.0,
+     "pull": 0.0015
+    }
+   },
+   "beam3": {
+    "pass_share": 0.0,
+    "fail_share_by_gate": {
+     "tipping": 1.0,
+     "pull": 0.0115
+    }
+   },
+   "beam4": {
+    "pass_share": 0.0,
+    "fail_share_by_gate": {
+     "tipping": 1.0,
+     "pull": 0.0065
+    }
+   },
+   "beam5": {
+    "pass_share": 0.0,
+    "fail_share_by_gate": {
+     "tipping": 1.0,
+     "pull": 0.0145
+    }
+   },
+   "beam6": {
+    "pass_share": 0.0,
+    "fail_share_by_gate": {
+     "tipping": 1.0,
+     "pull": 0.0015
+    }
+   },
+   "beam7": {
+    "pass_share": 0.0,
+    "fail_share_by_gate": {
+     "tipping": 1.0,
+     "pull": 0.0275
+    }
+   },
+   "beam8": {
+    "pass_share": 0.0,
+    "fail_share_by_gate": {
+     "tipping": 1.0,
+     "pull": 0.043
+    }
+   },
+   "beam9": {
+    "pass_share": 0.6365,
+    "fail_share_by_gate": {
+     "tipping": 0.3065,
+     "pull": 0.0575
+    }
+   }
+  },
+  "endon_north_pier": {
+   "beam1": {
+    "pass_share": 0.93,
+    "fail_share_by_gate": {
+     "pier_length": 0.051,
+     "door": 0.0,
+     "let_go": 0.0,
+     "pull": 0.0465
+    }
+   },
+   "beam2": {
+    "pass_share": 0.9985,
+    "fail_share_by_gate": {
+     "pier_length": 0.0,
+     "door": 0.0,
+     "let_go": 0.0,
+     "pull": 0.0015
+    }
+   },
+   "beam3": {
+    "pass_share": 0.9885,
+    "fail_share_by_gate": {
+     "pier_length": 0.0,
+     "door": 0.0,
+     "let_go": 0.0,
+     "pull": 0.0115
+    }
+   },
+   "beam4": {
+    "pass_share": 0.9935,
+    "fail_share_by_gate": {
+     "pier_length": 0.0,
+     "door": 0.0,
+     "let_go": 0.0,
+     "pull": 0.0065
+    }
+   },
+   "beam5": {
+    "pass_share": 0.9855,
+    "fail_share_by_gate": {
+     "pier_length": 0.0,
+     "door": 0.0,
+     "let_go": 0.0,
+     "pull": 0.0145
+    }
+   },
+   "beam6": {
+    "pass_share": 0.9985,
+    "fail_share_by_gate": {
+     "pier_length": 0.0,
+     "door": 0.0,
+     "let_go": 0.0,
+     "pull": 0.0015
+    }
+   },
+   "beam7": {
+    "pass_share": 0.9725,
+    "fail_share_by_gate": {
+     "pier_length": 0.0,
+     "door": 0.0,
+     "let_go": 0.0,
+     "pull": 0.0275
+    }
+   },
+   "beam8": {
+    "pass_share": 0.957,
+    "fail_share_by_gate": {
+     "pier_length": 0.0,
+     "door": 0.0,
+     "let_go": 0.0,
+     "pull": 0.043
+    }
+   },
+   "beam9": {
+    "pass_share": 0.931,
+    "fail_share_by_gate": {
+     "pier_length": 0.0385,
+     "door": 0.0,
+     "let_go": 0.0,
+     "pull": 0.0575
+    }
+   }
+  },
+  "endon_north_bed": {
+   "beam1": {
+    "pass_share": 0.9535,
+    "fail_share_by_gate": {
+     "door": 0.0,
+     "let_go": 0.0,
+     "pull": 0.0465
+    }
+   },
+   "beam2": {
+    "pass_share": 0.9985,
+    "fail_share_by_gate": {
+     "door": 0.0,
+     "let_go": 0.0,
+     "pull": 0.0015
+    }
+   },
+   "beam3": {
+    "pass_share": 0.9885,
+    "fail_share_by_gate": {
+     "door": 0.0,
+     "let_go": 0.0,
+     "pull": 0.0115
+    }
+   },
+   "beam4": {
+    "pass_share": 0.9935,
+    "fail_share_by_gate": {
+     "door": 0.0,
+     "let_go": 0.0,
+     "pull": 0.0065
+    }
+   },
+   "beam5": {
+    "pass_share": 0.9855,
+    "fail_share_by_gate": {
+     "door": 0.0,
+     "let_go": 0.0,
+     "pull": 0.0145
+    }
+   },
+   "beam6": {
+    "pass_share": 0.9985,
+    "fail_share_by_gate": {
+     "door": 0.0,
+     "let_go": 0.0,
+     "pull": 0.0015
+    }
+   },
+   "beam7": {
+    "pass_share": 0.9725,
+    "fail_share_by_gate": {
+     "door": 0.0,
+     "let_go": 0.0,
+     "pull": 0.0275
+    }
+   },
+   "beam8": {
+    "pass_share": 0.957,
+    "fail_share_by_gate": {
+     "door": 0.0,
+     "let_go": 0.0,
+     "pull": 0.043
+    }
+   },
+   "beam9": {
+    "pass_share": 0.9425,
+    "fail_share_by_gate": {
+     "door": 0.0,
+     "let_go": 0.0,
+     "pull": 0.0575
+    }
+   }
+  },
+  "above": {
+   "beam1": {
+    "pass_share": 0.0,
+    "fail_share_by_gate": {
+     "levers": 1.0
+    }
+   },
+   "beam2": {
+    "pass_share": 0.0,
+    "fail_share_by_gate": {
+     "levers": 1.0
+    }
+   },
+   "beam3": {
+    "pass_share": 0.0,
+    "fail_share_by_gate": {
+     "levers": 1.0
+    }
+   },
+   "beam4": {
+    "pass_share": 0.0,
+    "fail_share_by_gate": {
+     "levers": 1.0
+    }
+   },
+   "beam5": {
+    "pass_share": 0.0,
+    "fail_share_by_gate": {
+     "levers": 1.0
+    }
+   },
+   "beam6": {
+    "pass_share": 0.0,
+    "fail_share_by_gate": {
+     "levers": 1.0
+    }
+   },
+   "beam7": {
+    "pass_share": 0.0,
+    "fail_share_by_gate": {
+     "levers": 1.0
+    }
+   },
+   "beam8": {
+    "pass_share": 0.0,
+    "fail_share_by_gate": {
+     "levers": 1.0
+    }
+   },
+   "beam9": {
+    "pass_share": 0.0,
+    "fail_share_by_gate": {
+     "levers": 1.0
+    }
+   }
+  }
+ },
+ "nothing_below_end_on": {
+  "beam1": 0.7485,
+  "beam9": 0.6935,
+  "both_beams": 0.6935,
+  "beams2to8": 0.0
+ },
+ "quantities": {
+  "beam1": {
+   "weight_t": {
+    "p10": 25.17,
+    "median": 42.03,
+    "p90": 66.23
+   },
+   "pier": {
+    "volume": {
+     "p10": 5.783,
+     "median": 7.722,
+     "p90": 10.2
+    },
+    "pieces": {
+     "p10": 17.0,
+     "median": 32.0,
+     "p90": 70.0
+    },
+    "days": {
+     "p10": 0.2068,
+     "median": 0.4916,
+     "p90": 1.172
+    },
+    "lower": {
+     "p10": 0.004331,
+     "median": 0.009174,
+     "p90": 0.02468
+    },
+    "pier_length": {
+     "p10": 2.579,
+     "median": 3.379,
+     "p90": 4.329
+    },
+    "largest_lowering_over_packing": 0.4795
+   },
+   "bed": {
+    "volume": {
+     "p10": 202.4,
+     "median": 247.3,
+     "p90": 292.6
+    },
+    "pieces": {
+     "p10": 541.0,
+     "median": 992.0,
+     "p90": 2192.0
+    },
+    "days": {
+     "p10": 6.425,
+     "median": 15.48,
+     "p90": 36.71
+    },
+    "lower": {
+     "p10": 0.002524,
+     "median": 0.004062,
+     "p90": 0.006278
+    },
+    "largest_lowering_over_packing": 0.0865
+   },
+   "people_to_pull": {
+    "p10": 247.9,
+    "median": 461.5,
+    "p90": 777.1
+   },
+   "levers": {
+    "needed": {
+     "p10": 6.9,
+     "median": 13.0,
+     "p90": 26.0
+    },
+    "available": {
+     "p10": 1.0,
+     "median": 2.0,
+     "p90": 3.0
+    },
+    "lifts": {
+     "p10": 20.0,
+     "median": 32.0,
+     "p90": 52.0
+    }
+   }
+  },
+  "beams2to8": {
+   "weight_t": {
+    "p10": 30.59,
+    "median": 42.89,
+    "p90": 57.59
+   },
+   "pier": {
+    "volume": {
+     "p10": 11.71,
+     "median": 15.67,
+     "p90": 20.84
+    },
+    "pieces": {
+     "p10": 34.0,
+     "median": 64.0,
+     "p90": 143.0
+    },
+    "days": {
+     "p10": 0.4138,
+     "median": 0.9933,
+     "p90": 2.364
+    },
+    "lower": {
+     "p10": 0.003701,
+     "median": 0.005899,
+     "p90": 0.01324
+    },
+    "pier_length": {
+     "p10": 2.083,
+     "median": 2.646,
+     "p90": 3.303
+    },
+    "largest_lowering_over_packing": 0.1901
+   },
+   "bed": {
+    "volume": {
+     "p10": 202.4,
+     "median": 247.3,
+     "p90": 292.6
+    },
+    "pieces": {
+     "p10": 541.0,
+     "median": 992.0,
+     "p90": 2192.0
+    },
+    "days": {
+     "p10": 6.425,
+     "median": 15.48,
+     "p90": 36.71
+    },
+    "lower": {
+     "p10": 0.002913,
+     "median": 0.003795,
+     "p90": 0.006176
+    },
+    "largest_lowering_over_packing": 0.0824
+   },
+   "people_to_pull": {
+    "p10": 293.0,
+    "median": 458.0,
+    "p90": 714.0
+   },
+   "levers": {
+    "needed": {
+     "p10": 7.0,
+     "median": 13.0,
+     "p90": 24.0
+    },
+    "available": {
+     "p10": 1.0,
+     "median": 2.0,
+     "p90": 3.0
+    },
+    "lifts": {
+     "p10": 20.0,
+     "median": 32.0,
+     "p90": 52.0
+    }
+   }
+  },
+  "beam9": {
+   "weight_t": {
+    "p10": 27.39,
+    "median": 44.84,
+    "p90": 69.5
+   },
+   "pier": {
+    "volume": {
+     "p10": 6.613,
+     "median": 8.801,
+     "p90": 11.59
+    },
+    "pieces": {
+     "p10": 19.0,
+     "median": 36.0,
+     "p90": 80.0
+    },
+    "days": {
+     "p10": 0.2331,
+     "median": 0.5586,
+     "p90": 1.345
+    },
+    "lower": {
+     "p10": 0.004394,
+     "median": 0.008932,
+     "p90": 0.02319
+    },
+    "pier_length": {
+     "p10": 2.535,
+     "median": 3.315,
+     "p90": 4.242
+    },
+    "largest_lowering_over_packing": 0.4423
+   },
+   "bed": {
+    "volume": {
+     "p10": 202.4,
+     "median": 247.3,
+     "p90": 292.6
+    },
+    "pieces": {
+     "p10": 541.0,
+     "median": 992.0,
+     "p90": 2192.0
+    },
+    "days": {
+     "p10": 6.425,
+     "median": 15.48,
+     "p90": 36.71
+    },
+    "lower": {
+     "p10": 0.002688,
+     "median": 0.004227,
+     "p90": 0.006442
+    },
+    "largest_lowering_over_packing": 0.088
+   },
+   "people_to_pull": {
+    "p10": 269.0,
+    "median": 489.5,
+    "p90": 815.1
+   },
+   "levers": {
+    "needed": {
+     "p10": 7.0,
+     "median": 14.0,
+     "p90": 28.0
+    },
+    "available": {
+     "p10": 1.0,
+     "median": 2.0,
+     "p90": 3.0
+    },
+    "lifts": {
+     "p10": 20.0,
+     "median": 32.0,
+     "p90": 52.0
+    }
+   }
+  }
+ },
+ "bending_stress_MPa": {
+  "p10": 0.6156,
+  "median": 0.8417,
+  "p90": 1.183
+ },
+ "largest_bending_stress_MPa": 1.634,
+ "taper": {
+  "beam2": {
+   "wrong_from": "north",
+   "overlap_mm": 7.6
+  },
+  "beam3": {
+   "wrong_from": "north",
+   "overlap_mm": 12.7
+  },
+  "beam4": {
+   "wrong_from": "north",
+   "overlap_mm": 48.3
+  },
+  "beam5": {
+   "wrong_from": "north",
+   "overlap_mm": 38.1
+  },
+  "beam6": {
+   "wrong_from": "north",
+   "overlap_mm": 25.4
+  },
+  "beam7": {
+   "wrong_from": "north",
+   "overlap_mm": 30.5
+  },
+  "beam8": {
+   "wrong_from": "south",
+   "overlap_mm": 48.3
+  }
+ },
+ "pass_share_low_and_high_third": {
+  "sideways": {
+   "L": [
+    0.9797,
+    0.9632
+   ],
+   "d": [
+    1.0,
+    0.9362
+   ],
+   "rho": [
+    0.9827,
+    0.967
+   ],
+   "x": [
+    1.0,
+    0.9309
+   ],
+   "mu": [
+    1.0,
+    0.9392
+   ],
+   "k": [
+    0.997,
+    0.958
+   ],
+   "pull": [
+    0.9489,
+    0.9925
+   ],
+   "phi": [
+    0.976,
+    0.9737
+   ],
+   "rhos": [
+    0.9715,
+    0.9767
+   ],
+   "a": [
+    0.97,
+    0.9707
+   ],
+   "t": [
+    0.9812,
+    0.9722
+   ],
+   "Ebed": [
+    0.9827,
+    0.9685
+   ],
+   "E": [
+    0.9805,
+    0.9685
+   ],
+   "tp": [
+    0.9797,
+    0.9782
+   ],
+   "Ep": [
+    0.973,
+    0.9745
+   ],
+   "A": [
+    0.9812,
+    0.9745
+   ],
+   "eta": [
+    0.985,
+    0.967
+   ],
+   "n": [
+    0.973,
+    0.9797
+   ],
+   "f": [
+    0.9767,
+    0.964
+   ],
+   "pitch": [
+    0.9827,
+    0.9707
+   ],
+   "sigma": [
+    0.9722,
+    0.9752
+   ],
+   "D": [
+    0.9797,
+    0.97
+   ],
+   "r": [
+    0.976,
+    0.9775
+   ],
+   "step": [
+    0.9737,
+    0.9745
+   ]
+  },
+  "endon_south_none": {
+   "L": [
+    0.729,
+    0.7005
+   ],
+   "d": [
+    0.711,
+    0.705
+   ],
+   "rho": [
+    0.6839,
+    0.7432
+   ],
+   "x": [
+    0.1622,
+    0.9842
+   ],
+   "mu": [
+    0.7102,
+    0.7065
+   ],
+   "k": [
+    0.7215,
+    0.7222
+   ],
+   "pull": [
+    0.7027,
+    0.7327
+   ],
+   "phi": [
+    0.7125,
+    0.7237
+   ],
+   "rhos": [
+    0.714,
+    0.7102
+   ],
+   "a": [
+    0.7125,
+    0.7222
+   ],
+   "t": [
+    0.6884,
+    0.7185
+   ],
+   "Ebed": [
+    0.702,
+    0.7177
+   ],
+   "E": [
+    0.6914,
+    0.747
+   ],
+   "tp": [
+    0.6937,
+    0.7102
+   ],
+   "Ep": [
+    0.7305,
+    0.6952
+   ],
+   "A": [
+    0.6922,
+    0.7305
+   ],
+   "eta": [
+    0.7365,
+    0.7042
+   ],
+   "n": [
+    0.7252,
+    0.7042
+   ],
+   "f": [
+    0.6974,
+    0.7425
+   ],
+   "pitch": [
+    0.7087,
+    0.7177
+   ],
+   "sigma": [
+    0.7245,
+    0.7072
+   ],
+   "D": [
+    0.723,
+    0.7282
+   ],
+   "r": [
+    0.7372,
+    0.7147
+   ],
+   "step": [
+    0.714,
+    0.7087
+   ]
+  },
+  "endon_south_pier": {
+   "L": [
+    0.9932,
+    0.985
+   ],
+   "d": [
+    0.9987,
+    0.9818
+   ],
+   "rho": [
+    0.9922,
+    0.989
+   ],
+   "x": [
+    0.998,
+    0.9768
+   ],
+   "mu": [
+    1.0,
+    0.9715
+   ],
+   "k": [
+    1.0,
+    0.9751
+   ],
+   "pull": [
+    0.9903,
+    0.9875
+   ],
+   "phi": [
+    0.984,
+    0.9938
+   ],
+   "rhos": [
+    0.9875,
+    0.9915
+   ],
+   "a": [
+    0.9892,
+    0.9905
+   ],
+   "t": [
+    0.9928,
+    0.9892
+   ],
+   "Ebed": [
+    0.9895,
+    0.9885
+   ],
+   "E": [
+    0.9918,
+    0.9897
+   ],
+   "tp": [
+    0.9898,
+    0.9883
+   ],
+   "Ep": [
+    0.9922,
+    0.9893
+   ],
+   "A": [
+    0.99,
+    0.9893
+   ],
+   "eta": [
+    0.9912,
+    0.9898
+   ],
+   "n": [
+    0.9915,
+    0.9898
+   ],
+   "f": [
+    0.9905,
+    0.9853
+   ],
+   "pitch": [
+    0.9913,
+    0.9893
+   ],
+   "sigma": [
+    0.9892,
+    0.9897
+   ],
+   "D": [
+    0.9892,
+    0.9905
+   ],
+   "r": [
+    0.9897,
+    0.989
+   ],
+   "step": [
+    0.9887,
+    0.9897
+   ]
+  },
+  "endon_south_bed": {
+   "L": [
+    0.999,
+    0.9975
+   ],
+   "d": [
+    1.0,
+    0.9963
+   ],
+   "rho": [
+    0.999,
+    0.9975
+   ],
+   "x": [
+    0.9997,
+    0.9965
+   ],
+   "mu": [
+    1.0,
+    0.9962
+   ],
+   "k": [
+    1.0,
+    0.9973
+   ],
+   "pull": [
+    0.9967,
+    1.0
+   ],
+   "phi": [
+    0.9988,
+    0.9985
+   ],
+   "rhos": [
+    0.9992,
+    0.9983
+   ],
+   "a": [
+    0.9978,
+    0.9987
+   ],
+   "t": [
+    0.9985,
+    0.9992
+   ],
+   "Ebed": [
+    0.999,
+    0.9977
+   ],
+   "E": [
+    0.9985,
+    0.9983
+   ],
+   "tp": [
+    0.9985,
+    0.9987
+   ],
+   "Ep": [
+    0.9992,
+    0.998
+   ],
+   "A": [
+    0.9987,
+    0.9993
+   ],
+   "eta": [
+    0.9995,
+    0.9983
+   ],
+   "n": [
+    0.9987,
+    0.9993
+   ],
+   "f": [
+    0.9985,
+    0.9978
+   ],
+   "pitch": [
+    0.9993,
+    0.9985
+   ],
+   "sigma": [
+    0.9993,
+    0.9983
+   ],
+   "D": [
+    0.999,
+    0.998
+   ],
+   "r": [
+    0.9985,
+    0.9992
+   ],
+   "step": [
+    0.9983,
+    0.9988
+   ]
+  },
+  "endon_north_none": {
+   "L": [
+    0.6967,
+    0.6441
+   ],
+   "d": [
+    0.711,
+    0.6014
+   ],
+   "rho": [
+    0.6494,
+    0.6877
+   ],
+   "x": [
+    0.1622,
+    0.8626
+   ],
+   "mu": [
+    0.7095,
+    0.6021
+   ],
+   "k": [
+    0.7102,
+    0.6419
+   ],
+   "pull": [
+    0.6194,
+    0.7132
+   ],
+   "phi": [
+    0.6584,
+    0.6764
+   ],
+   "rhos": [
+    0.6562,
+    0.6742
+   ],
+   "a": [
+    0.6607,
+    0.6727
+   ],
+   "t": [
+    0.6517,
+    0.6697
+   ],
+   "Ebed": [
+    0.6599,
+    0.6719
+   ],
+   "E": [
+    0.6509,
+    0.6952
+   ],
+   "tp": [
+    0.6517,
+    0.6712
+   ],
+   "Ep": [
+    0.6809,
+    0.6524
+   ],
+   "A": [
+    0.6554,
+    0.6704
+   ],
+   "eta": [
+    0.6959,
+    0.6509
+   ],
+   "n": [
+    0.6764,
+    0.6607
+   ],
+   "f": [
+    0.6569,
+    0.6832
+   ],
+   "pitch": [
+    0.6667,
+    0.6652
+   ],
+   "sigma": [
+    0.6689,
+    0.6652
+   ],
+   "D": [
+    0.6809,
+    0.6779
+   ],
+   "r": [
+    0.6869,
+    0.6697
+   ],
+   "step": [
+    0.6637,
+    0.6629
+   ]
+  },
+  "endon_north_pier": {
+   "L": [
+    0.9838,
+    0.9581
+   ],
+   "d": [
+    0.9987,
+    0.9363
+   ],
+   "rho": [
+    0.9798,
+    0.9656
+   ],
+   "x": [
+    0.9852,
+    0.9494
+   ],
+   "mu": [
+    0.9998,
+    0.9309
+   ],
+   "k": [
+    0.9962,
+    0.9454
+   ],
+   "pull": [
+    0.9501,
+    0.9853
+   ],
+   "phi": [
+    0.9695,
+    0.973
+   ],
+   "rhos": [
+    0.9718,
+    0.9733
+   ],
+   "a": [
+    0.969,
+    0.9728
+   ],
+   "t": [
+    0.9768,
+    0.9745
+   ],
+   "Ebed": [
+    0.9718,
+    0.973
+   ],
+   "E": [
+    0.9743,
+    0.973
+   ],
+   "tp": [
+    0.9741,
+    0.9745
+   ],
+   "Ep": [
+    0.9753,
+    0.973
+   ],
+   "A": [
+    0.9756,
+    0.9733
+   ],
+   "eta": [
+    0.976,
+    0.9721
+   ],
+   "n": [
+    0.9733,
+    0.9741
+   ],
+   "f": [
+    0.9781,
+    0.9645
+   ],
+   "pitch": [
+    0.977,
+    0.9711
+   ],
+   "sigma": [
+    0.9716,
+    0.9715
+   ],
+   "D": [
+    0.9748,
+    0.97
+   ],
+   "r": [
+    0.9736,
+    0.975
+   ],
+   "step": [
+    0.9701,
+    0.9718
+   ]
+  },
+  "endon_north_bed": {
+   "L": [
+    0.9857,
+    0.9643
+   ],
+   "d": [
+    1.0,
+    0.9406
+   ],
+   "rho": [
+    0.9833,
+    0.9696
+   ],
+   "x": [
+    0.9868,
+    0.9563
+   ],
+   "mu": [
+    0.9998,
+    0.9414
+   ],
+   "k": [
+    0.9962,
+    0.956
+   ],
+   "pull": [
+    0.951,
+    0.994
+   ],
+   "phi": [
+    0.9775,
+    0.9743
+   ],
+   "rhos": [
+    0.9775,
+    0.9765
+   ],
+   "a": [
+    0.9736,
+    0.9755
+   ],
+   "t": [
+    0.9795,
+    0.9788
+   ],
+   "Ebed": [
+    0.9761,
+    0.9761
+   ],
+   "E": [
+    0.9776,
+    0.9758
+   ],
+   "tp": [
+    0.9783,
+    0.9798
+   ],
+   "Ep": [
+    0.9785,
+    0.9768
+   ],
+   "A": [
+    0.9803,
+    0.9773
+   ],
+   "eta": [
+    0.98,
+    0.9753
+   ],
+   "n": [
+    0.9761,
+    0.9781
+   ],
+   "f": [
+    0.9823,
+    0.969
+   ],
+   "pitch": [
+    0.9815,
+    0.9748
+   ],
+   "sigma": [
+    0.9755,
+    0.9761
+   ],
+   "D": [
+    0.979,
+    0.9736
+   ],
+   "r": [
+    0.9771,
+    0.9805
+   ],
+   "step": [
+    0.9741,
+    0.9763
+   ]
+  },
+  "above": {
+   "L": [
+    0.0,
+    0.0
+   ],
+   "d": [
+    0.0,
+    0.0
+   ],
+   "rho": [
+    0.0,
+    0.0
+   ],
+   "x": [
+    0.0,
+    0.0
+   ],
+   "mu": [
+    0.0,
+    0.0
+   ],
+   "k": [
+    0.0,
+    0.0
+   ],
+   "pull": [
+    0.0,
+    0.0
+   ],
+   "phi": [
+    0.0,
+    0.0
+   ],
+   "rhos": [
+    0.0,
+    0.0
+   ],
+   "a": [
+    0.0,
+    0.0
+   ],
+   "t": [
+    0.0,
+    0.0
+   ],
+   "Ebed": [
+    0.0,
+    0.0
+   ],
+   "E": [
+    0.0,
+    0.0
+   ],
+   "tp": [
+    0.0,
+    0.0
+   ],
+   "Ep": [
+    0.0,
+    0.0
+   ],
+   "A": [
+    0.0,
+    0.0
+   ],
+   "eta": [
+    0.0,
+    0.0
+   ],
+   "n": [
+    0.0,
+    0.0
+   ],
+   "f": [
+    0.0,
+    0.0
+   ],
+   "pitch": [
+    0.0,
+    0.0
+   ],
+   "sigma": [
+    0.0,
+    0.0
+   ],
+   "D": [
+    0.0,
+    0.0
+   ],
+   "r": [
+    0.0,
+    0.0
+   ],
+   "step": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "added_after_results": {
+  "end_beam_full_support": {
+   "beam1": {
+    "share_no_margin": 1.0,
+    "share_with_margin": 0.966,
+    "smallest_margin_m": 0.189,
+    "with_margin_and_pull": {
+     "south": 0.9615,
+     "north": 0.9195
+    }
+   },
+   "beam9": {
+    "share_no_margin": 1.0,
+    "share_with_margin": 0.98,
+    "smallest_margin_m": 0.203,
+    "with_margin_and_pull": {
+     "south": 0.9735,
+     "north": 0.9225
+    }
+   }
+  },
+  "pier_slides_share_by_stone_friction": {
+   "0.4": 0.564,
+   "0.5": 0.2015,
+   "0.6": 0.0315
+  },
+  "end_beam_pier": {
+   "beam1": {
+    "breadth_m": 0.511,
+    "share_of_pieces_wider": 0.817
+   },
+   "beam9": {
+    "breadth_m": 0.593,
+    "share_of_pieces_wider": 0.6025
+   }
+  },
+  "beams2to8_full_range": {
+   "weight_t": [
+    21.6,
+    75.4
+   ],
+   "people_to_pull": [
+    140,
+    1327
+   ]
+  },
+  "pier_piece_mass_t": [
+   0.19,
+   1.21
+  ]
+ }
+}
