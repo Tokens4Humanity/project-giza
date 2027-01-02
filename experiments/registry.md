@@ -140,3 +140,7 @@ Documentary analysis of Papyrus Jarf B, days 26–27, with an investigation boar
 ## Ramp reuse: external ramp and edge lanes (issue #23)
 
 [Report](ramp-reuse/README.md) · `python3 experiments/ramp-reuse/ramp_reuse.py --check` (stdlib, seeded). Compares the stone in a straight external ramp with the core still to be built above it. Of 27 assumed shapes, 24 fit if the ramp stops at 48.8 m and none at 73.3 m. Narrow ramps with near-vertical sides are the exception. Recovered stone always needs a second route. Four recessed edge lanes need about 74,000 m³ of infill. Provisional, needs human review; maintainer to assign registry ID.
+
+## Roof bed: seating the last King's Chamber beam (issue #20)
+
+[Report](roof-bed/README.md) · `python3 experiments/roof-bed/roof_bed.py` (stdlib, seeded). Tries sideways, end-on and from-above ways to seat a roof beam over 2,000 draws of assumed inputs. An end beam needs nothing below, if its side is open or it also rests along the end wall. A bare inner beam arriving end-on needs support, and one pier of about 16 m³ does the job of a 247 m³ bed. Levers only under the end faces failed in every draw. A second program agreed on all 144,000 decisions, and a separate review of the rules led to the corrected end-beam result. Feasibility only, not history. Provisional, needs human review; maintainer to assign registry ID.

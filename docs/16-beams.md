@@ -16,7 +16,7 @@ Assume beam 8 is 8 m long including its bearings, averages 1.5 m deep and has de
 
 ### Reverse the order
 
-Selecting **West** starts with beam 9; **East** starts with beam 1. In either direction the approaching beam travels from the unfilled side. The lateral motion is a staging cue. The model assumes that temporary support is available; it does not verify that assumption. There is no collision solver, rope model or guaranteed path for removing platforms after the last placement. Reversing the order does not change the gravitational work. It could radically change where the final crew stands.
+Selecting **West** starts with beam 9; **East** starts with beam 1. In either direction the approaching beam travels from the unfilled side. The lateral motion is a staging cue. The model assumes that temporary support is available; it does not verify that assumption. A [statics study of the last beam](../experiments/roof-bed/README.md) tests when a temporary support is needed, under assumed inputs. There is no collision solver, rope model or guaranteed path for removing platforms after the last placement. Reversing the order does not change the gravitational work. It could radically change where the final crew stands.
 
 ## CAM-003 · What does a gentler approach cost?
 

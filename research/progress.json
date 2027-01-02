@@ -145,15 +145,17 @@
       },
       "calculation": {
         "level": 2,
-        "detail": "The beam study compares {haul} combinations of dimensions, density and haul conditions. It calculates the forces at the two ends of a beam."
+        "detail": "The beam study compares {haul} combinations of dimensions, density and haul conditions. It calculates the forces at the two ends of a beam. A separate statics study tries ways to seat the last beam over 2,000 draws of assumed inputs."
       },
       "simulation": {
         "level": 1,
-        "detail": "The preview can change placement order. It does not simulate the final loaded handoff and removal of temporary supports."
+        "detail": "The preview can change placement order. A statics study tests tipping, hauling and support removal for the final placement. No run models jamming or drawing packing from under the load.",
+        "study": "experiments/roof-bed/README.md"
       },
       "check": {
         "level": 1,
-        "detail": "The model checks that the two reactions balance the weight. A second calculation using the actual bearing surfaces is outstanding."
+        "detail": "The model checks that the two reactions balance the weight. A second program agreed on all 144,000 decisions of the seating study. A second calculation using the actual bearing surfaces is outstanding.",
+        "study": "experiments/roof-bed/README.md"
       },
       "next": "Can a crew seat the last beam and recover the supports without losing the load?",
       "issue": 20
@@ -668,11 +670,11 @@
       "title": "A temporary masonry bed for the roof",
       "by": "Research question 20",
       "origin": "undetermined",
-      "study": "docs/16-beams.md",
+      "study": "experiments/roof-bed/README.md",
       "lab": "twin.html#beams",
-      "status": "untested",
-      "result": "A temporary bed could support most of a beam’s weight while a smaller rig steers it. The beam lab calculates final bearing forces. The transfer still needs a test.",
-      "next": "What path lets crews extract the temporary masonry after the ninth beam rests on its supports?",
+      "status": "open",
+      "result": "In a model, an end beam (1 or 9) needs nothing below: it can cross sideways if that side is open, or end-on, resting also along the end wall. A bare inner beam arriving end-on needs support. One pier of about 16 m³ is enough under the plan’s tipping rule. A full bed takes about 247 m³ and blocks its own floor-level door. Lowering from above with levers only under the end faces failed in every draw. This shows feasibility, not history.",
+      "next": "Can a crew draw the packing from under a loaded pier so the beam settles evenly on both walls?",
       "issue": 20,
       "source": "petrie-inside"
     },
