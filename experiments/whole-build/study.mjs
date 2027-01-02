@@ -38,8 +38,8 @@ export function job({ kind, id, p, what }) {
 }
 
 // Added after the first results. Lanes, ramps, boats and crews were choices, so take the best design for each draw.
-const GOOD = { openLanes: 16, openHeight: 17, starts: 4, boats: 30, barges: 40, tracks: 16 };
-const DESIGNS = {
+export const GOOD = { openLanes: 16, openHeight: 17, starts: 4, boats: 30, barges: 40, tracks: 16 };
+export const DESIGNS = {
   straight: [2, 4, 6, 8, 12].map((lanes) => ({ lanes })), wrap: [{}], edge: [{}],
   internal: [30, 50].map((handover) => ({ lanes: 8, handover })),
   levers: [4, 8, 12].flatMap((lanes) => [30, 50].map((handover) => ({ lanes, handover }))),

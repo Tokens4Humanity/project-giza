@@ -255,7 +255,7 @@
       },
       "simulation": {
         "level": 2,
-        "detail": "One ledger follows stone, people, ramps, sledges, rope and water from the first day to the last. Copper labor, mortar and lever timber are left out. In roughly 15 to 20% of 500 sets of inputs, one of five ways up is finished in 20 years. In 27 years it is about half. Nearly all of those are a ramp followed by levers, whose pace rests on one modern trial known second-hand. Most labor times are assumed.",
+        "detail": "One ledger follows stone, people, ramps, sledges, rope and water from the first day to the last. Copper labor, mortar and lever timber are left out. In roughly 15 to 20% of 500 sets of inputs, one of five ways up is finished in 20 years. In 27 years it is about half. Nearly all of those are a ramp followed by levers, whose pace rests on one modern trial known second-hand. Most labor times are assumed. A follow-up adds room, waiting and left-out stone for the lever lines. Their lead survives if stone can reach lines spread along two faces, and not with lines only above the drawn ramp widths.",
         "study": "experiments/whole-build/README.md"
       },
       "check": {
@@ -441,11 +441,11 @@
       "title": "A ramp followed by levers",
       "by": "Team G · Hybridists",
       "origin": "existing",
-      "study": "experiments/registry.md",
+      "study": "experiments/lever-lines/README.md",
       "lab": "yard.html#G",
       "status": "open",
-      "result": "The transfer platform is a possible bottleneck. At a friction coefficient of 0.20 even 60 workers cannot complete the modeled transfer.",
-      "next": "Can a crew switch tools on a supported platform at a measured friction value?",
+      "result": "The transfer platform is a possible bottleneck. At a friction coefficient of 0.20 even 60 workers cannot complete the modeled transfer. In a separate ledger, ramp then levers still leads when lever lines stand on two faces. With lines only above the drawn ramp widths, 26 of 500 input sets finish in 27 years instead of 226. A wider ramp head recovers much of it. Nothing models moving a block along a step.",
+      "next": "Can a crew move a loaded block sideways along a narrow step to reach other lever lines?",
       "hypothesis": "HYP-G"
     },
     {
@@ -796,6 +796,15 @@
       "lab": null,
       "result": "Each proposed tool needs an inventory that survives repeated use. The whole-build schedule lacks measured replacement intervals.",
       "next": "How much timber and rope must be replaced over the full build, including the time spent on repairs?"
+    },
+    {
+      "id": "transfer-platform",
+      "area": "ascent",
+      "title": "Switching tools between ramp and levers",
+      "study": "experiments/registry.md",
+      "lab": "yard.html#G",
+      "result": "A guided trial of one transfer stalls at a friction coefficient of 0.20, even with 60 workers. The platform and its friction are not measured.",
+      "next": "Can a crew switch tools on a supported platform at a measured friction value?"
     }
   ],
   "findings": [
