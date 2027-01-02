@@ -809,6 +809,12 @@
   ],
   "findings": [
     {
+      "pr": 55,
+      "title": "One pier instead of a full bed",
+      "id": "bed",
+      "text": "In a statics model, end beams needed no support. An inner beam arriving end-on needed something below. One pier of about 16 m³ passed the planned tests, against a 247 m³ bed."
+    },
+    {
       "pr": 41,
       "title": "Reset time changes the outcome",
       "id": "drum",
